@@ -1,0 +1,208 @@
+name = "CohesiveLean"
+version = "0.1.0"
+defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit"]
+[[lean_lib]]
+name = "Cohesive"
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Butterfly"
+
+[[lean_lib]]
+name = "Amplify"
+
+[[lean_lib]]
+name = "Layers"
+
+[[lean_lib]]
+name = "Maximal"
+
+[[lean_lib]]
+name = "Simulations"
+
+[[lean_lib]]
+name = "Changes"
+
+[[lean_lib]]
+name = "CliqueExtremal"
+
+[[lean_lib]]
+name = "BicliqueBudget"
+
+[[lean_lib]]
+name = "Pivot"
+
+[[lean_lib]]
+name = "FivePoint"
+
+[[lean_lib]]
+name = "Flat"
+
+[[lean_lib]]
+name = "SignCover"
+
+[[lean_lib]]
+name = "RankBound"
+
+[[lean_lib]]
+name = "SignedMax"
+
+[[lean_lib]]
+name = "BiFreeze"
+
+[[lean_lib]]
+name = "Crown"
+
+[[lean_lib]]
+name = "MoonBound"
+
+[[lean_lib]]
+name = "EdgeBudget"
+
+[[lean_lib]]
+name = "DirectedFreeze"
+
+[[lean_lib]]
+name = "CrownCycle"
+
+[[lean_lib]]
+name = "ArcLift"
+
+[[lean_lib]]
+name = "Stability"
+
+[[lean_lib]]
+name = "TripleShift"
+
+[[lean_lib]]
+name = "CliqueReadout"
+
+[[lean_lib]]
+name = "Locked"
+
+[[lean_lib]]
+name = "Minima"
+
+[[lean_lib]]
+name = "ComponentBound"
+
+[[lean_lib]]
+name = "CoreTruss"
+
+[[lean_lib]]
+name = "Tight"
+
+[[lean_lib]]
+name = "FullTwo"
+
+[[lean_lib]]
+name = "Mass"
+
+[[lean_lib]]
+name = "RigidMIS"
+
+[[lean_lib]]
+name = "Atoms"
+
+[[lean_lib]]
+name = "FrozenBound"
+
+[[lean_lib]]
+name = "PathBound"
+
+[[lean_lib]]
+name = "Heavy"
+
+[[lean_lib]]
+name = "Cubic"
+
+[[lean_lib]]
+name = "TwinCount"
+
+[[lean_lib]]
+name = "Ports"
+
+[[lean_lib]]
+name = "LastCase"
+
+[[lean_lib]]
+name = "SaturationExact"
+
+[[lean_lib]]
+name = "ExactChannels"
+
+[[lean_lib]]
+name = "Threshold"
+
+[[lean_lib]]
+name = "OneChange"
+
+[[lean_lib]]
+name = "Cascade"
+
+[[lean_lib]]
+name = "CascadeLevels"
+
+[[lean_lib]]
+name = "CascadeCore"
+
+[[lean_lib]]
+name = "Faces"
+
+[[lean_lib]]
+name = "CascadeFaces"
+
+[[lean_lib]]
+name = "CascadeCount"
+
+[[lean_lib]]
+name = "JointThreshold"
+
+[[lean_lib]]
+name = "DoubleBirth"
+
+[[lean_lib]]
+name = "DoubleLevels"
+
+[[lean_lib]]
+name = "DoubleCount"
+
+[[lean_lib]]
+name = "DoubleCore"
+
+[[lean_lib]]
+name = "DoubleFaces"
+
+[[lean_lib]]
+name = "TwoNew"
+
+[[lean_lib]]
+name = "SilentCore"
+
+[[lean_lib]]
+name = "SilentTruss"
+
+[[lean_lib]]
+name = "SilentAnchors"
+
+[[lean_lib]]
+name = "SilentBitruss"
+
+[[lean_lib]]
+name = "TilePeel"
+
+[[lean_lib]]
+name = "TileColors"
+
+[[lean_lib]]
+name = "TileFrontier"
+
+[[lean_lib]]
+name = "TileGeometry"
+
+[[lean_lib]]
+name = "TileCircuit"

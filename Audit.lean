@@ -1,0 +1,44 @@
+import Threshold
+import ExactChannels
+import JointThreshold
+import TwoNew
+import CliqueReadout
+import CrownCycle
+import DirectedFreeze
+import Transfer
+import TileCircuit
+import SilentAnchors
+import SilentBitruss
+
+#print axioms SaturationExact.upper
+#print axioms SaturationExact.saturation
+#print axioms Threshold.iff_budget
+#print axioms OneChange.frozen
+#print axioms OneChange.oneLevel
+#print axioms JointThreshold.necessary
+#print axioms JointThreshold.linear
+#print axioms JointThreshold.quadratic
+#print axioms DoubleBirth.quadratic
+#print axioms CoreTruss.coreOnly
+#print axioms CoreTruss.trussOnly
+#print axioms ExactChannels.coreExact
+#print axioms ExactChannels.trussExact
+#print axioms ExactChannels.netEdges
+#print axioms ExactChannels.hostEdges
+#print axioms CliqueReadout.recover
+#print axioms BiFreeze.noInsertion
+#print axioms BiFreeze.allBudgets
+#print axioms BiFreeze.sharpSquare
+#print axioms DirectedFreeze.mirrorCore
+#print axioms DirectedFreeze.mirrorTruss
+#print axioms Cohesive.reduction
+#print axioms Cohesive.transfer
+#print axioms Layers.exactRounds
+#print axioms Layers.maximal
+#print axioms SilentCore.query
+#print axioms SilentAnchors.equivalence
+#print axioms SilentBitruss.transfer
+#print axioms TilePeel.query
+#print axioms TileGeometry.allLabels
+#print axioms TileCircuit.scalar
+#print axioms TileCircuit.directed

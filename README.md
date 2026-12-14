@@ -1,0 +1,46 @@
+# Two Edges Suffice
+
+**Maximal-Clique Changes under Frozen Core and Truss Labels**
+
+Anxin Tian and Huiwen Yang  
+The Hong Kong University of Science and Technology (HKUST)
+
+[Read the manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Theorem map](THEOREMS.md) · [中文说明](README.zh.md)
+
+How far can maximal cliques change when every vertex keeps its core number and every old edge keeps its truss number? For graphs on at least nine vertices, two incident edge insertions already attain the largest possible change under these constraints. The exact count is **5g(n−3)**, where g is the Moon–Moser function.
+
+The converse question has a sharp threshold too. After one insertion, a single change in the maximal-clique family forces all old truss labels to stay fixed. Two clique changes can accompany quadratically many truss changes even when every core label stays fixed.
+
+| Insertion experiment | Maximal-clique births / losses | Changed vertex labels | Changed old edge labels |
+|---|---:|---:|---:|
+| Complete the missing edge of a balanced complete bipartite graph, r ≥ 2 | 1 / 0 | 2r | 0 |
+| Construction on 6r+4 vertices, r ≥ 2 | 1 / 1 | 0 | 3r²−r |
+| Construction on 6r+6 vertices, r ≥ 3 | 2 / 0 | 0 | 3r²−r−1 |
+
+All counts compare the two snapshots. The paper also gives a mixed-edit result for square bipartite graphs and two seven-layer correspondences for directed truss witnesses.
+
+## Check the proofs
+
+Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file pins Lean 4.19.0. The proofs use Lean's standard library. The audit uses Bash and Python 3.
+
+```sh
+git clone https://github.com/EdwardTex/CohesiveSeparation.git
+cd CohesiveSeparation
+bash scripts/check.sh
+```
+
+The script builds 69 library modules and prints the transitive axiom dependencies of 32 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+
+## Build the paper
+
+With a full TeX Live installation, run the following from the repository root.
+
+```sh
+cd paper
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
+```
+
+## Scope
+
+This is a research manuscript with AI-assisted proof development and writing. No peer review or priority claim is implied. The finite statements are specified in Lean. The prose includes proof guides and asymptotic consequences. Supplemental modules on motif systems prove implications under explicit hypotheses. They do not certify end-to-end P-completeness or dynamic data-structure lower bounds.

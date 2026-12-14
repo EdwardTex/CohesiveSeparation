@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,enumitem,tikz,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{sea}{HTML}{00796C}
+\definecolor{rust}{HTML}{AF4C2F}
+\hypersetup{pdftitle={Two Edges Suffice: Maximal-Clique Changes under Frozen Core and Truss Labels},pdfauthor={Anxin Tian and Huiwen Yang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\MC}{\mathcal M}
+\newcommand{\MI}{\mathcal I}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\lab}[1]{\par\noindent{\color{sea}\small\textsf{Lean}\quad\code{#1}}\par}
+\newcommand{\cl}[1]{N[#1]}
+\newcommand{\D}{\mathcal D}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsf{TIAN \& YANG}}\fancyhead[R]{\small\textsf{FROZEN LABELS AND MAXIMAL CLIQUES}}
+\fancyfoot[L]{\small\color{ink}Research manuscript \enspace / \enspace December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=*}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{sea}GRAPH THEORY \quad / \quad FORMAL VERIFICATION}\par\vspace{12pt}
+{\LARGE\bfseries\color{ink} Two Edges Suffice\par}
+\vspace{6pt}
+{\Large\bfseries\color{ink} Maximal-Clique Changes under Frozen\\[3pt] Core and Truss Labels\par}
+\vspace{13pt}
+{\large Anxin Tian \qquad Huiwen Yang}\par
+\vspace{4pt}The Hong Kong University of Science and Technology (HKUST)\par
+\vspace{4pt}\small December 14, 2026
+\end{center}
+\begin{abstract}
+How many maximal cliques can change if every vertex keeps its core number
+and every old edge keeps its truss number? For $n\ge9$ and any budget of at
+least two edge insertions, the maximum is exactly $5g(n-3)$, where $g$
+is the Moon--Moser function. Two adjacent insertions attain the maximum.
+We also study the reverse question for a single insertion.
+One changed maximal clique precludes any old-edge truss change.
+With two changed maximal cliques and all core numbers fixed, quadratically
+many old edges can change truss number. We give separate constructions
+for two births and for one birth paired with one loss.
+For bipartite graphs, preserving every positive bicore membership
+forbids any nonempty insertion batch. We give a tight square-host bound
+for mixed edits. We also describe a seven-layer correspondence between
+bicore and directed truss witnesses. The finite results are accompanied
+by Lean 4 proofs and an executable declaration audit.
+\end{abstract}
+
+\section{The three quantities}
+Let $G\subseteq H$ be simple graphs on the same set of $n$ labelled vertices.
+Write $\MC(G)$ for the family of inclusion-maximal cliques, including
+isolated singletons. We compare the two snapshots, counting a set exactly
+once if its status has changed. Let $c_G(v)$ be the largest minimum degree
+of a subgraph containing $v$. Let $t_G(e)$ be the largest integer $s$ for
+which some edge subgraph containing $e$ has at least $s$ internal triangles
+at every edge. In the usual $k$-truss convention, $k=s+2$.
+We measure
+\[
+ C=\#\{v:c_G(v)\ne c_H(v)\},\quad
+ T=\#\{e\in E(G):t_G(e)\ne t_H(e)\},\quad
+ D=|\MC(G)\diff\MC(H)|.
+\]
+Only old edges enter $T$. The pair is \emph{frozen} when $C=T=0$.
+For a budget $b$ let $\lambda_0(n,b)$ maximize $D$ over frozen pairs
+with $|E(H)\setminus E(G)|\le b$.
+
+Das, Svendsen and Tirthapura studied the number of changed cliques following
+a batch of insertions \cite{das}. The scale of their extremal examples is
+given by Moon and Moser \cite{mm}. Standard truss-maintenance bounds restrict
+which support levels can change near an insertion \cite{zhou}.
+We impose simultaneous equality of two full sets of labels, and also ask
+how much truss activity is possible for a prescribed number of clique changes.
+These are questions about output sizes. They do not by themselves imply
+time lower bounds for implicit data structures.
+
+Set $g(0)=g(1)=1$. For $n\ge2$ write
+\[
+g(3a)=3^a,\qquad g(3a+1)=4\cdot3^{a-1},\qquad g(3a+2)=2\cdot3^a.
+\]
+\begin{theorem}[Frozen saturation]\label{sat}
+For every $n\ge9$,
+\[
+\lambda_0(n,b)=5g(n-3)=\tfrac53 g(n)\quad\text{if and only if } b\ge2.
+\]
+\end{theorem}
+\lab{SaturationExact.saturation \quad Threshold.iff\_budget}
+\begin{theorem}[Single-insertion separation]\label{sep}
+One insertion with $D=1$ has $T=0$. The triples in Table~\ref{cases} are
+attainable by a single insertion. Both possible directions of change at
+$D=2$ allow $T=\Theta(n^2)$ with $C=0$.
+\end{theorem}
+\begin{table}[ht]
+\centering\small
+\caption{Exact counts in the constructions. A birth is a maximal clique of $H$ alone.}
+\label{cases}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule Order & Births & Losses & $C$ & $T$ & Range\\\midrule
+$2r$ & 1&0&$2r$&0&$r\ge2$\\
+$6r+4$ &1&1&0&$3r^2-r$&$r\ge2$\\
+$6r+6$ &2&0&0&$3r^2-r-1$&$r\ge3$\\\bottomrule
+\end{tabular}
+\end{table}
+\lab{JointThreshold.necessary, .linear, .quadratic \quad DoubleBirth.quadratic}
+
+\section{Attaining saturation}
+Take three independent vertices $x,y,z$ and join them to every vertex
+of a complete multipartite graph $J$ on $n-3$ vertices. For orders $6,7,8$
+use part sizes $(3,3),(4,3),(3,3,2)$ respectively. Increase the order
+in steps of three by appending parts of size three. Insert $xy$ and $yz$.
+Every maximal clique chooses exactly one vertex per part of $J$.
+Its intersection with the three special vertices changes from a choice
+of three singletons to a choice of two edges. There are $5g(n-3)$ changes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.86,every node/.style={font=\small}]
+\foreach \shift in {0,8}{
+\begin{scope}[xshift=\shift cm]
+\foreach \x in {0,1.5,3}{
+ \foreach \y in {0,1.5,3}{
+ \draw[black!20] (\x,1.5)--(\y,0);
+ \draw[black!20] (\x,1.5)--(\y,-1);
+ \draw[ink!50] (\x,0)--(\y,-1);}}
+\foreach \x/\t in {0/x,1.5/y,3/z}{
+ \fill[ink] (\x,0) circle (3pt) (\x,-1) circle (3pt);
+ \node[above] at (\x,1.57) {$\t$};}
+\ifnum\shift=8
+\draw[rust,line width=1.5pt] (0,1.5)--(3,1.5);
+\fi
+\foreach \x in {0,1.5,3}{\fill[sea] (\x,1.5) circle (3.5pt);}
+\end{scope}}
+\draw[->,very thick,ink] (4,.35)--node[above] {$+xy,yz$} (7,.35);
+\node at (1.5,-1.6) {$3\cdot9$ maximal cliques};
+\node at (9.5,-1.6) {$2\cdot9$ maximal cliques};
+\end{tikzpicture}
+\caption{The nine-vertex example. Every vertex has core number six and every
+old edge has support level three at both snapshots. All 45 clique records change.}
+\end{figure}
+
+Let $A,B$ be the two largest parts of $J$, of sizes $a\in\{3,4\}$ and $3$.
+In both snapshots the whole graph has minimum degree $n-a$. Any subgraph
+meeting $A$ has a vertex of degree at most $n-a$, and one avoiding $A$ has
+at most $n-a$ vertices. Every edge has at least $n-a-3$ common neighbors,
+as already holds before insertion. A subgraph with minimum edge support
+greater than this cannot contain an $AB$ edge. Then an edge touching $A$
+cannot use any vertex of $B$ for support, and conversely, so both parts
+drop out. The remaining vertex count rules out the larger support.
+This proves the frozen lower bound.
+\lab{Flat.coreFlat \quad Tight.sharp \quad FullTwo.lean}
+
+For one inserted edge $xy$, a birth must contain both endpoints and a loss
+must contain exactly one. In each of the three classes the endpoint
+coordinates are fixed. Restricting to vertices adjacent to the required
+endpoints gives at most $g(n-2)$ choices per class. Thus
+$D\le3g(n-2)<5g(n-3)$ for $n\ge9$ by the three residue formulas.
+The unrestricted single-edge bound already appears in \cite{das}.
+
+\section{Upper bound in the complement}\label{upper}
+Write $A=\overline H\subseteq B=\overline G$ in this section. Let
+$\MI$ denote maximal independent sets, $L=\MI(A)\setminus\MI(B)$,
+$R=\MI(B)\setminus\MI(A)$. Write $\D(A,B)=|L|+|R|$.
+We give the proof using the following finite counting lemmas.
+The accompanying source proves these lemmas by branching on closed
+neighborhoods. We describe the branch estimates here so that the large
+case split can be read separately from the formal proof.
+
+\begin{lemma}[Counting tools]\label{tools}
+For comparable graphs of order $m$, the following bounds apply.
+\begin{enumerate}[label=(\roman*)]
+\item A subfamily of maximal independent sets fixing the inclusion status
+of $k$ specified vertices has size at most $g(m-k)$.
+\item Without freezing, $\D(A,B)\le U(m)$, where $U(m)/g(m)$ is
+$16/9,2,11/6$ in residue classes $0,1,2$ modulo three respectively.
+\item If $\Delta(B)\le2$ and $m\ge6$, then $\D(A,B)\le5g(m)/3$.
+\item In a graph of order at least ten and maximum degree at most three,
+if a family of maximal independent sets has more than $5g(m)/6$ members,
+each degree-three vertex lies in a component isomorphic to $K_4$ or to
+two triangles joined by one bridge.
+\end{enumerate}
+\end{lemma}
+\lab{Mass.mask \quad Atoms.unrestricted \quad PathBound.lowDegree \quad Heavy.sideOrClosed}
+\paragraph{Proof guide to Lemma~\ref{tools}.}
+For (i), delete fixed coordinates and all external neighbors of fixed
+selected vertices. The projected sets are maximal on what remains and
+the projection is injective. For (ii), the residue-one bound follows
+by adding the two individual bounds. In the other residues, split at
+$8g(m)/9$. The rigidity argument in \code{RigidMIS.lean} forces a graph
+above this cutoff into complete blocks. An $A$-only set contains a conflicting
+pair in $B$. A $B$-only set fails to dominate some vertex in $A$.
+Counting the two obstructions separately gives the two remaining
+residue bounds in \code{Atoms.missed} and \code{Atoms.damage}.
+
+For (iii) the proof first handles newly nonisolated vertices and triangles.
+If a $B$-only set misses a closed neighborhood in $A$, the remaining
+obstruction involves an $A$-leaf and a path through five vertices.
+The path estimate is $|R|\le2g(m-3)+g(m-5)$. A leaf adjacent to a
+degree-two vertex in $A$ gives $|L|\le g(m-2)+g(m-3)$. In the remaining
+matching case, three disjoint pairs give the bounds $8g(m-6)$ and
+$4g(m-5)+g(m-6)$, respectively. The sums are at most $5g(m)/3$.
+For (iv), a degree-three vertex cannot have a leaf neighbor. A
+degree-two neighbor forces a triangle with a second degree-two
+neighbor. If all three neighbors have degree three, the missing-edge
+branches in their neighborhood give the bounds
+$2g(m-4)+2g(m-5)$ or $2g(m-4)+3g(m-6)$, or a smaller estimate.
+Each is at most $5g(m)/6$. Thus the neighborhood is complete, or a
+triangle is joined through its third edge to a second such triangle.
+The implementation splits this last inference between
+\code{Heavy.lean} and \code{Cubic.lean}.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{sat}]
+The smallest vertex label equals the minimum degree. The smallest edge
+label of a nonempty graph equals its minimum triangle support. Indeed
+the whole graph witnesses one inequality and a minimum-degree vertex
+or minimum-support edge gives the other. Thus the maximum complement
+degree $d$ is the same in $A$ and $B$, and every degree-$d$ vertex
+of $A$ has the same closed neighborhood in $B$.
+
+At a vertex $v$ with this property, split the changed sets according to
+membership of $v$. In the branch omitting $v$, any domination of $v$
+is shared, so the change survives deletion of $v$. In the branch containing
+$v$, remove the common closed neighborhood. Both projections are
+injective within their branch. Consequently
+\[
+ \D(A,B)\le \D(A-v,B-v)+\D(A-\cl v,B-\cl v).
+\]
+We may apply unrestricted bounds in the two smaller instances.
+For $d\ge4$ we obtain $U(n-1)+2g(n-5)\le5g(n)/3$.
+For $d\le2$ use Lemma~\ref{tools}(iii).
+If $d=3$ and two degree-three vertices in $B$ have disjoint closed
+neighborhoods, their edge in $G$ has $n-8$ common neighbors.
+No edge in either original graph can have fewer. Freezing all old
+edge labels implies the minimum in $H$ is at most $n-8$, even if it
+is attained by a new edge. Equality supplies two such vertices in $A$.
+Their neighborhoods are unchanged in $B$. Branch twice to obtain
+\[
+ U(n-2)+2U(n-5)+U(n-8)\le5g(n)/3.
+\]
+These numerical inequalities follow by substituting the residue formulas.
+
+We are left with $d=3$ and all degree-three vertices in $B$ within
+distance two of each other. For $n=9$ one fixed branch gives
+$U(8)+U(5)=44\le45$. For $n\ge10$ a degree-three vertex of $A$
+adjacent to every other degree-three vertex of $B$ settles the claim:
+both branches have maximum degree at most two in the larger complement,
+and $g(n-1)+g(n-4)\le g(n)$.
+
+Suppose the desired bound fails. Then one of $L,R$ exceeds $5g(n)/6$.
+If it is $R$, apply Lemma~\ref{tools}(iv) in $B$. All degree-three
+vertices are in a single component and form a clique, so a degree-three
+vertex of $A$ gives the preceding branch. Otherwise apply the lemma
+in $A$. A $K_4$ component has no room for extra incident edges in $B$
+and again gives that branch. The last case consists of two triangles
+joined by a bridge $xy$ in $A$. Call the two vertices other than the
+bridge endpoint on either side the peripheral vertices. There are
+eight independent maximal choices on this component, hence
+$|L|\le8g(n-6)$.
+
+If $B$ joins two peripheral vertices on opposite sides, at least one
+further choice is forbidden. Each triangle has a peripheral vertex
+whose neighbors are confined to these six vertices, so both triangles
+must be met. Hence $|R|\le7g(n-6)$. Otherwise both sides have an
+external neighbor, since either bridge endpoint would yield the earlier
+branch if the opposite side had none. All four peripheral vertices cannot
+have external neighbors: every cross pair of such vertices would have to
+share its unique external neighbor, giving degree at least four.
+With two external incidences, five of the eight choices exclude an
+extra coordinate. With three incidences, seven choices exclude an extra
+coordinate. There can also be a choice missing one triangle, forcing
+the other bridge endpoint and at least one specified external vertex.
+The respective bounds are
+\[
+ 3g(n-6)+5g(n-7),\qquad g(n-6)+8g(n-7).
+\]
+Both are at most $7g(n-6)$ since $4g(n-7)\le3g(n-6)$.
+Thus $\D(A,B)\le15g(n-6)=5g(n)/3$, a contradiction.
+\end{proof}
+\lab{FrozenBound.reduce \quad Cubic.center \quad LastCase.cluster}
+
+\section{One edge, two directions of separation}
+We first record a useful constraint on truss changes.
+Let $xy$ be inserted and $W=N_G(x)\cap N_G(y)$, with $h=|W|$.
+If exactly one maximal clique is born, it is $Q=W\cup\{x,y\}$:
+every common neighbor extends with $xy$ into a maximal clique.
+The two old faces $Q-x$ and $Q-y$ are cliques. A feasible support-$s$
+subgraph for $s>h$ cannot use $xy$. For $s<h$, delete $xy$ and add
+the edges of the two faces. Any old edge losing support lies on one
+of them and recovers at least $h-1$ supports. All other old edges
+lose none. This transfers feasibility to $G$. Only threshold $h$
+can be crossed.
+
+If no clique is lost, both faces extend in $G$ to cliques of size at
+least $h+2$, or an unextended face would have been lost. The same argument
+with these larger cliques works at $s=h$ as well. This proves the
+necessity assertion of Theorem~\ref{sep}. It also follows from the
+affected-level bounds of Zhou et al.\ \cite{zhou}.
+\lab{Faces.only \quad OneChange.shield \quad OneChange.oneLevel}
+
+\subsection{All vertices versus all old edges}
+Restoring one missing edge of $K_{r,r}$ for $r\ge2$ increases every
+core number from $r-1$ to $r$. In the incomplete graph an $r$-core
+would require the full opposite side and then both full sides, which
+is impossible. No triangle exists and only one maximal edge is born.
+
+Now join an independent set of size $2r$ to this bipartite graph,
+and restore the same edge. All core numbers are $2r$ at both endpoints:
+the full minimum degree is $2r$, and exceeding it excludes the entire
+new part. For any feasible positive support threshold, a cross edge
+must be used. The neighbors of a new-part vertex in the witness induce
+a subgraph of the base with minimum degree at least that threshold.
+Thus the support threshold is at most the base core number. The
+whole graph attains that number in both snapshots. All $5r^2-1$
+old edges rise from $r-1$ to $r$ with no core changes.
+\lab{CoreTruss.coreOnly \quad CoreTruss.trussOnly \quad ExactChannels.lean}
+
+\subsection{One birth and one loss}
+For $r\ge2$ take singletons $x,y,z,w,q,s$, independent sets $X,Y,Z$
+and a clique $B$, each of size $r-1$, and two cliques $P,R$ of size
+$r+1$. Begin with the complete tripartite graph on $X+x,Y+y,Z+z$
+and remove $yz$. Here $X+x$ means $X\cup\{x\}$. Join $P$ to
+$X\cup\{y,z,w\}$ and $R$ to $\{x,z\}$. Make $B\cup\{w,q,s\}$
+a clique. Add all edges $xB$ and the two edges $xw,yw$. There are no
+other edges. Insert $xq$.
+
+The common neighbors are $B\cup\{w\}$. The unique new clique has these
+vertices and $x,q$. Its face omitting $q$ is lost. The other face
+already extends by $s$. All vertices have degree at least $r+1$ before
+insertion. An induced subgraph containing $q$ after insertion either
+contains $s$ of degree at most $r+1$ or gives $q$ degree at most $r+1$.
+Hence the two graphs have identical core memberships at every threshold.
+
+Before insertion each edge has support at least $r-1$. After insertion
+each has at least $r$. Table~\ref{peel} lists the eliminations at threshold
+$r$ before insertion. For each row, after removing earlier rows each
+listed edge has fewer than $r$ remaining common neighbors. As an example,
+$xB$ initially sees $r-2$ other vertices of $B$ and $w$. Removing these
+edges leaves $xw$ with only $y$. Removing $xw$ leaves $xy$ with just
+$Z$. In the tripartite part, the missing edge $yz$ and the loss of
+$xy$ then remove one witness per indicated edge at each stage.
+The remaining edges together meet the threshold. This last check and
+the support counts use the part-pair tables in the formalization.
+No level above $r$ changes, as $xq$ has only $r$ common neighbors.
+\begin{table}[ht]
+\centering
+\caption{Elimination classes for the first construction. Products of sets
+denote all crossing edges.}\label{peel}
+\begin{tabular}{@{}cll@{}}\toprule
+Step&Classes&Number of edges\\\midrule
+1&$xB$&$r-1$\\
+2&$xw$&$1$\\
+3&$xy$&$1$\\
+4&$xZ,yZ$&$2(r-1)$\\
+5&$XZ,YZ,xY$&$2(r-1)^2+(r-1)$\\
+6&$XY,Yz$&$(r-1)^2+(r-1)$\\\midrule
+&Total&$3r^2-r$\\\bottomrule
+\end{tabular}
+\end{table}
+\lab{Cascade.table \quad CascadeLevels.lean \quad CascadeCount.lean}
+
+\subsection{Two births and no losses}
+For $r\ge3$ distinguish $t\in B$ and put $B'=B\setminus\{t\}$.
+Start with the preceding graph before insertion. Remove $tq$, join $t$
+to $R$, and add a new vertex $f$ adjacent to $B'\cup\{t,w,q,s\}$.
+Add a second new vertex $o$ adjacent to $P\cup R\cup\{x,q\}$.
+Join $q$ to $P$. Insert $xq$.
+
+The common neighborhood is a clique $B'\cup\{w\}$ and an isolated
+vertex $o$. The two new maximal cliques have orders $r+1$ and three.
+Their old faces extend by $t,s$ and by vertices of $R,P$ respectively,
+so no maximal clique is lost. The old minimum degree is at least $r+2$,
+and removing $s,f,B'$ leaves minimum degree at least $r+3$. At a
+threshold above $r+2$, delete $s,f$ and then $B'$ in the new graph.
+Above $r+3$, also delete $t,R,o,q$ in that order. The inserted edge
+cannot affect the remaining core. These inclusions prove equality at
+all thresholds. The six eliminations in Table~\ref{peel} apply with
+$B'$ in the first row. The same support check on the surviving classes
+now gives $3r^2-r-1$ rises. This proves Theorem~\ref{sep}.
+\lab{DoubleLevels.lean \quad DoubleCore.lean \quad DoubleFaces.lean \quad TwoNew.lean}
+
+\begin{corollary}
+Let $F(n,d)$ maximize $T$ for a single insertion with $C=0$ and $D\le d$.
+Then $F(n,1)=0$ and $F(n,2)=\Theta(n^2)$, with
+$\liminf F(n,2)/n^2\ge1/12$.
+\end{corollary}
+\begin{proof}
+Use $r=\lfloor(n-4)/6\rfloor$ in the first construction and pad with
+isolated vertices. No old count changes under this padding. For the
+upper bound there are fewer than $\binom n2$ old edges.
+\end{proof}
+
+\section{Two transfer results}
+\subsection{Bipartite edits with all bicore memberships fixed}
+A bipartite graph has shores $L,R$. Membership in an $(a,b)$-core
+means membership in an induced subgraph with left degrees at least $a$
+and right degrees at least $b$. Following the change-counting setting of \cite{bi}, consider preservation of every vertex
+membership at all positive pairs. Count changed maximal rectangles by
+their closed left projections, allowing empty sides as in formal concept
+analysis. This convention fixes the status of the two extreme projections.
+For retained edges, the bitruss support counts distinct four-cycles inside
+the witness.
+\begin{theorem}\label{bi}
+Preserving all positive bicore memberships precludes nonempty pure
+insertions or pure deletions. On equal shores of size $m\ge2$, with at
+most $b$ individual insertions and deletions together, the maximum number
+of changed maximal rectangles is
+\[
+ \begin{cases}0& b<4,\\
+ 2^{m+1}-4\cdot 2^{\max\{m-\lfloor b/2\rfloor,0\}}&b\ge4 .
+ \end{cases}
+\]
+The same maximum holds if every retained edge must also preserve all
+bitruss memberships.
+\end{theorem}
+\begin{proof}
+Membership on the left at $(a,1)$ reads off degree at least $a$,
+by taking a star. Use $(1,b)$ on the right. Thus every row and column
+sum stays fixed. Each changed row needs at least two edits, and any
+nontrivial edit requires at least two changed rows.
+
+Write $T$ for the $t$ changed rows and $U$ for all other rows.
+For each $X\subseteq U$, consider the $2^t$ projections $X\cup Y$
+with $Y\subseteq T$. A projection determines at most one maximal rectangle
+per snapshot: take its common neighbors, then test whether their common
+neighborhood is precisely the original projection. Call this test closure.
+The full choice $Y=T$ has the same common neighbors before and after
+by column conservation, so costs two units of slack from the naive
+two-per-projection bound. For $Y=\varnothing$ the common neighbors
+also agree. If both sides pass closure this saves two more units.
+Otherwise one snapshot fails closure and loses at least one unit.
+In that snapshot some missing row can be added without reducing the
+common neighborhood. Choose a different row of $T$ and add it instead.
+The former missing row still witnesses failure of closure. This singleton
+choice saves another unit since $t\ge2$. Summing gives the upper bound
+$2^{m+1}-4\cdot2^{m-t}$.
+
+For equality remove a perfect matching from $K_{m,m}$. Replace the missing
+matching by one obtained by cycling $t=\min(m,\lfloor b/2\rfloor)$
+of its partners. This uses $2t$ edits. Every left subset is closed.
+A projected pair survives exactly when its left subset contains all
+or none of the cycled positions, giving $2\cdot 2^{m-t}$ common pairs.
+Both graphs are regular and edge transitive, with the same degree and
+butterfly support, which gives both freezing assertions.
+\end{proof}
+\lab{BiFreeze.noInsertion \quad BiFreeze.allBudgets \quad BiFreeze.sharpSquare}
+
+\subsection{A seven-layer directed construction}
+In an oriented graph a directed triangle is cyclic or transitive.
+For an arc, count distinct third vertices of each type, following the
+two support conventions of \cite{tian}. A feasible witness for demands
+$(c,f)$ is a nonempty edge subgraph meeting both demands internally.
+Unused isolated vertices can be dropped. For the minimum-size question
+we count the vertices used by the witness.
+
+Orient seven layers by $i\to j$ when $j-i\pmod 7$ lies in $\{1,2,4\}$.
+Every arc sees two cyclic and three transitive third layers, as is
+checked directly in \code{Cohesive.template}. Give each layer an
+independent set. Place the two shores of a bipartite graph $B$ in
+layers 0 and 1, with precisely the adjacencies of $B$ between them.
+Make all other layer pairs complete in the prescribed directions.
+\begin{proposition}
+For $k\ge1$, a witness at $(2k,3k)$ using at most $7k$ vertices exists
+exactly when $B$ contains a $K_{k,k}$, provided the auxiliary layers
+can each supply $k$ vertices. When each auxiliary layer has capacity
+$k$, the minimum witness size is the minimum nonempty $(k,k)$-bicore
+size plus $5k$, with infeasibility preserved.
+\end{proposition}
+\begin{proof}
+At budget $7k$, any occupied layer pair $i,j$ joined by a witness edge
+has sizes summing to at most $2k$, since $5k$ third vertices are needed
+outside it. If some layer has more than $k$ vertices, take an incident
+edge. Every contributing layer has fewer than $k$ vertices by the pair
+bound, which is impossible. The five other layers of any edge are then
+full, and every vertex there sees both endpoints. Applying this observation
+to edges through a third layer forces the remaining two layers full as
+well and forces every cross adjacency. The converse uses the biclique
+and $k$ vertices of each auxiliary layer.
+
+For the second assertion a witness using only auxiliary layers could
+supply at most $3k$ third vertices per edge. Every selected original
+vertex has an auxiliary neighbor, since an original cross edge itself
+needs all $5k$ auxiliary vertices. An original-to-auxiliary edge can
+obtain at most $4k$ witnesses on the remaining auxiliary layers.
+The missing $k$ must be neighbors on the opposite shore. Thus the
+projection is a $(k,k)$-bicore and an original cross edge forces all
+auxiliary layers full. Conversely, fill them over any feasible bicore.
+Each third layer supplies at least $k$ common neighbors of the required
+type. The two budget statements follow.
+\end{proof}
+\lab{Cohesive.reduction \quad Cohesive.transfer}
+The formal budget statements use selected label lists in each layer.
+Auxiliary labels can be renamed within a layer. For the corresponding
+physical graph one can take a common alphabet containing both shores and
+at least $k$ labels, and place only the intended edges between the first
+two layers. For minimum size, one may complete the induced edge set
+on the supported vertices of this construction: the proof above supplies
+the required biclique or bicore and the full auxiliary layers.
+
+\section{Proof scope and open questions}
+The repository uses Lean 4.19.0 and its standard library. A finite
+vertex enumeration is duplicate-free and exhaustive. A family of changed
+cliques is represented by a duplicate-free list of membership predicates.
+Upper bounds apply to any such subfamily. The attaining examples also
+prove completeness. Core and truss equality is quantified over every
+threshold. Counts of unordered changed edges are proved by counting
+ordered pairs and doubling the target count. The audit in
+\code{scripts/check.sh} builds the library and inspects transitive
+axiom dependencies of selected declarations. It allows propositional
+extensionality, classical choice and quotient soundness.
+
+The accompanying code also treats abstract motif inventories and
+conditional simulations of circuits. Their interface hypotheses are
+substantive. We make no claim here of a formalized complexity-class
+separation, a memory-probe lower bound, or a proof of hardness for
+minimum witnesses at every fixed threshold. The limiting estimate
+following Theorem~\ref{sep} is a mathematical consequence of the finite
+theorems. The text gives a proof guide to the counting lemmas and
+support tables whose detailed case proofs are in the source.
+
+One open direction is to determine the leading quadratic constant in
+each of the two rows with $D=2$. The constructions give $1/12$ as a
+lower bound in both cases. It remains to determine whether preserving
+all old maximal cliques affects the optimal constant. Another question
+asks for all frozen pairs attaining Theorem~\ref{sat}.
+
+\paragraph{Research disclosure.}
+This is a research manuscript, with AI assistance in the development
+of arguments, Lean code and exposition. The audit concerns the stated
+formal declarations. It does not establish priority or peer review.
+
+\begin{thebibliography}{9}
+\bibitem{mm} J.~W. Moon and L.~Moser.
+On cliques in graphs. \emph{Israel Journal of Mathematics} 3 (1965), 23--28.
+\href{https://doi.org/10.1007/BF02760024}{doi:10.1007/BF02760024}.
+\bibitem{das} A.~Das, M.~Svendsen and S.~Tirthapura.
+Incremental maintenance of maximal cliques in a dynamic graph.
+\href{https://arxiv.org/abs/1601.06311}{arXiv:1601.06311}, 2016.
+\bibitem{zhou} R.~Zhou, C.~Liu, J.~X. Yu, W.~Liang and Y.~Zhang.
+Efficient truss maintenance in evolving networks.
+\href{https://arxiv.org/abs/1402.2807}{arXiv:1402.2807}, 2014.
+\bibitem{bi} A.~Das and S.~Tirthapura.
+A change-sensitive algorithm for maintaining maximal bicliques in a
+dynamic bipartite graph. \href{https://arxiv.org/abs/1707.08272}{arXiv:1707.08272}, 2017.
+\bibitem{tian} A.~Tian, A.~Zhou, Y.~Wang and L.~Chen.
+Maximal D-truss search in dynamic directed graphs.
+\href{https://www.vldb.org/pvldb/vol16/p2199-tian.pdf}{\emph{PVLDB} 16(9) (2023), 2199--2211}.
+\end{thebibliography}
+\end{document}
+
