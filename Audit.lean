@@ -1,4 +1,9 @@
 import FaceEventual
+import FaceTernary
+import FaceTight
+import FaceFork
+import FacePeriod
+import FaceCapacity
 import FaceResidue
 import FaceTouch
 import FaceSelect
@@ -306,6 +311,43 @@ import SilentBitruss
 #print axioms FaceTouch.interaction
 #print axioms FaceResidue.mass
 #print axioms FaceResidue.residue
+#print axioms FaceTernary.next
+#print axioms FaceTernary.two
+#print axioms FaceTernary.three
+#print axioms FaceTernary.mass
+#print axioms FaceTernary.conflict
+#print axioms FaceTernary.split
+#print axioms FaceTernary.both
+#print axioms FaceTernary.first
+#print axioms FaceTernary.base
+#print axioms FaceTight.third
+#print axioms FaceTight.grid
+#print axioms FaceTight.down
+#print axioms FaceTight.held
+#print axioms FaceTight.fixedSide
+#print axioms FaceTight.safePair
+#print axioms FaceTight.vary
+#print axioms FaceTight.separate
+#print axioms FaceTight.sizePair
+#print axioms FaceTight.capacity
+#print axioms FaceFork.spare
+#print axioms FaceFork.fresh
+#print axioms FaceFork.shrink
+#print axioms FaceFork.differ
+#print axioms FaceFork.forced
+#print axioms FaceFork.charge
+#print axioms FaceFork.extra
+#print axioms FaceFork.loose
+#print axioms FacePeriod.impossible
+#print axioms FacePeriod.improve
+#print axioms FacePeriod.unpack
+#print axioms FacePeriod.even
+#print axioms FacePeriod.odd
+#print axioms FacePeriod.promotion
+#print axioms FaceCapacity.product
+#print axioms FaceCapacity.mono
+#print axioms FaceCapacity.build
+#print axioms FaceCapacity.upper
 #print axioms FaceEventual.extra
 #print axioms FaceEventual.climb
 #print axioms FaceEventual.steady

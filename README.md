@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -30,6 +30,12 @@
 ### How many maximal cliques must appear before an old object can survive?
 
 **Our threshold theorem.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+
+<a name="period"></a>
+
+**Our theorem · Conflict width controls the growth rate.** Remove the edited record from faces containing it. The resulting link has width at most $w$ if every infeasible set contains an infeasible subset of size at most $w$. Write $R_w(n)=w^{\lfloor n/(w-1)\rfloor}(1+n\bmod(w-1))$. For unrestricted uniform hypercliques with this width bound, $2\le w\le p$ and $2\le k\le R_w(q)$, the minimum satisfies **$\lim_{d\to\infty}\beta_d^{1/d}=w^{1/(w-1)}$**. The same law holds for ordinary cliques at width two and transitive tournaments at width three. [Theorem](docs/FACE-PERIOD.md#result) · [English proof](THEOREMS.md#period)
+
+**When do two more ranks triple the threshold?** At $k=R_3(q)$, both transitive tournaments and width-at-most-three uniform hypercliques ($p\ge3$) have $\beta_d=R_3(d+q)$ for every $d$ at odd gaps and for $d\ge q+6$ at even gaps. For $r=7,s=10,k=6$, **81** maximal births suffice for P-complete one-step promotion in the directed model. Ordinary cliques need **256** births for promotion to be possible. [Exact ranges and complexity](docs/FACE-PERIOD.md#cost) · [Physical checks](scripts/check_face_period.py)
 
 <a name="growth"></a>
 
@@ -299,6 +305,8 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Width-three lower bounds.** From promotion to the odd-depth improvement. | [FaceTernary](Lean/Incidence/FaceTernary.lean) · [FaceTight](Lean/Incidence/FaceTight.lean) · [FaceFork](Lean/Incidence/FaceFork.lean) · [FacePeriod](Lean/Incidence/FacePeriod.lean) · [Proof](docs/FACE-PERIOD.md#induction) |
+| **All widths.** Support of the product and local uniform realization. | [FaceCapacity](Lean/Incidence/FaceCapacity.lean) · [Proof](docs/FACE-PERIOD.md#blocks) |
 | **Conflict groups.** Count active rows when no group of the required size exists. | [FaceConflict](Lean/Incidence/FaceConflict.lean) · [FacePrivate](Lean/Incidence/FacePrivate.lean) · [FaceScarce](Lean/Incidence/FaceScarce.lean) · [Proof](docs/FACE-GROWTH.md#scarce) |
 | **Interactions.** Account for short facets, missed groups and choices blocked by other groups. | [FaceFacetGrowth](Lean/Incidence/FaceFacetGrowth.lean) · [FaceSelect](Lean/Incidence/FaceSelect.lean) · [FaceTouch](Lean/Incidence/FaceTouch.lean) · [Proof](docs/FACE-GROWTH.md#groups) |
 | **Stabilization.** Bound the residual size and derive stabilization from the recurrence. The graph assembly and closed formulas are written proofs. | [FaceResidue](Lean/Incidence/FaceResidue.lean) · [FaceEventual](Lean/Incidence/FaceEventual.lean) · [Proof](docs/FACE-GROWTH.md#kernel) |
@@ -425,6 +433,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_period.py
 python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
 python3 -B scripts/check_face_jump.py
@@ -462,7 +471,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [276 modules](lakefile.toml) · [1342 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [281 modules](lakefile.toml) · [1379 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

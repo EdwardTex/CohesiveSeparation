@@ -32,6 +32,7 @@ done
 | Sharp thresholds · 三条分界 | [SHARP](../docs/SHARP.md) · [ATTAIN](../docs/ATTAIN.md) | [闭星、反馈与固定秩实现](check_color_star.py) |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
+| Growth by width · 宽度与增长率 | [Odd depth](../docs/FACE-PERIOD.md#induction) · [Models](../docs/FACE-PERIOD.md#cost) | [Enumerate links, compare block capacities and reconstruct both edits](check_face_period.py) |
 | Ordinary graph growth and balancing · 普通图增长与单点平衡 | [Groups](../docs/FACE-GROWTH.md#groups) · [Exchange](../docs/FACE-BALANCE.md#exchange) | [Enumerate conflicts, test rank extensions and reconstruct two graph edits](check_face_growth.py) |
 | Packing · 集合填充 | [Compression](../docs/FACE-PACKING.md#packing) · [Orientations](../docs/FACE-PACKING.md#models) | [Exhaust active families, optimize omissions and reconstruct promotions](check_face_packing.py) |
 | Support four · 支撑四 | [Directions and short gaps](../docs/FACE-FOUR.md#gap) | [Tournaments and pair edits](check_face_jump.py) |

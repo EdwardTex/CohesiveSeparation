@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Conflict width · 冲突宽度 | [FaceCapacity](Incidence/FaceCapacity.lean) · [FaceTernary](Incidence/FaceTernary.lean) | [证明](../docs/FACE-PERIOD.md#blocks) |
+| Odd depth · 奇数阶 | [FaceTight](Incidence/FaceTight.lean) · [FaceFork](Incidence/FaceFork.lean) · [FacePeriod](Incidence/FacePeriod.lean) | [证明](../docs/FACE-PERIOD.md#induction) |
 | Conflict groups · 冲突组 | [FaceConflict](Incidence/FaceConflict.lean) · [FacePrivate](Incidence/FacePrivate.lean) · [FaceScarce](Incidence/FaceScarce.lean) | [证明](../docs/FACE-GROWTH.md#scarce) |
 | Interactions · 组间干扰 | [FaceFacetGrowth](Incidence/FaceFacetGrowth.lean) · [FaceSelect](Incidence/FaceSelect.lean) · [FaceTouch](Incidence/FaceTouch.lean) | [证明](../docs/FACE-GROWTH.md#groups) |
 | Stabilization · 稳定性 | [FaceResidue](Incidence/FaceResidue.lean) · [FaceEventual](Incidence/FaceEventual.lean) | [证明](../docs/FACE-GROWTH.md#kernel) |

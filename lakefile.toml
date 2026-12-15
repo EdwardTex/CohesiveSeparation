@@ -6,6 +6,7 @@ defaultTargets = [
   "FaceTwoExtra", "FaceConflict", "FacePrivate", "FaceScarce",
   "FaceFacetGrowth", "FaceSelect", "FaceTouch", "FaceResidue",
   "FaceEventual",
+  "FaceTernary", "FaceTight", "FaceFork", "FacePeriod", "FaceCapacity",
   "FaceSlice", "FaceMass", "FaceShadowSize", "FaceFront", "FaceComplete",
   "FaceSpread", "FaceBinomial", "FacePack", "FaceCompress", "FacePacking",
   "FaceRowCheck", "FaceOmissions",
@@ -106,6 +107,21 @@ name = "FaceTouch"
 srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceResidue"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceTernary"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceTight"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceFork"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FacePeriod"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceCapacity"
 srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceEventual"

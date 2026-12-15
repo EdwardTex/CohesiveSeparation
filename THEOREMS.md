@@ -20,6 +20,50 @@ To wire an optimum, pin any varying outside vertex. This preserves the width bou
 
 For fixed parameters, the width test is in uniform AC⁰. Check each outside set of size at most $p$ for a forbidden subset of size at most $w$ whenever it fails. The same test accepts a complete birth list as input by checking containment in a listed facet. [Lean width criterion and local lower bounds](Lean/Incidence/FaceWidth.lean) · [Numerical budget to interface and higher-rank exclusion](Lean/Incidence/FaceWidthPort.lean). These formal results take a finite ground set and the stated hypotheses. For matching local constructions see [the width thresholds](#jump). The general comparison of optima, wiring and complexity reductions are written proofs.
 
+<a name="period"></a>
+
+## How fast does the first promotion threshold grow with conflict width?
+
+Fix the [insertion model](#width), with $r=p+d,\ s=r+q$, maximum face size $s$, and support $k\ge2$. Write $\beta_d$ for the least number of maximal births permitting an old object to enter level $k$. Count short maximal faces too. Define
+
+$$R_w(n)=w^{\lfloor n/(w-1)\rfloor}(1+n\bmod(w-1)).$$
+
+**Growth theorem.** For unrestricted $p$-uniform hypercliques with link width at most $w$, where $2\le w\le p$, suppose $k\le R_w(q)$. Take the least $j$ with $k\le R_w(j)$. Then
+
+$$R_w(d+1)\le\beta_d\le R_w(d+j),\qquad \lim_{d\to\infty}\beta_d^{1/d}=w^{1/(w-1)}.$$
+
+The rate decreases strictly with $w$ on the common support range, even at fixed physical arity. Indeed $\log w>1-1/w$ for $w>1$. The same bounds hold for ordinary cliques, balanced cliques allowing one faction and simultaneous cliques with a previously unseen edited pair at width two. Use width three for transitive tournaments under insertion of an arc on a missing pair in an oriented graph. [Model transfer](docs/FACE-ANCHOR.md#cut)
+
+**Exact thresholds at width three.** Write $R=R_3$. Both the directed model and the unrestricted uniform model with $p\ge3$ and link width at most three satisfy the following formulas.
+
+| Support | Gap | Depth | Minimum |
+|---|---|---|---|
+| $2\cdot3^a,\ a\ge0$ | $q\ge2a+1$ | all $d$ | $R(d+2a+1)$ |
+| $3^a,\ a\ge1$ | $q\ge2a$ | $d=2t$ | $R(d+2a)$ |
+| $3^a,\ a\ge1$ | $q=2a$ | $d=2t+1,\ t\ge a+3$ | $R(d+2a)$ |
+
+Thus for every $q$ at $k=R(q)$, **$\beta_{d+2}=3\beta_d$** from the start for odd gaps and at least from $d=q+6$ for even gaps. Small depths need care. At $q=2,k=3,d=1$ the [true cost](#odd) is five. At $q=3,k=6$ and $d\ge5$ the ordinary and directed costs are $2^{d+3}$ and $R(d+3)$ respectively, a ratio of $(4/3)^{\lfloor(d+3)/2\rfloor}$. [Comparison](docs/FACE-PERIOD.md#result)
+
+**Proof of the rate.** By [local extraction](docs/FACE-BRANCH.md#local), some nonempty family of active rows in the link consists of size-$(d+q)$ faces and supports each occurring $d$-set at least $k$ times. Smaller occurring sets inherit the bound by completion inside a row. All rows are maximal. The number $M$ of rows is at most the number of maximal births. At each prefix of at most $d$ points, two rows give an obstruction in their union. Shrink it to an inclusion-minimal set absent given the prefix. If its size is $b+1\le w$, pinning all but one point gives $b+1$ disjoint branches at a cost of $b$ positions each. Recurse until the depth exceeds $d$. The inequality $R_w(n)\le (b+1)R_w(\max(0,n-b))$ gives the lower bound. [Branch lemma](Lean/Incidence/FaceProduct.lean)
+
+Partition $d+j$ slots into groups of capacity $w-1$ plus at most one smaller group. In a group of capacity $b$ forbid taking all of its $b+1$ points. Add $q-j$ compulsory points. Maximal rows omit one point per group. An occurring $d$-set leaves at least $j$ group slots free, with $u+1$ completions in a group with $u$ free slots. Transferring a unit from a smaller positive remainder to a larger one below capacity decreases their product of choices. Hence there are at least $R_w(j)$ completions. [Physical local upper bound](Lean/Incidence/FaceCapacity.lean) For directed graphs use cyclic triangles and nonadjacent pairs, with all arcs forward between groups. Order the two anchor points before them. The upper and lower bounds differ by a bounded factor for fixed $q,k,w$, giving the limit.
+
+**Sharper lower bounds.** In width three every used point missing from a row is blocked by at most two points of that row, by maximality. This property persists when restricting to rows containing a fixed set. At depth zero $M\ge k$. At depth one count occurrences of the three entries of a conflict, repeating a point if necessary. Each occurs at least $k$ times, with at most two hits per row. At larger depths either two used points never occur together, giving two branches costing one slot each, or a missing triple gives three branches costing two slots each by pinning each pair. Induction gives $M\ge k3^t$ at $d=2t$ and $2M\ge3k3^t$ at $d=2t+1$. A triple absent from the active rows may be physically feasible, so disjointness here applies only to active rows. [Lean](Lean/Incidence/FaceTernary.lean)
+
+For odd depth, suppose each row has at most $d+2j$ points outside a common set $X$, with $2\cdot3^j<3k$. For $0\le l\le3$ and $t\ge j+l$ we claim
+
+$$6M\ge(9+l)k3^t.$$
+
+Induct on $t$. Level zero follows from the preceding bounds. If $j=0$, pinning one row outside $X$ determines it uniquely, impossible at support two or higher. Otherwise $l,j\ge1$ and $t\ge2$. An absent pair already gives the full claim by the even bound. Assume every pair occurs. A conflict below is a triple absent from the rows.
+
+1. If a row misses two points of a conflict, pin a blocking pair for each missed point. These at most four pins give an extra branch disjoint from all three pair branches of that conflict. The latter use $(t-1,j,l-1)$ after adding their pins to $X$. Together they pay $(9+l-1)k3^t$ toward $6M$. The extra branch pays at least $9k3^{t-2}$, exactly the increment needed.
+2. Otherwise every row takes two points per conflict. Identify points with equal incidence columns. Conflicts sharing two columns coincide because the first two values determine the third. If distinct conflicts $abc,auv$ share one column, all four combinations containing $a$, one of $b,c$ and one of $u,v$ occur. A missing combination would give two shared columns. By the even bound these four disjoint branches pay at least $4k3^{t-1}$ rows. Pinning $bc$ forces $uv$ too. All four points were variable, so this branch adds four points to $X$ while using only two pins. Apply $(t-1,j-1,l)$, obtaining $6M\ge (24+9+l)k3^{t-1}$ as needed. [Forced positions and extra branch](Lean/Incidence/FaceFork.lean)
+3. With disjoint conflicts on columns, every variable column occurs in a conflict by the blocking property. Each conflict consumes at least two positions outside $X$ and has at most three patterns. Thus $M\le3^{t+j}$, contradicting the odd bound. [Capacity](Lean/Incidence/FaceTight.lean)
+
+Take $l=3$ and $X$ empty. The resulting $M\ge2k3^t$ for $q\le2j,\ 2\cdot3^j<3k,\ t\ge j+3$ gives the third exact row with $j=a$. [Lean proof from promotion](Lean/Incidence/FacePeriod.lean)
+
+**Scope.** Lean covers the width-three lower bounds from promotion and the local uniform upper construction. The directed construction, matching of optima, limits and [complexity transfers](docs/FACE-PERIOD.md#cost) are written proofs. For each fixed parameter choice, use the [directed](docs/FACE-ANCHOR.md#host) or [uniform](docs/FACE-WIDTH.md#cost) wiring. Below the minimum, old promotion is impossible. At equality with no losses, static membership and one-step designated or global promotion are P-complete. Uniform NC decomposition implies P = NC. The [conditional OMv update bound](docs/FACE-BRANCH.md#cost) applies even with timing restricted to histories with all old target labels frozen. [Reproduction](scripts/check_face_period.py) checks small links, overlapping conflicts and two actual edits. Beyond this range the general growth rate for $w\ge3,\ k>R_w(q)$ and the optimal constants for intermediate supports remain open.
+
 <a name="growth"></a>
 
 ## Does the threshold stabilize without a prescribed partition?

@@ -65,6 +65,12 @@ def check(path):
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
         require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Capacity', 'Ternary', 'Tight', 'Fork', 'Period')} <= evidence
+                and {'docs/FACE-PERIOD.md#blocks', 'docs/FACE-PERIOD.md#induction'} <= evidence
+                and {'THEOREMS.md#period', 'docs/FACE-PERIOD.md#result',
+                     'docs/FACE-PERIOD.md#cost', 'scripts/check_face_period.py'} <= set(all_links),
+                f'{path} missing growth by width or odd-depth proof')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Balance', 'One', 'LocalDensity', 'TwoExtra', 'Conflict', 'Private',
                   'Scarce', 'FacetGrowth', 'Select', 'Touch', 'Residue', 'Eventual')} <= evidence
                 and {'docs/FACE-GROWTH.md#scarce', 'docs/FACE-GROWTH.md#groups',

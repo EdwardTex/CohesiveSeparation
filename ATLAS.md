@@ -6,6 +6,8 @@
 
 **固定支撑和最大面阶。** 此时改问旧对象能否进入第 $k$ 层。[普通图](docs/FACE-CUBE.md#result)在 $r-2\ge5,\ 2\le k\le 2^{s-r}$ 时最少需要 $2^{r-2+\lceil\log_2 k\rceil}$ 个新生面。[多部图](docs/FACE-KERNEL.md#result)固定 $p,s-r,k$ 后，最小值最终每阶乘 $\lceil k^{1/(s-r)}\rceil$。这些值直接代入[三个复杂度维度的分界](docs/RANK-ISOLATION.md#theorem)。
 
+**固定支撑，比较局部冲突宽度。** 对宽度至多 $w$ 的无分部均匀超团，$2\le w\le p,\ 2\le k\le R_w(q)$ 时，[增长率](docs/FACE-PERIOD.md#result)为 $w^{1/(w-1)}$。普通团和传递锦标赛分别适用宽度二与三的公式。取 $r=7,s=10,k=6$，一步晋升的精确分界依次为 **256、81**。[结构证明](docs/FACE-PERIOD.md#tight) · [Lean](Lean/Incidence/FacePeriod.lean) · [三个复杂度轴](docs/FACE-PERIOD.md#cost)
+
 **没有预设分部的普通图也会稳定。** 固定 $q=s-r,k$，任意支撑下最少新生数最终每阶乘 $c=\lceil k^{1/q}\rceil$。[冲突图证明](docs/FACE-GROWTH.md#groups)给出[固定阶优化](docs/FACE-GROWTH.md#kernel)。[阶差二的闭式](docs/FACE-GROWTH.md#two)与多部图仅在支撑五分开，普通图为 $5\cdot3^{r-2}$，多部图最终为 $6\cdot3^{r-2}$。[模型迁移和证据范围](docs/FACE-GROWTH.md#audit) · [复验](scripts/check_face_growth.py)
 
 **支撑只依赖一个外点时的取整公式。** 无分部限制，$r=p+1,\ m=1+s-r,\ p\ge w\ge m+1$。取最小 $n$ 使 $\binom{n-1}{m-1}\ge k$，则门槛为 $\lceil nk/m\rceil$。[换点证明](docs/FACE-BALANCE.md#exchange) · [降宽条件](docs/FACE-BALANCE.md#two)
