@@ -20,11 +20,60 @@ $$
 
 A nonface in the directed model contains a missing pair or a directed triangle. Hence the [bounded obstruction recurrence](docs/RANK-ISOLATION.md#profile) applies with width three even though the edited record has size two. Two binary branches cost four choices over two positions, while a triangle costs three. Order disjoint directed triangles, an optional nonadjacent pair and $q-1$ singletons, directing all arcs forward between blocks. Full rows omit one point in each nonsingleton block. Any occurring $d$-point restriction leaves a choice. This attains the bound and the simultaneous rank profile. [Proof](docs/FACE-ANCHOR.md#width)
 
-At support three and $q\ge2$ the directed model and unrestricted three-uniform hypergraphs both have minimum $3^{u+1}$ for $d=2u$ and five for $d=1$, now using $d=r-|E|$. At odd $d=2u+1$ the bounds are $5\cdot3^u$ and $6\cdot3^u$. At depth one each point occurs at least three times. With at most four rows, each point misses at most one row, yet a conflict of at most three points must miss every row collectively. Three rows would force all points into every row. The five-cycle tournament directing each point to its next two successors attains five. At even depth use one extra triangle block and $q-2$ singletons. Two free positions give three choices in one block or four across two blocks. [Proof and constructions](docs/FACE-ANCHOR.md#three)
+At support three and $q\ge2$ the [exact answer at all depths](#odd) agrees with unrestricted three-uniform hypergraphs at equal $d=r-|E|$. The [general uniform-rank theorem](#critical) explains the exceptional value at depth one.
 
 At a minimum, the rows containing a varying vertex cannot meet all local demands, since pinning it would cut down the physical birth family. Exchange an endpoint for that vertex at a deficient object to obtain an old interface of positive support below $k$. Extend its order into the connecting witness and orient permanent blocks consistently with their interfaces. Copying endpoint arcs preserves transitivity on each replacement. Thus the [isolation construction](docs/FACE-ANCHOR.md#host) retains its fixed-parameter costs.
 
 [FaceAnchor](Lean/Incidence/FaceAnchor.lean) checks filtering, directed realization and exchange. [FaceLocal](Lean/Incidence/FaceLocal.lean) proves the local graph recurrence. [FaceProduct](Lean/Incidence/FaceProduct.lean) and [FaceTriple](Lean/Incidence/FaceTriple.lean) prove the width and leading-count bounds. The constructions, coefficient bounds and complexity reductions are written proofs. [Physical tests](scripts/check_face_anchor.py)
+
+<a name="critical"></a>
+
+## Support three in every uniform rank
+
+In an unrestricted simple $p$-uniform hypergraph a face contains all its internal records. Insert one missing record $E$. Cap face size at $s$, count all maximal births including short ones, and require three distinct surviving $s$-witnesses for each surviving $r$-face. Fix $3\le p\le r,\ q=s-r\ge2,\ d=r-p$. Write $d+2=u(p-1)+a,\ 0\le a<p-1$.
+
+**The minimum number of births allowing an old object to enter level three is**
+
+$$
+\beta=\begin{cases}
+2p-1 & d=p-2,\ q\ge p-1,\\
+p^u(a+1) & \text{otherwise}.
+\end{cases}
+$$
+
+For $p=4,r=6$, increasing the witness size from eight to nine lowers the minimum from eight to seven. At $p=4,r=9$ the minimum is 32 for every $q\ge2$. The [isolation theorem](#isolation) gives freezing below the minimum even with losses, P-completeness at equality with zero losses for static membership and one-step promotion, the uniform NC barrier for decomposition and the conditional OMv bounds for online flags. [Statement and costs](docs/FACE-CRITICAL.md#result)
+
+**Two constructions.** In the [product](docs/FACE-CRITICAL.md#product), use $u$ groups of size $p$, an extra group of size $a+1$ if $a>0$, and $q-2$ fixed points outside $E$. Exclude all records containing an entire group. Each maximal extension omits one point per group. Fixing $d$ outside points leaves at least two group positions to fill, hence at least three choices. At the exception, take a disjoint union of one five-cycle for odd $p$ or one seven-cycle for even $p$, and enough four-cycles to reach $2p-1$ vertices. Its edges are the outside points, padded by $q-p+1$ fixed points. Exclude records covering all cycle vertices. Every minimal edge cover consists of paths on two or three vertices, hence has exactly $p$ edges across these cycles. Each maximal extension misses the two edges incident to one vertex. Fixing $p-2$ points leaves at least three possible vertices. [Cycle proof](docs/FACE-CRITICAL.md#ring)
+
+**Counting active rows.** Pin the edit and any further prefix, then delete the prefix. Write $d$ for the remaining object size. Each active row is a maximal face of size $d+q$. Each occurring set of at most $d$ points occurs at least three times. Pin one point at a time separating two rows. Each step discards at least one row, giving $d+3$ rows. For any used point missing from a row, adding it exposes a physical nonface of size at most $p$. Shrink this to a minimal set of $h$ points never occurring together. It still contains the added point. Pinning all but one point in each possible way gives $h$ disjoint branches.
+
+At $d=p-2$, if $h<p$ this yields $h(p+2-h)\ge2p$. If $h=p$, each single omission has at least one row. If some omission $x$ has only one, pin all except $x,y$ for each $y\ne x$. Apart from that one row, at least two rows must omit $y$, disjoint across choices of $y$. This gives $2p-1$. Below $2p$, repeat the argument through each varying point with that point fixed to get at least $2p-3$ occurrences. Each point thus misses at most two rows. If each row misses $t$ used points, $t=1$ needs at least $2p-1$ points by distinctness. Otherwise $(2p-1)t\le2(d+q+t)$ implies $q\ge p-1$. [Proof](docs/FACE-CRITICAL.md#deficit) · [Lean counting](Lean/Incidence/FaceDeficit.lean) · [Lean critical bound](Lean/Incidence/FaceCritical.lean)
+
+For $d\ge p-1$, put $n=d+2$ and $R(n)=p^u(a+1)$. Let $F(n)=R(n)$ except for $q\ge p-1,a=1,u\ge1$, where we subtract $p^{u-1}$. Branching with $c=h-1$ costs $(c+1)F(n-c)\ge F(n)$. For an undiscounted child this follows by merging group sizes. For a discounted child, $c=p-1$ gives equality, and for smaller $c$ it suffices that $(c+1)(2p-1)\ge p(c+2)$. This proves the active row bound. [Arithmetic](docs/FACE-CRITICAL.md#branch)
+
+<a name="components"></a>
+
+## Why the exception cannot repeat
+
+For $d=2p-3$, suppose there are fewer than $2p^2$ physical maximal faces. Every set of at most $p-1$ used points co-occurs. Otherwise a minimal missing set of size $c+1\le p-1$ already gives $(c+1)F(2p-1-c)\ge2p^2$ active rows. Also, if $S+x,S+y$ are missing $p$-sets, then $x,y$ have identical incidence columns. Indeed, a row containing $x$ but missing $y$ has at most $p-1$ points blocking the addition of $y$. Pin these with $x$ to get at least $p$ such rows. The $p$ branches from $S+y$ already give $p(2p-1)$ other rows. [Column proof](docs/FACE-COMPONENTS.md#columns)
+
+Identify equal columns. A set of columns is feasible when the union of their points is feasible. Minimal nonfaces form a $p$-uniform hypergraph. Each active row gives a distinct maximal independent set. Conversely distinct maximal independent sets extend to distinct physical maximal faces, since their union cannot be feasible. [Proof](docs/FACE-COMPONENTS.md#quotient)
+
+For any hyperedge $Z$, pin all except $i$ for each $i\in Z$. Each branch has at least $2p-1$ rows, so some branch has exactly that many. Every outside column occurs in this branch by column uniqueness. Every set of at most $p-1$ outside columns occurs there too, by the small obstruction bound at $d=p-2$. Thus every edge meeting $Z$ contains this particular $i$. Edge intersection is transitive, and the whole component shares $i$. [Common column](docs/FACE-COMPONENTS.md#center)
+
+That branch omits $i$ and takes everything else in the component by maximality. Hence there are at least $2p-1$ patterns outside. If the component has another edge $Y$, choose $j$ in $Z$ outside $Y$. Each column of $Y$ occurs in the branch omitting $j$, so it must use at least two distinct component patterns. Together the $p$ branches yield at least $p+1$ patterns. Independent choices across components give at least $(2p-1)(p+1)>2p^2$ maximal faces. If all edges are disjoint, the count on columns is a power of $p$ already at least $p(2p-1)$, hence at least $p^3$. Both cases contradict the budget. For larger $u$, a smaller missing set again suffices, or branch on a physical $p$-nonface to multiply the preceding maximal-face bound by $p$. [Counting and induction](docs/FACE-COMPONENTS.md#count) · [Finite tests](scripts/check_face_odd.py)
+
+The general component argument, constructions and complexity reductions are written proofs. The next section gives a separate machine-checked lower bound for width three.
+
+<a name="odd"></a>
+
+## Width three and the first eighteen births
+
+For either transitive subtournaments in an oriented graph or unrestricted three-uniform hypercliques, set $d=r-|E|=2v+b$ with $b\in\{0,1\}$. For $q\ge2$ at support three the exact threshold is five for $d=1$ and $3^{v+1}2^b$ otherwise. In the directed construction use $v+1$ directed triangles, an optional missing pair, and $q-2$ singletons with all arcs forward between groups. At depth one use the regular tournament on five vertices instead of the nonsingleton groups. The [encoding](docs/FACE-ANCHOR.md#three) preserves the external family using triples. For $d\ge2$ the [ordinary graph threshold](#cube) is larger by a factor of $(4/3)^{v+1}$.
+
+**Independent Lean proof for odd depths.** At depth three, any missing pair of used points gives two disjoint nine-row families. Otherwise each pair occurs at least five times and each occurring triple at least three times. Assume at most seventeen maximal faces. Identify equal columns. Missing triples intersect in at most one column by the same column argument. A region crossed by no missing triple can exchange its pattern with that of another row. Restrict to used points first. Any crossing triple occurs, so feasibility is preserved. An extension on either side would also extend the original pattern. Distinct restricted maximal faces extend to distinct physical maximal faces. [Recombination](Lean/Incidence/FaceMix.lean)
+
+Two missing triples sharing a column force four disjoint three-row choices through it. Each neighbor misses at least six rows, so cannot itself be such a center. At least five rows omit the center, taking all its neighbors. Recombination gives twenty faces. With disjoint triples, each row takes two columns per triple. Five rows agree on one triple, so they differ on a second one. Two agree on both, allowing $2\cdot3^2=18$ recombinations. At larger odd depths branch on a missing pair or a physical forbidden triple. [Details](docs/FACE-ODD.md#columns) · [Columns](Lean/Incidence/FaceColumns.lean) · [Base case](Lean/Incidence/FaceEighteen.lean) · [Promotion](Lean/Incidence/FaceOdd.lean) · [Realized promotion](scripts/check_face_thresholds.py)
 
 <a name="history"></a>
 

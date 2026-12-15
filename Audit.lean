@@ -1,3 +1,9 @@
+import FaceDeficit
+import FaceCritical
+import FaceMix
+import FaceColumns
+import FaceEighteen
+import FaceOdd
 import FaceAnchor
 import FaceLocal
 import FaceHistory
@@ -98,6 +104,71 @@ import Transfer
 import TileCircuit
 import SilentAnchors
 import SilentBitruss
+
+#print axioms FaceDeficit.fillTwo
+#print axioms FaceDeficit.pack
+#print axioms FaceDeficit.through
+#print axioms FaceDeficit.greedy
+#print axioms FaceDeficit.manySmall
+#print axioms FaceDeficit.atLimit
+#print axioms FaceCritical.minimalIn
+#print axioms FaceCritical.obstructionAt
+#print axioms FaceCritical.incidence
+#print axioms FaceCritical.narrow
+#print axioms FaceCritical.critical
+#print axioms FaceMix.swap
+#print axioms FaceMix.flip
+#print axioms FaceMix.ban
+#print axioms FaceMix.list3
+#print axioms FaceMix.ofWidth
+#print axioms FaceMix.self
+#print axioms FaceMix.inside
+#print axioms FaceMix.outside
+#print axioms FaceMix.fromRow
+#print axioms FaceMix.feasible
+#print axioms FaceMix.combine
+#print axioms FaceMix.extend
+#print axioms FaceMix.expand
+#print axioms FaceMix.finish
+#print axioms FaceMix.blocker
+#print axioms FaceColumns.rev
+#print axioms FaceColumns.change
+#print axioms FaceColumns.ten
+#print axioms FaceColumns.distance
+#print axioms FaceColumns.sameSide
+#print axioms FaceColumns.third
+#print axioms FaceColumns.grid
+#print axioms FaceColumns.six
+#print axioms FaceColumns.twelve
+#print axioms FaceColumns.selectPair
+#print axioms FaceColumns.leaf
+#print axioms FaceColumns.center
+#print axioms FaceColumns.side
+#print axioms FaceColumns.closed
+#print axioms FaceColumns.full
+#print axioms FaceColumns.constant
+#print axioms FaceColumns.partition
+#print axioms FaceColumns.isolated
+#print axioms FaceColumns.symmetry
+#print axioms FaceColumns.trans
+#print axioms FaceEighteen.single
+#print axioms FaceEighteen.insert
+#print axioms FaceEighteen.pick
+#print axioms FaceEighteen.triangle
+#print axioms FaceEighteen.four
+#print axioms FaceEighteen.heavy
+#print axioms FaceEighteen.differ
+#print axioms FaceEighteen.pigeon
+#print axioms FaceEighteen.twice
+#print axioms FaceEighteen.light
+#print axioms FaceEighteen.bound
+#print axioms FaceOdd.pad
+#print axioms FaceOdd.activeCount
+#print axioms FaceOdd.dense
+#print axioms FaceOdd.baseCase
+#print axioms FaceOdd.inductionStep
+#print axioms FaceOdd.localBound
+#print axioms FaceOdd.promotion
 
 #print axioms FaceAnchor.restrict
 #print axioms FaceAnchor.reduce

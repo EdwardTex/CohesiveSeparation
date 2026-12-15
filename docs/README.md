@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Why can support three save one birth? 支撑三何时可以少新生一个极大面？ | [临界计数与圈构造](FACE-CRITICAL.md#result) · [宽度三](FACE-ODD.md#columns) | [列合并与分量乘法](FACE-COMPONENTS.md#quotient) · [English](../THEOREMS.md#critical) |
 | Same edit, different thresholds · 一次插入为何有四种门槛？ | [固定点集与定向图](FACE-ANCHOR.md#cut) · [三点冲突](FACE-ANCHOR.md#width) | [历史时刻](FACE-HISTORY.md#result) · [单事件归约](FACE-HISTORY.md#host) · [English](../THEOREMS.md#history) |
 | When does the birth threshold follow a formula? 最小新生量何时可直接算出？ | [冲突对分支](FACE-CUBE.md#proof) · [6、7、8](FACE-CUBE.md#three) | [固定维数](FACE-KERNEL.md#pins) · [闭式](FACE-KERNEL.md#formula) · [English](../THEOREMS.md#kernel) |
 | What if every color group has its own quota? 每组缺色的配额不同时怎么办？ | [两遍判据](QUOTA.md#test) · [替补](QUOTA.md#common) · [隔离](QUOTA.md#isolate) | [无界分离](QUOTA-COUNT.md#jump) · [重数投影](QUOTA-COUNT.md#star) · [English](../THEOREMS.md#quota) |

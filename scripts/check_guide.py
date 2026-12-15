@@ -63,6 +63,13 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        evidence = {url for row in matrix for url in row}
+        require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Deficit', 'Critical', 'Mix', 'Columns', 'Eighteen', 'Odd')} <= evidence
+                and {'scripts/check_face_odd.py', 'docs/FACE-CRITICAL.md#result',
+                     'docs/FACE-ODD.md#columns', 'THEOREMS.md#critical', 'THEOREMS.md#odd'}
+                <= evidence and {'THEOREMS.md#components', 'docs/FACE-COMPONENTS.md#count'}
+                <= set(all_links), f'{path} missing support-three proof links')
         require({'Lean/Incidence/FaceAnchor.lean', 'Lean/Incidence/FaceLocal.lean',
                  'Lean/Incidence/FaceTriple.lean', 'Lean/Incidence/FaceHistory.lean',
                  'scripts/check_face_anchor.py', 'scripts/check_face_history.py',

@@ -51,7 +51,7 @@ def instance(d, q, k):
     elif d == 1:
         blocks = [5]+[1]*(q-2)
     else:
-        blocks = [3]*(d//2+1)+[1]*(q-2)
+        blocks = [3]*(d//2+1)+[2]*(d%2)+[1]*(q-2)
     e = frozenset([0, 1])
     n = 2
     arcs = {(0, 1)}
@@ -65,7 +65,7 @@ def instance(d, q, k):
     assert after-before == {x for x in after if e <= x}
     tops = maximal(after)
     assert all(len(x) == d+2+q and e <= x for x in tops)
-    expected = 3**((d+1)//2)*2**((d+1)%2) if k == 2 else (5 if d == 1 else 3**(d//2+1))
+    expected = 3**((d+1)//2)*2**((d+1)%2) if k == 2 else (5 if d == 1 else 3**(d//2+1)*2**(d%2))
     assert len(tops) == expected
     assert len(peel([sorted(w-e) for w in tops], d, k)) == expected
     # Re-encode the exact same external family by missing triples, including
@@ -86,6 +86,6 @@ if __name__ == '__main__':
         for d in range(6):
             instance(d, q, 2)
     for q in (2, 3):
-        for d in (0, 1, 2, 4, 6):
+        for d in range(7):
             instance(d, q, 3)
-    print('PASS. 28 directed sites and their physical three-uniform encodings.')
+    print('PASS. 32 directed sites and their physical three-uniform encodings.')

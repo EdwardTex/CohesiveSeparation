@@ -1,6 +1,6 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
@@ -26,6 +26,17 @@
 ### 多少个极大团新生，才能改变一个旧对象的存活状态？
 
 **我们的门槛定理。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+
+<a name="three"></a>
+
+**原创定理 · 支撑三的统一公式。** 设 $k=3,\ q\ge2$。点在活见证中总是一起出现时，把它们合成同一列。证明的关键一步是在 $d=2p-3$ 时，假设新生数小于 $2p^2$，推出列之间的极小冲突在每个连通分量内都有一个公共点。各分量的极大选择可以独立组合，由此把支撑条件转成精确的新生数。[列合并](docs/FACE-COMPONENTS.md#quotient) · [分量证明](docs/FACE-COMPONENTS.md#count) · [English](THEOREMS.md#components)
+
+| 面族 | 最少新生数 $\beta$ | 证明与构造 |
+|---|---|---|
+| 无分部限制的 $p$ 均匀超图，$p\ge3$。写 $d+2=u(p-1)+a,\ 0\le a<p-1$ | $p^u(a+1)$。仅当 $d=p-2$ 且 $q\ge p-1$ 时减一 | [完整定理](docs/FACE-CRITICAL.md#result) · [圈的边覆盖](docs/FACE-CRITICAL.md#ring) · [English](THEOREMS.md#critical) |
+| 定向图的传递锦标赛和三均匀超图，$d=2v+b,\ b\in\{0,1\}$ | $d=1$ 时为 **5**，其余为 $3^{v+1}2^b$ | [为何至少 18](docs/FACE-ODD.md#columns) · [Lean 下界](Lean/Incidence/FaceOdd.lean) · [English](THEOREMS.md#odd) |
+
+例如 $r=5,s=7$，补一条弧只需 **18** 个新生极大面，同阶普通图补边需要 **32** 个。[复算两种图的指定对象晋升](scripts/check_face_thresholds.py) · [普通图证明](docs/FACE-CUBE.md#three)。这里的原创指仓库给出的推导，学术优先权仍待文献核验。
 
 <a name="anchor"></a>
 
@@ -232,6 +243,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **支撑三。** Lean 核验一般秩临界计数和宽度三的奇数阶下界。一般秩分量证明、构造与归约为纸笔证明。 | [FaceDeficit](Lean/Incidence/FaceDeficit.lean) · [FaceCritical](Lean/Incidence/FaceCritical.lean) · [FaceMix](Lean/Incidence/FaceMix.lean) · [FaceColumns](Lean/Incidence/FaceColumns.lean) · [FaceEighteen](Lean/Incidence/FaceEighteen.lean) · [FaceOdd](Lean/Incidence/FaceOdd.lean) · [复验](scripts/check_face_odd.py) |
 | **跨图型的标量门槛。** Lean 核验定向恢复、局部递推、三点冲突下界、历史时刻的固定点及去重。实体接线和复杂度为纸笔证明。 | [换点接口](docs/FACE-ANCHOR.md#host) · [FaceAnchor](Lean/Incidence/FaceAnchor.lean) · [FaceLocal](Lean/Incidence/FaceLocal.lean) · [FaceTriple](Lean/Incidence/FaceTriple.lean) · [FaceHistory](Lean/Incidence/FaceHistory.lean) · [定向与超图](scripts/check_face_anchor.py) · [时序](scripts/check_face_history.py) |
 | **还原新见证。** Lean 覆盖任意边号与同步团。有向图的三段拼接为纸笔证明。 | [跨图型](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [测试](scripts/check_local_flag.py) |
 | **旧表与高阶门槛。** Lean 证明一般判据、多部面实例、乘积等号与全色覆盖。缺额、接线和代价为纸笔证明。 | [判据](docs/PART-LINK.md#test) · [Lean](Lean/Multipartite/PartLink.lean) · [等号](docs/PART-LINK.md#rigid) · [Lean](Lean/Multipartite/PartRigid.lean) · [接线](docs/PART-LINK.md#host) · [向量隔离](docs/PART-LINK.md#isolate) · [代价](docs/PART-LINK.md#cost) · [求解与测试](scripts/check_part_link.py) |
@@ -376,7 +388,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [222 个模块](lakefile.toml) · [946 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [228 个模块](lakefile.toml) · [1010 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584
