@@ -13,11 +13,26 @@
 
 **统一证明路线**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑能改变哪些见证](docs/KEYED.md#boundary) → [何时能承载计算](docs/INCIDENCE.md#plan)。静态问谁能存活，动态问一次真实编辑能否改变旧答案，并行问同一组依赖能否模拟电路求值。极大解沿扩张关系单独读取，可以和三条复杂度轴逐一比较。
 
-[原稿的 Core、Truss 冻结分离](paper/main.pdf)从旧标签不变出发，问极大团可以改变多少。下面的结果反向提问，已知极大团只发生最少量的变化，还有多少计算能藏在一个指定的剥离层里？
+[原稿的 Core、Truss 冻结分离](paper/main.pdf)从旧标签不变出发，问极大团可以改变多少。我们也反向提问，已知极大团只发生少量变化，判断剥离层号是否改变有多难？
 
 <a name="contributions"></a>
 
 ## 原创研究与证明
+
+### 支撑总数不变，一次编辑还能藏下多少计算？
+
+**我们的见证交换定理。** 用同一张关联图处理改号和改时。固定被编辑对象的三角形总数后，判定难度还取决于给算法哪些旧标签、要求它比较哪些层。[英文定理](THEOREMS.md#exchange) · [中文证明](docs/EXCHANGE.md#result)
+
+改号时，$D$ 计极大平衡团的失效数加新生数。各行都问是否有任何 Truss 标签改变。固定支撑 $k\ge2$。
+
+| 给什么输入，查哪些层 | 容易判定的范围 | 首个 P 完全实例 |
+|---|---|---|
+| 只给图，查全表 | $D\le2$ 全冻 | [$D=3$，原始支撑 $k$](docs/EXCHANGE.md#probe) |
+| 给正确旧表，查全表 | [$D\le3$，查一层即可](docs/EXCHANGE.md#test) | [$D=4$，原始支撑 $k$](docs/EXCHANGE.md#signed) |
+| 给正确旧表，只查第 $k$ 层，原始支撑 $k+1$ | $D\le2$ 全冻 | [$D=3$，改号边在更高层必降](docs/EXCHANGE.md#three) |
+| 给正确旧表，改一个事件的时间，查所有半径 | 没有更换见证时全冻 | [只在半径 3 换出一个、换入一个](docs/EXCHANGE.md#time) |
+
+时序构造中，全部 Core 标签和全时域单窗的极大团都保持不变，只有一个半径的一个 Truss 阈值可能变化。[共同的反馈构造](docs/EXCHANGE.md#host) · [在线下界与队列过期](docs/EXCHANGE.md#cost) · [Lean 旧表判据](Lean/Incidence/Exchange.lean) · [Lean 开关](Lean/Incidence/LiteralSwitch.lean) · [实体回归](scripts/check_exchange.py) · [证明范围](docs/EXCHANGE.md#audit)
 
 ### 极大解只变一点，什么时候已经能承载计算？
 
@@ -179,8 +194,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
 | 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | 多部 | [任意阶差与正配额](docs/QUOTA.md#result) · [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [配额下界](docs/QUOTA.md#cost) · [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
-| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
-| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) | [P 障碍](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
+| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
+| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
 | 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [均有 P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] |
 
 **同一结构，任务不同，分界也不同。** 每步至多新生三个闭合二部团且无失效时，[支撑 2 的全部成员位](docs/BISTREAM.md)可在 O(1) 时间查询，在所有合法序列上可用摊还 $O(N^{35/72}\log N)$ 时间维护。[四次新生](docs/BIPARTITE.md#switch)已足以触发条件平方根下界。如果问的是**任意层号**有无变化，两次新生就够了。见[参考实现](scripts/bitruss_stream.py)。
@@ -259,7 +274,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [200 个模块](lakefile.toml) · [797 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [202 个模块](lakefile.toml) · [814 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

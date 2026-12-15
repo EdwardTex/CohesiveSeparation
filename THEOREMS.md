@@ -2,6 +2,29 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="exchange"></a>
+
+## One changed object, three different thresholds
+
+**Model.** Only witnesses containing one persistent object $z$ can change. Each witness counts once for each incident object and needs every incident object alive. The raw count at $z$ is $r$ on both sides. A level is the largest feasible support threshold. In signed graphs $D$ counts lost plus born maximal balanced cliques. Fix $k\ge2$ and test for any change, including at $z$. [Definitions and theorem](docs/EXCHANGE.md#result)
+
+| Input and question | Easy range | P-complete instances |
+|---|---|---|
+| Sign flip, full decomposition, correct old table | $D\le3$ in TC⁰, AC⁰ for fixed $r$ | [$D=4$, $r=k$](docs/EXCHANGE.md#signed) |
+| Sign flip, full decomposition, graph only | $D\le2$ frozen | [$D=3$, $r=k$](docs/EXCHANGE.md#probe) |
+| Sign flip, threshold $k$, correct old table | $D\le2$ frozen, $r<k$ frozen, $D\le3$ easy if $r=k$ | [$D=3$ for every fixed $r>k$](docs/EXCHANGE.md#three), $D=4$ for $r=k$ |
+| Retime one event, full table supplied | No exchange at any radius freezes everything | [One witness replaced at radius 3 only](docs/EXCHANGE.md#time), $r=k$ there |
+
+**Why a single layer can certify the whole table.** If $z$ survives at level $r$ on either side, equality at all levels is equivalent to finding $z$ in the old $r$-layer and verifying that layer in the edited graph. All old and new witnesses at $z$ must then lie inside this layer, using the entire raw budget. For every lower level the union of the two solutions is feasible on both sides. Higher levels cannot use $z$. With $D\le3$ at least one side has just one maximal balanced clique through the pivot when it has common neighbors. This clique contains all effective neighbors on that side and certifies the hypothesis. [Proof](docs/EXCHANGE.md#test) · [Lean](Lean/Incidence/Exchange.lean)
+
+**Why the three questions differ.** Start with a feedback circuit whose root is required by every source object. Each bit has two literal gates. A real edit exchanges which gate may use the last unit of support. Whenever the bit flips, some stationary label changes exactly when the old or new root is true. One sign flip selects a balanced triangle. One retiming exchanges spans 3 and 4. The same circuit also gives P-complete static membership of a designated stationary edge. [Physical graph](docs/EXCHANGE.md#host) · [Lean interface](Lean/Incidence/LiteralSwitch.lean)
+
+- With $r=k$, two maximal cliques on each side suffice to hide the feedback even when every old label is supplied. One clique holds $k-1$ permanent support units and the other carries the computation.
+- With one old clique holding $k$ units and two new cliques holding $k-1$ units plus a test edge, equality reads the **old** membership of that edge. Computing this bit from the graph is already P-complete.
+- With $r>k$, one old clique guarantees $r$ and a new protected clique guarantees $r-1$. The pivot always drops. A second new clique still controls a circuit at level $k$, where the pivot survives on both sides.
+
+**Dynamic consequences.** The four-clique-change and retiming reductions give conditional square-root update barriers under OMv even charging only histories with all labels frozen. A single fixed-duration slide and an online FIFO queue of records have separate guarantees. The latter compares survivors and may change the projection graph. [Costs and scope](docs/EXCHANGE.md#cost) · [Audit limits](docs/EXCHANGE.md#audit) · [Physical tests](scripts/check_exchange.py)
+
 <a name="quota"></a>
 
 ## Arbitrary positive quotas on a single incidence graph

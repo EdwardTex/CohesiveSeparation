@@ -13,11 +13,26 @@
 
 **Proof roadmap**　[Encode seven input models](docs/KEYED.md#model) → [identify the witnesses touched by one edit](docs/KEYED.md#boundary) → [test which dependencies can encode computation](docs/INCIDENCE.md#plan). Static membership asks who survives. Dynamic maintenance asks whether one input edit changes an old answer. Parallel complexity asks whether the same dependencies can simulate circuit evaluation. Extension arcs let us compare maximal solutions with all three.
 
-[Our frozen Core and Truss manuscript](paper/main.pdf) asks how much the maximal clique family can change while old labels stay fixed. The result below asks the converse. With the smallest possible change in maximal cliques, how hard can one chosen peeling problem be?
+[Our frozen Core and Truss manuscript](paper/main.pdf) asks how much the maximal clique family can change while old labels stay fixed. We also ask the converse. If few maximal cliques change, how hard is it to detect a change in peeling?
 
 <a name="contributions"></a>
 
 ## Our results and proofs
+
+### Can an edit hide a computation without changing support counts?
+
+**Our witness exchange theorem.** Use the same incidence graph for a sign flip and an event retiming. Hold the edited object's triangle count fixed. The answer depends on which old labels the algorithm receives and which labels it must compare. [Theorem in English](THEOREMS.md#exchange) · [中文证明](docs/EXCHANGE.md#result)
+
+For a sign flip, $D$ counts lost plus born maximal balanced cliques. Each row asks whether any Truss label changes. Fix support $k\ge2$.
+
+| What the algorithm gets and checks | Easy range | First P-complete examples |
+|---|---|---|
+| Graph only, all levels | $D\le2$ frozen | [$D=3$, raw support $k$](docs/EXCHANGE.md#probe) |
+| Correct old labels, all levels | [$D\le3$, check one layer](docs/EXCHANGE.md#test) | [$D=4$, raw support $k$](docs/EXCHANGE.md#signed) |
+| Correct old labels, only level $k$, raw support $k+1$ | $D\le2$ frozen | [$D=3$, the pivot drops a higher level](docs/EXCHANGE.md#three) |
+| Correct old labels, retime one event, all radii | No changed triangle witnesses | [One replacement at radius 3](docs/EXCHANGE.md#time) |
+
+In the temporal construction all Core labels and all maximal cliques over the full horizon stay fixed. Only one Truss threshold at one radius can change. [Shared feedback construction](docs/EXCHANGE.md#host) · [Online bounds and FIFO](docs/EXCHANGE.md#cost) · [Lean table test](Lean/Incidence/Exchange.lean) · [Lean switch](Lean/Incidence/LiteralSwitch.lean) · [Tests](scripts/check_exchange.py) · [Proof scope](docs/EXCHANGE.md#audit)
 
 ### What makes a small change computationally hard?
 
@@ -179,8 +194,8 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 | Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Any gap and positive quotas](docs/QUOTA.md#result) · [Any gap at unit demands](docs/GAP.md#result) · [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Quota LB](docs/QUOTA.md#cost) · [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
-| Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
-| Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) | [P barrier](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
+| Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
+| Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) · [equal counts](docs/EXCHANGE.md#signed) | [P barrier](docs/HUB-TRANSFER.md#other) · [old table](docs/EXCHANGE.md#test) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
 | Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
@@ -259,7 +274,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [200 modules](lakefile.toml) · [797 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [202 modules](lakefile.toml) · [814 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

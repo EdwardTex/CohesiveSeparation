@@ -1,3 +1,5 @@
+import LiteralSwitch
+import Exchange
 import QuotaBlock
 import QuotaCone
 import QuotaTransfer
@@ -893,3 +895,22 @@ import SilentBitruss
 #print axioms QuotaBlock.supply
 #print axioms QuotaBlock.rows
 #print axioms QuotaBlock.collision
+
+#print axioms Keyed.unchanged
+#print axioms Exchange.rev
+#print axioms Exchange.lower
+#print axioms Exchange.below
+#print axioms Exchange.tight
+#print axioms Exchange.carry
+#print axioms Exchange.cutoff
+#print axioms Exchange.saturated
+#print axioms Exchange.eitherSide
+#print axioms Exchange.partners
+
+#print axioms LiteralSwitch.timing
+#print axioms LiteralSwitch.sign
+#print axioms LiteralSwitch.spoke
+#print axioms LiteralSwitch.pivot
+#print axioms LiteralSwitch.expand
+#print axioms LiteralSwitch.project
+#print axioms LiteralSwitch.freeze

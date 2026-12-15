@@ -9,7 +9,7 @@ from check_parts import peel
 
 
 class Host:
-    def __init__(self, clauses):
+    def __init__(self, clauses, ports=()):
         # Clause lists of size zero are false. Treat such a gate as permanently off.
         self.n = len(clauses)
         self.off = {g for g, tests in enumerate(clauses) if [] in tests}
@@ -34,6 +34,9 @@ class Host:
                     contacts.append([(h, 1), (j, 1), (j, -1)])
                 contacts.append(group)
 
+        # Each reserved port owns one slot-2 column. External support
+        # for its two hub spokes is supplied by the caller.
+        contacts.extend([(g, 1)] for g in ports)
         total = Counter(x for group in contacts for x in group)
         self.rows, self.columns, self.arcs = {}, {}, set()
         self.switch, self.probe = [], []
@@ -67,6 +70,8 @@ class Host:
                 self.column(2, [left.pop(), left.pop(), right.pop()])
             while left:
                 self.column(2, [left.pop(), right.pop()])
+        self.ports = {self.owner[rs[0]]: b for b, (_, rs) in self.columns.items()
+                      if len(rs) == 1}
         self.edges = {edge(x, y) for x, y in self.arcs}
         assert len(self.edges) == len(self.arcs)
         self.prepared = set(self.edges)
@@ -88,8 +93,8 @@ class Host:
         self.arcs.add((x, y) if sign == 1 else (y, x))
 
     def column(self, slot, group):
-        assert len(set(group)) == len(group) and 2 <= len(group) <= 3
-        assert {self.rows[r] for r in group} == {-1, 1}
+        assert len(set(group)) == len(group) and 1 <= len(group) <= 3
+        assert len(group) == 1 or {self.rows[r] for r in group} == {-1, 1}
         b = self.new()
         self.columns[b] = (slot, group)
         self.arc(b, (slot+1) % 3, 1)

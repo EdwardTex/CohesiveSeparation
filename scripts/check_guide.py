@@ -63,6 +63,12 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'THEOREMS.md#exchange', 'docs/EXCHANGE.md#result', 'docs/EXCHANGE.md#host',
+                 'docs/EXCHANGE.md#cost', 'docs/EXCHANGE.md#audit', 'scripts/check_exchange.py',
+                 'Lean/Incidence/Exchange.lean', 'Lean/Incidence/LiteralSwitch.lean'} <= set(all_links)
+                and {'docs/EXCHANGE.md#test', 'docs/EXCHANGE.md#signed', 'docs/EXCHANGE.md#three',
+                     'docs/EXCHANGE.md#time', 'docs/EXCHANGE.md#probe'} <=
+                {url for row in matrix for url in row}, f'{path} missing exchange theorems')
         require({'docs/KEYED.md#port', 'Lean/Incidence/KeyedPort.lean',
                  'THEOREMS.md#part-link', 'docs/PART-LINK.md#gap', 'docs/PART-LINK.md#examples'} <= set(all_links),
                 f'{path} missing general port test or examples')

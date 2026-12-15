@@ -2,6 +2,8 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "LiteralSwitch",
+  "Exchange",
   "FaceShadow", "FaceProduct", "FaceGuard", "FaceCopies", "FaceReplica",
   "FaceBranch", "HubHistory",
   "Keyed", "KeyedPort", "QuotaCone", "QuotaBlock", "QuotaTransfer", "KeyedDeficit", "LocalFlag", "PartFaces", "PartBudget", "PartProduct", "PartRigid", "PartLink", "PartGap", "GapStar", "GapQuota", "GapCore", "PartShield", "PartStrip", "HubTruss", "ThreeHub", "HubOrientation",
@@ -672,3 +674,11 @@ srcDir = "Lean/Multipartite"
 [[lean_lib]]
 name = "QuotaBlock"
 srcDir = "Lean/Multipartite"
+
+[[lean_lib]]
+name = "Exchange"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LiteralSwitch"
+srcDir = "Lean/Incidence"
