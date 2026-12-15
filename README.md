@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Arity transfer](#width) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Arity transfer](#width) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -21,6 +21,8 @@
 
 **Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
+**Which proofs transfer across models?** For a single insertion, use support arcs to extract required witnesses and extension arcs to identify incompatible points. Models preserving both steps share a [counting lower bound](#jump). To prove equality we [realize the witnesses in each input model](#four). Connecting them to a computation then requires separate [static, dynamic and parallel cost arguments](docs/FACE-JUMP.md#cost). The original frozen-label separation studies the reverse direction on the same incidence graph.
+
 <a name="births"></a>
 
 ### How many maximal cliques must appear before an old object can survive?
@@ -32,6 +34,28 @@
 **Our theorem · Local conflicts determine the minimum record arity.** The link of the inserted record $E$ consists of the outside sets that can appear with it. Its width is at most $w$ if each forbidden set contains a forbidden subset of at most $w$ points. In a $p$-uniform hypergraph without part restrictions, fix $2\le w\le p$. Under this width cap the first-promotion threshold equals the unrestricted minimum at record, object and witness sizes $w,w+d,w+d+q$. This holds for every $k\ge2$. [Transfer proof](docs/FACE-WIDTH.md#transfer) · [English](THEOREMS.md#width) · [Lean equivalence](Lean/Incidence/FaceRecode.lean)
 
 **Three thresholds within one graph type.** Fix four-uniform hypergraphs, five-point objects, seven-point witnesses and support three. Width caps 2, 3 and 4 give minima **7, 5 and 4**. Each example inserts one four-point record, promotes a designated old object and loses no maximal face. [Width test](docs/FACE-WIDTH.md#test) · [Reproduce all three](scripts/check_face_width.py) · [Complexity and wiring](docs/FACE-WIDTH.md#cost)
+
+<a name="jump"></a>
+
+**Our theorem · When does width change the first-promotion threshold?** Keep the same uniform model without part restrictions. Let $d\ge1,\ k\ge3,\ n=2d+k$. Write each active new witness as a row and each used outside point as a column. Pinning a point excludes rows. At equality in the second case, each column excludes at most two rows. A column missing from two rows gives an edge between them.
+
+| Width cap | Lower bound on births | Exactly when the bound is attained |
+|---|---:|---|
+| $w\ge d+k$ | $d+k$ | $q\ge k-1$. [Pinning argument](docs/FACE-JUMP.md#linear) |
+| $w<d+k$ | $n$ | $q\ge d+k-2$ and $2w\ge n$, with $4\mid n$ also required if $2w=n$. [Lower bound](docs/FACE-JUMP.md#jump) · [Why squares are forced](docs/FACE-JUMP.md#parity) · [Construction](docs/FACE-JUMP.md#cycles) |
+
+**Why one more birth?** When $n=2w$ and $w=2a+3$, squares cannot partition all the rows. For $d+q\ge4+6a$, [a Fano plane and squares](docs/FACE-JUMP.md#plane) attain exactly $n+1$. Fix $(p,r,s,k)=(7,10,17,4)$. Width caps 5, 6 and 7 give minima **11, 10 and 7**. [Theorem and open ranges](docs/FACE-JUMP.md#result) · [English proof](THEOREMS.md#jump) · [Lean equivalences](Lean/Incidence/FaceExact.lean) · [Physical edit test](scripts/check_face_jump.py)
+
+<a name="four"></a>
+
+**Our separation · Direction still matters at the same width.** Fix $r-p=1,k=4$ and cap faces at size $s$. Use $p=2$ for pairs and $p=3$ for triples. Columns vary the gap $q=s-r$. Directed and three-uniform models both allow three-point conflicts. At gap two, the required triples cannot all be oriented as the only cycles. One step later a seven-vertex tournament restores equality.
+
+| Input and faces | $q=1$ | $q=2$ | $q\ge3$ | Proof |
+|---|---:|---:|---:|---|
+| Ordinary cliques, balanced cliques, simultaneous sets at a pair’s first occurrence | 16 | 8 | 8 | [Adjacent ranks](docs/FACE-FOUR.md#adjacent) · [Pair filtering](docs/FACE-ANCHOR.md#cut) |
+| Transitive subtournaments | 12 | **8** | 7 | [Five-vertex obstruction](docs/FACE-FOUR.md#gap) · [Seven vertices](docs/FACE-FOUR.md#seven) · [Lean](Lean/Incidence/FaceSeven.lean) |
+| Unrestricted three-uniform hypercliques | 10 | **7** | 7 | [Full comparison](docs/FACE-FOUR.md#result) · [English](THEOREMS.md#four) |
+| Simultaneous sets with an earlier occurrence of the edited pair | 1 | 1 | 1 | [History](docs/FACE-HISTORY.md#result) · [Reductions and tests](docs/FACE-FOUR.md#scope) |
 
 <a name="three"></a>
 
@@ -68,7 +92,7 @@ At $r=5,s=7$, adding an arc needs **18** births, compared with **32** for an ord
 
 **One number connects three complexity axes.** Below $\beta$, every old membership at this level freezes. At $\beta$ with zero losses, static membership and one-step promotion are P-complete. Uniform NC decomposition would imply P = NC. Online promotion flags face a conditional square-root lower bound under OMv. [Costs and reductions](docs/FACE-CUBE.md#cost) · [Freezing the other ranks](docs/RANK-ISOLATION.md#theorem) · [Model transfers](docs/FACE-COPIES.md#transfer)
 
-**Proof status.** Lean checks [binary rounding](Lean/Incidence/FaceCube.lean), [the promotion bound and saturation by step five](Lean/Incidence/FaceDyadic.lean) and [section counting lemmas](Lean/Incidence/FaceKernel.lean). The matching constructions, full stabilization theorem and complexity reductions have written proofs. [Graph checks](scripts/check_face_cube.py) · [Partite solver](scripts/check_face_kernel.py) · [Open questions](ATLAS.md#open)
+**Ordinary and partite graph proofs.** Lean checks [binary rounding](Lean/Incidence/FaceCube.lean), [the promotion bound and saturation by step five](Lean/Incidence/FaceDyadic.lean) and [section counting lemmas](Lean/Incidence/FaceKernel.lean). The matching constructions, full stabilization theorem and complexity reductions have written proofs. [Graph checks](scripts/check_face_cube.py) · [Partite solver](scripts/check_face_kernel.py) · [Open questions](ATLAS.md#open)
 
 <a name="rank-cap"></a>
 
@@ -250,7 +274,9 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
 | **Arity transfer.** Lean checks link preservation, minimum arity, the width test, and the old interface and higher-rank exclusion at the support-three budget. | [FaceLink](Lean/Incidence/FaceLink.lean) · [FaceRecode](Lean/Incidence/FaceRecode.lean) · [FaceWidth](Lean/Incidence/FaceWidth.lean) · [FaceWidthPort](Lean/Incidence/FaceWidthPort.lean) · [Scope](docs/FACE-WIDTH.md#audit) |
-| **Support three at all ranks.** Lean derives the counting lower bound from an old promotion. General matching constructions and complexity reductions have written proofs. | [FaceRate](Lean/Incidence/FaceRate.lean) · [FaceRows](Lean/Incidence/FaceRows.lean) · [FaceCluster](Lean/Incidence/FaceCluster.lean) · [FaceComponents](Lean/Incidence/FaceComponents.lean) · [FaceThree](Lean/Incidence/FaceThree.lean) · [Declaration map](docs/FACE-COMPONENTS.md#lean) |
+| **Pinning and the square condition.** Lean derives the lower bound from a promotion and proves the pairing constraint at equality. | [FaceSlope](Lean/Incidence/FaceSlope.lean) · [FaceJump](Lean/Incidence/FaceJump.lean) · [FacePairing](Lean/Incidence/FacePairing.lean) · [FaceParity](Lean/Incidence/FaceParity.lean) · [FaceSquare](Lean/Incidence/FaceSquare.lean) |
+| **Matching constructions and exact values.** Lean checks products, cycles, the Fano block, uniform records and the total maximal birth count. | [FaceBlocks](Lean/Incidence/FaceBlocks.lean) · [FaceBuild](Lean/Incidence/FaceBuild.lean) · [FaceRing](Lean/Incidence/FaceRing.lean) · [FaceCycles](Lean/Incidence/FaceCycles.lean) · [FaceExact](Lean/Incidence/FaceExact.lean) · [Scope](docs/FACE-JUMP.md#audit) |
+| **Support three at all ranks.** Lean derives the counting lower bound from an old promotion. The row above gives local constructions. Wiring and complexity reductions have written proofs. | [FaceRate](Lean/Incidence/FaceRate.lean) · [FaceRows](Lean/Incidence/FaceRows.lean) · [FaceCluster](Lean/Incidence/FaceCluster.lean) · [FaceComponents](Lean/Incidence/FaceComponents.lean) · [FaceThree](Lean/Incidence/FaceThree.lean) · [Declaration map](docs/FACE-COMPONENTS.md#lean) |
 | **Critical depth and width three.** Critical counts and an independent odd-depth proof. | [FaceDeficit](Lean/Incidence/FaceDeficit.lean) · [FaceCritical](Lean/Incidence/FaceCritical.lean) · [FaceMix](Lean/Incidence/FaceMix.lean) · [FaceColumns](Lean/Incidence/FaceColumns.lean) · [FaceEighteen](Lean/Incidence/FaceEighteen.lean) · [FaceOdd](Lean/Incidence/FaceOdd.lean) · [Tests](scripts/check_face_odd.py) |
 | **Scalar thresholds across models.** Lean checks directed filtering, the local recurrence, three-point obstruction bounds, temporal pinning and deduplication. Physical wiring and complexity are written proofs. | [Interface](docs/FACE-ANCHOR.md#host) · [FaceAnchor](Lean/Incidence/FaceAnchor.lean) · [FaceLocal](Lean/Incidence/FaceLocal.lean) · [FaceTriple](Lean/Incidence/FaceTriple.lean) · [FaceHistory](Lean/Incidence/FaceHistory.lean) · [Oriented and uniform hosts](scripts/check_face_anchor.py) · [Events](scripts/check_face_history.py) |
 | **Recovering new witnesses.** Lean covers arbitrary signs and simultaneous cliques. The three ordered intervals for directed inputs are a paper proof. | [Transfer](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [Tests](scripts/check_local_flag.py) |
@@ -363,6 +389,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_jump.py
 python3 -B scripts/check_face_width.py
 python3 -B scripts/check_rank_cap.py
 python3 -B scripts/check_star_batch.py
@@ -397,7 +424,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [237 modules](lakefile.toml) · [1099 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [248 modules](lakefile.toml) · [1181 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

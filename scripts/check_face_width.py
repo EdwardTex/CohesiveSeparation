@@ -82,6 +82,10 @@ def promotion(w, target):
     p, r, s = 4, 5, 7
     source, tops = local(w, target)
     rows = {x-source for x in tops}
+    check_promotion(p, r, s, 3, w, target, rows)
+
+
+def check_promotion(p, r, s, k, w, target, rows):
     points = frozenset.union(*rows)
     family = {x for row in rows for x in powerset(row)}
     assert width(points, family) == w
@@ -92,15 +96,15 @@ def promotion(w, target):
     for x in expected:
         host.backup(anchor, x)
     support = Counter(x for row in expected for x in subsets(row, r))
-    assert all(n >= 3 for x, n in support.items() if anchor <= x)
+    assert all(n >= k for x, n in support.items() if anchor <= x)
     old_objects = {x for x in support if not anchor <= x}
     port = min(old_objects, key=lambda x: (support[x], sorted(x)))
-    assert 1 <= support[port] < 3
+    assert 1 <= support[port] < k
     protect = old_objects-{port}
-    for _ in range(3-support[port]):
+    for _ in range(k-support[port]):
         protect.update(set(subsets(host.extend(port), r))-{port})
     for x in protect:
-        host.block(x, s, 3)
+        host.block(x, s, k)
 
     # Reconstruct each snapshot independently. Only anchor can be toggled.
     before = host.layers([anchor])
@@ -115,10 +119,10 @@ def promotion(w, target):
     # singleton obstructions. Recover all compatible points from cliques.
     assert {x-anchor for layer in after.values() for x in layer if anchor <= x} == family
     check_width(after[p], anchor, points, new-old, w)
-    low = live(before[s], r, s)
-    high = live(after[s], r, s)
+    low = live(before[s], r, s, k)
+    high = live(after[s], r, s, k)
     assert port in before[r] and port not in low and port in high and low <= high
-    print(f'PASS. p={p}, r={r}, s={s}, width={w}, {len(after[p])} records, '
+    print(f'PASS. p={p}, r={r}, s={s}, k={k}, width={w}, {len(after[p])} records, '
           f'{target} births, no losses, designated old object promoted.')
 
 

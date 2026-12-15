@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Support four · 支撑四 | [FaceSeven](Incidence/FaceSeven.lean) | [七点锦标赛与两类下界](../docs/FACE-FOUR.md#seven) |
+| Width thresholds · 宽度分界 | [FaceExact](Incidence/FaceExact.lean) · [FaceJump](Incidence/FaceJump.lean) · [FaceParity](Incidence/FaceParity.lean) · [FaceBuild](Incidence/FaceBuild.lean) · [FaceCycles](Incidence/FaceCycles.lean) | [取等条件与记录构造](../docs/FACE-JUMP.md#audit) |
 | Edited link · 编辑链接 | [FaceLink](Incidence/FaceLink.lean) · [FaceRecode](Incidence/FaceRecode.lean) · [FaceWidth](Incidence/FaceWidth.lean) · [FaceWidthPort](Incidence/FaceWidthPort.lean) | [换秩与支撑等价](../docs/FACE-WIDTH.md#transfer) · [数值门槛与接口](../docs/FACE-WIDTH.md#audit) |
 | All ranks · 一般秩 | [FaceRate](Incidence/FaceRate.lean) · [FaceRows](Incidence/FaceRows.lean) · [FaceCluster](Incidence/FaceCluster.lean) · [FaceComponents](Incidence/FaceComponents.lean) · [FaceThree](Incidence/FaceThree.lean) | [从旧对象晋升到实际新生数下界](../docs/FACE-COMPONENTS.md#lean) |
 | Support three · 支撑三 | [FaceDeficit](Incidence/FaceDeficit.lean) · [FaceCritical](Incidence/FaceCritical.lean) · [FaceMix](Incidence/FaceMix.lean) · [FaceColumns](Incidence/FaceColumns.lean) · [FaceEighteen](Incidence/FaceEighteen.lean) · [FaceOdd](Incidence/FaceOdd.lean) | [临界计数](../docs/FACE-CRITICAL.md#deficit) · [宽度三的奇数阶下界](../docs/FACE-ODD.md#cost) · [分量乘法](../docs/FACE-COMPONENTS.md#lean) |

@@ -78,10 +78,10 @@ theorem incidence (g : Ground D) (m : Many n C)
   rw [show L.length=s+h-num D A by change num D (rest (used C) A)=_; omega] at flat
   exact Nat.le_trans inc flat
 
-theorem narrow (g : Ground D) (m : Many (2*(d+2)-1) C)
+theorem rowLength (g : Ground D) (m : Many (n+2) C)
     (all : ∀ T, C T → num D T = s ∧ sub A T)
     (few : ∀ x, used C x → ¬Many 3 (fun T => C T ∧ ¬T x)) :
-    num D A + (2*d+1) ≤ s := by
+    num D A + n ≤ s := by
   obtain ⟨T,U,t,u,f⟩ := HubTruss.pair (BlockTools.weaken (by omega) m)
   let S := used C
   have i (Y) (p : C Y) : sub Y S := fun _ a => ⟨_,p,a⟩
@@ -95,7 +95,7 @@ theorem narrow (g : Ground D) (m : Many (2*(d+2)-1) C)
   have ac : sub A S := comp (all _ t).2 (i _ t)
   have z := splitSize D ac
   by_cases eq : num D S = s+1
-  · have inj : Many (2*(d+2)-1) (rest S A) := by
+  · have inj : Many (n+2) (rest S A) := by
       apply mapMany (fun W x => C W ∧ S x ∧ ¬W x) _ _ m
       · intro W w
         obtain ⟨x,l,n⟩ := gap (D:=D) (A:=W) (B:=S) (by have := (all _ w).1; omega)
@@ -105,7 +105,7 @@ theorem narrow (g : Ground D) (m : Many (2*(d+2)-1) C)
       have a (B) (e : C B) (h : ¬B x) : B = drop S x :=
         same g (fun _ p => ⟨i _ e _ p,fun j => h (j ▸ p)⟩) (by have := (all _ e).1; omega)
       exact (a _ w n).trans (a _ y b).symm
-    have y : 2*(d+2)-1 ≤ num D (rest S A) :=
+    have y : n+2 ≤ num D (rest S A) :=
       BlockTools.bound (xs:=MoonBound.inside D (rest S A)) inj
         (fun _ p => Mass.mem.mpr ⟨g.all _,p⟩)
     omega
@@ -113,10 +113,17 @@ theorem narrow (g : Ground D) (m : Many (2*(d+2)-1) C)
   have y : num D S=s+h := by dsimp [h]; omega
   have a : 2 ≤ h := by omega
   have l := incidence g m all few h y (by omega)
-  rw [show 2*(d+2)-1=2*d+1+2 by omega,Nat.add_mul] at l
-  have b := Nat.mul_le_mul_left (2*d+1) a
+  rw [Nat.add_mul] at l
+  have b := Nat.mul_le_mul_left n a
   have := Mass.mono D (fun x _ => ac x)
   omega
+
+theorem narrow (g : Ground D) (m : Many (2*(d+2)-1) C)
+    (all : ∀ T, C T → num D T = s ∧ sub A T)
+    (few : ∀ x, used C x → ¬Many 3 (fun T => C T ∧ ¬T x)) :
+    num D A + (2*d+1) ≤ s := by
+  rw [show 2*(d+2)-1=2*d+1+2 by omega] at m
+  exact rowLength g m all few
 
 theorem critical (g : Ground D) (her : hereditary P) (width : bounded D (d+2) P)
     (ok : ∀ W, C W → maximal P W) (support : supported D d C)

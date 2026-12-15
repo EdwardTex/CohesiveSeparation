@@ -1,4 +1,4 @@
-"""Realize support-three minima at (4,6) and (5,7) with a live old port."""
+"""Realize pair-edit thresholds with a designated old object."""
 from collections import Counter, defaultdict, deque
 from itertools import count, product
 
@@ -25,20 +25,20 @@ def ordered_faces(arcs):
     return set(visit(frozenset(), points))
 
 
-def live(family, r, s):
+def live(family, r, s, k=3):
     rows = {w for w in family if len(w) == s}
     incident = defaultdict(set)
     for w in rows:
         for x in subsets(w, r):
             incident[x].add(w)
-    queue = deque(x for x, wires in incident.items() if len(wires) < 3)
+    queue = deque(x for x, wires in incident.items() if len(wires) < k)
     while queue:
         x = queue.popleft()
         for w in list(incident[x]):
             rows.remove(w)
             for y in subsets(w, r):
                 incident[y].remove(w)
-                if len(incident[y]) == 2:
+                if len(incident[y]) == k-1:
                     queue.append(y)
     return {x for x, wires in incident.items() if wires}
 
@@ -61,19 +61,23 @@ def test(mode, t, expected, r=4):
         sizes = [[2]*r, [3, 1], [1]][t]
         choices = [[frozenset([next(ids)]) for _ in range(size)] for size in sizes]
     rows = {control.union(*items) for items in product(*choices)}
+    check_host(g, mode, r, s, 3, control, rows, reversed_edges, expected)
+
+
+def check_host(g, mode, r, s, k, control, rows, reversed_edges, expected):
     for w in rows:
         g.add(w)
         g.backup(control, w)
     incidence = Counter(x for w in rows for x in subsets(w, r))
-    assert min((n for x, n in incidence.items() if control <= x), default=3) >= 3
+    assert min((n for x, n in incidence.items() if control <= x), default=k) >= k
     port = min((x for x in incidence if not control <= x), key=lambda x: (incidence[x], sorted(x)))
-    assert 1 <= incidence[port] < 3
+    assert 1 <= incidence[port] < k
     protect = {x for x in incidence if not control <= x and x != port}
-    for _ in range(3-incidence[port]):
+    for _ in range(k-incidence[port]):
         w = g.extend(port)
         protect.update(set(subsets(w, r))-{port})
     for x in protect:
-        g.block(x, s, 3)
+        g.block(x, s, k)
     site = masks(control)
     tables = []
     for step in [0, 1]:
@@ -85,12 +89,12 @@ def test(mode, t, expected, r=4):
             pairs = [tuple(sorted(e)) for e in edges]
             family.update(ordered_faces({e[::-1] if e in reversed_edges else e for e in pairs}))
         assert max(map(len, family)) == s and port in family
-        tables.append((maximal(family), live(family, r, s)))
+        tables.append((maximal(family), live(family, r, s, k)))
         prev = times
     (old, low), (new, high) = tables
     assert old <= new and new-old == rows and len(rows) == expected
     assert port not in low and port in high and low <= high
-    print(f'PASS. {mode}, r={r}, t={t}, {sum(map(len, prev))} records, births={len(rows)}, '
+    print(f'PASS. {mode}, r={r}, k={k}, t={len(site)-1}, {sum(map(len, prev))} records, births={len(rows)}, '
           'no losses, designated old object promoted.')
 
 

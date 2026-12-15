@@ -54,6 +54,9 @@ $$X\text{ 成面}\quad\Longleftrightarrow\quad X\setminus A\in F.$$
 
 | 条件 | 精确值 | 来源 |
 |---|---|---|
+| $d\ge1,k\ge3,w\ge d+k,q\ge k-1$ | $d+k$ | [单点缺席](FACE-JUMP.md#linear) |
+| $d\ge1,k\ge3,c(2d+k)\le w<d+k,q\ge d+k-2$ | $2d+k$ | [宽度函数与取等条件](FACE-JUMP.md#result) |
+| $d\ge1,k\ge3,2d+k=2w,w=2a+3,d+q\ge4+6a$ | $2d+k+1$ | [四圈排除](FACE-JUMP.md#parity) · [七行构造](FACE-JUMP.md#plane) |
 | $k=2$ | $R_w(d+1)$ | [逐阶计数](RANK-ISOLATION.md#profile) |
 | $k=3,\ q\ge2,\ w\ge3$ | $R_w(d+2)$，仅在 $d=w-2,\ q\ge w-1$ 时减一 | [临界计数](FACE-CRITICAL.md#deficit) · [分量乘法](FACE-COMPONENTS.md#count) |
 | $k=3,\ q\ge2,\ w=2$ | $d=0,1$ 时分别为 3、7，$d\ge2$ 时为 $2^{d+2}$ | [普通图取整](FACE-CUBE.md#three) |
@@ -85,4 +88,4 @@ $$X\text{ 成面}\quad\Longleftrightarrow\quad X\setminus A\in F.$$
 
 * [FaceLink](../Lean/Incidence/FaceLink.lean) 与 [FaceRecode](../Lean/Incidence/FaceRecode.lean) 在给定有限域和可用锚点的条件下证明链接、支撑、极大面数、阶上限及最小可编码秩。
 * [FaceThree](../Lean/Incidence/FaceThree.lean) 与 [FaceWidth](../Lean/Incidence/FaceWidth.lean) 证明从晋升到一般秩下界及只限制局部链接的版本。[FaceWidthPort](../Lean/Incidence/FaceWidthPort.lean) 在支撑三预算下证明接口与高阶排除。
-* 最优值比较、一般参数的匹配构造、实体接线与复杂度归约有纸笔证明。[有限复验](../scripts/check_face_width.py)遍历四个外点上的 167 个含空集的遗传族，测试秩 2 至 5，核对 613 次成功编码与 55 次低于所需秩的失败，再独立重建第 1 节三个完整实例。
+* [FaceExact](../Lean/Incidence/FaceExact.lean) 给出支撑二、支撑三及[更高支撑的两个取等区间](FACE-JUMP.md#audit)的局部精确值和均匀记录构造。一般换秩最优值比较、实体接线与复杂度归约有纸笔证明。[有限复验](../scripts/check_face_width.py)遍历四个外点上的 167 个含空集的遗传族，测试秩 2 至 5，核对 613 次成功编码与 55 次低于所需秩的失败，再独立重建第 1 节三个完整实例。

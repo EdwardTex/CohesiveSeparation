@@ -2,6 +2,8 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceSeven", "FaceSlope", "FaceJump", "FaceSquare", "FacePairing", "FaceParity",
+  "FaceBlocks", "FaceBuild", "FaceRing", "FaceCycles", "FaceExact",
   "FaceWidthPort",
   "FaceRate", "FaceRows", "FaceCluster", "FaceComponents",
   "FaceThree", "FaceLink", "FaceRecode", "FaceWidth",
@@ -64,6 +66,39 @@ defaultTargets = [
 ]
 
 # Incidence
+[[lean_lib]]
+name = "FaceSeven"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceSlope"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceJump"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceSquare"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FacePairing"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceParity"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceBlocks"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceBuild"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceRing"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceCycles"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceExact"
+srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceWidthPort"
 srcDir = "Lean/Incidence"

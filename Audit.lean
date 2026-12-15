@@ -1,3 +1,14 @@
+import FaceSeven
+import FaceExact
+import FaceCycles
+import FaceRing
+import FaceBuild
+import FaceBlocks
+import FaceParity
+import FacePairing
+import FaceSquare
+import FaceJump
+import FaceSlope
 import FaceWidthPort
 import FaceRate
 import FaceRows
@@ -115,6 +126,87 @@ import SilentAnchors
 import SilentBitruss
 
 #print axioms FaceRecode.leastArity
+#print axioms FaceSeven.asymmetric
+#print axioms FaceSeven.tournament
+#print axioms FaceSeven.check
+#print axioms FaceSeven.family
+#print axioms FaceSeven.shape
+#print axioms FaceSeven.exampleLink
+#print axioms FaceSeven.directed
+#print axioms FaceSeven.binary
+#print axioms FaceSlope.descend
+#print axioms FaceSlope.linear
+#print axioms FaceSlope.basic
+#print axioms FaceSlope.small
+#print axioms FaceSlope.twice
+#print axioms FaceSlope.dropMinimal
+#print axioms FaceSlope.point
+#print axioms FaceSlope.doubled
+#print axioms FaceJump.unpack
+#print axioms FaceJump.cover
+#print axioms FaceJump.structureAt
+#print axioms FaceJump.jump
+#print axioms FaceJump.promotion
+#print axioms FaceSquare.side
+#print axioms FaceSquare.square
+#print axioms FaceSquare.erase
+#print axioms FaceSquare.multiple
+#print axioms FacePairing.third
+#print axioms FacePairing.disjoint
+#print axioms FacePairing.mate
+#print axioms FacePairing.sym
+#print axioms FacePairing.ends
+#print axioms FacePairing.degree
+#print axioms FaceParity.opposite
+#print axioms FaceParity.parity
+#print axioms FaceBlocks.ground
+#print axioms FaceBlocks.unionGround
+#print axioms FaceBlocks.add
+#print axioms FaceBlocks.zero
+#print axioms FaceBlocks.allSize
+#print axioms FaceBlocks.her
+#print axioms FaceBlocks.capSize
+#print axioms FaceBlocks.maximalRows
+#print axioms FaceBlocks.support
+#print axioms FaceBlocks.split
+#print axioms FaceBlocks.times
+#print axioms FaceBlocks.pair
+#print axioms FaceBlocks.combine
+#print axioms FaceBuild.singleton
+#print axioms FaceBuild.pad
+#print axioms FaceBuild.realize
+#print axioms FaceBuild.simplex
+#print axioms FaceBuild.blocks
+#print axioms FaceBuild.upper
+#print axioms FaceRing.eitherSide
+#print axioms FaceRing.distinct
+#print axioms FaceRing.append
+#print axioms FaceRing.plus
+#print axioms FaceRing.toBuild
+#print axioms FaceCycles.subset
+#print axioms FaceCycles.sound
+#print axioms FaceCycles.count
+#print axioms FaceCycles.build
+#print axioms FaceCycles.four
+#print axioms FaceCycles.five
+#print axioms FaceCycles.six
+#print axioms FaceCycles.seven
+#print axioms FaceCycles.fano
+#print axioms FaceCycles.thick
+#print axioms FaceExact.excludes
+#print axioms FaceExact.gain
+#print axioms FaceExact.fits
+#print axioms FaceExact.assemble
+#print axioms FaceExact.ring
+#print axioms FaceExact.sharp
+#print axioms FaceExact.jump
+#print axioms FaceExact.two
+#print axioms FaceExact.three
+#print axioms FaceExact.length
+#print axioms FaceExact.first
+#print axioms FaceExact.wide
+#print axioms FaceExact.plane
+#print axioms FaceExact.exceptional
 #print axioms FaceWidthPort.pinWidth
 #print axioms FaceWidthPort.pinCap
 #print axioms FaceWidthPort.retain
@@ -209,6 +301,7 @@ import SilentBitruss
 #print axioms FaceCritical.minimalIn
 #print axioms FaceCritical.obstructionAt
 #print axioms FaceCritical.incidence
+#print axioms FaceCritical.rowLength
 #print axioms FaceCritical.narrow
 #print axioms FaceCritical.critical
 #print axioms FaceMix.swap

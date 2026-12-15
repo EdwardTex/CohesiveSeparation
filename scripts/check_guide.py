@@ -56,7 +56,7 @@ def check(path):
         require(r'T=\min(D+2,2d+2)' in spotlight, f'{path} missing typed threshold')
         lines = spotlight.splitlines()
         for i, row in enumerate(lines):
-            if not row.startswith('|') or re.fullmatch(r'\|[-| ]+\|', row):
+            if not row.startswith('|') or re.fullmatch(r'\|[-:| ]+\|', row):
                 continue
             if i+1 < len(lines) and lines[i+1].startswith('|---'):
                 continue
@@ -64,6 +64,18 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({'Lean/Incidence/FaceSeven.lean', 'docs/FACE-FOUR.md#gap',
+                 'docs/FACE-FOUR.md#result', 'docs/FACE-FOUR.md#seven',
+                 'THEOREMS.md#four'} <= evidence,
+                f'{path} missing support-four model separation')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Slope', 'Jump', 'Pairing', 'Parity', 'Square',
+                  'Blocks', 'Build', 'Ring', 'Cycles', 'Exact')}
+                <= evidence
+                and {'docs/FACE-JUMP.md#result', 'docs/FACE-JUMP.md#parity',
+                     'docs/FACE-JUMP.md#plane', 'docs/FACE-JUMP.md#cost',
+                     'THEOREMS.md#jump', 'scripts/check_face_jump.py'} <= set(all_links),
+                f'{path} missing width threshold proofs')
         require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Rate', 'Rows', 'Cluster', 'Components', 'Three',
                   'Link', 'Recode', 'Width', 'WidthPort')} <= evidence

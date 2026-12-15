@@ -8,6 +8,8 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Does width alone suffice? 宽度相同为何仍会分开？ | [支撑四跨图型表](FACE-FOUR.md#result) · [方向障碍](FACE-FOUR.md#gap) | [七点锦标赛](FACE-FOUR.md#seven) · [English](../THEOREMS.md#four) |
+| When does the minimum jump? 首次晋升的最少新生数何时跳变？ | [宽度分界](FACE-JUMP.md#result) · [四圈结构](FACE-JUMP.md#parity) | [Fano 构造](FACE-JUMP.md#plane) · [English](../THEOREMS.md#jump) · [Lean](../Lean/Incidence/FaceExact.lean) |
 | What determines the minimum record arity? 哪种局部结构决定最小记录阶？ | [局部宽度](FACE-WIDTH.md#result) · [换秩](FACE-WIDTH.md#transfer) | [判据](FACE-WIDTH.md#test) · [接线](FACE-WIDTH.md#cost) · [English](../THEOREMS.md#width) |
 | Why can support three save one birth? 支撑三何时可以少新生一个极大面？ | [临界计数与圈构造](FACE-CRITICAL.md#result) · [宽度三](FACE-ODD.md#columns) | [列合并与分量乘法](FACE-COMPONENTS.md#quotient) · [English](../THEOREMS.md#critical) |
 | Same edit, different thresholds · 一次插入为何有四种门槛？ | [固定点集与定向图](FACE-ANCHOR.md#cut) · [三点冲突](FACE-ANCHOR.md#width) | [历史时刻](FACE-HISTORY.md#result) · [单事件归约](FACE-HISTORY.md#host) · [English](../THEOREMS.md#history) |

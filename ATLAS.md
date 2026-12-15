@@ -8,6 +8,10 @@
 
 **固定图型和记录阶，改变局部宽度。** 对 $2\le w\le p\le r<s$，若编辑链接的最小冲突至多 $w$ 点，保持 $r-p,s-r,k$ 不变，[首次晋升门槛等于无分部限制的 $w$ 均匀最优值](docs/FACE-WIDTH.md#transfer)。四均匀超图中取五点对象、七点见证、支撑三，宽度上限 2、3、4 依次得到 **7、5、4**。[同阶复算](scripts/check_face_width.py) · [三个维度](docs/FACE-WIDTH.md#cost)
 
+**更高支撑的宽度分界。** 令 $d=r-p\ge1,k\ge3$，无分部限制。上限 $w$ 低于 $d+k$ 时，下界从 $d+k$ 提高到 $2d+k$。[两条取等条件](docs/FACE-JUMP.md#result)与[奇数边界](docs/FACE-JUMP.md#plane)给出固定 $(p,r,s,k)=(7,10,17,4)$ 时宽度上限 5、6、7 对应的精确分界 **11、10、7**。[Lean 局部精确值](Lean/Incidence/FaceExact.lean) · [三个复杂度维度](docs/FACE-JUMP.md#cost)
+
+**冲突宽度相同，能否实现同一预算？** 固定 $r-p=1,k=4$，传递团与三均匀超团都允许三点冲突。按 $s-r=1,2,\ge3$ 分组，前者门槛为 **12、8、7**，后者为 **10、7、7**。[跨图型表](docs/FACE-FOUR.md#result) · [五点方向障碍](docs/FACE-FOUR.md#gap) · [Lean 七点构造](Lean/Incidence/FaceSeven.lean)
+
 **支撑三，阶差至少二。** 对无分部限制的 $p$ 均匀超图，$3\le p\le r$，写 $r-p+2=u(p-1)+a,\ 0\le a<p-1$。最少新生数为 $p^u(a+1)$，仅在 $r=2p-2,\ s-r\ge p-1$ 时减一。[临界深度](docs/FACE-CRITICAL.md#deficit) · [所有余数的证明](docs/FACE-COMPONENTS.md#result) · [宽度三与定向图](docs/FACE-ODD.md#result)
 
 **同一目标跨图型比较。** 在最大面大小 $s$ 的标量模型中，固定 $r=4,s=6,k=3$，普通团和任意符号的平衡团首次晋升需要 16 个新生极大面，[传递锦标赛](docs/FACE-ANCHOR.md#three)只需 9 个。[同步团按点集去重](docs/FACE-HISTORY.md#result)时，编辑点对有 0、1、至少 2 个历史时刻分别需要 16、3、1 个。四个数都可以同时达到[静态、单步和在线困难侧](docs/FACE-HISTORY.md#host)。区间极大解、逐事件剥离和分开计环流的模型另列。

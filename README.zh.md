@@ -1,6 +1,6 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [换秩定理](#width) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [换秩定理](#width) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
@@ -21,6 +21,8 @@
 
 **证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
+**哪些证明能跨图型？** 对一条记录的插入，先用面关联图的支撑弧抽取必须存活的见证，再用扩张弧找出不能共存的点。只要这两步保真，就能共用[计数下界](#jump)。要证明下界可以达到，还须在原图型中[实现见证族](#four)。最后把它接到计算问题上，逐项核对[静态、动态和并行代价](docs/FACE-JUMP.md#cost)。原稿的冻结分离研究同一张图里反方向的信息损失。
+
 <a name="births"></a>
 
 ### 多少个极大团新生，才能改变一个旧对象的存活状态？
@@ -32,6 +34,28 @@
 **原创定理 · 局部冲突宽度决定最小记录阶。** 固定插入的记录 $E$，取所有能与它共同出现的外部点集，得到它的链接。若每个不可行集都含有一个至多 $w$ 点的不可行子集，称宽度至多 $w$。对无分部限制的 $p$ 均匀超图，$2\le w\le p$，在这个宽度上限下的首次晋升门槛，等于把记录、对象和见证的阶分别换成 $w,w+d,w+d+q$ 后的无宽度限制最优值。结论适用于任意 $k\ge2$。[换秩证明](docs/FACE-WIDTH.md#transfer) · [English](THEOREMS.md#width) · [Lean 等价](Lean/Incidence/FaceRecode.lean)
 
 **同一种图也有不同门槛。** 固定四均匀超图，五点对象，七点见证，支撑三。只把编辑链接的宽度上限依次设为 2、3、4，最少新生数依次为 **7、5、4**。三例均只补一条四元记录，指定旧对象晋升且零失效。[判定宽度](docs/FACE-WIDTH.md#test) · [复验三例](scripts/check_face_width.py) · [复杂度与接线](docs/FACE-WIDTH.md#cost)
+
+<a name="jump"></a>
+
+**原创定理 · 高支撑下，局部宽度何时改变首次晋升门槛？** 仍取无分部限制的均匀超图和上述宽度上限。设 $d\ge1,\ k\ge3,\ n=2d+k$。把每个活的新生见证写成一行，每个出现过的外点写成一列。固定一个点会排除若干行。达到第二行下界时，每列至多排除两行，缺席两行的列可以用连接这两行的边表示。
+
+| 宽度上限 | 最少新生数的下界 | 何时恰好达到下界 |
+|---|---:|---|
+| $w\ge d+k$ | $d+k$ | 当且仅当 $q\ge k-1$。[逐点计数](docs/FACE-JUMP.md#linear) |
+| $w<d+k$ | $n$ | 当且仅当 $q\ge d+k-2$ 且 $2w\ge n$，其中 $2w=n$ 时还需 $4\mid n$。[下界](docs/FACE-JUMP.md#jump) · [四圈的必要性](docs/FACE-JUMP.md#parity) · [达到构造](docs/FACE-JUMP.md#cycles) |
+
+**为什么相差一个？** 当 $n=2w$ 且 $w=2a+3$ 时，四圈无法覆盖全部行。若 $d+q\ge4+6a$，[Fano 平面与四圈](docs/FACE-JUMP.md#plane)恰好用 $n+1$ 行。固定 $(p,r,s,k)=(7,10,17,4)$，宽度上限从 5 到 6 再到 7，精确门槛依次为 **11、10、7**。[完整定理与未解区间](docs/FACE-JUMP.md#result) · [English](THEOREMS.md#jump) · [Lean 充要条件](Lean/Incidence/FaceExact.lean) · [实际编辑复验](scripts/check_face_jump.py)
+
+<a name="four"></a>
+
+**原创分离 · 宽度相同，方向约束仍会改变答案。** 固定 $r-p=1,k=4$，最大面大小至多 $s$。点对编辑取 $p=2$，三元编辑取 $p=3$。按阶差 $q=s-r$ 读每列。定向图和三均匀超图都允许三点冲突。阶差为二时，要把指定的三个冲突定向成环，就必然多出第四个环。阶差再加一，七点锦标赛让两种模型重新取到相同门槛。
+
+| 图型与面 | $q=1$ | $q=2$ | $q\ge3$ | 证明 |
+|---|---:|---:|---:|---|
+| 普通团、平衡团、编辑点对首次出现的同步团 | 16 | 8 | 8 | [相邻阶](docs/FACE-FOUR.md#adjacent) · [点对过滤](docs/FACE-ANCHOR.md#cut) |
+| 定向图的传递团 | 12 | **8** | 7 | [五点排除](docs/FACE-FOUR.md#gap) · [七点构造](docs/FACE-FOUR.md#seven) · [Lean](Lean/Incidence/FaceSeven.lean) |
+| 无分部限制的三均匀超团 | 10 | **7** | 7 | [完整对照](docs/FACE-FOUR.md#result) · [English](THEOREMS.md#four) |
+| 编辑点对已有历史时刻的同步团 | 1 | 1 | 1 | [重复次数](docs/FACE-HISTORY.md#result) · [归约与复验](docs/FACE-FOUR.md#scope) |
 
 <a name="three"></a>
 
@@ -68,7 +92,7 @@
 
 **同一个数连接三个复杂度维度。** 低于 $\beta$ 时，旧对象在该层全部冻结。恰达 $\beta$ 且零失效时，静态成员与一步晋升判定均 P 完全，一致 NC 全分解将推出 P = NC。在线报告晋升位在 OMv 下有条件平方根下界。[代价与归约](docs/FACE-CUBE.md#cost) · [其他阶同时冻结](docs/RANK-ISOLATION.md#theorem) · [可直接迁移的图型](docs/FACE-COPIES.md#transfer)
 
-**证明范围。** Lean 已核验[二分取整](Lean/Incidence/FaceCube.lean)、[晋升下界及第五步饱和](Lean/Incidence/FaceDyadic.lean)和[截面计数引理](Lean/Incidence/FaceKernel.lean)。匹配构造、完整稳定定理及复杂度归约为纸笔证明。[小图复算](scripts/check_face_cube.py) · [多部求解器](scripts/check_face_kernel.py) · [开放问题](ATLAS.md#open)
+**普通图与多部图的证明范围。** Lean 已核验[二分取整](Lean/Incidence/FaceCube.lean)、[晋升下界及第五步饱和](Lean/Incidence/FaceDyadic.lean)和[截面计数引理](Lean/Incidence/FaceKernel.lean)。匹配构造、完整稳定定理及复杂度归约为纸笔证明。[小图复算](scripts/check_face_cube.py) · [多部求解器](scripts/check_face_kernel.py) · [开放问题](ATLAS.md#open)
 
 <a name="rank-cap"></a>
 
@@ -250,7 +274,9 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
 | **换秩。** Lean 核验链接保真、最小可编码秩、宽度判据、支撑三预算上的旧对象接口和高阶排除。 | [FaceLink](Lean/Incidence/FaceLink.lean) · [FaceRecode](Lean/Incidence/FaceRecode.lean) · [FaceWidth](Lean/Incidence/FaceWidth.lean) · [FaceWidthPort](Lean/Incidence/FaceWidthPort.lean) · [证据边界](docs/FACE-WIDTH.md#audit) |
-| **一般秩的支撑三下界。** Lean 从旧对象晋升推出所有参数的计数下界。一般匹配构造与复杂度归约为纸笔证明。 | [FaceRate](Lean/Incidence/FaceRate.lean) · [FaceRows](Lean/Incidence/FaceRows.lean) · [FaceCluster](Lean/Incidence/FaceCluster.lean) · [FaceComponents](Lean/Incidence/FaceComponents.lean) · [FaceThree](Lean/Incidence/FaceThree.lean) · [声明索引](docs/FACE-COMPONENTS.md#lean) |
+| **逐点下降和四圈条件。** Lean 从晋升推出下界，证明取等时宽度恰为行数一半时每个极小覆盖都给出配对。 | [FaceSlope](Lean/Incidence/FaceSlope.lean) · [FaceJump](Lean/Incidence/FaceJump.lean) · [FacePairing](Lean/Incidence/FacePairing.lean) · [FaceParity](Lean/Incidence/FaceParity.lean) · [FaceSquare](Lean/Incidence/FaceSquare.lean) |
+| **匹配构造和精确值。** Lean 验证乘积、圈与 Fano 块、均匀记录实现和全部极大新生数。 | [FaceBlocks](Lean/Incidence/FaceBlocks.lean) · [FaceBuild](Lean/Incidence/FaceBuild.lean) · [FaceRing](Lean/Incidence/FaceRing.lean) · [FaceCycles](Lean/Incidence/FaceCycles.lean) · [FaceExact](Lean/Incidence/FaceExact.lean) · [范围](docs/FACE-JUMP.md#audit) |
+| **一般秩的支撑三下界。** Lean 从旧对象晋升推出所有参数的计数下界。局部匹配构造见上行。接线与复杂度归约为纸笔证明。 | [FaceRate](Lean/Incidence/FaceRate.lean) · [FaceRows](Lean/Incidence/FaceRows.lean) · [FaceCluster](Lean/Incidence/FaceCluster.lean) · [FaceComponents](Lean/Incidence/FaceComponents.lean) · [FaceThree](Lean/Incidence/FaceThree.lean) · [声明索引](docs/FACE-COMPONENTS.md#lean) |
 | **临界深度与宽度三。** 临界计数和另一条奇数阶证明。 | [FaceDeficit](Lean/Incidence/FaceDeficit.lean) · [FaceCritical](Lean/Incidence/FaceCritical.lean) · [FaceMix](Lean/Incidence/FaceMix.lean) · [FaceColumns](Lean/Incidence/FaceColumns.lean) · [FaceEighteen](Lean/Incidence/FaceEighteen.lean) · [FaceOdd](Lean/Incidence/FaceOdd.lean) · [复验](scripts/check_face_odd.py) |
 | **跨图型的标量门槛。** Lean 核验定向恢复、局部递推、三点冲突下界、历史时刻的固定点及去重。实体接线和复杂度为纸笔证明。 | [换点接口](docs/FACE-ANCHOR.md#host) · [FaceAnchor](Lean/Incidence/FaceAnchor.lean) · [FaceLocal](Lean/Incidence/FaceLocal.lean) · [FaceTriple](Lean/Incidence/FaceTriple.lean) · [FaceHistory](Lean/Incidence/FaceHistory.lean) · [定向与超图](scripts/check_face_anchor.py) · [时序](scripts/check_face_history.py) |
 | **还原新见证。** Lean 覆盖任意边号与同步团。有向图的三段拼接为纸笔证明。 | [跨图型](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [测试](scripts/check_local_flag.py) |
@@ -363,6 +389,7 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_jump.py
 python3 -B scripts/check_face_width.py
 python3 -B scripts/check_rank_cap.py
 python3 -B scripts/check_star_batch.py
@@ -397,7 +424,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [237 个模块](lakefile.toml) · [1099 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [248 个模块](lakefile.toml) · [1181 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584
