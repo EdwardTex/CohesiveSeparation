@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Arity transfer](#width) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -21,6 +21,8 @@
 
 **Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
+**How to read these contributions.** We identify results derived in this project and credit established tools such as double counting, set packing and shadow bounds separately. Priority in the literature remains to be checked. Each result distinguishes Lean coverage, written reductions and conditional bounds.
+
 **Which proofs transfer across models?** For a single insertion, use support arcs to extract required witnesses and extension arcs to identify incompatible points. Models preserving both steps share a [counting lower bound](#jump). To prove equality we [realize the witnesses in each input model](#four). Connecting them to a computation then requires separate [static, dynamic and parallel cost arguments](docs/FACE-JUMP.md#cost). The original frozen-label separation studies the reverse direction on the same incidence graph.
 
 <a name="births"></a>
@@ -34,6 +36,20 @@
 **Our theorem · Local conflicts determine the minimum record arity.** The link of the inserted record $E$ consists of the outside sets that can appear with it. Its width is at most $w$ if each forbidden set contains a forbidden subset of at most $w$ points. In a $p$-uniform hypergraph without part restrictions, fix $2\le w\le p$. Under this width cap the first-promotion threshold equals the unrestricted minimum at record, object and witness sizes $w,w+d,w+d+q$. This holds for every $k\ge2$. [Transfer proof](docs/FACE-WIDTH.md#transfer) · [English](THEOREMS.md#width) · [Lean equivalence](Lean/Incidence/FaceRecode.lean)
 
 **Three thresholds within one graph type.** Fix four-uniform hypergraphs, five-point objects, seven-point witnesses and support three. Width caps 2, 3 and 4 give minima **7, 5 and 4**. Each example inserts one four-point record, promotes a designated old object and loses no maximal face. [Width test](docs/FACE-WIDTH.md#test) · [Reproduce all three](scripts/check_face_width.py) · [Complexity and wiring](docs/FACE-WIDTH.md#cost)
+
+<a name="packing"></a>
+
+**Our theorem · From one edit to a set packing.** How many witnesses can we omit while still promoting an old object? Remove the edited record from each active new witness. The remaining rows have $m=d+q$ points each. Every $d$-set used by a row must occur at least $k$ times. Let $a$ be the least positive integer with $K=\binom{q+a}q\ge k$, and put $n=m+a,\ u=K-k$. Here is what the incidence graph forces.
+
+| In a uniform hypergraph without part restrictions | First-promotion threshold |
+|---|---|
+| $k=K,\ d\ge1$ | $\beta=\binom nm$ exactly when $w\ge m+1$. Equality forces the whole link. [Counts at every rank](docs/FACE-PACKING.md#rigid) |
+| $(a+1)u\le K,\ w\ge m+1$ | $\beta=\binom nm-P$ where $P$ is the most rows we can omit on $n$ points while omitting at most $u$ through any $d$-set. [Compression proof](docs/FACE-PACKING.md#packing) |
+| $q=1,\ d\ge1$ | For every support $k$, $\beta=\binom{d+k}{d+1}$ exactly when $w\ge d+2$. [Lean equivalence](Lean/Incidence/FaceBinomial.lean) |
+
+**A test of the theory.** Fix $d=q=2,\ p\ge w\ge5$. For $k=2$ through $10$ the exact costs are **4, 5, 11, 14, 15, 25, 28, 33, 35**. [Why seven works beyond the density condition and nine needs an extra row](docs/FACE-PACKING.md#examples)
+
+**What changes across graph types?** For $d=q=1$, set $c=\lceil k/2\rceil$. Uniform hypergraphs with $p\ge w\ge3$, transitive tournaments in oriented graphs and ordinary cliques give **$\binom{k+1}2$, $c(2k-c)$ and $k^2$**. At support five these are **15, 21 and 25**. Below each threshold old promotion is impossible. At equality even one-step promotion is P-complete with zero losses. [Three models](docs/FACE-PACKING.md#models) · [English proof](THEOREMS.md#packing) · [Static, dynamic and parallel implications](docs/FACE-PACKING.md#cost) · [Reproduce](scripts/check_face_packing.py)
 
 <a name="jump"></a>
 
@@ -273,6 +289,11 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Incidence counting.** Point degrees and the lower bound at each new rank. | [FaceSlice](Lean/Incidence/FaceSlice.lean) · [FaceMass](Lean/Incidence/FaceMass.lean) · [FaceFront](Lean/Incidence/FaceFront.lean) · [FaceShadowSize](Lean/Incidence/FaceShadowSize.lean) · [Proof](docs/FACE-PACKING.md#count) |
+| **Equality.** The full link and the width needed to realize it. | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceSpread](Lean/Incidence/FaceSpread.lean) · [FaceBinomial](Lean/Incidence/FaceBinomial.lean) · [Proof](docs/FACE-PACKING.md#rigid) |
+| **Packing.** Compression to a fixed number of points and the converse for physical records. | [FacePack](Lean/Incidence/FacePack.lean) · [FaceCompress](Lean/Incidence/FaceCompress.lean) · [FacePacking](Lean/Incidence/FacePacking.lean) · [Proof](docs/FACE-PACKING.md#packing) |
+| **Beyond the density condition.** Two complementary five-cycles attain 25 births at support seven. | [FaceRowCheck](Lean/Incidence/FaceRowCheck.lean) · [FaceOmissions](Lean/Incidence/FaceOmissions.lean) · [Nine consecutive support values](docs/FACE-PACKING.md#examples) |
+| **Orientation.** Two independent sets give the lower bound. A cyclic orientation realizes the external optimum. | [FaceSides](Lean/Incidence/FaceSides.lean) · [FaceOrientation](Lean/Incidence/FaceOrientation.lean) · [FaceCycleHost](Lean/Incidence/FaceCycleHost.lean) · [FaceCyclic](Lean/Incidence/FaceCyclic.lean) · [Proof](docs/FACE-PACKING.md#models) |
 | **Arity transfer.** Lean checks link preservation, minimum arity, the width test, and the old interface and higher-rank exclusion at the support-three budget. | [FaceLink](Lean/Incidence/FaceLink.lean) · [FaceRecode](Lean/Incidence/FaceRecode.lean) · [FaceWidth](Lean/Incidence/FaceWidth.lean) · [FaceWidthPort](Lean/Incidence/FaceWidthPort.lean) · [Scope](docs/FACE-WIDTH.md#audit) |
 | **Pinning and the square condition.** Lean derives the lower bound from a promotion and proves the pairing constraint at equality. | [FaceSlope](Lean/Incidence/FaceSlope.lean) · [FaceJump](Lean/Incidence/FaceJump.lean) · [FacePairing](Lean/Incidence/FacePairing.lean) · [FaceParity](Lean/Incidence/FaceParity.lean) · [FaceSquare](Lean/Incidence/FaceSquare.lean) |
 | **Matching constructions and exact values.** Lean checks products, cycles, the Fano block, uniform records and the total maximal birth count. | [FaceBlocks](Lean/Incidence/FaceBlocks.lean) · [FaceBuild](Lean/Incidence/FaceBuild.lean) · [FaceRing](Lean/Incidence/FaceRing.lean) · [FaceCycles](Lean/Incidence/FaceCycles.lean) · [FaceExact](Lean/Incidence/FaceExact.lean) · [Scope](docs/FACE-JUMP.md#audit) |
@@ -389,6 +410,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_packing.py
 python3 -B scripts/check_face_jump.py
 python3 -B scripts/check_face_width.py
 python3 -B scripts/check_rank_cap.py
@@ -424,7 +446,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [248 modules](lakefile.toml) · [1181 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [264 modules](lakefile.toml) · [1283 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

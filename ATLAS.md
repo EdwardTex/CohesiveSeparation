@@ -8,6 +8,8 @@
 
 **固定图型和记录阶，改变局部宽度。** 对 $2\le w\le p\le r<s$，若编辑链接的最小冲突至多 $w$ 点，保持 $r-p,s-r,k$ 不变，[首次晋升门槛等于无分部限制的 $w$ 均匀最优值](docs/FACE-WIDTH.md#transfer)。四均匀超图中取五点对象、七点见证、支撑三，宽度上限 2、3、4 依次得到 **7、5、4**。[同阶复算](scripts/check_face_width.py) · [三个维度](docs/FACE-WIDTH.md#cost)
 
+**固定外部阶，比较图型。** 令 $d=r-p,\ q=s-r$。$d=q=1$ 时，任意支撑 $k\ge2$ 下，无分部限制的三均匀超团、定向图的传递团、普通团的最少新生数分别为 $\binom{k+1}2,\ c(2k-c),\ k^2$，其中 $c=\lceil k/2\rceil$。一般阶差下，[填充定理](docs/FACE-PACKING.md#packing)把一段支撑区间的精确值归到固定点数的集合填充。[三类输入](docs/FACE-PACKING.md#models) · [Lean 压缩](Lean/Incidence/FaceCompress.lean) · [复杂度与证据边界](docs/FACE-PACKING.md#cost)
+
 **更高支撑的宽度分界。** 令 $d=r-p\ge1,k\ge3$，无分部限制。上限 $w$ 低于 $d+k$ 时，下界从 $d+k$ 提高到 $2d+k$。[两条取等条件](docs/FACE-JUMP.md#result)与[奇数边界](docs/FACE-JUMP.md#plane)给出固定 $(p,r,s,k)=(7,10,17,4)$ 时宽度上限 5、6、7 对应的精确分界 **11、10、7**。[Lean 局部精确值](Lean/Incidence/FaceExact.lean) · [三个复杂度维度](docs/FACE-JUMP.md#cost)
 
 **冲突宽度相同，能否实现同一预算？** 固定 $r-p=1,k=4$，传递团与三均匀超团都允许三点冲突。按 $s-r=1,2,\ge3$ 分组，前者门槛为 **12、8、7**，后者为 **10、7、7**。[跨图型表](docs/FACE-FOUR.md#result) · [五点方向障碍](docs/FACE-FOUR.md#gap) · [Lean 七点构造](Lean/Incidence/FaceSeven.lean)
@@ -237,7 +239,7 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 ## 仍需闭合的缺口
 
-[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图递推](docs/FACE-CUBE.md#result)在小阶未饱和区和 $k>2^{s-r},s-r>1$ 时仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面、逐阶新增量和粘合构造。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。下一步核验乘积和圈的匹配构造，另求无分部限制的高秩相邻阶公式和更高支撑时的取整规律。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
+[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图递推](docs/FACE-CUBE.md#result)在小阶未饱和区和 $k>2^{s-r},s-r>1$ 时仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面和粘合构造，推广[二项式支撑的逐阶新增量](docs/FACE-PACKING.md#rigid)。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。[相邻阶](docs/FACE-PACKING.md#rigid)已得到 $w\ge d+2$ 的一般公式。尚需求 $2<w<d+2$ 的一般精确值，并检验[填充压缩](docs/FACE-PACKING.md#audit)能否越过密度条件。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，在[单位速率定长滑窗](docs/SLIDE.md#result)基础上分类中间增长半径，分析输入速率与更新代价之间的关系。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。

@@ -54,6 +54,8 @@ $$X\text{ 成面}\quad\Longleftrightarrow\quad X\setminus A\in F.$$
 
 | 条件 | 精确值 | 来源 |
 |---|---|---|
+| $q=1,d\ge1,w\ge d+2$ | $\binom{d+k}{d+1}$ | [每阶计数与刚性](FACE-PACKING.md#rigid) |
+| $m=d+q,\ w\ge m+1,\ K=\binom{q+a}q,\ \binom{q+a-1}q<k\le K,\ (a+1)(K-k)\le K$ | $\binom{m+a}m-P$，$P$ 为重数 $K-k$ 的最大填充数 | [压缩定理](FACE-PACKING.md#packing) |
 | $d\ge1,k\ge3,w\ge d+k,q\ge k-1$ | $d+k$ | [单点缺席](FACE-JUMP.md#linear) |
 | $d\ge1,k\ge3,c(2d+k)\le w<d+k,q\ge d+k-2$ | $2d+k$ | [宽度函数与取等条件](FACE-JUMP.md#result) |
 | $d\ge1,k\ge3,2d+k=2w,w=2a+3,d+q\ge4+6a$ | $2d+k+1$ | [四圈排除](FACE-JUMP.md#parity) · [七行构造](FACE-JUMP.md#plane) |

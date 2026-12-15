@@ -2,6 +2,10 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceSlice", "FaceMass", "FaceShadowSize", "FaceFront", "FaceComplete",
+  "FaceSpread", "FaceBinomial", "FacePack", "FaceCompress", "FacePacking",
+  "FaceRowCheck", "FaceOmissions",
+  "FaceSides", "FaceOrientation", "FaceCycleHost", "FaceCyclic",
   "FaceSeven", "FaceSlope", "FaceJump", "FaceSquare", "FacePairing", "FaceParity",
   "FaceBlocks", "FaceBuild", "FaceRing", "FaceCycles", "FaceExact",
   "FaceWidthPort",
@@ -66,6 +70,54 @@ defaultTargets = [
 ]
 
 # Incidence
+[[lean_lib]]
+name = "FaceSlice"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceMass"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceShadowSize"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceFront"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceComplete"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceSpread"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceBinomial"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FacePack"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceCompress"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FacePacking"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceSides"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceOrientation"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceCycleHost"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceCyclic"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceRowCheck"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceOmissions"
+srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceSeven"
 srcDir = "Lean/Incidence"

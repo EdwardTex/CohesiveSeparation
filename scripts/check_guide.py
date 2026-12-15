@@ -64,6 +64,16 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Slice', 'Mass', 'Front', 'ShadowSize', 'Complete', 'Spread', 'Binomial',
+                  'Pack', 'Compress', 'Packing', 'RowCheck', 'Omissions',
+                  'Sides', 'Orientation', 'CycleHost', 'Cyclic')}
+                <= evidence
+                and {f'docs/FACE-PACKING.md#{section}' for section in
+                     ('count', 'rigid', 'packing', 'examples', 'models')} <= evidence
+                and {'THEOREMS.md#packing', 'docs/FACE-PACKING.md#cost',
+                     'scripts/check_face_packing.py'} <= set(all_links),
+                f'{path} missing packing or orientation proofs')
         require({'Lean/Incidence/FaceSeven.lean', 'docs/FACE-FOUR.md#gap',
                  'docs/FACE-FOUR.md#result', 'docs/FACE-FOUR.md#seven',
                  'THEOREMS.md#four'} <= evidence,

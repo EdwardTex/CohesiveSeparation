@@ -1,3 +1,19 @@
+import FaceOmissions
+import FaceRowCheck
+import FaceCyclic
+import FaceCycleHost
+import FaceOrientation
+import FaceSides
+import FacePacking
+import FaceCompress
+import FacePack
+import FaceBinomial
+import FaceSpread
+import FaceComplete
+import FaceFront
+import FaceShadowSize
+import FaceMass
+import FaceSlice
 import FaceSeven
 import FaceExact
 import FaceCycles
@@ -126,6 +142,108 @@ import SilentAnchors
 import SilentBitruss
 
 #print axioms FaceRecode.leastArity
+#print axioms FaceSlice.pos
+#print axioms FaceSlice.mono
+#print axioms FaceSlice.ratio
+#print axioms FaceSlice.diagonal
+#print axioms FaceSlice.upper
+#print axioms FaceSlice.tight
+#print axioms FaceSlice.take
+#print axioms FaceSlice.count
+#print axioms FaceMass.clean
+#print axioms FaceMass.ground
+#print axioms FaceMass.many
+#print axioms FaceMass.eq
+#print axioms FaceMass.cells
+#print axioms FaceMass.sumAdd
+#print axioms FaceMass.compare
+#print axioms FaceMass.scale
+#print axioms FaceMass.indicator
+#print axioms FaceMass.flip
+#print axioms FaceMass.balance
+#print axioms FaceMass.transfer
+#print axioms FaceMass.next
+#print axioms FaceShadowSize.pascal
+#print axioms FaceShadowSize.lower
+#print axioms FaceShadowSize.below
+#print axioms FaceShadowSize.profile
+#print axioms FaceFront.start
+#print axioms FaceFront.shrink
+#print axioms FaceFront.rows
+#print axioms FaceFront.vertices
+#print axioms FaceFront.pay
+#print axioms FaceFront.recurrence
+#print axioms FaceFront.shift
+#print axioms FaceFront.full
+#print axioms FaceFront.strict
+#print axioms FaceComplete.extensions
+#print axioms FaceComplete.block
+#print axioms FaceComplete.upper
+#print axioms FaceSpread.sameFree
+#print axioms FaceSpread.rows
+#print axioms FaceSpread.supportSize
+#print axioms FaceSpread.dense
+#print axioms FaceSpread.complete
+#print axioms FaceSpread.conflict
+#print axioms FaceBinomial.lower
+#print axioms FaceBinomial.support
+#print axioms FaceBinomial.base
+#print axioms FaceBinomial.rigid
+#print axioms FaceBinomial.penalty
+#print axioms FaceBinomial.threshold
+#print axioms FaceBinomial.layers
+#print axioms FaceBinomial.profile
+#print axioms FaceBinomial.one
+#print axioms FaceBinomial.adjacent
+#print axioms FacePack.fibers
+#print axioms FacePack.atMin
+#print axioms FacePack.enlarge
+#print axioms FacePack.build
+#print axioms FaceCompress.remove
+#print axioms FaceCompress.minimum
+#print axioms FaceCompress.density
+#print axioms FaceCompress.saving
+#print axioms FaceCompress.compress
+#print axioms FacePacking.density
+#print axioms FacePacking.necessary
+#print axioms FacePacking.construct
+#print axioms FacePacking.criterion
+#print axioms FacePacking.bound
+#print axioms FacePacking.exactValue
+#print axioms FacePacking.trivialPacking
+#print axioms FacePacking.common
+#print axioms FacePacking.closed
+#print axioms FaceSides.one
+#print axioms FaceSides.inside
+#print axioms FaceSides.twins
+#print axioms FaceSides.sym
+#print axioms FaceSides.endpt
+#print axioms FaceSides.neighbors
+#print axioms FaceSides.different
+#print axioms FaceSides.pay
+#print axioms FaceSides.sides
+#print axioms FaceOrientation.add
+#print axioms FaceOrientation.separate
+#print axioms FaceOrientation.directed
+#print axioms FaceOrientation.promotion
+#print axioms FaceCycleHost.asym
+#print axioms FaceCycleHost.pairOK
+#print axioms FaceCycleHost.few
+#print axioms FaceCycleHost.cap
+#print axioms FaceCycleHost.degree
+#print axioms FaceCycleHost.certificate
+#print axioms FaceCyclic.hasPair
+#print axioms FaceCyclic.degreeBound
+#print axioms FaceCyclic.bound
+#print axioms FaceCyclic.parts
+#print axioms FaceCyclic.realize
+#print axioms FaceRowCheck.upper
+#print axioms FaceOmissions.check4
+#print axioms FaceOmissions.exact4
+#print axioms FaceOmissions.check7
+#print axioms FaceOmissions.exact7
+#print axioms FaceOmissions.check8
+#print axioms FaceOmissions.exact8
 #print axioms FaceSeven.asymmetric
 #print axioms FaceSeven.tournament
 #print axioms FaceSeven.check

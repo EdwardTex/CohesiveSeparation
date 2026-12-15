@@ -8,6 +8,11 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Incidence counting · 关联计数 | [FaceSlice](Incidence/FaceSlice.lean) · [FaceMass](Incidence/FaceMass.lean) · [FaceFront](Incidence/FaceFront.lean) · [FaceShadowSize](Incidence/FaceShadowSize.lean) | [证明](../docs/FACE-PACKING.md#count) |
+| Equality · 取等 | [FaceComplete](Incidence/FaceComplete.lean) · [FaceSpread](Incidence/FaceSpread.lean) · [FaceBinomial](Incidence/FaceBinomial.lean) | [证明](../docs/FACE-PACKING.md#rigid) |
+| Packing · 集合填充 | [FacePack](Incidence/FacePack.lean) · [FaceCompress](Incidence/FaceCompress.lean) · [FacePacking](Incidence/FacePacking.lean) | [证明](../docs/FACE-PACKING.md#packing) |
+| Finite certificates · 有限证书 | [FaceRowCheck](Incidence/FaceRowCheck.lean) · [FaceOmissions](Incidence/FaceOmissions.lean) | [九个支撑值](../docs/FACE-PACKING.md#examples) |
+| Orientation · 方向约束 | [FaceSides](Incidence/FaceSides.lean) · [FaceOrientation](Incidence/FaceOrientation.lean) · [FaceCycleHost](Incidence/FaceCycleHost.lean) · [FaceCyclic](Incidence/FaceCyclic.lean) | [证明](../docs/FACE-PACKING.md#models) |
 | Support four · 支撑四 | [FaceSeven](Incidence/FaceSeven.lean) | [七点锦标赛与两类下界](../docs/FACE-FOUR.md#seven) |
 | Width thresholds · 宽度分界 | [FaceExact](Incidence/FaceExact.lean) · [FaceJump](Incidence/FaceJump.lean) · [FaceParity](Incidence/FaceParity.lean) · [FaceBuild](Incidence/FaceBuild.lean) · [FaceCycles](Incidence/FaceCycles.lean) | [取等条件与记录构造](../docs/FACE-JUMP.md#audit) |
 | Edited link · 编辑链接 | [FaceLink](Incidence/FaceLink.lean) · [FaceRecode](Incidence/FaceRecode.lean) · [FaceWidth](Incidence/FaceWidth.lean) · [FaceWidthPort](Incidence/FaceWidthPort.lean) | [换秩与支撑等价](../docs/FACE-WIDTH.md#transfer) · [数值门槛与接口](../docs/FACE-WIDTH.md#audit) |

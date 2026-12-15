@@ -24,6 +24,8 @@
 
 ## 2. 相邻两阶
 
+这里的三个数是[任意支撑公式](FACE-PACKING.md#models)在 $k=4$ 的特例。一般证明同时适用奇偶支撑。
+
 此时活行是点对，形成最小度至少四的图。若有 $v$ 个点，至少有 $2v$ 条边。
 
 * 一般三均匀情形有 $v\ge5$。五点全部点对可行且全部三元组禁用，恰十行。
@@ -64,4 +66,4 @@ $$abc,\qquad ade,\qquad bde.$$
 
 固定参数，分别应用[定向、符号与普通图接线](FACE-ANCHOR.md#host)、[多部和均匀超图接线](RANK-ISOLATION.md#theorem)及[时序接线](FACE-HISTORY.md#host)。每格低于表值时，任一旧对象进入第四层的判定位为否。恰在表值且零失效时，静态成员和一步晋升判定 P 完全，一致 NC 全分解将推出 P = NC。在线结论沿用各自的[计时与 OMv 假设](FACE-BRANCH.md#cost)。这些结论针对标量支撑，未把双阈值 D-Truss 或带时间区间的团混入表中。
 
-[FaceSeven](../Lean/Incidence/FaceSeven.lean) 形式化了传递团的七新生下界、二点冲突模型的八新生下界，以及七点锦标赛的完整局部证书。相邻阶计数、五点排除、扩阶、接线和复杂度推论在本文给出纸笔证明。[复验](../scripts/check_face_jump.py)穷举五点的 1,024 个锦标赛，另从真实记录核验相邻阶和更高阶差的晋升实例。
+[FaceSeven](../Lean/Incidence/FaceSeven.lean) 形式化了传递团的七新生下界、二点冲突模型的八新生下界，以及七点锦标赛的完整局部证书。相邻阶的[定向晋升下界](../Lean/Incidence/FaceOrientation.lean)、[循环构造](../Lean/Incidence/FaceCyclic.lean)和[均匀秩公式](../Lean/Incidence/FaceBinomial.lean)另有 Lean 证明。五点排除、扩阶、接线和复杂度推论在本文给出纸笔证明。[复验](../scripts/check_face_jump.py)穷举五点的 1,024 个锦标赛，另从真实记录核验相邻阶和更高阶差的晋升实例。

@@ -1,6 +1,6 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [换秩定理](#width) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
@@ -21,6 +21,8 @@
 
 **证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
+**如何读“原创”。** 这里标出本项目独立推导的定理与证明。双计数、集合填充和影子不等式等已有工具单独说明。学术首创性仍需文献查重。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
+
 **哪些证明能跨图型？** 对一条记录的插入，先用面关联图的支撑弧抽取必须存活的见证，再用扩张弧找出不能共存的点。只要这两步保真，就能共用[计数下界](#jump)。要证明下界可以达到，还须在原图型中[实现见证族](#four)。最后把它接到计算问题上，逐项核对[静态、动态和并行代价](docs/FACE-JUMP.md#cost)。原稿的冻结分离研究同一张图里反方向的信息损失。
 
 <a name="births"></a>
@@ -34,6 +36,20 @@
 **原创定理 · 局部冲突宽度决定最小记录阶。** 固定插入的记录 $E$，取所有能与它共同出现的外部点集，得到它的链接。若每个不可行集都含有一个至多 $w$ 点的不可行子集，称宽度至多 $w$。对无分部限制的 $p$ 均匀超图，$2\le w\le p$，在这个宽度上限下的首次晋升门槛，等于把记录、对象和见证的阶分别换成 $w,w+d,w+d+q$ 后的无宽度限制最优值。结论适用于任意 $k\ge2$。[换秩证明](docs/FACE-WIDTH.md#transfer) · [English](THEOREMS.md#width) · [Lean 等价](Lean/Incidence/FaceRecode.lean)
 
 **同一种图也有不同门槛。** 固定四均匀超图，五点对象，七点见证，支撑三。只把编辑链接的宽度上限依次设为 2、3、4，最少新生数依次为 **7、5、4**。三例均只补一条四元记录，指定旧对象晋升且零失效。[判定宽度](docs/FACE-WIDTH.md#test) · [复验三例](scripts/check_face_width.py) · [复杂度与接线](docs/FACE-WIDTH.md#cost)
+
+<a name="packing"></a>
+
+**原创定理 · 把一次编辑化为集合填充。** 最多能删去多少见证，还能让旧对象晋升？从每个活的新生见证里去掉编辑记录，剩下的一行有 $m=d+q$ 个外点。出现过的每个 $d$ 点集至少要在 $k$ 行里出现。取使 $K=\binom{q+a}q\ge k$ 的最小正整数 $a$，令 $n=m+a,\ u=K-k$。面关联图给出以下结论。
+
+| 无分部限制的均匀超图 | 首次晋升的最少新生数 |
+|---|---|
+| $k=K,\ d\ge1$ | $\beta=\binom nm$ 当且仅当 $w\ge m+1$。等号决定整个链接。[每阶新生数](docs/FACE-PACKING.md#rigid) |
+| $(a+1)u\le K,\ w\ge m+1$ | $\beta=\binom nm-P$。在 $n$ 点上，每个 $d$ 点集至多被删去 $u$ 次，$P$ 为最多能删的行数。[压缩证明](docs/FACE-PACKING.md#packing) |
+| $q=1,\ d\ge1$ | 任意支撑 $k$ 下，$\beta=\binom{d+k}{d+1}$ 当且仅当 $w\ge d+2$。[Lean 充要条件](Lean/Incidence/FaceBinomial.lean) |
+
+**同一对阶，连续九个支撑值。** 固定 $d=q=2,\ p\ge w\ge5$，支撑 2 至 10 的精确门槛依次为 **4、5、11、14、15、25、28、33、35**。[支撑七如何越过密度条件，支撑九为何比递推多一行](docs/FACE-PACKING.md#examples)
+
+**换图型会怎样？** 固定 $d=q=1$，令 $c=\lceil k/2\rceil$。满足 $p\ge w\ge3$ 的均匀超图、定向图的传递团、普通团的门槛依次为 **$\binom{k+1}2$、$c(2k-c)$、$k^2$**。支撑五时分别是 **15、21、25**。低于各自门槛时旧对象不可能晋升。恰达门槛且零失效时，单步晋升判定已是 P 完全。[三个模型](docs/FACE-PACKING.md#models) · [English proof](THEOREMS.md#packing) · [静态、动态和并行推论](docs/FACE-PACKING.md#cost) · [复验](scripts/check_face_packing.py)
 
 <a name="jump"></a>
 
@@ -273,6 +289,11 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **关联计数。** 逐点支撑和各阶新生数下界。 | [FaceSlice](Lean/Incidence/FaceSlice.lean) · [FaceMass](Lean/Incidence/FaceMass.lean) · [FaceFront](Lean/Incidence/FaceFront.lean) · [FaceShadowSize](Lean/Incidence/FaceShadowSize.lean) · [证明](docs/FACE-PACKING.md#count) |
+| **取等。** 等号强制整个链接，宽度决定能否实现。 | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceSpread](Lean/Incidence/FaceSpread.lean) · [FaceBinomial](Lean/Incidence/FaceBinomial.lean) · [证明](docs/FACE-PACKING.md#rigid) |
+| **集合填充。** 压缩到固定点数，再从填充构造均匀记录。 | [FacePack](Lean/Incidence/FacePack.lean) · [FaceCompress](Lean/Incidence/FaceCompress.lean) · [FacePacking](Lean/Incidence/FacePacking.lean) · [证明](docs/FACE-PACKING.md#packing) |
+| **越过密度条件。** 两个互补五圈在支撑七时恰好达到 25 个新生。 | [FaceRowCheck](Lean/Incidence/FaceRowCheck.lean) · [FaceOmissions](Lean/Incidence/FaceOmissions.lean) · [连续九个支撑值](docs/FACE-PACKING.md#examples) |
+| **方向约束。** 两组独立集给出下界，三部循环定向实现外部最优。 | [FaceSides](Lean/Incidence/FaceSides.lean) · [FaceOrientation](Lean/Incidence/FaceOrientation.lean) · [FaceCycleHost](Lean/Incidence/FaceCycleHost.lean) · [FaceCyclic](Lean/Incidence/FaceCyclic.lean) · [证明](docs/FACE-PACKING.md#models) |
 | **换秩。** Lean 核验链接保真、最小可编码秩、宽度判据、支撑三预算上的旧对象接口和高阶排除。 | [FaceLink](Lean/Incidence/FaceLink.lean) · [FaceRecode](Lean/Incidence/FaceRecode.lean) · [FaceWidth](Lean/Incidence/FaceWidth.lean) · [FaceWidthPort](Lean/Incidence/FaceWidthPort.lean) · [证据边界](docs/FACE-WIDTH.md#audit) |
 | **逐点下降和四圈条件。** Lean 从晋升推出下界，证明取等时宽度恰为行数一半时每个极小覆盖都给出配对。 | [FaceSlope](Lean/Incidence/FaceSlope.lean) · [FaceJump](Lean/Incidence/FaceJump.lean) · [FacePairing](Lean/Incidence/FacePairing.lean) · [FaceParity](Lean/Incidence/FaceParity.lean) · [FaceSquare](Lean/Incidence/FaceSquare.lean) |
 | **匹配构造和精确值。** Lean 验证乘积、圈与 Fano 块、均匀记录实现和全部极大新生数。 | [FaceBlocks](Lean/Incidence/FaceBlocks.lean) · [FaceBuild](Lean/Incidence/FaceBuild.lean) · [FaceRing](Lean/Incidence/FaceRing.lean) · [FaceCycles](Lean/Incidence/FaceCycles.lean) · [FaceExact](Lean/Incidence/FaceExact.lean) · [范围](docs/FACE-JUMP.md#audit) |
@@ -389,6 +410,7 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_packing.py
 python3 -B scripts/check_face_jump.py
 python3 -B scripts/check_face_width.py
 python3 -B scripts/check_rank_cap.py
@@ -424,7 +446,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [248 个模块](lakefile.toml) · [1181 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [264 个模块](lakefile.toml) · [1283 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584
