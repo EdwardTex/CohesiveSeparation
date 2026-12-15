@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Arity transfer](#width) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -27,13 +27,19 @@
 
 **Our threshold theorem.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
 
+<a name="width"></a>
+
+**Our theorem · Local conflicts determine the minimum record arity.** The link of the inserted record $E$ consists of the outside sets that can appear with it. Its width is at most $w$ if each forbidden set contains a forbidden subset of at most $w$ points. In a $p$-uniform hypergraph without part restrictions, fix $2\le w\le p$. Under this width cap the first-promotion threshold equals the unrestricted minimum at record, object and witness sizes $w,w+d,w+d+q$. This holds for every $k\ge2$. [Transfer proof](docs/FACE-WIDTH.md#transfer) · [English](THEOREMS.md#width) · [Lean equivalence](Lean/Incidence/FaceRecode.lean)
+
+**Three thresholds within one graph type.** Fix four-uniform hypergraphs, five-point objects, seven-point witnesses and support three. Width caps 2, 3 and 4 give minima **7, 5 and 4**. Each example inserts one four-point record, promotes a designated old object and loses no maximal face. [Width test](docs/FACE-WIDTH.md#test) · [Reproduce all three](scripts/check_face_width.py) · [Complexity and wiring](docs/FACE-WIDTH.md#cost)
+
 <a name="three"></a>
 
 **Our theorem · A formula for support three.** Fix $k=3,\ q\ge2$. Merge points that always occur together in active witnesses. The key step takes $d=2p-3$ and assumes fewer than $2p^2$ births. Then the minimal conflicts among these columns share a common point in each connected component. Combining maximal choices independently across components turns the support constraint into an exact birth count. [Columns](docs/FACE-COMPONENTS.md#quotient) · [Components](docs/FACE-COMPONENTS.md#count) · [English](THEOREMS.md#components)
 
 | Family | Minimum births $\beta$ | Proof and construction |
 |---|---|---|
-| Unrestricted $p$-uniform hypergraphs, $p\ge3$. Write $d+2=u(p-1)+a,\ 0\le a<p-1$ | $p^u(a+1)$. Subtract one exactly when $d=p-2$ and $q\ge p-1$ | [Theorem](docs/FACE-CRITICAL.md#result) · [Cycle covers](docs/FACE-CRITICAL.md#ring) · [English](THEOREMS.md#critical) |
+| Unrestricted $p$-uniform hypergraphs, $p\ge3$. Write $d+2=u(p-1)+a,\ 0\le a<p-1$ | $p^u(a+1)$. Subtract one exactly when $d=p-2$ and $q\ge p-1$ | [Theorem](docs/FACE-CRITICAL.md#result) · [Lean lower bound](Lean/Incidence/FaceThree.lean) · [Cycle covers](docs/FACE-CRITICAL.md#ring) · [English](THEOREMS.md#critical) |
 | Transitive subtournaments and three-uniform hypercliques, $d=2v+b,\ b\in\{0,1\}$ | **5** for $d=1$, otherwise $3^{v+1}2^b$ | [Why eighteen](docs/FACE-ODD.md#columns) · [Lean lower bound](Lean/Incidence/FaceOdd.lean) · [English](THEOREMS.md#odd) |
 
 At $r=5,s=7$, adding an arc needs **18** births, compared with **32** for an ordinary edge. [Reproduce both promotions](scripts/check_face_thresholds.py) · [Ordinary graph proof](docs/FACE-CUBE.md#three). We give our own derivations here. Priority in the literature remains to be checked.
@@ -243,7 +249,9 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
-| **Support three.** Lean checks the critical count for all ranks and the odd-depth lower bound for width three. The general component argument, constructions and reductions are written proofs. | [FaceDeficit](Lean/Incidence/FaceDeficit.lean) · [FaceCritical](Lean/Incidence/FaceCritical.lean) · [FaceMix](Lean/Incidence/FaceMix.lean) · [FaceColumns](Lean/Incidence/FaceColumns.lean) · [FaceEighteen](Lean/Incidence/FaceEighteen.lean) · [FaceOdd](Lean/Incidence/FaceOdd.lean) · [Tests](scripts/check_face_odd.py) |
+| **Arity transfer.** Lean checks link preservation, minimum arity, the width test, and the old interface and higher-rank exclusion at the support-three budget. | [FaceLink](Lean/Incidence/FaceLink.lean) · [FaceRecode](Lean/Incidence/FaceRecode.lean) · [FaceWidth](Lean/Incidence/FaceWidth.lean) · [FaceWidthPort](Lean/Incidence/FaceWidthPort.lean) · [Scope](docs/FACE-WIDTH.md#audit) |
+| **Support three at all ranks.** Lean derives the counting lower bound from an old promotion. General matching constructions and complexity reductions have written proofs. | [FaceRate](Lean/Incidence/FaceRate.lean) · [FaceRows](Lean/Incidence/FaceRows.lean) · [FaceCluster](Lean/Incidence/FaceCluster.lean) · [FaceComponents](Lean/Incidence/FaceComponents.lean) · [FaceThree](Lean/Incidence/FaceThree.lean) · [Declaration map](docs/FACE-COMPONENTS.md#lean) |
+| **Critical depth and width three.** Critical counts and an independent odd-depth proof. | [FaceDeficit](Lean/Incidence/FaceDeficit.lean) · [FaceCritical](Lean/Incidence/FaceCritical.lean) · [FaceMix](Lean/Incidence/FaceMix.lean) · [FaceColumns](Lean/Incidence/FaceColumns.lean) · [FaceEighteen](Lean/Incidence/FaceEighteen.lean) · [FaceOdd](Lean/Incidence/FaceOdd.lean) · [Tests](scripts/check_face_odd.py) |
 | **Scalar thresholds across models.** Lean checks directed filtering, the local recurrence, three-point obstruction bounds, temporal pinning and deduplication. Physical wiring and complexity are written proofs. | [Interface](docs/FACE-ANCHOR.md#host) · [FaceAnchor](Lean/Incidence/FaceAnchor.lean) · [FaceLocal](Lean/Incidence/FaceLocal.lean) · [FaceTriple](Lean/Incidence/FaceTriple.lean) · [FaceHistory](Lean/Incidence/FaceHistory.lean) · [Oriented and uniform hosts](scripts/check_face_anchor.py) · [Events](scripts/check_face_history.py) |
 | **Recovering new witnesses.** Lean covers arbitrary signs and simultaneous cliques. The three ordered intervals for directed inputs are a paper proof. | [Transfer](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [Tests](scripts/check_local_flag.py) |
 | **Old tables and higher ranks.** Lean proves the general test, its face specialization, product rigidity and the full-cover lemma. Deficits, physical wiring and costs have paper proofs. | [Test](docs/PART-LINK.md#test) · [Lean](Lean/Multipartite/PartLink.lean) · [Equality](docs/PART-LINK.md#rigid) · [Lean](Lean/Multipartite/PartRigid.lean) · [Circuit](docs/PART-LINK.md#host) · [Profile isolation](docs/PART-LINK.md#isolate) · [Costs](docs/PART-LINK.md#cost) · [Solver and tests](scripts/check_part_link.py) |
@@ -355,6 +363,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_width.py
 python3 -B scripts/check_rank_cap.py
 python3 -B scripts/check_star_batch.py
 python3 -B scripts/check_constant_cap.py
@@ -388,7 +397,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [228 modules](lakefile.toml) · [1010 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [237 modules](lakefile.toml) · [1099 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

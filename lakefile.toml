@@ -2,6 +2,9 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceWidthPort",
+  "FaceRate", "FaceRows", "FaceCluster", "FaceComponents",
+  "FaceThree", "FaceLink", "FaceRecode", "FaceWidth",
   "FaceDeficit", "FaceCritical",
   "FaceMix", "FaceColumns", "FaceEighteen", "FaceOdd",
   "FaceAnchor", "FaceLocal", "FaceHistory", "FaceTriple",
@@ -61,6 +64,33 @@ defaultTargets = [
 ]
 
 # Incidence
+[[lean_lib]]
+name = "FaceWidthPort"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceRate"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceRows"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceCluster"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceComponents"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceThree"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceLink"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceRecode"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceWidth"
+srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceDeficit"
 srcDir = "Lean/Incidence"

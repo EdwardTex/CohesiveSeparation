@@ -2,6 +2,24 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="width"></a>
+
+## Which part of an edit determines the threshold?
+
+Fix one missing record $E$ of size $p$ in a simple $p$-uniform hypergraph. Use $r=p+d,\ s=r+q,\ d\ge0,\ q\ge1,\ k\ge2$. For the post-edit face family $P$, the **link** consists of the outside sets $U$ such that $E\cup U$ is feasible. Bound the size of a link face by $d+q$. Its **width** is the largest size of a minimal nonface, with width zero when none exist. A singleton can be forbidden.
+
+**Arity transfer.** For $2\le w\le p$, the minimum birth count for an old promotion under link width at most $w$ is exactly the unrestricted rank-$w$ minimum with object and witness sizes $w+d,w+d+q$ and the same $k$. The minimum is unchanged if we require zero losses and cap the whole host at $s$. The result holds even when no closed form for this minimum is known. [Statement](docs/FACE-WIDTH.md#transfer)
+
+For example, fix $(p,r,s,k)=(4,5,7,3)$. Varying only the link width bound over 2, 3 and 4 gives minima **7, 5 and 4**. Use the triangles of the complement of a seven-cycle, consecutive triples of a five-cycle, and all triples of a four-set. At $k=3,q\ge2,d\ge2$, the ratio of the thresholds at widths two and three is $(4/3)^{\lfloor d/2\rfloor+1}$ even at the same physical arity. [Formulas](docs/FACE-WIDTH.md#formula) · [Physical checks](scripts/check_face_width.py)
+
+**Proof.** Removing $E$ bijects maximal births with maximal link faces, including short ones. An active family in the local test becomes a nonempty family of size-$(d+q)$ link faces where each occurring $d$-set has at least $k$ extensions. Adding the anchor back reverses this step. The local test is necessary for promotion by [extraction](Lean/Incidence/FaceBranch.lean). [Lean equivalences](Lean/Incidence/FaceLink.lean)
+
+An absent physical record inside $E\cup U$ leaves a forbidden subset of $U$ of size at most $p$. Conversely, given a link $F$ of width at most $w$, choose an anchor $A$ of size $a\ge w$ disjoint from the points used in $F$. Include exactly the $a$-records $T$ with $T\setminus A\in F$. A set $X$ of size at least $a$ is feasible exactly when $X\setminus A\in F$. Any forbidden subset of size at most $w$ can be padded to a missing record inside $X$. All full witnesses thus contain $A$. This gives both directions by taking $a=w$ and $a=p$. If physical records must have size at least two, the least arity that can represent the whole link is the maximum of two and its actual width. Downward recoding can reuse any $w$ old anchor points. Upward recoding can reserve fresh points. [Lean record construction and minimum arity](Lean/Incidence/FaceRecode.lean)
+
+To wire an optimum, pin any varying outside vertex. This preserves the width bound since one can remove that vertex from a forbidden set after pinning. If the pinned rows still passed the local test, recoding the smaller family at the same arity would contradict optimality. Exchanging an anchor for the varying vertex gives an old object with positive local support below $k$. The [isolation construction](docs/RANK-ISOLATION.md#host) attaches along old faces missing an anchor point. Each private attachment point is incompatible with at least one anchor point and thus adds only a forbidden singleton to the link. The [replacement construction](docs/FACE-COPIES.md#physical) has the same property. Only one physical record is inserted per switch. This transfers the static and one-step P-completeness results, the uniform NC implication and the conditional online lower bounds at equality. The width promise applies to each edited link. [Details and costs](docs/FACE-WIDTH.md#cost)
+
+For fixed parameters, the width test is in uniform AC⁰. Check each outside set of size at most $p$ for a forbidden subset of size at most $w$ whenever it fails. The same test accepts a complete birth list as input by checking containment in a listed facet. [Lean width criterion and local lower bounds](Lean/Incidence/FaceWidth.lean) · [Numerical budget to interface and higher-rank exclusion](Lean/Incidence/FaceWidthPort.lean). These formal results take a finite ground set and the stated hypotheses. The comparison of optima, general matching examples, wiring and complexity reductions are written proofs.
+
 <a name="anchor"></a>
 
 ## A pair edit can have a three-vertex obstruction
@@ -63,7 +81,7 @@ For any hyperedge $Z$, pin all except $i$ for each $i\in Z$. Each branch has at 
 
 That branch omits $i$ and takes everything else in the component by maximality. Hence there are at least $2p-1$ patterns outside. If the component has another edge $Y$, choose $j$ in $Z$ outside $Y$. Each column of $Y$ occurs in the branch omitting $j$, so it must use at least two distinct component patterns. Together the $p$ branches yield at least $p+1$ patterns. Independent choices across components give at least $(2p-1)(p+1)>2p^2$ maximal faces. If all edges are disjoint, the count on columns is a power of $p$ already at least $p(2p-1)$, hence at least $p^3$. Both cases contradict the budget. For larger $u$, a smaller missing set again suffices, or branch on a physical $p$-nonface to multiply the preceding maximal-face bound by $p$. [Counting and induction](docs/FACE-COMPONENTS.md#count) · [Finite tests](scripts/check_face_odd.py)
 
-The general component argument, constructions and complexity reductions are written proofs. The next section gives a separate machine-checked lower bound for width three.
+**Lean proof for arbitrary width.** [FaceRate](Lean/Incidence/FaceRate.lean) and [FaceRows](Lean/Incidence/FaceRows.lean) establish the active-row recurrence. [FaceCluster](Lean/Incidence/FaceCluster.lean) works on the original vertices, with equal columns treated as shared points. It uses all missing active $p$-sets, including physical nonfaces. [FaceComponents](Lean/Incidence/FaceComponents.lean) proves a slightly different counting argument. If any component offers $p+1$ distinct patterns, combine these with $2p-1$ outside choices. Otherwise, among $2p-1$ rows agreeing on one component, two must agree also on a second component where some of the rows differ. Independently replacing both patterns gives $2p^2$ physical maximal extensions. [FaceThree.uniformPromotion](Lean/Incidence/FaceThree.lean) concludes the lower bound from an old promotion. The matching examples and complexity reductions are written proofs. Width three also has the separate proof below.
 
 <a name="odd"></a>
 

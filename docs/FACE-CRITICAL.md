@@ -70,4 +70,4 @@ $$F(n)\le(c+1)F(n-c).$$
 
 若子项未扣减，直接用[乘积代价不等式](../Lean/Incidence/FaceProduct.lean)的 cost。若子项扣减，写 $n-c=vb+1$。$c=b$ 时两项正好相差因子 $p$。若 $c<b$，则 $R(n)=p^v(c+2)$，包括 $c=b-1$ 的进位。约去 $p^{v-1}$ 后，右侧减去未扣减的左侧为 $(c+1)(2p-1)-p(c+2)=(p-1)c-1\ge0$。归纳完成。对 $u\ge2$，再用[冲突超图的公共列和分量乘法](FACE-COMPONENTS.md#center)消除扣减。宽度三还有独立的[极大面重组证明](FACE-ODD.md#mix)。
 
-**形式化边界。** [FaceDeficit](../Lean/Incidence/FaceDeficit.lean) 的 greedy、manySmall、pack、through、atLimit 核验活行计数。[FaceCritical.critical](../Lean/Incidence/FaceCritical.lean) 在给定行族、宽度、极大性和支撑条件下核验临界深度的二择一结论，保留公共前缀。一般余数递推、分量论证、圈构造与归约为纸笔证明。[复验](../scripts/check_face_odd.py)从实际记录检查圈和乘积例子，另以数值递推核对公式。
+**形式化边界。** [FaceDeficit](../Lean/Incidence/FaceDeficit.lean) 的 greedy、manySmall、pack、through、atLimit 核验活行计数。[FaceCritical.critical](../Lean/Incidence/FaceCritical.lean) 在给定行族、宽度、极大性和支撑条件下核验临界深度的二择一结论，保留公共前缀。[一般秩 Lean 证明](FACE-COMPONENTS.md#lean)从晋升推导出完整下界，包含余数递推与分量乘法。[局部宽度定理](FACE-WIDTH.md#transfer)允许改变记录阶。一般乘积与圈的匹配构造、复杂度归约为纸笔证明。[复验](../scripts/check_face_odd.py)从实际记录检查圈和乘积例子，另以数值递推核对公式。

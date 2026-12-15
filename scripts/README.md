@@ -32,6 +32,7 @@ done
 | Sharp thresholds · 三条分界 | [SHARP](../docs/SHARP.md) · [ATTAIN](../docs/ATTAIN.md) | [闭星、反馈与固定秩实现](check_color_star.py) |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
+| Edited link · 编辑链接 | [Width and arity](../docs/FACE-WIDTH.md#transfer) | [Exhaustive four-point links and three physical rank-four promotions](check_face_width.py) |
 | Support three · 支撑三 | [Critical depth](../docs/FACE-CRITICAL.md) · [Components](../docs/FACE-COMPONENTS.md) · [Width three](../docs/FACE-ODD.md) | [Cycle covers, products, components and recurrence](check_face_odd.py) · [18 births](check_face_thresholds.py) |
 | Pair edits · 二元记录编辑 | [Anchors](../docs/FACE-ANCHOR.md) · [Repeated pairs](../docs/FACE-HISTORY.md) | [Orientations and triples](check_face_anchor.py) · [Temporal controls](check_face_history.py) · [Six old-object promotions](check_face_thresholds.py) |
 | Birth thresholds · 新生门槛 | [Conflicts](../docs/FACE-CUBE.md#proof) · [Stabilization](../docs/FACE-KERNEL.md#result) | [Graph links](check_face_cube.py) · [Finite kernels and records](check_face_kernel.py) |

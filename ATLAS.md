@@ -6,6 +6,8 @@
 
 **固定支撑和最大面阶。** 此时改问旧对象能否进入第 $k$ 层。[普通图](docs/FACE-CUBE.md#result)在 $r-2\ge5,\ 2\le k\le 2^{s-r}$ 时最少需要 $2^{r-2+\lceil\log_2 k\rceil}$ 个新生面。[多部图](docs/FACE-KERNEL.md#result)固定 $p,s-r,k$ 后，最小值最终每阶乘 $\lceil k^{1/(s-r)}\rceil$。这些值直接代入[三个复杂度维度的分界](docs/RANK-ISOLATION.md#theorem)。
 
+**固定图型和记录阶，改变局部宽度。** 对 $2\le w\le p\le r<s$，若编辑链接的最小冲突至多 $w$ 点，保持 $r-p,s-r,k$ 不变，[首次晋升门槛等于无分部限制的 $w$ 均匀最优值](docs/FACE-WIDTH.md#transfer)。四均匀超图中取五点对象、七点见证、支撑三，宽度上限 2、3、4 依次得到 **7、5、4**。[同阶复算](scripts/check_face_width.py) · [三个维度](docs/FACE-WIDTH.md#cost)
+
 **支撑三，阶差至少二。** 对无分部限制的 $p$ 均匀超图，$3\le p\le r$，写 $r-p+2=u(p-1)+a,\ 0\le a<p-1$。最少新生数为 $p^u(a+1)$，仅在 $r=2p-2,\ s-r\ge p-1$ 时减一。[临界深度](docs/FACE-CRITICAL.md#deficit) · [所有余数的证明](docs/FACE-COMPONENTS.md#result) · [宽度三与定向图](docs/FACE-ODD.md#result)
 
 **同一目标跨图型比较。** 在最大面大小 $s$ 的标量模型中，固定 $r=4,s=6,k=3$，普通团和任意符号的平衡团首次晋升需要 16 个新生极大面，[传递锦标赛](docs/FACE-ANCHOR.md#three)只需 9 个。[同步团按点集去重](docs/FACE-HISTORY.md#result)时，编辑点对有 0、1、至少 2 个历史时刻分别需要 16、3、1 个。四个数都可以同时达到[静态、单步和在线困难侧](docs/FACE-HISTORY.md#host)。区间极大解、逐事件剥离和分开计环流的模型另列。
@@ -231,7 +233,7 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 ## 仍需闭合的缺口
 
-[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图递推](docs/FACE-CUBE.md#result)在小阶未饱和区和 $k>2^{s-r},s-r>1$ 时仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面、逐阶新增量和粘合构造。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。下一步形式化[一般秩分量计数](docs/FACE-COMPONENTS.md#count)，另求无分部限制的高秩相邻阶公式和更高支撑时的取整规律。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
+[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图递推](docs/FACE-CUBE.md#result)在小阶未饱和区和 $k>2^{s-r},s-r>1$ 时仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面、逐阶新增量和粘合构造。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。下一步核验乘积和圈的匹配构造，另求无分部限制的高秩相邻阶公式和更高支撑时的取整规律。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，在[单位速率定长滑窗](docs/SLIDE.md#result)基础上分类中间增长半径，分析输入速率与更新代价之间的关系。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。

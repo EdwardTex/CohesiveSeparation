@@ -65,4 +65,20 @@ $$
 
 若至多 $p-1$ 个活点不能共现，重复第 2 节第一条。现在子项 $F(u(p-1)+1-c)$ 和起点的对应子项正好相差因子 $p^{u-2}$，所以活行已有 $2p^u$。否则取两个不同活行的并，其中含一个实际非面，按宽度和共现性可取大小恰为 $p$ 的实际非面。固定它的任意 $p-1$ 点，剩余深度为 $(u-1)(p-1)-1$，支撑和宽度仍满足归纳条件。每支至少有 $2p^{u-1}$ 个实际极大扩展，因为整条非面不可行，这 $p$ 组扩展互不相交。求和完成证明。
 
-**证明状态。** 上述一般秩的列合并、分量计数和归纳是纸笔证明。临界计数有 [Lean 证明](../Lean/Incidence/FaceCritical.lean)，$p=3$ 的整个奇数阶下界有[独立 Lean 证明](../Lean/Incidence/FaceOdd.lean)。[有限复验](../scripts/check_face_odd.py)另测分量乘法、递推和达到构造。
+<a name="lean"></a>
+
+## 7. Lean 如何证明一般秩下界
+
+形式化保留原点集和前缀。两个点在活行中的出现位置相同就算同一列。把所有未在活行中共同出现的 $p$ 点组作为冲突，允许其中一些在物理图上可行。每个物理障碍都包含这样的冲突，因而没有冲突跨越的区域可以独立重组。
+
+| 步骤 | Lean 入口 |
+|---|---|
+| 活行递推与小冲突分支 | [FaceRate.liftSmall / step](../Lean/Incidence/FaceRate.lean) · [FaceRows.pin / rows](../Lean/Incidence/FaceRows.lean) |
+| 列的唯一性、公共列与相交传递性 | [FaceCluster.forced / center / trans](../Lean/Incidence/FaceCluster.lean) |
+| 在活点域上重组，延伸到实际极大面 | [FaceMix.combineWith / extend / expandWith](../Lean/Incidence/FaceMix.lean) |
+| 分量乘法与起点 | [FaceComponents.extra / repeatPattern / product / baseCase](../Lean/Incidence/FaceComponents.lean) |
+| 从晋升到任意秩下界 | [FaceThree.maximalCount / promotion / uniformPromotion](../Lean/Incidence/FaceThree.lean) |
+
+Lean 用另一条分支处理第 5 节的末尾。若某分量至少有 $p+1$ 个模式，仍使用 $(p+1)(2p-1)$。否则在第一个分量上模式相同的 $2p-1$ 行必在别处有差异，缺点所需的冲突给出第二个分量。它至多有 $p$ 个模式，因此至少两行在两个分量上都一致，外侧却不同。分别换入两组各 $p$ 种模式，直接给出 $2p^2$ 个实际极大扩展。这里不必证明全部分量都是单边。
+
+[局部宽度版本](FACE-WIDTH.md#audit)只限制编辑记录的链接。$p=3$ 的奇数阶还有[独立 Lean 证明](../Lean/Incidence/FaceOdd.lean)。[有限复验](../scripts/check_face_odd.py)另测分量乘法、递推和达到构造。

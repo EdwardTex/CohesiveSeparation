@@ -104,12 +104,15 @@ theorem feasible (h : ternary P) (ok : ∀ W, C W → P W) (reg : region C I)
   exact ⟨_,b,(outside i).mp r,(outside (fun l => i (reg _ _ _ (swap g) l))).mp s,
     (outside (fun l => i (reg _ _ _ (swap (flip g)) l))).mp t⟩
 
-theorem combine (h : ternary P) (her : hereditary P) (ok : ∀ W, C W → P W)
-    (reg : region C I) (a : fixed C P X A) (b : fixed C P X B) :
+def independent (C P : Family V) (I : SetOf V) :=
+  ∀ {A B}, P A → P B → sub A (used C) → sub B (used C) → P (mix I A B)
+
+theorem combineWith (her : hereditary P)
+    (reg : independent C P I) (a : fixed C P X A) (b : fixed C P X B) :
     fixed C P X (mix I A B) := by
   have u := a.2.2.1
   have v := b.2.2.1
-  refine ⟨feasible h ok reg a.1 b.1 u v,?_,fun _ p =>
+  refine ⟨reg a.1 b.1 u v,?_,fun _ p =>
     p.elim (fun g => u _ g.2) (fun g => v _ g.2),?_⟩
   · intro x p
     by_cases i : I x
@@ -121,17 +124,22 @@ theorem combine (h : ternary P) (her : hereditary P) (ok : ∀ W, C W → P W)
   have q : sub Z (used C) := fun _ g => g.2
   by_cases i : I x
   · apply (inside i).mpr
-    refine a.2.2.2 _ (feasible h ok reg z a.1 q u) ?_ x l (.inl ⟨i,m,l⟩)
+    refine a.2.2.2 _ (reg z a.1 q u) ?_ x l (.inl ⟨i,m,l⟩)
     intro y g
     by_cases n : I y
     · exact .inl ⟨n,j _ (.inl ⟨n,g⟩),u _ g⟩
     exact .inr ⟨n,g⟩
   apply (outside i).mpr
-  refine b.2.2.2 _ (feasible h ok reg b.1 z v q) ?_ x l (.inr ⟨i,m,l⟩)
+  refine b.2.2.2 _ (reg b.1 z v q) ?_ x l (.inr ⟨i,m,l⟩)
   intro y g
   by_cases n : I y
   · exact .inl ⟨n,g⟩
   exact .inr ⟨n,j _ (.inr ⟨n,g⟩),v _ g⟩
+
+theorem combine (h : ternary P) (her : hereditary P) (ok : ∀ W, C W → P W)
+    (reg : region C I) (a : fixed C P X A) (b : fixed C P X B) :
+    fixed C P X (mix I A B) :=
+  combineWith her (feasible h ok reg) a b
 
 theorem extend (d : Ground D) (her : hereditary P) (l : Many n (fixed C P X)) :
     Many n (tops P X) := by
@@ -145,8 +153,8 @@ theorem extend (d : Ground D) (her : hereditary P) (l : Many n (fixed C P X)) :
 
 /-- Replace a common region by any of m distinct local patterns.
     The optional second common region is carried along. -/
-theorem expand (h : ternary P) (her : hereditary P) (ok : ∀ W, C W → maximal P W ∧ sub X W)
-    (reg : region C I) (dis : ∀ x, J x → ¬I x) {pat : SetOf V → Prop}
+theorem expandWith (her : hereditary P) (ok : ∀ W, C W → maximal P W ∧ sub X W)
+    (reg : independent C P I) (dis : ∀ x, J x → ¬I x) {pat : SetOf V → Prop}
     (choices : Many m pat) (row : ∀ A, pat A → C A)
     (sep : ∀ A B, pat A → pat B → agree I A B → A = B) (pos : 0 < n)
     (l : Many n (fun T => fixed C P X T ∧ agree I U T ∧ agree J W T)) :
@@ -156,7 +164,7 @@ theorem expand (h : ternary P) (her : hereditary P) (ok : ∀ W, C W → maximal
   have count (i) : Many n (Q i) := by
     refine mapMany (fun T Z => agree I U T ∧ mix I (f i) T = Z) ?_ ?_ l
     · rintro T ⟨t,y,z⟩
-      have g := combine h her (fun _ p => (ok _ p).1.1) reg
+      have g := combineWith her reg
         (fromRow ok (row _ (a i))) t
       exact ⟨_,⟨⟨g,fun x j => (z _ j).trans (outside (dis _ j)).symm⟩,
         fun x j => (inside j).symm⟩,y,rfl⟩
@@ -171,17 +179,34 @@ theorem expand (h : ternary P) (her : hereditary P) (ok : ∀ W, C W → maximal
   exact BlockTools.mono (fun _ t => t.elim fun _ p => p.1)
     (FaceBranch.multiply (Q:=Q) pos count distinct)
 
+theorem expand (h : ternary P) (her : hereditary P) (ok : ∀ W, C W → maximal P W ∧ sub X W)
+    (reg : region C I) (dis : ∀ x, J x → ¬I x) {pat : SetOf V → Prop}
+    (choices : Many m pat) (row : ∀ A, pat A → C A)
+    (sep : ∀ A B, pat A → pat B → agree I A B → A = B) (pos : 0 < n)
+    (l : Many n (fun T => fixed C P X T ∧ agree I U T ∧ agree J W T)) :
+    Many (m*n) (fun T => fixed C P X T ∧ agree J W T) :=
+  expandWith her ok (feasible h (fun _ p => (ok _ p).1.1) reg) dis choices row sep pos l
+
+theorem finishWith (d : Ground D) (her : hereditary P)
+    (ok : ∀ W, C W → maximal P W ∧ sub X W)
+    (reg : independent C P I) {pat : SetOf V → Prop}
+    (choices : Many m pat) (row : ∀ A, pat A → C A)
+    (sep : ∀ A B, pat A → pat B → agree I A B → A = B) (pos : 0 < n)
+    (l : Many n (fun T => fixed C P X T ∧ agree I U T)) :
+    Many (m*n) (tops P X) := by
+  have y := expandWith (U:=U) (J:=fun _ => False) (W:=U) her ok reg
+    (fun _ p => p.elim) choices row sep pos
+    (BlockTools.mono (fun _ v => ⟨v.1,v.2,fun _ p => p.elim⟩) l)
+  exact extend d her (BlockTools.mono (fun _ q => q.1) y)
+
 theorem finish (d : Ground D) (h : ternary P) (her : hereditary P)
     (ok : ∀ W, C W → maximal P W ∧ sub X W)
     (reg : region C I) {pat : SetOf V → Prop}
     (choices : Many m pat) (row : ∀ A, pat A → C A)
     (sep : ∀ A B, pat A → pat B → agree I A B → A = B) (pos : 0 < n)
     (l : Many n (fun T => fixed C P X T ∧ agree I U T)) :
-    Many (m*n) (tops P X) := by
-  have y := expand (U:=U) (J:=fun _ => False) (W:=U) h her ok reg
-    (fun _ p => p.elim) choices row sep pos
-    (BlockTools.mono (fun _ v => ⟨v.1,v.2,fun _ p => p.elim⟩) l)
-  exact extend d her (BlockTools.mono (fun _ q => q.1) y)
+    Many (m*n) (tops P X) :=
+  finishWith d her ok (feasible h (fun _ p => (ok _ p).1.1) reg) choices row sep pos l
 
 /-- If a used point cannot be added to a maximal row, a pair
     already present in it blocks the addition. -/

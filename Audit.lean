@@ -1,3 +1,12 @@
+import FaceWidthPort
+import FaceRate
+import FaceRows
+import FaceCluster
+import FaceComponents
+import FaceThree
+import FaceLink
+import FaceRecode
+import FaceWidth
 import FaceDeficit
 import FaceCritical
 import FaceMix
@@ -105,6 +114,92 @@ import TileCircuit
 import SilentAnchors
 import SilentBitruss
 
+#print axioms FaceRecode.leastArity
+#print axioms FaceWidthPort.pinWidth
+#print axioms FaceWidthPort.pinCap
+#print axioms FaceWidthPort.retain
+#print axioms FaceWidthPort.port
+#print axioms FaceWidthPort.higher
+#print axioms FaceRate.normal
+#print axioms FaceRate.before
+#print axioms FaceRate.special
+#print axioms FaceRate.digit
+#print axioms FaceRate.critical
+#print axioms FaceRate.positive
+#print axioms FaceRate.ceiling
+#print axioms FaceRate.liftSmall
+#print axioms FaceRate.step
+#print axioms FaceRows.anti
+#print axioms FaceRows.easy
+#print axioms FaceRows.minus
+#print axioms FaceRows.avoid
+#print axioms FaceRows.pin
+#print axioms FaceRows.lowerTwo
+#print axioms FaceRows.obstruct
+#print axioms FaceRows.differ
+#print axioms FaceRows.physical
+#print axioms FaceRows.missing
+#print axioms FaceRows.sum
+#print axioms FaceRows.total
+#print axioms FaceRows.critical
+#print axioms FaceRows.rows
+#print axioms FaceCluster.density
+#print axioms FaceCluster.exactSize
+#print axioms FaceCluster.drops
+#print axioms FaceCluster.child
+#print axioms FaceCluster.branch
+#print axioms FaceCluster.blocker
+#print axioms FaceCluster.distance
+#print axioms FaceCluster.forced
+#print axioms FaceCluster.symm
+#print axioms FaceCluster.into
+#print axioms FaceCluster.thin
+#print axioms FaceCluster.localDense
+#print axioms FaceCluster.center
+#print axioms FaceCluster.trans
+#print axioms FaceCluster.meet
+#print axioms FaceCluster.closed
+#print axioms FaceCluster.unique
+#print axioms FaceCluster.constant
+#print axioms FaceCluster.separate
+#print axioms FaceComponents.split
+#print axioms FaceComponents.reps
+#print axioms FaceComponents.extra
+#print axioms FaceComponents.repeatPattern
+#print axioms FaceComponents.second
+#print axioms FaceComponents.product
+#print axioms FaceComponents.baseCase
+#print axioms FaceThree.start
+#print axioms FaceThree.maximalCount
+#print axioms FaceThree.fromRows
+#print axioms FaceThree.localBound
+#print axioms FaceThree.promotion
+#print axioms FaceThree.uniformPromotion
+#print axioms FaceLink.strip
+#print axioms FaceLink.attach
+#print axioms FaceLink.size
+#print axioms FaceLink.down
+#print axioms FaceLink.project
+#print axioms FaceLink.cap
+#print axioms FaceLink.linkLimit
+#print axioms FaceLink.width
+#print axioms FaceLink.maximalLink
+#print axioms FaceLink.count
+#print axioms FaceLink.certificate
+#print axioms FaceRecode.uniformHost
+#print axioms FaceRecode.decode
+#print axioms FaceRecode.restore
+#print axioms FaceRecode.capped
+#print axioms FaceRecode.full
+#print axioms FaceRecode.transfer
+#print axioms FaceRecode.shrinkAnchor
+#print axioms FaceWidth.test
+#print axioms FaceWidth.remove
+#print axioms FaceWidth.localWidth
+#print axioms FaceWidth.localCap
+#print axioms FaceWidth.three
+#print axioms FaceWidth.two
+#print axioms FaceWidth.directed
 #print axioms FaceDeficit.fillTwo
 #print axioms FaceDeficit.pack
 #print axioms FaceDeficit.through
@@ -126,9 +221,12 @@ import SilentBitruss
 #print axioms FaceMix.outside
 #print axioms FaceMix.fromRow
 #print axioms FaceMix.feasible
+#print axioms FaceMix.combineWith
 #print axioms FaceMix.combine
 #print axioms FaceMix.extend
+#print axioms FaceMix.expandWith
 #print axioms FaceMix.expand
+#print axioms FaceMix.finishWith
 #print axioms FaceMix.finish
 #print axioms FaceMix.blocker
 #print axioms FaceColumns.rev

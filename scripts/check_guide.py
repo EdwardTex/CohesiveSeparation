@@ -65,6 +65,13 @@ def check(path):
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
         require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Rate', 'Rows', 'Cluster', 'Components', 'Three',
+                  'Link', 'Recode', 'Width', 'WidthPort')} <= evidence
+                and {'docs/FACE-COMPONENTS.md#lean', 'docs/FACE-WIDTH.md#audit'} <= evidence
+                and {'docs/FACE-WIDTH.md#transfer', 'docs/FACE-WIDTH.md#test',
+                     'docs/FACE-WIDTH.md#cost', 'scripts/check_face_width.py',
+                     'THEOREMS.md#width'} <= set(all_links), f'{path} missing link-width results')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Deficit', 'Critical', 'Mix', 'Columns', 'Eighteen', 'Odd')} <= evidence
                 and {'scripts/check_face_odd.py', 'docs/FACE-CRITICAL.md#result',
                      'docs/FACE-ODD.md#columns', 'THEOREMS.md#critical', 'THEOREMS.md#odd'}
