@@ -54,6 +54,8 @@ $$X\text{ 成面}\quad\Longleftrightarrow\quad X\setminus A\in F.$$
 
 | 条件 | 精确值 | 来源 |
 |---|---|---|
+| $d=1,\ m=q+1,\ n=\min\{j:\binom{j-1}q\ge k\},\ w\ge m+1$ | $\lceil nk/m\rceil$ | [平衡构造](FACE-BALANCE.md#exchange) · [两点余量的宽度分界](FACE-BALANCE.md#two) |
+| $w=2,\ q=2,\ k=5$ | $5\cdot3^d$ | [普通图五圈](FACE-GROWTH.md#closed) |
 | $q=1,d\ge1,w\ge d+2$ | $\binom{d+k}{d+1}$ | [每阶计数与刚性](FACE-PACKING.md#rigid) |
 | $m=d+q,\ w\ge m+1,\ K=\binom{q+a}q,\ \binom{q+a-1}q<k\le K,\ (a+1)(K-k)\le K$ | $\binom{m+a}m-P$，$P$ 为重数 $K-k$ 的最大填充数 | [压缩定理](FACE-PACKING.md#packing) |
 | $d\ge1,k\ge3,w\ge d+k,q\ge k-1$ | $d+k$ | [单点缺席](FACE-JUMP.md#linear) |

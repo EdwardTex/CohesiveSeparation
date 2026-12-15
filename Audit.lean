@@ -1,3 +1,15 @@
+import FaceEventual
+import FaceResidue
+import FaceTouch
+import FaceSelect
+import FaceFacetGrowth
+import FaceScarce
+import FacePrivate
+import FaceConflict
+import FaceTwoExtra
+import FaceLocalDensity
+import FaceOne
+import FaceBalance
 import FaceOmissions
 import FaceRowCheck
 import FaceCyclic
@@ -238,6 +250,65 @@ import SilentBitruss
 #print axioms FaceCyclic.parts
 #print axioms FaceCyclic.realize
 #print axioms FaceRowCheck.upper
+#print axioms FaceCompress.rate
+#print axioms FaceBalance.total
+#print axioms FaceBalance.move
+#print axioms FaceBalance.change
+#print axioms FaceBalance.sumLess
+#print axioms FaceBalance.sumFixed
+#print axioms FaceBalance.smooth
+#print axioms FaceOne.round
+#print axioms FaceOne.fits
+#print axioms FaceOne.rows
+#print axioms FaceOne.realize
+#print axioms FaceOne.width
+#print axioms FaceOne.pos
+#print axioms FaceOne.exactValue
+#print axioms FaceLocalDensity.localBound
+#print axioms FaceLocalDensity.lift
+#print axioms FaceLocalDensity.bound
+#print axioms FaceLocalDensity.necessary
+#print axioms FaceLocalDensity.penalty
+#print axioms FaceLocalDensity.upset
+#print axioms FaceTwoExtra.last
+#print axioms FaceTwoExtra.pair
+#print axioms FaceTwoExtra.half
+#print axioms FaceTwoExtra.width
+#print axioms FaceTwoExtra.small
+#print axioms FaceTwoExtra.narrow
+#print axioms FaceTwoExtra.penalty
+#print axioms FaceTwoExtra.threshold
+#print axioms FaceConflict.hit
+#print axioms FaceConflict.fewer
+#print axioms FaceConflict.paths
+#print axioms FaceConflict.large
+#print axioms FaceConflict.vertices
+#print axioms FacePrivate.keeps
+#print axioms FacePrivate.privateGroup
+#print axioms FacePrivate.transpose
+#print axioms FacePrivate.count
+#print axioms FacePrivate.scarce
+#print axioms FaceScarce.high
+#print axioms FaceScarce.size
+#print axioms FaceScarce.branch
+#print axioms FaceScarce.growth
+#print axioms FaceScarce.active
+#print axioms FaceFacetGrowth.restrictRows
+#print axioms FaceFacetGrowth.charge
+#print axioms FaceFacetGrowth.branch
+#print axioms FaceFacetGrowth.blockers
+#print axioms FaceFacetGrowth.missed
+#print axioms FaceSelect.rectangle
+#print axioms FaceSelect.independent
+#print axioms FaceTouch.box
+#print axioms FaceTouch.freeSize
+#print axioms FaceTouch.touched
+#print axioms FaceTouch.interaction
+#print axioms FaceResidue.mass
+#print axioms FaceResidue.residue
+#print axioms FaceEventual.extra
+#print axioms FaceEventual.climb
+#print axioms FaceEventual.steady
 #print axioms FaceOmissions.check4
 #print axioms FaceOmissions.exact4
 #print axioms FaceOmissions.check7

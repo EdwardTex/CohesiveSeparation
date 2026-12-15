@@ -6,6 +6,10 @@
 
 **固定支撑和最大面阶。** 此时改问旧对象能否进入第 $k$ 层。[普通图](docs/FACE-CUBE.md#result)在 $r-2\ge5,\ 2\le k\le 2^{s-r}$ 时最少需要 $2^{r-2+\lceil\log_2 k\rceil}$ 个新生面。[多部图](docs/FACE-KERNEL.md#result)固定 $p,s-r,k$ 后，最小值最终每阶乘 $\lceil k^{1/(s-r)}\rceil$。这些值直接代入[三个复杂度维度的分界](docs/RANK-ISOLATION.md#theorem)。
 
+**没有预设分部的普通图也会稳定。** 固定 $q=s-r,k$，任意支撑下最少新生数最终每阶乘 $c=\lceil k^{1/q}\rceil$。[冲突图证明](docs/FACE-GROWTH.md#groups)给出[固定阶优化](docs/FACE-GROWTH.md#kernel)。[阶差二的闭式](docs/FACE-GROWTH.md#two)与多部图仅在支撑五分开，普通图为 $5\cdot3^{r-2}$，多部图最终为 $6\cdot3^{r-2}$。[模型迁移和证据范围](docs/FACE-GROWTH.md#audit) · [复验](scripts/check_face_growth.py)
+
+**支撑只依赖一个外点时的取整公式。** 无分部限制，$r=p+1,\ m=1+s-r,\ p\ge w\ge m+1$。取最小 $n$ 使 $\binom{n-1}{m-1}\ge k$，则门槛为 $\lceil nk/m\rceil$。[换点证明](docs/FACE-BALANCE.md#exchange) · [降宽条件](docs/FACE-BALANCE.md#two)
+
 **固定图型和记录阶，改变局部宽度。** 对 $2\le w\le p\le r<s$，若编辑链接的最小冲突至多 $w$ 点，保持 $r-p,s-r,k$ 不变，[首次晋升门槛等于无分部限制的 $w$ 均匀最优值](docs/FACE-WIDTH.md#transfer)。四均匀超图中取五点对象、七点见证、支撑三，宽度上限 2、3、4 依次得到 **7、5、4**。[同阶复算](scripts/check_face_width.py) · [三个维度](docs/FACE-WIDTH.md#cost)
 
 **固定外部阶，比较图型。** 令 $d=r-p,\ q=s-r$。$d=q=1$ 时，任意支撑 $k\ge2$ 下，无分部限制的三均匀超团、定向图的传递团、普通团的最少新生数分别为 $\binom{k+1}2,\ c(2k-c),\ k^2$，其中 $c=\lceil k/2\rceil$。一般阶差下，[填充定理](docs/FACE-PACKING.md#packing)把一段支撑区间的精确值归到固定点数的集合填充。[三类输入](docs/FACE-PACKING.md#models) · [Lean 压缩](Lean/Incidence/FaceCompress.lean) · [复杂度与证据边界](docs/FACE-PACKING.md#cost)
@@ -239,7 +243,7 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 ## 仍需闭合的缺口
 
-[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图递推](docs/FACE-CUBE.md#result)在小阶未饱和区和 $k>2^{s-r},s-r>1$ 时仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面和粘合构造，推广[二项式支撑的逐阶新增量](docs/FACE-PACKING.md#rigid)。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。[相邻阶](docs/FACE-PACKING.md#rigid)已得到 $w\ge d+2$ 的一般公式。尚需求 $2<w<d+2$ 的一般精确值，并检验[填充压缩](docs/FACE-PACKING.md#audit)能否越过密度条件。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
+[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图](docs/FACE-GROWTH.md#result)已得到所有固定支撑的最终增长率。最早稳定起点、部分小阶精确值和 $q\ge3$ 时[两段区间](docs/FACE-GROWTH.md#closed)以外的一般闭式仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面和粘合构造，推广[二项式支撑的逐阶新增量](docs/FACE-PACKING.md#rigid)。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。[相邻阶](docs/FACE-PACKING.md#rigid)已得到 $w\ge d+2$ 的一般公式。尚需求 $2<w<d+2$ 的一般精确值，并检验[填充压缩](docs/FACE-PACKING.md#audit)能否越过密度条件。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，在[单位速率定长滑窗](docs/SLIDE.md#result)基础上分类中间增长半径，分析输入速率与更新代价之间的关系。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。

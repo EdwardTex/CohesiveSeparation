@@ -118,7 +118,9 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 
 **先把编辑阶与局部宽度分开。** 在面关联图中截取全部含编辑记录的节点，去掉公共锚点，得到链接。链上的包含关系、极大面和局部支撑测试可以整体保留。[最小可编码秩](FACE-WIDTH.md#transfer)由极小冲突的最大大小决定。这样可以对任意支撑和阶差先求低秩最优值，再以原记录阶接回宿主。[宽度判据](FACE-WIDTH.md#test)和[实际计费](FACE-WIDTH.md#cost)分别检查承诺与接线。
 
-**把同一张面关联图上的三步分开证明。** 先固定一个点，沿支撑弧[逐阶计数](FACE-PACKING.md#count)，再沿包含关系把活见证下界传给[所有新生面](FACE-PACKING.md#rigid)。在密度条件下，[压缩定理](FACE-PACKING.md#packing)把任意大的链接化成固定点数的集合填充。最后检查每类原始记录能实现哪些冲突。[任意支撑的三条曲线](FACE-PACKING.md#models)说明方向本身会改变最优值。下一步检验密度条件外的压缩、较窄链接的精确值，并形式化从局部最优解到全图零失效接线。
+**把同一张面关联图上的三步分开证明。** 先固定一个点，沿支撑弧[逐阶计数](FACE-PACKING.md#count)，再沿包含关系把活见证下界传给[所有新生面](FACE-PACKING.md#rigid)。在密度条件下，[压缩定理](FACE-PACKING.md#packing)把任意大的链接化成固定点数的集合填充。最后检查每类原始记录能实现哪些冲突。[任意支撑的三条曲线](FACE-PACKING.md#models)说明方向本身会改变最优值。固定一个外点时，[交换引理](FACE-BALANCE.md#exchange)去掉了密度条件。[宽度与密度](FACE-BALANCE.md#width)对更一般的对象阶给出额外点数代价。下一步检验更多外点时的压缩，形式化从局部最优解到全图零失效接线。
+
+**把分部作为结论来证明。** 对二点冲突，先在活行用过的点上取补图，给出[缺少完全子图时的点数下界](FACE-GROWTH.md#scarce)。然后用支撑上限约束[同时受阻的组数](FACE-GROWTH.md#groups)，从中提取可自由扩张的独立部。这就把[普通图](FACE-GROWTH.md#kernel)与[多部图](FACE-KERNEL.md#result)的最终倍数统一起来。[五圈例外](FACE-GROWTH.md#two)说明还必须比较剩余图决定的常数。下一步要研究传递团的三点冲突能否导出类似的有界剩余结构。
 
 **支撑三的证明路线。** 先沿支撑弧数[临界深度的缺失](FACE-CRITICAL.md#deficit)。再把同一见证族中出现位置完全相同的点合成一列，按实际不可行集建[冲突超图](FACE-COMPONENTS.md#quotient)。预算小迫使每个分量有公共列，于是可以沿扩张关系[独立计数极大面](FACE-COMPONENTS.md#count)。这给出[一般秩闭式](FACE-CRITICAL.md#result)，也解释了为什么定向图补弧和三均匀超图补边在相同剩余深度有[共同的门槛](FACE-ODD.md#result)。[一般秩的分量乘法已形式化](FACE-COMPONENTS.md#lean)。下一步检查相邻阶和更高支撑时列合并还保留哪些预算。
 

@@ -65,6 +65,15 @@ def check(path):
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
         require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Balance', 'One', 'LocalDensity', 'TwoExtra', 'Conflict', 'Private',
+                  'Scarce', 'FacetGrowth', 'Select', 'Touch', 'Residue', 'Eventual')} <= evidence
+                and {'docs/FACE-GROWTH.md#scarce', 'docs/FACE-GROWTH.md#groups',
+                     'docs/FACE-GROWTH.md#kernel', 'docs/FACE-BALANCE.md#exchange',
+                     'docs/FACE-BALANCE.md#two'} <= evidence
+                and {'THEOREMS.md#growth', 'THEOREMS.md#balance', 'docs/FACE-GROWTH.md#closed',
+                     'docs/FACE-GROWTH.md#audit', 'scripts/check_face_growth.py'} <= set(all_links),
+                f'{path} missing ordinary growth or balance proofs')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Slice', 'Mass', 'Front', 'ShadowSize', 'Complete', 'Spread', 'Binomial',
                   'Pack', 'Compress', 'Packing', 'RowCheck', 'Omissions',
                   'Sides', 'Orientation', 'CycleHost', 'Cyclic')}

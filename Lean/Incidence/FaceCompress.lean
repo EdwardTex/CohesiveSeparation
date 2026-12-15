@@ -50,8 +50,8 @@ theorem minimum {x : V} (f : V → Nat) {A : SetOf V} (p : A x) :
 termination_by f x
 decreasing_by omega
 
-theorem density (o : Ground Ω) (s : Node D C X d q k) (h : bin (q+a-1) q < k)
-    (z : a*bin (q+a) q ≤ k*(a+1)) : a*bin (d+q+a) (d+q) ≤ num Ω C*(a+1) := by
+theorem rate {scale r : Nat} (o : Ground Ω) (s : Node D C X d q k) (h : bin (q+a-1) q < k)
+    (z : scale*bin (q+a) q ≤ k*r) : scale*bin (d+q+a) (d+q) ≤ num Ω C*r := by
   induction d generalizing C X with
   | zero =>
     rw [Nat.zero_add]
@@ -66,8 +66,12 @@ theorem density (o : Ground Ω) (s : Node D C X d q k) (h : bin (q+a-1) q < k)
     have v := Nat.le_trans l (Nat.mul_le_mul_right _ w)
     rw [show d+1+q=d+q+1 by omega] at v ⊢
     apply Nat.le_of_mul_le_mul_right _ (Nat.succ_pos (d+q))
-    rw [Nat.mul_assoc,FaceFront.shift,Nat.mul_left_comm a,Nat.mul_right_comm (num Ω C)]
+    rw [Nat.mul_assoc,FaceFront.shift,Nat.mul_left_comm scale,Nat.mul_right_comm (num Ω C)]
     exact v
+
+theorem density (o : Ground Ω) (s : Node D C X d q k) (h : bin (q+a-1) q < k)
+    (z : a*bin (q+a) q ≤ k*(a+1)) : a*bin (d+q+a) (d+q) ≤ num Ω C*(a+1) := by
+  exact rate o s h z
 
 theorem saving (cash : (j+1+a+1)*b ≤ n*(j+1)) (den : a*bin (j+a) j ≤ b*(a+1)) :
     bin (j+1+a) (j+1)+b ≤ n+bin (j+a) j := by

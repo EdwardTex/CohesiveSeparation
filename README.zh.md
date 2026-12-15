@@ -1,6 +1,6 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
@@ -31,11 +31,21 @@
 
 **我们的门槛定理。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
 
+<a name="growth"></a>
+
+**原创定理 · 普通图与多部图最终按同一倍数增长。** 固定阶差 $q$ 和支撑 $k$，让对象阶与见证阶同步增加，令 $c=\lceil k^{1/q}\rceil$。普通图不预设分部，取 $p=2,\ d=r-2$，门槛最终满足 **$\beta_{d+1}=c\beta_d$**。在最优公共邻域中只保留活点后，除有界多个点外，其余点必能分成大小为 $c$ 的独立部，每部与所有外点完全相连。剩余图决定常数。[结构定理](docs/FACE-GROWTH.md#result) · [English proof](THEOREMS.md#growth) · [稳定起点与有限优化](docs/FACE-GROWTH.md#kernel)
+
+**阶差二只有一个例外。** 当 $q=2$ 时，普通图与 $s$ 部图的最终门槛均为 $c^{d+1}\lceil k/c\rceil$，唯一分开的是 **$k=5$**。五圈使普通图在所有 $d$ 上达到 $5\cdot3^d$，多部图最终需要 $6\cdot3^d$。[全部支撑的分类](docs/FACE-GROWTH.md#closed) · [模型迁移、复杂度与 Lean 范围](docs/FACE-GROWTH.md#audit) · [实际插入](scripts/check_face_growth.py)
+
 <a name="width"></a>
 
 **原创定理 · 局部冲突宽度决定最小记录阶。** 固定插入的记录 $E$，取所有能与它共同出现的外部点集，得到它的链接。若每个不可行集都含有一个至多 $w$ 点的不可行子集，称宽度至多 $w$。对无分部限制的 $p$ 均匀超图，$2\le w\le p$，在这个宽度上限下的首次晋升门槛，等于把记录、对象和见证的阶分别换成 $w,w+d,w+d+q$ 后的无宽度限制最优值。结论适用于任意 $k\ge2$。[换秩证明](docs/FACE-WIDTH.md#transfer) · [English](THEOREMS.md#width) · [Lean 等价](Lean/Incidence/FaceRecode.lean)
 
 **同一种图也有不同门槛。** 固定四均匀超图，五点对象，七点见证，支撑三。只把编辑链接的宽度上限依次设为 2、3、4，最少新生数依次为 **7、5、4**。三例均只补一条四元记录，指定旧对象晋升且零失效。[判定宽度](docs/FACE-WIDTH.md#test) · [复验三例](scripts/check_face_width.py) · [复杂度与接线](docs/FACE-WIDTH.md#cost)
+
+<a name="balance"></a>
+
+**原创定理 · 单个外点，任意支撑。** 取 $d=1$，$m=q+1$，令 $n$ 为使 $\binom{n-1}q\ge k$ 的最小整数。在上述均匀超图模型下，$w\ge m+1$ 时有 **$\beta=\lceil nk/m\rceil$**。若 $n=m+2$，把宽度降到 $m$ 后仍取此值的充要条件为 $2k\le m^2$。[证明](docs/FACE-BALANCE.md#result) · [English](THEOREMS.md#balance) · [一般阶的宽度下界](docs/FACE-BALANCE.md#width)
 
 <a name="packing"></a>
 
@@ -289,6 +299,11 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **冲突组。** 缺少完整冲突组时的外点数与活行数。 | [FaceConflict](Lean/Incidence/FaceConflict.lean) · [FacePrivate](Lean/Incidence/FacePrivate.lean) · [FaceScarce](Lean/Incidence/FaceScarce.lean) · [证明](docs/FACE-GROWTH.md#scarce) |
+| **组间干扰。** 短极大面计费、漏组额外分支、组间禁配。 | [FaceFacetGrowth](Lean/Incidence/FaceFacetGrowth.lean) · [FaceSelect](Lean/Incidence/FaceSelect.lean) · [FaceTouch](Lean/Incidence/FaceTouch.lean) · [证明](docs/FACE-GROWTH.md#groups) |
+| **稳定性。** 剩余规模与递推到稳定的算术。完整图构造和闭式分类见纸笔证明。 | [FaceResidue](Lean/Incidence/FaceResidue.lean) · [FaceEventual](Lean/Incidence/FaceEventual.lean) · [证明](docs/FACE-GROWTH.md#kernel) |
+| **单点支撑。** 不重复的换点与任意支撑的取整公式。 | [FaceBalance](Lean/Incidence/FaceBalance.lean) · [FaceOne](Lean/Incidence/FaceOne.lean) · [证明](docs/FACE-BALANCE.md#exchange) |
+| **宽度代价。** 增加一个外点的代价和多两个点时的取等条件。 | [FaceLocalDensity](Lean/Incidence/FaceLocalDensity.lean) · [FaceTwoExtra](Lean/Incidence/FaceTwoExtra.lean) · [证明](docs/FACE-BALANCE.md#two) |
 | **关联计数。** 逐点支撑和各阶新生数下界。 | [FaceSlice](Lean/Incidence/FaceSlice.lean) · [FaceMass](Lean/Incidence/FaceMass.lean) · [FaceFront](Lean/Incidence/FaceFront.lean) · [FaceShadowSize](Lean/Incidence/FaceShadowSize.lean) · [证明](docs/FACE-PACKING.md#count) |
 | **取等。** 等号强制整个链接，宽度决定能否实现。 | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceSpread](Lean/Incidence/FaceSpread.lean) · [FaceBinomial](Lean/Incidence/FaceBinomial.lean) · [证明](docs/FACE-PACKING.md#rigid) |
 | **集合填充。** 压缩到固定点数，再从填充构造均匀记录。 | [FacePack](Lean/Incidence/FacePack.lean) · [FaceCompress](Lean/Incidence/FaceCompress.lean) · [FacePacking](Lean/Incidence/FacePacking.lean) · [证明](docs/FACE-PACKING.md#packing) |
@@ -410,6 +425,7 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
 python3 -B scripts/check_face_jump.py
 python3 -B scripts/check_face_width.py
@@ -446,7 +462,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [264 个模块](lakefile.toml) · [1283 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [276 个模块](lakefile.toml) · [1342 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

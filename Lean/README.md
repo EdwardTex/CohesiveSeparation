@@ -8,6 +8,11 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Conflict groups · 冲突组 | [FaceConflict](Incidence/FaceConflict.lean) · [FacePrivate](Incidence/FacePrivate.lean) · [FaceScarce](Incidence/FaceScarce.lean) | [证明](../docs/FACE-GROWTH.md#scarce) |
+| Interactions · 组间干扰 | [FaceFacetGrowth](Incidence/FaceFacetGrowth.lean) · [FaceSelect](Incidence/FaceSelect.lean) · [FaceTouch](Incidence/FaceTouch.lean) | [证明](../docs/FACE-GROWTH.md#groups) |
+| Stabilization · 稳定性 | [FaceResidue](Incidence/FaceResidue.lean) · [FaceEventual](Incidence/FaceEventual.lean) | [证明](../docs/FACE-GROWTH.md#kernel) |
+| Point support · 单点支撑 | [FaceBalance](Incidence/FaceBalance.lean) · [FaceOne](Incidence/FaceOne.lean) | [证明](../docs/FACE-BALANCE.md#exchange) |
+| Width cost · 宽度代价 | [FaceLocalDensity](Incidence/FaceLocalDensity.lean) · [FaceTwoExtra](Incidence/FaceTwoExtra.lean) | [证明](../docs/FACE-BALANCE.md#two) |
 | Incidence counting · 关联计数 | [FaceSlice](Incidence/FaceSlice.lean) · [FaceMass](Incidence/FaceMass.lean) · [FaceFront](Incidence/FaceFront.lean) · [FaceShadowSize](Incidence/FaceShadowSize.lean) | [证明](../docs/FACE-PACKING.md#count) |
 | Equality · 取等 | [FaceComplete](Incidence/FaceComplete.lean) · [FaceSpread](Incidence/FaceSpread.lean) · [FaceBinomial](Incidence/FaceBinomial.lean) | [证明](../docs/FACE-PACKING.md#rigid) |
 | Packing · 集合填充 | [FacePack](Incidence/FacePack.lean) · [FaceCompress](Incidence/FaceCompress.lean) · [FacePacking](Incidence/FacePacking.lean) | [证明](../docs/FACE-PACKING.md#packing) |

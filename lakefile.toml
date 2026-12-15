@@ -2,6 +2,10 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceBalance", "FaceOne", "FaceLocalDensity",
+  "FaceTwoExtra", "FaceConflict", "FacePrivate", "FaceScarce",
+  "FaceFacetGrowth", "FaceSelect", "FaceTouch", "FaceResidue",
+  "FaceEventual",
   "FaceSlice", "FaceMass", "FaceShadowSize", "FaceFront", "FaceComplete",
   "FaceSpread", "FaceBinomial", "FacePack", "FaceCompress", "FacePacking",
   "FaceRowCheck", "FaceOmissions",
@@ -70,6 +74,42 @@ defaultTargets = [
 ]
 
 # Incidence
+[[lean_lib]]
+name = "FaceBalance"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceOne"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceLocalDensity"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceTwoExtra"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceConflict"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FacePrivate"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceScarce"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceFacetGrowth"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceSelect"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceTouch"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceResidue"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceEventual"
+srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceSlice"
 srcDir = "Lean/Incidence"

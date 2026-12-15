@@ -2,6 +2,8 @@
 
 [English](../THEOREMS.md#kernel) · [普通图](FACE-CUBE.md#result) · [局部定义](FACE-BRANCH.md#local) · [Lean](../Lean/Incidence/FaceKernel.lean) · [小规模精确求解](../scripts/check_face_kernel.py)
 
+**移除分部承诺。** [普通图的冲突组证明](FACE-GROWTH.md#result)从活行推出独立部。$q=2,k=5$ 时，普通图的五圈构造比多部图的最终最优值节省六分之一。
+
 <a name="result"></a>
 
 ## 1. 稳定定理

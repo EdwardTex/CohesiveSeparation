@@ -4,6 +4,8 @@
 
 [局部递推的 Lean 证明](../Lean/Incidence/FaceLocal.lean)也已覆盖[任意符号与新时刻的归约](FACE-ANCHOR.md#cut)。
 
+**任意支撑。** [普通图稳定定理](FACE-GROWTH.md#result)给出任意 $q,k$ 的最终增长倍数和[阶差二的一般闭式](FACE-GROWTH.md#two)。本页在 $k\le2^q$ 时给出更小的起点。
+
 <a name="result"></a>
 
 ## 1. 普通图的二进取整定理

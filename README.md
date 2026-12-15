@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -31,11 +31,21 @@
 
 **Our threshold theorem.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
 
+<a name="growth"></a>
+
+**Our theorem · Ordinary graphs eventually grow like partite graphs.** Fix $q,k$ and increase both ranks by one at a time. Put $c=\lceil k^{1/q}\rceil$. In ordinary graphs ($p=2,\ d=r-2$), the minimum eventually satisfies **$\beta_{d+1}=c\beta_d$**. In an optimal common neighborhood restricted to active points, all but a bounded number of points fall into independent groups of size $c$ joined to everything outside their group. The remaining graph determines the constant. [Structure](docs/FACE-GROWTH.md#result) · [English proof](THEOREMS.md#growth) · [Finite starting bound](docs/FACE-GROWTH.md#kernel)
+
+**One exception at gap two.** For $q=2$ the eventual cost is $c^{d+1}\lceil k/c\rceil$ in both ordinary and $s$-partite graphs except at **$k=5$**. A five-cycle lets ordinary graphs attain $5\cdot3^d$ for every $d$. The partite minimum is eventually $6\cdot3^d$. [All supports](docs/FACE-GROWTH.md#closed) · [Transfers, complexity and Lean scope](docs/FACE-GROWTH.md#audit) · [Physical edits](scripts/check_face_growth.py)
+
 <a name="width"></a>
 
 **Our theorem · Local conflicts determine the minimum record arity.** The link of the inserted record $E$ consists of the outside sets that can appear with it. Its width is at most $w$ if each forbidden set contains a forbidden subset of at most $w$ points. In a $p$-uniform hypergraph without part restrictions, fix $2\le w\le p$. Under this width cap the first-promotion threshold equals the unrestricted minimum at record, object and witness sizes $w,w+d,w+d+q$. This holds for every $k\ge2$. [Transfer proof](docs/FACE-WIDTH.md#transfer) · [English](THEOREMS.md#width) · [Lean equivalence](Lean/Incidence/FaceRecode.lean)
 
 **Three thresholds within one graph type.** Fix four-uniform hypergraphs, five-point objects, seven-point witnesses and support three. Width caps 2, 3 and 4 give minima **7, 5 and 4**. Each example inserts one four-point record, promotes a designated old object and loses no maximal face. [Width test](docs/FACE-WIDTH.md#test) · [Reproduce all three](scripts/check_face_width.py) · [Complexity and wiring](docs/FACE-WIDTH.md#cost)
+
+<a name="balance"></a>
+
+**Our theorem · One outside point, every support.** Set $d=1$, $m=q+1$ and take the smallest $n$ with $\binom{n-1}q\ge k$. In the uniform model above, $w\ge m+1$ gives **$\beta=\lceil nk/m\rceil$**. If $n=m+2$, width $m$ still attains this price exactly when $2k\le m^2$. [Proof](docs/FACE-BALANCE.md#result) · [English](THEOREMS.md#balance) · [Width bound at any rank](docs/FACE-BALANCE.md#width)
 
 <a name="packing"></a>
 
@@ -289,6 +299,11 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Conflict groups.** Count active rows when no group of the required size exists. | [FaceConflict](Lean/Incidence/FaceConflict.lean) · [FacePrivate](Lean/Incidence/FacePrivate.lean) · [FaceScarce](Lean/Incidence/FaceScarce.lean) · [Proof](docs/FACE-GROWTH.md#scarce) |
+| **Interactions.** Account for short facets, missed groups and choices blocked by other groups. | [FaceFacetGrowth](Lean/Incidence/FaceFacetGrowth.lean) · [FaceSelect](Lean/Incidence/FaceSelect.lean) · [FaceTouch](Lean/Incidence/FaceTouch.lean) · [Proof](docs/FACE-GROWTH.md#groups) |
+| **Stabilization.** Bound the residual size and derive stabilization from the recurrence. The graph assembly and closed formulas are written proofs. | [FaceResidue](Lean/Incidence/FaceResidue.lean) · [FaceEventual](Lean/Incidence/FaceEventual.lean) · [Proof](docs/FACE-GROWTH.md#kernel) |
+| **Point support.** Exchange without duplicate rows and realize the ceiling at all supports. | [FaceBalance](Lean/Incidence/FaceBalance.lean) · [FaceOne](Lean/Incidence/FaceOne.lean) · [Proof](docs/FACE-BALANCE.md#exchange) |
+| **Width cost.** Charge one more point and certify the sharp width criterion with two extra points. | [FaceLocalDensity](Lean/Incidence/FaceLocalDensity.lean) · [FaceTwoExtra](Lean/Incidence/FaceTwoExtra.lean) · [Proof](docs/FACE-BALANCE.md#two) |
 | **Incidence counting.** Point degrees and the lower bound at each new rank. | [FaceSlice](Lean/Incidence/FaceSlice.lean) · [FaceMass](Lean/Incidence/FaceMass.lean) · [FaceFront](Lean/Incidence/FaceFront.lean) · [FaceShadowSize](Lean/Incidence/FaceShadowSize.lean) · [Proof](docs/FACE-PACKING.md#count) |
 | **Equality.** The full link and the width needed to realize it. | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceSpread](Lean/Incidence/FaceSpread.lean) · [FaceBinomial](Lean/Incidence/FaceBinomial.lean) · [Proof](docs/FACE-PACKING.md#rigid) |
 | **Packing.** Compression to a fixed number of points and the converse for physical records. | [FacePack](Lean/Incidence/FacePack.lean) · [FaceCompress](Lean/Incidence/FaceCompress.lean) · [FacePacking](Lean/Incidence/FacePacking.lean) · [Proof](docs/FACE-PACKING.md#packing) |
@@ -410,6 +425,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
 python3 -B scripts/check_face_jump.py
 python3 -B scripts/check_face_width.py
@@ -446,7 +462,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [264 modules](lakefile.toml) · [1283 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [276 modules](lakefile.toml) · [1342 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

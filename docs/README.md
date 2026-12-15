@@ -8,6 +8,8 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Must ordinary graphs stabilize? 普通图何时也有固定增长倍数？ | [冲突组](FACE-GROWTH.md#groups) · [有限优化](FACE-GROWTH.md#kernel) | [阶差二](FACE-GROWTH.md#two) · [English](../THEOREMS.md#growth) |
+| What if $d=1$? 单点支撑需要多少行？ | [交换](FACE-BALANCE.md#exchange) · [一般宽度下界](FACE-BALANCE.md#width) | [取等条件](FACE-BALANCE.md#two) · [English](../THEOREMS.md#balance) |
 | Does width alone suffice? 宽度相同为何仍会分开？ | [支撑四跨图型表](FACE-FOUR.md#result) · [方向障碍](FACE-FOUR.md#gap) | [七点锦标赛](FACE-FOUR.md#seven) · [English](../THEOREMS.md#four) |
 | How many rows can we omit? 最多能删多少行？ | [逐阶刚性](FACE-PACKING.md#rigid) · [集合填充](FACE-PACKING.md#packing) · [三种图型](FACE-PACKING.md#models) | [复杂度](FACE-PACKING.md#cost) · [English](../THEOREMS.md#packing) · [Lean](../Lean/Incidence/FacePacking.lean) |
 | When does the minimum jump? 首次晋升的最少新生数何时跳变？ | [宽度分界](FACE-JUMP.md#result) · [四圈结构](FACE-JUMP.md#parity) | [Fano 构造](FACE-JUMP.md#plane) · [English](../THEOREMS.md#jump) · [Lean](../Lean/Incidence/FaceExact.lean) |
