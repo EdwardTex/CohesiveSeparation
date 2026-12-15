@@ -27,3 +27,7 @@ The biclique count uses the closed-pair convention, including empty shores. The 
 | Finite motif inventories and Boolean circuit readout under wiring assumptions | [TilePeel.query](TilePeel.lean), [TileGeometry.allLabels](TileGeometry.lean), [TileCircuit](TileCircuit.lean) |
 
 The supplemental implications rely on their layout, realization, or wiring premises. The repository does not assert that every motif family satisfies them. Only declarations listed in [Audit.lean](Audit.lean) are included in the explicit per-declaration audit. The build checks all library modules.
+
+## Matrix extensions
+
+[Core to triangle support](MATRIX.md) · [Cone.exact, membership, edit, coreThree](Cone.lean)

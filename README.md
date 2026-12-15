@@ -29,7 +29,7 @@ cd CohesiveSeparation
 bash scripts/check.sh
 ```
 
-The script builds 69 library modules and prints the transitive axiom dependencies of 32 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+The script builds 70 library modules and prints the transitive axiom dependencies of 36 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
 
 ## Build the paper
 
@@ -44,3 +44,5 @@ pdflatex -halt-on-error main.tex
 ## Scope
 
 This is a research manuscript with AI-assisted proof development and writing. No peer review or priority claim is implied. The finite statements are specified in Lean. The prose includes proof guides and asymptotic consequences. Supplemental modules on motif systems prove implications under explicit hypotheses. They do not certify end-to-end P-completeness or dynamic data-structure lower bounds.
+
+[Cross-structure complexity matrix (中文)](MATRIX.md)

@@ -1,3 +1,4 @@
+import Cone
 import Threshold
 import ExactChannels
 import JointThreshold
@@ -42,3 +43,7 @@ import SilentBitruss
 #print axioms TileGeometry.allLabels
 #print axioms TileCircuit.scalar
 #print axioms TileCircuit.directed
+#print axioms Cone.exact
+#print axioms Cone.edit
+#print axioms Cone.membership
+#print axioms Cone.coreThree
