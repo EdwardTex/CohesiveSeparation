@@ -15,6 +15,12 @@
 
 ## Our results and proofs
 
+### How many vertices meet all the triangles?
+
+**Measure two quantities on one face incidence graph.** Let $h$ be the minimum number of vertices meeting every triangle and $d$ the maximum number of triangles containing one edge. Support-two Truss membership is in L if $h\le2$ or $d\le2$, and L-complete even with both bounds. At **$h=d=3$ it is P-complete**. Detecting any old promotion remains P-complete with all old labels supplied, every core number fixed at 4, exactly two maximal clique births and no losses. [Theorem and proof](docs/HUBS.md#boundary) · [English guide](THEOREMS.md#hubs)
+
+The same row and column construction works for ordinary cores, signed and temporal support, and **directed Truss without reverse arcs**. Even the smallest positive pair $(1,1)$ is P-complete, with one maximal transitive tournament born. [Transfers and input costs](docs/HUB-TRANSFER.md#input)
+
 ### What can one insertion compute?
 
 **Our reduction.** Take an explicit monotone support system and ask whether a designated object survives. Even with cyclic dependencies, several demands and duplicate witnesses per key, we reduce this question to a change in multipartite Truss labels on a four-part graph. One edge insertion creates **one maximal clique and loses none**. For bounded thresholds the construction is linear in the explicit support table. Each shared input bit can be enabled by one insertion. [Theorem and scope](THEOREMS.md#universal) · [Seven encodings](docs/KEYED.md#model) · [Proof plan](docs/INCIDENCE.md#plan)
@@ -39,6 +45,9 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 
 | What we prove | Evidence and scope |
 |---|---|
+| **Two structural parameters.** Three covering vertices suffice for cyclic computation. At every fixed support $k\ge3$, the minimum feasible cover size $k$ already allows P-completeness. | [Two vertices](docs/HUBS.md#easy) · [Lean](Lean/Peeling/HubTruss.lean) · [Three vertices](docs/HUBS.md#host) · [Lean](Lean/Peeling/ThreeHub.lean) · [Higher levels](docs/HUBS.md#higher) · [Tests](scripts/check_hub_lifts.py) |
+| **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. Allowing one loss yields a conditional square-root barrier for the level-two flag. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
+| **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
 | **Multiple object types.** The result extends to fixed $r$-cliques in at least $r+2$ parts. At the low threshold, frozen streams take O(1) per supplied facet or O(√N) amortized per raw edge, with a matching conditional exponent under OMv. | [Local theorem](docs/ONE-BIRTH.md#local) · [Lean](Lean/Multipartite/PartFaces.lean) · [Physical construction](docs/ONE-BIRTH.md#host) · [Online proof](docs/ONE-BIRTH.md#online) · [Graph tests](scripts/check_one_birth.py) · [Stream tests](scripts/check_one_stream.py) |
 | **Uniform ranks below the boundary.** With no losses, all old labels freeze. Even with losses, each new object's label is the largest support it gets from a single containing clique. | [Proof and AC⁰ consequence](docs/INCIDENCE.md#theorem) · [Lean theorem](Lean/Incidence/FaceBarrier.lean) · [Counting](Lean/Incidence/FaceCount.lean) · [Finite tests](scripts/check_faces.py) |
@@ -85,12 +94,12 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
-| Undirected | [Triangle support 3 P-complete](docs/MATRIX.md#triangle) | [Frozen LB even for the flag, two births](docs/ONLINE.md#two) | [P barrier](docs/MATRIX.md#triangle) | [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
-| Directed | [Cycle/flow (3,3) P-complete](ATLAS.md#directed) | [Frozen LB](ATLAS.md#directed) · [without reverse arcs](ATLAS.md#oriented) | [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/Layers.lean) · [D-truss model][directed] |
+| Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) | [L vs P at support 2](docs/HUBS.md#boundary) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
+| Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Four or more parts, P-complete with one birth](docs/ONE-BIRTH.md#static) | [Frozen LB and low-threshold algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Old table, flag in AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
-| Signed | [Balanced support 3 P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) · [sign flips](docs/RESIGN.md#three) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
+| Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) | [P barrier](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
 | Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
@@ -146,6 +155,10 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_hub_boundary.py
+python3 -B scripts/check_hub_truss.py
+python3 -B scripts/check_hub_lifts.py
+python3 -B scripts/check_hub_direction.py
 python3 -B scripts/check_keyed.py
 python3 -B scripts/check_one_birth.py
 python3 -B scripts/check_one_stream.py
@@ -157,7 +170,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [174 modules](lakefile.toml) · [587 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [177 modules](lakefile.toml) · [608 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -1,3 +1,4 @@
+import HubOrientation
 import PartFaces
 import ColorSharp
 import ColorLocal
@@ -661,3 +662,24 @@ import SilentBitruss
 #print axioms PartFaces.unitFrozen
 #print axioms PartFaces.lowFlag
 #print axioms Keyed.guardExact
+#print axioms HubTruss.saturate
+#print axioms HubTruss.independent
+#print axioms HubTruss.completeFour
+#print axioms HubTruss.joined
+#print axioms HubTruss.forced
+#print axioms HubTruss.component
+#print axioms ThreeHub.sym
+#print axioms ThreeHub.simple
+#print axioms ThreeHub.allHubs
+#print axioms ThreeHub.allBoxes
+#print axioms ThreeHub.project
+#print axioms ThreeHub.expand
+#print axioms ThreeHub.rowIff
+#print axioms ThreeHub.quiet
+#print axioms ThreeHub.decode
+#print axioms ThreeHub.oriented
+#print axioms ThreeHub.forget
+#print axioms ThreeHub.rotate
+#print axioms ThreeHub.closed
+#print axioms ThreeHub.orientLift
+#print axioms HubTruss.width

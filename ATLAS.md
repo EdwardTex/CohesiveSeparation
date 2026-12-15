@@ -29,9 +29,9 @@
 | 图型与对象 | 静态成员判定 | 动态维护 | 并行 | 证据 |
 |---|---|---|---|---|
 | 无向 Core | 2 为 L 完全，3 为 P 完全 | 2 有多对数算法，3 有零变下界 | 2 在 NC²，3 有 P 障碍 | R1，L SilentCore，[二核证明](docs/BIPARTITE.md) |
-| 无向 Truss | 支撑 3，P 完全 | 零变下界 | P 障碍 | L [TriangleCap](Lean/Peeling/TriangleCap.lean)、[TwoBirthHost](Lean/Online/TwoBirthOnline.lean) |
+| 无向 Truss | [支撑 ≥2，P 完全](docs/HUBS.md#hard) | [零变下界与低参数算法](docs/HUB-ONLINE.md) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) | L [ThreeHub](Lean/Peeling/ThreeHub.lean)、[TriangleCap](Lean/Peeling/TriangleCap.lean)、[TwoBirthHost](Lean/Online/TwoBirthOnline.lean) |
 | 有向 D-Core | 入出 (3,3)，P 完全 | 零变下界 | P 障碍 | L DirectedFreeze，P A |
-| 有向 D-Truss | 环流 (3,3)，P 完全 | 零变下界 | P 障碍 | L DirectedFreeze，P A |
+| 有向 D-Truss | [所有固定正阈值对，P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-ONLINE.md#hard) | 从 (1,1) 起有 P 障碍 | L [HubOrientation](Lean/Peeling/HubOrientation.lean)、DirectedFreeze，P A |
 | 二部 Bi-Core | 一岸 1 在 AC⁰，(2,2) 为 L 完全，其余固定正阈值对 P 完全 | (2,2) 多对数，其余双坐标≥2 有零变下界，D=2 | (2,2) 在 NC²，高阈值 P 障碍 | [归约](docs/BIPARTITE.md)，L BiCoreBoundary、BiLadder |
 | 二部 Bitruss | 蝴蝶 1 在 AC⁰，固定 k≥2 为 P 完全 | k≥2 有零变下界。k=1 有第 1 层变化位下界 | k≥2 有 P 障碍 | [归约](docs/BIPARTITE.md)，L BiEndpoint、BiGap、BiTwo |
 | 多部 Multi-Core | 各异部 3 或三部 (1,1,2)，P 完全 | 全正向量零变下界 | P 障碍 | P C，L [PartCircuit](Lean/Multipartite/PartCircuit.lean)、[PartOnline](Lean/Multipartite/PartOnline.lean) |
@@ -39,7 +39,7 @@
 | 时序 Core | 交图 3 为 P 完全。事件半径 1 下 2 为 NL 完全，3 为 P 完全 | 交图与事件全尺度零变下界 | 事件 2 在 NC²，3 有 P 障碍 | P D，L [TimeOnline](Lean/Temporal/TimeOnline.lean) |
 | 时序 Truss | 交图支撑 3、事件半径 2 支撑 2 均 P 完全 | 交图与事件全尺度零变下界 | P 障碍 | P D，L [TimeTiles](Lean/Temporal/TimeTiles.lean) |
 | 符号 Core | 正负度 (3,1)，P 完全 | 零变下界 | P 障碍 | L SignedPair，P E |
-| 符号 Balanced Truss | 平衡三角形 3，P 完全 | 零变下界 | P 障碍 | L SignCover，P E |
+| 符号 Balanced Truss | [平衡三角形 ≥2，P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-ONLINE.md#hard) | P 障碍 | L SignCover，P E，[三点宿主](docs/HUBS.md#host) |
 | r 均匀 Hypercore | 诱导超边度 k≥2，P 完全 | 零变下界，D=1 | P 障碍 | P F，[门归约](docs/UNIFORM.md)，L GateFamily |
 | r 均匀 Hypertruss，单纯形 | 完整 r+1 点支撑 k≥2，P 完全 | 零变下界，D=2 | P 障碍 | P G，[锚点归约](docs/UNIFORM.md)，L RankLift |
 | r 均匀 Hypertruss，交集三角形 | 无三者共点的两两相交支撑 k≥2，P 完全 | 零变下界，D=1 | P 障碍 | [标记归约](docs/UNIFORM.md)，L HyperTriangle |
@@ -49,6 +49,8 @@
 **共同上界。** 固定元数下枚举全部候选 motif。每个对象、每种需求分别存放计数和反向关联表。删除不合格对象时，每个失效 motif 只向其余对象扣一次。若预建清单含 M 条关联、对象数为 B、需求种类为常数，则单阈值的串行剥离为 O(B+M)，另计清单构建。同步版本每轮用多项式规模、O(log N) 深度的加法树并行重算，至多 B 次严格删除轮。固定维度的参数可在多项式范围内并行穷举。逐次重算给出更新上界，保存答案后查询 O(1)。这并未给出最优的动态时间。
 
 ### 归约细节
+
+**同一行列关系的多个读数。** [三角形覆盖定理](docs/HUBS.md)从每行恰用三列、每列至少要两个存活行的关系出发，导出 (3,2)-core、任意固定 $k\ge3$ 的普通核和任意固定 $k\ge2$ 的三角形支撑。用两种行方向又可实现[无反向弧的正阈值对](docs/HUB-TRANSFER.md#directed)。下面保留其他归约及其独立的形式化入口。
 
 <a name="core-hardness"></a>
 
@@ -204,6 +206,8 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 <a name="open"></a>
 
 ## 仍需闭合的缺口
+
+[覆盖数与每边三角形数](docs/HUB-ONLINE.md#table)均至多 2 时，每步只允许一次失效的原始插边，若**只对所有旧层号冻结的历史计时**，最优界仍未确定。当前一次失效的下界只在第二层零晋升时计时。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，分析滑窗过期。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。

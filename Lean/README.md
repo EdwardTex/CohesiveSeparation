@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| 覆盖数与方向 | [HubTruss](Peeling/HubTruss.lean) · [ThreeHub](Peeling/ThreeHub.lean) · [HubOrientation](Peeling/HubOrientation.lean) | [三角形覆盖](../docs/HUBS.md) · [定向证明](../docs/HUB-TRANSFER.md#directed) |
 | 规则与多部支撑 | [Keyed](Incidence/Keyed.lean) · [PartFaces](Multipartite/PartFaces.lean) | [接口与根控制](../docs/KEYED.md) · [单团新生与低阈值](../docs/ONE-BIRTH.md#local) |
 | [Incidence](Incidence/) · 统一理论 | [Incidence](Incidence/Incidence.lean) · [FaceCount](Incidence/FaceCount.lean) · [FaceBarrier](Incidence/FaceBarrier.lean) · [PortTransfer](Incidence/PortTransfer.lean) | [冻结侧](../docs/INCIDENCE.md) · [困难侧](../docs/PORTS.md) |
 | [Incidence](Incidence/) · 带类型的面 | [ColorCount](Incidence/ColorCount.lean) · [ColorLayer](Incidence/ColorLayer.lean) · [ColorEdit](Incidence/ColorEdit.lean) · [ColorGraph](Incidence/ColorGraph.lean) | [多需求与图分界](../docs/COLOR.md) · [纸笔归约](../docs/COLOR-HARD.md) |

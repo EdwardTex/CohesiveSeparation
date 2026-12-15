@@ -14,17 +14,18 @@
 
 | External source | Role · 用途 | Repository proof |
 |---|---|---|
+| Etessami, [Counting Quantifiers, Successor Relations, and Logarithmic Space](https://www.sciencedirect.com/science/article/pii/S0022000097914859) · Reingold, [Undirected Connectivity in Log-Space](https://omereingold.wordpress.com/wp-content/uploads/2014/10/sl.pdf) | ORD hardness and connectivity upper bound | [两点覆盖](HUBS.md#easy) · [二核](BIPARTITE.md#low) |
 | Anderson–Mayr, *A P-complete problem and approximations to it* · [statement and report index](https://yancouto.github.io/p-completeness-compendium/problems/kcore/) | Designated-vertex 3-core hardness · 指定点的 3-core | [Core to Truss](MATRIX.md#triangle) · [Core to Bitruss](MATRIX.md#butterfly) |
-| Couto–Fernandes, [Hardness of Dynamic Core and Truss Decompositions](https://arxiv.org/pdf/2509.13584) | [Prop. 4](https://arxiv.org/pdf/2509.13584#page=15) uses truss index = support + 2. [Prop. 6](https://arxiv.org/pdf/2509.13584#page=19) concerns bicore. [§6](https://arxiv.org/pdf/2509.13584#page=43) gives low-threshold algorithms. | [低阈值](BIPARTITE.md#low) · [冻结加强](MATRIX.md#frozen) |
+| Couto–Fernandes, [Hardness of Dynamic Core and Truss Decompositions](https://arxiv.org/pdf/2509.13584) | [Prop. 4](https://arxiv.org/pdf/2509.13584#page=15) uses truss index = support + 2. [Prop. 6](https://arxiv.org/pdf/2509.13584#page=19) concerns bicore. [§6](https://arxiv.org/pdf/2509.13584#page=43) gives low-threshold algorithms. | [两点覆盖动态算法](HUB-ONLINE.md#alg) · [低阈值](BIPARTITE.md#low) · [冻结加强](MATRIX.md#frozen) |
 | Greenlaw, Hoover and Ruzzo, [Limits to Parallel Computation](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138) | Monotone circuit value as a P-complete starting problem · 单调电路求值 | [单团新生](ONE-BIRTH.md#static) · [多部](POSITIVE.md#core) · [二部](BIPARTITE.md#ladder) · [时序](TEMPORAL.md#core) · [超图](UNIFORM.md#core) |
-| Henzinger, Krinninger, Nanongkai and Saranurak, [Unifying and Strengthening Hardness for Dynamic Problems via the Online Matrix-Vector Multiplication Conjecture](https://arxiv.org/pdf/1511.06773#page=14) | Theorem 2.7, conditional OuMv lower bound after polynomial preprocessing · OMv 条件推论 | [抽样与合法前缀](ONE-BIRTH.md#online) · [旧标签变化位](ONLINE.md#time) · [有限字长模拟](WORDRAM.md) · [小团存在性](../ATLAS.md#clique-transfer) |
+| Henzinger, Krinninger, Nanongkai and Saranurak, [Unifying and Strengthening Hardness for Dynamic Problems via the Online Matrix-Vector Multiplication Conjecture](https://arxiv.org/pdf/1511.06773#page=14) | Theorem 2.7, conditional OuMv lower bound after polynomial preprocessing · OMv 条件推论 | [覆盖参数下界](HUB-ONLINE.md#lower) · [抽样与合法前缀](ONE-BIRTH.md#online) · [旧标签变化位](ONLINE.md#time) · [有限字长模拟](WORDRAM.md) · [小团存在性](../ATLAS.md#clique-transfer) |
 | [Strassen multiplication lecture notes](https://cseweb.ucsd.edu/classes/wi12/cse202-a/lecture5-final.pdf#page=38) | Seven products per recursion level · 七乘法分块代价 | [支撑 2 在线上界](BISTREAM.md) |
 
 ## Models · 结构定义
 
 | External source | Role · 用途 | Repository proof |
 |---|---|---|
-| Tian et al., [Maximal D-Truss Search in Dynamic Directed Graphs](https://www.vldb.org/pvldb/vol16/p2199-tian.pdf) | Directed cycle and flow triangles · 环式与流式支撑 | [互逆弧](../ATLAS.md#directed) · [七层构造](../ATLAS.md#oriented) |
+| Tian et al., [Maximal D-Truss Search in Dynamic Directed Graphs](https://www.vldb.org/pvldb/vol16/p2199-tian.pdf) | Directed cycle and flow triangles · 环式与流式支撑 | [交替方向](HUB-TRANSFER.md#directed) · [互逆弧](../ATLAS.md#directed) · [七层构造](../ATLAS.md#oriented) |
 | Oettershagen, Konstantinidis and Italiano, [An Edge-Based Decomposition Framework for Temporal Networks](https://arxiv.org/abs/2309.11843) | Local time support · 事件支撑约定 | [Core](TEMPORAL.md#reachability) · [Truss](TEMPORAL.md#truss) |
 | [Fast maximal clique enumeration in weighted temporal networks](https://link.springer.com/article/10.1007/s13278-025-01539-3) | Sliding window frequency · 每窗频次条件 | [区间团定义与延迟](TEMPORAL.md#clique) |
 | Kim et al., [Effective and Efficient Core Computation in Signed Networks](https://arxiv.org/abs/2203.13712) | Negative-degree **upper** bound · 有别于正负度双下限 | [非单调上限](SIGNED.md) · [双下限](../ATLAS.md#signed) |

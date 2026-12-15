@@ -2,6 +2,29 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="hubs"></a>
+
+## Triangle transversals, multiplicities and one-arc reductions
+
+Let $h$ be the minimum number of vertices meeting every triangle and $d$ the maximum number of triangles containing an edge. We count support directly, so support two is called 4-Truss in [Couto and Fernandes, Proposition 4](https://arxiv.org/pdf/2509.13584#page=15). Their general static hardness is a starting point. Our restrictions concern both parameters, the edit and the other labels.
+
+| Restriction | Support-two membership and detection of an old promotion |
+|---|---|
+| $h<2$ or $d<2$ | No edge survives |
+| Two adjacent vertices cover all triangles | An edge survives exactly when it belongs to a four-clique |
+| $h\le2$ or $d\le2$ | In L, and L-complete even when both hold |
+| $h=d=3$ | P-complete even with all vertex core numbers fixed at four |
+
+The hard one-step instances come with all old labels and create exactly two maximal cliques without losing any. For every fixed $k\ge3$, support $k$ is impossible for $h<k$ and P-complete at $h=k$. This last statement places no upper bound on edge multiplicity. [Theorems and sources](docs/HUBS.md#boundary)
+
+**Why the change at three?** With two nonadjacent covering vertices, take the 2-core on their common neighborhood. Its internal edges and its spokes to both vertices are the exact answer. At multiplicity at most two, a connected component of edges linked by triangles survives exactly when every edge has two witnesses. At three covering vertices, give each row three columns. A column of type $i$ is adjacent to the other two covering vertices. A surviving row requires a second row in every column it uses. Alternating columns around a ring force the entire ring, and the remaining column per row can encode a logical requirement. Two opposite copies of a supplier make it independent of the requester. This realizes [arbitrary monotone support](#universal) with one edge per input switch and size linear in the explicit support lists for bounded thresholds. [Physical construction](docs/HUBS.md#host) · [Core and higher thresholds](docs/HUBS.md#higher)
+
+**Online.** With two fixed nonadjacent covering vertices and $d\le2$, zero losses give worst-case O(log N) updates. Allow one loss per step and raw insertions cost amortized O(√N), optimal in the exponent under OMv even if time is bounded only on histories with no level-two promotions. Two losses suffice for the same lower bound under complete label freezing. Providing the new maximal cliques restores the logarithmic algorithm in both cases. With three covering vertices and $d\le3$, even this list cannot beat the conditional barrier at zero losses. [Algorithms](docs/HUB-ONLINE.md#alg) · [Sampling and promise handling](docs/HUB-ONLINE.md#lower) · [Three-vertex lower bound](docs/HUB-ONLINE.md#hard)
+
+**Directed.** Orient the ring rows alternately. Each row edge has one cyclic and one transitive witness when the whole row is present. Each column used in the lifted solution has both signs. The resulting directed Truss membership and one-arc change flag are P-complete even at $(1,1)$ without reverse arcs. A single maximal transitive tournament is born and none is lost. Private triangles preserve the single-coordinate labels on negative streams. The construction extends to every fixed positive pair. [Directed proof](docs/HUB-TRANSFER.md#directed) · [Seven input models and size conditions](docs/HUB-TRANSFER.md#input)
+
+**Proof scope.** [HubTruss](Lean/Peeling/HubTruss.lean) proves the two-cover formulas, multiplicity-two criterion and general width bound. [ThreeHub](Lean/Peeling/ThreeHub.lean) certifies the physical graph and its row equations. [HubOrientation](Lean/Peeling/HubOrientation.lean) proves the directed projection and lift given both row signs at each used column. Ring allocation, padding, complexity classes and RAM arguments are paper proofs. [Exhaustive checks](scripts/check_hub_boundary.py) · [Compiler](scripts/check_hub_truss.py) · [Core lift](scripts/check_hub_lifts.py) · [Directed templates](scripts/check_hub_direction.py)
+
 <a name="universal"></a>
 
 ## One insertion for a general support system

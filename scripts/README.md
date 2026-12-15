@@ -25,6 +25,7 @@ done
 | Sharp thresholds · 三条分界 | [SHARP](../docs/SHARP.md) · [ATTAIN](../docs/ATTAIN.md) | [闭星、反馈与固定秩实现](check_color_star.py) |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
+| Triangle transversals · 覆盖数 | [HUBS](../docs/HUBS.md) · [online](../docs/HUB-ONLINE.md) · [transfer](../docs/HUB-TRANSFER.md) | [boundary](check_hub_boundary.py) · [host](check_hub_truss.py) · [higher levels](check_hub_lifts.py) · [direction](check_hub_direction.py) |
 | One birth · 单团新生 | [KEYED](../docs/KEYED.md) · [ONE-BIRTH](../docs/ONE-BIRTH.md) | [compiler](check_keyed.py) · [physical graphs](check_one_birth.py) · [online](check_one_stream.py) |
 | Multipartite · 多部 | [POSITIVE](../docs/POSITIVE.md) · [DIMENSION](../docs/DIMENSION.md) | [parts](check_parts.py) · [profiles](check_profiles.py) |
 | Enumeration · 枚举 | [ENUMERATION](../docs/ENUMERATION.md) · [NET](../docs/NET.md) · [RANK4](../docs/RANK4.md) | [single](check_delta.py) · [batches](check_net_delta.py) · [padding](check_padding.py) |
