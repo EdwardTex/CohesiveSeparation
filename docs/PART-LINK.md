@@ -2,6 +2,8 @@
 
 [English](../THEOREMS.md#part-link) · [通用边界定理](KEYED.md#port) · [边对象](PART-BUDGET.md#result) · [计算程序](../scripts/check_part_link.py)
 
+本文每个见证只多一个点。若同时补入多个颜色，全 1 需求见[任意阶差定理](GAP.md#result)。还要冻结所有最高阶正向量时，门槛由[没有全色面的链接](GAP-SHORT.md#result)决定。
+
 <a name="result"></a>
 
 ## 1. 从剥离到计算

@@ -19,6 +19,20 @@
 
 ## Our results and proofs
 
+### One incidence graph, three complexity questions
+
+**Our result for arbitrary rank gaps.** Assign one color to each of $p$ parts. A face uses each color at most once and has every size-$e$ subset recorded. A full face uses all colors. A short face misses at least one.
+
+Keep an $r$-face if **every** set of $h$ missing colors extends it to an active $(r+h)$-face. All $r$-subsets of an active face must survive. Insert one record with zero maximal face losses. An old promotion occurs when a previously existing object starts surviving. For $e\le r+h<p$ the first possible old promotion costs exactly **$\max(1,r-e+2)$ maximal face births**. [中文证明](docs/GAP.md#result) · [Theorem and scope](THEOREMS.md#gap)
+
+| What can change? | Example with six parts, edge records, triples extended by two colors |
+|---|---|
+| At most two births | [All old target bits freeze](docs/GAP.md#cover). |
+| Three births | [Two full cliques and one short clique](docs/GAP.md#switch) can encode circuit evaluation. [All scalar levels can freeze](docs/GAP.md#freeze), including Core and Truss. |
+| Full cliques must also freeze | [Eight births are necessary and sufficient](docs/GAP-SHORT.md#cycle). The extra cost can differ by an unbounded amount across graph types. |
+
+At the sharp budget, static membership and one-step promotion are P-complete. The three-part unit vertex core on ordinary graphs is the [NL-complete exception](docs/GAP.md#three). Both cases have an [online lower bound under OMv](docs/GAP.md#cost). [Proof status](docs/GAP.md#audit)
+
 ### When can an old table tell us whether anything changes?
 
 **Our general test.** For an insertion in a keyed incidence graph, exempt old objects and peel only new ones. Collect the old objects involved in the new witnesses that remain usable. If all collected objects are guaranteed to survive after the edit, looking up their old bits decides whether any old object gains membership. The same test gives every new object's answer. [Theorem](docs/KEYED.md#port) · [Lean proof](Lean/Incidence/KeyedPort.lean)
@@ -90,6 +104,7 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 
 | What we prove | Evidence and scope |
 |---|---|
+| **Unit demands at any gap.** Lean covers descent, the top readout, star projection and vertex rules. Physical hosts and complexity reductions have paper proofs. | [PartGap](Lean/Multipartite/PartGap.lean) · [GapQuota](Lean/Multipartite/GapQuota.lean) · [GapStar](Lean/Multipartite/GapStar.lean) · [GapCore](Lean/Multipartite/GapCore.lean) · [Wires](docs/GAP.md#wire) · [Tests](scripts/check_part_gap.py) · [Core](scripts/check_gap_core.py) · [Solver](scripts/check_gap_budget.py) |
 | **Freezing across arbitrary rank gaps.** Lean proves the threshold drop at minimal sites, compression and expansion, port protection and freezing on the physical local hypergraph. Budget comparisons and external wiring are paper proofs. | [Growth](docs/FACE-COPIES.md#drop) · [Shared replacements](docs/FACE-COPIES.md#compression) · [Port](docs/FACE-COPIES.md#port) · [Lean incidence](Lean/Incidence/FaceCopies.lean) · [Lean hypergraph](Lean/Incidence/FaceReplica.lean) · [Tests](scripts/check_face_copies.py) · [English](THEOREMS.md#copies) |
 | **Rank isolation.** Lean covers filtering, the interface from minimality, the unrestricted top coefficient lower bound, the triangle correspondence and freezing given an elimination order. The other coefficients, matching hosts and complexity arguments are paper proofs. | [Filtering](docs/RANK-ISOLATION.md#shadow) · [Lean](Lean/Incidence/FaceShadow.lean) · [Counting](docs/RANK-ISOLATION.md#profile) · [Lean](Lean/Incidence/FaceProduct.lean) · [Isolation](docs/RANK-ISOLATION.md#freeze) · [Lean](Lean/Incidence/FaceGuard.lean) · [Physical tests](scripts/check_face_shadow.py) |
 | **Complexity at the first promotion.** A local optimum controls freezing and hardness for maximal witnesses. Lean covers extraction, branching and exchange. Graph realization and timing are paper proofs. | [Counting](docs/FACE-BRANCH.md#count) · [Construction](docs/FACE-BRANCH.md#host) · [Costs](docs/FACE-BRANCH.md#cost) · [Cover size](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [Products](scripts/check_face_branch.py) · [Interfaces](scripts/check_face_port.py) |
@@ -131,9 +146,9 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
 | Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
-| Directed | [In/out (3,3) P-complete](ATLAS.md#directed) | [Frozen LB](ATLAS.md#directed) | [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] |
+| Directed | [(1,1) NL-complete](docs/GAP.md#three) · [In/out (3,3) P-complete](ATLAS.md#directed) | [Unit target LB](docs/GAP.md#cost) · [Frozen LB](ATLAS.md#directed) | [NL case in NC²](docs/GAP.md#three) · [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] |
 | Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] |
-| Multipartite | [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) | [Positive profiles frozen LB](docs/POSITIVE.md#time) | [P barrier](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] |
+| Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) | [All radii frozen LB](docs/TEMPORAL.md#time) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
 | Signed | [Positive/negative minima (3,1) P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
 | Uniform hypergraph | [Induced degree ≥2 P-complete](docs/UNIFORM.md#core) · [rank isolation](docs/RANK-ISOLATION.md#host) | [Frozen LB with one birth](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [P barrier](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [circuit problem][cvp] |
@@ -149,7 +164,7 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 | Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) | [L vs P at support 2](docs/HUBS.md#boundary) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
 | Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
-| Multipartite | [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
+| Multipartite | [Any gap at unit demands](docs/GAP.md#result) · [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) | [P barrier](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
 | Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
@@ -230,7 +245,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [192 modules](lakefile.toml) · [739 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [196 modules](lakefile.toml) · [769 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

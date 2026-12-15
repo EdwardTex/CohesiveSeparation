@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Which maximal faces matter? 哪些极大面决定计算？ | [任意阶差的全 1 定理](GAP.md#result) · [不同阶的隔离](GAP.md#freeze) | [无全色新生](GAP-SHORT.md#result) · [图型分离](GAP-SHORT.md#cycle) · [English](../THEOREMS.md#gap) |
 | Why do higher ranks freeze? 高阶对象为什么不会跟着晋升？ | [严格增长](FACE-COPIES.md#drop) · [共享替身](FACE-COPIES.md#compression) | [接线证明](FACE-COPIES.md#port) · [English](../THEOREMS.md#copies) |
 | Can a single rank pair carry the computation? 其他阶全部冻结时，哪一阶可以计算？ | [顶点到高阶对象](RANK-ISOLATION.md#host) · [同时冻结](RANK-ISOLATION.md#freeze) | [每阶新增量](RANK-ISOLATION.md#profile) · [English](../THEOREMS.md#isolation) |
 | When is the first promotion already P-complete? 首次晋升与计算困难何时重合？ | [局部最小值](FACE-BRANCH.md#local) · [指数界](FACE-BRANCH.md#count) | [最优预算接线](FACE-BRANCH.md#host) · [English](../THEOREMS.md#branch) |

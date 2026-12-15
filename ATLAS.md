@@ -6,6 +6,8 @@
 
 **带类型的推广。** 固定一种对象型，允许同时要求多种见证。[三条精确分界](docs/SHARP.md)覆盖任意均匀秩。首次解冻 T 可以早于给出旧表后变化位仍 P 完全的预算 V。其间的[并行电路](docs/SHARP.md#parallel)只需在编辑面的闭星内剥离。[实体构造](docs/ATTAIN.md)允许任意颜色组合的边，二部、多部、时间与符号等受限输入仍须核对宿主。
 
+**每组缺色各需一份支撑。** 在 $p$ 部 $e$ 均匀图上，$e\le r+h<p$，补出 $h$ 种颜色的全 1 目标与标量层号首次晋升的预算公式相同，见[任意阶差定理](docs/GAP.md#result)。两种读数可以[同时隔离](docs/GAP.md#freeze)。若所有全色面也必须冻结，最小预算变成[链接极值](docs/GAP-SHORT.md#result)，且普通图和传递团间有[无界差距](docs/GAP-SHORT.md#cycle)。
+
 本表选择可比较的精确问题。每行含静态、动态、并行三格。符号表示有证明的界，不能理解为各格已得到最优时间。原论文的[冻结分离](paper/main.pdf)与[跨结构归约](docs/MATRIX.md)分别控制输出规模和判定成本。
 
 <a name="models"></a>
@@ -30,11 +32,11 @@
 |---|---|---|---|---|
 | 无向 Core | 2 为 L 完全，3 为 P 完全 | 2 有多对数算法，3 有零变下界 | 2 在 NC²，3 有 P 障碍 | R1，L SilentCore，[二核证明](docs/BIPARTITE.md) |
 | 无向 Truss | [支撑 ≥2，P 完全](docs/HUBS.md#hard) | [零变下界与低参数算法](docs/HUB-ONLINE.md) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) | L [ThreeHub](Lean/Peeling/ThreeHub.lean)、[TriangleCap](Lean/Peeling/TriangleCap.lean)、[TwoBirthHost](Lean/Online/TwoBirthOnline.lean) |
-| 有向 D-Core | 入出 (3,3)，P 完全 | 零变下界 | P 障碍 | L DirectedFreeze，P A |
+| 有向 D-Core | [(1,1) NL 完全](docs/GAP.md#three)，(3,3) P 完全 | [(1,1) 目标下界](docs/GAP.md#cost)，(3,3) 零变下界 | (1,1) 在 NC²，(3,3) 有 P 障碍 | L DirectedFreeze，P A |
 | 有向 D-Truss | [所有固定正阈值对，P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-ONLINE.md#hard) | 从 (1,1) 起有 P 障碍 | L [HubOrientation](Lean/Peeling/HubOrientation.lean)、DirectedFreeze，P A |
 | 二部 Bi-Core | 一岸 1 在 AC⁰，(2,2) 为 L 完全，其余固定正阈值对 P 完全 | (2,2) 多对数，其余双坐标≥2 有零变下界，D=2 | (2,2) 在 NC²，高阈值 P 障碍 | [归约](docs/BIPARTITE.md)，L BiCoreBoundary、BiLadder |
 | 二部 Bitruss | 蝴蝶 1 在 AC⁰，固定 k≥2 为 P 完全 | k≥2 有零变下界。k=1 有第 1 层变化位下界 | k≥2 有 P 障碍 | [归约](docs/BIPARTITE.md)，L BiEndpoint、BiGap、BiTwo |
-| 多部 Multi-Core | 各异部 3 或三部 (1,1,2)，P 完全 | 全正向量零变下界 | P 障碍 | P C，L [PartCircuit](Lean/Multipartite/PartCircuit.lean)、[PartOnline](Lean/Multipartite/PartOnline.lean) |
+| 多部 Multi-Core | [全 1 三部 NL 完全，四部起 P 完全](docs/GAP.md#core)。三部 (1,1,2) 为 P 完全 | [全 1 目标下界](docs/GAP.md#cost)，全正向量零变下界 | 三部全 1 在 NC²，其余所列有 P 障碍 | [GapCore](Lean/Multipartite/GapCore.lean)，P C，L [PartCircuit](Lean/Multipartite/PartCircuit.lean)、[PartOnline](Lean/Multipartite/PartOnline.lean) |
 | 多部 Motif-Truss | [至少四部的每个正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [任意目标的零变下界](docs/PART-BUDGET.md#cost) · [单团](docs/ONE-BIRTH.md#online) | [变化位随阈值从 AC⁰ 至 P 完全](docs/ONE-BIRTH.md#classification) | P C，L [PartFaces](Lean/Multipartite/PartFaces.lean)、[PartCone](Lean/Multipartite/PartCone.lean)、[PartProbe](Lean/Multipartite/PartProbe.lean) |
 | 时序 Core | 交图 3 为 P 完全。事件半径 1 下 2 为 NL 完全，3 为 P 完全 | 交图与事件全尺度零变下界 | 事件 2 在 NC²，3 有 P 障碍 | P D，L [TimeOnline](Lean/Temporal/TimeOnline.lean) |
 | 时序 Truss | 交图支撑 3、事件半径 2 支撑 2 均 P 完全 | 交图与事件全尺度零变下界 | P 障碍 | P D，L [TimeTiles](Lean/Temporal/TimeTiles.lean) |

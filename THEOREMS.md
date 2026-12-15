@@ -2,6 +2,26 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="gap"></a>
+
+## Unit support for every missing color set
+
+Fix $1\le r<s=r+h\le p$ and $2\le e\le s$. In a $p$-partite $e$-uniform input, a face is a rainbow set with every $e$-subset recorded. For every set of $h$ missing colors, each surviving $r$-face must extend by exactly those colors to an $s$-face whose every $r$-subset survives. Take the greatest such family. Count all maximal face births from inserting one record, with zero losses.
+
+**The first old promotion.** At $s=p$ membership is full-transversal coverage in uniform AC⁰ and old bits freeze. At $s<p$ the sharp budget is $b=\max(1,r-e+2)$. Below it, every old bit freezes and a new face survives exactly when covered by a full birth. Given initial bits this gives uniform AC⁰ for a low-budget history, or O(1) per update with supplied births. At $b$, static membership and one-step designated and global promotion are P-complete, even with correct old target bits and the birth list for the update. Uniform NC decomposition would imply P = NC. The single exception is $r=1,e=s=2,p=3$, where all three problems are NL-complete and in NC². [Model and proof](docs/GAP.md#result)
+
+**Why the budget is independent of the gap.** Put $a=r-e\ge0$. A gain needs an active new witness outside every full facet. If there are at most $a$ full births and at most $a+h$ births in total, keep one short facet covering this witness aside. Select all full births and as many others as possible up to $a$. Inside the witness choose an object containing the edit and one point escaping each selected facet that misses the witness. Request a missing color from each unselected facet. The resulting witness lies in strictly fewer facets and still escapes all full ones. Descent is impossible. Thus at equality for $h\ge2$ there is exactly one short and $a+1$ full births. [Proof](docs/GAP.md#cover) · [Lean](Lean/Multipartite/PartGap.lean)
+
+**How to attain it.** Start with a short witness and an old interface missing one endpoint and $h-1$ extra colors. Complete one full branch for each of $a+1$ interface points outside the edit, omitting that point. These cover all new objects while missing the interface. If $e>r$ a single short witness suffices. Route two outstanding demands through a moving sequence of faces, changing one point per step. The two missing routing colors follow a nonbacktracking walk on at least four colors. Vertex objects use separate rules. With three parts and ordinary edges, cyclic orientation gives precisely the directed in/out $(1,1)$ core. With four parts two independent input tests implement conjunction. [Switch](docs/GAP.md#switch) · [Routing](docs/GAP.md#wire) · [Vertex proof](docs/GAP.md#core) · [Lean for the logical tests](Lean/Multipartite/GapCore.lean)
+
+**Isolation.** The same hard update can preserve every scalar old level at every rank pair $(i,j)$ with $j\ge e$. For $e\le r$ it can also preserve every positive demand profile with $j<p$ except the chosen unit test. At $j=p$, raising only the demand indexed by the complement of an object's colors reads its raw full-extension count. Any full birth is therefore visible at every object rank. [Proof](docs/GAP.md#freeze) · [Lean for the readout and exclusion lemmas](Lean/Multipartite/GapQuota.lean)
+
+**Freezing full extensions.** For $e\le r$, forbid all full births. In the link of the edited record take the same unit test with object rank $a$ and gap $h$, including the empty object for $a=0$. The minimum number of facets in a realizable link with a survivor and no full facet is the exact new budget for survival, promotion and hardness. Restricting to the star of an active vertex drops the object rank and strictly reduces the facet count when some facet misses its color. Hence at the minimum, the $(a+1)$-subsets of active witnesses must fail some demand at the next rank. That missing support connects to the circuit. [Finite optimization](docs/GAP-SHORT.md#result) · [Lean](Lean/Multipartite/GapStar.lean) · [Realization](docs/GAP-SHORT.md#host)
+
+**Graph types diverge.** Set $q=p-e,a=1,h=q-2$. For $q\ge6$, transitive tournaments need exactly $2q$ births. Ordinary, balanced and simultaneous cliques need strictly more, at least $3q-2\lfloor\log_2(3q)\rfloor-1$. With $3\le e<q$ the answer is $2q$, and with $e\ge q$ it is $q$. A parity cycle creates two solutions per omitted color. A directed triangle can forbid alternating triples. Pair constraints alone force additional maximal solutions. [Proof and small cases](docs/GAP-SHORT.md#cycle) · [Solver](scripts/check_gap_budget.py)
+
+**Online.** In each hard case, under OMv there is no deterministic exact word-RAM algorithm with polynomial preprocessing reporting the target flag in amortized $O(N^{1/2-\varepsilon})$ time, even with supplied births and timing only on target-frozen histories. The same update bound together with one final $O(N^{1-\varepsilon})$ root query is excluded. $N$ counts vertices and input records. [Reduction and sources](docs/GAP.md#cost) · [Formalization limits](docs/GAP.md#audit)
+
 <a name="part-link"></a>
 
 ## When does an old table suffice?

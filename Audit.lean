@@ -1,3 +1,7 @@
+import GapCore
+import GapQuota
+import GapStar
+import PartGap
 import LocalFlag
 import PartLink
 import KeyedPort
@@ -827,3 +831,33 @@ import SilentBitruss
 #print axioms LocalFlag.signed
 #print axioms LocalFlag.temporal
 #print axioms PartRigid.saturatedThrough
+#print axioms PartGap.edit
+#print axioms PartGap.ask
+#print axioms PartGap.lift
+#print axioms PartGap.direct
+#print axioms PartGap.forbid
+#print axioms PartGap.cover
+#print axioms PartGap.collect
+#print axioms PartGap.block
+#print axioms PartGap.stable
+#print axioms PartGap.dichotomy
+#print axioms PartGap.frozen
+#print axioms PartGap.rigidity
+#print axioms PartGap.fresh
+#print axioms GapStar.facets
+#print axioms GapStar.project
+#print axioms GapStar.zero
+#print axioms GapStar.strict
+#print axioms GapStar.deficit
+#print axioms GapQuota.necessary
+#print axioms GapQuota.unique
+#print axioms GapQuota.read
+#print axioms GapQuota.positive
+#print axioms GapQuota.avoid
+#print axioms GapQuota.exclude
+#print axioms GapCore.cyclic
+#print axioms GapCore.three
+#print axioms GapCore.close
+#print axioms GapCore.project
+#print axioms GapCore.expand
+#print axioms GapCore.gateExact

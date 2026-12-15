@@ -66,6 +66,13 @@ def check(path):
         require({'docs/KEYED.md#port', 'Lean/Incidence/KeyedPort.lean',
                  'THEOREMS.md#part-link', 'docs/PART-LINK.md#gap', 'docs/PART-LINK.md#examples'} <= set(all_links),
                 f'{path} missing general port test or examples')
+        require({'THEOREMS.md#gap', 'docs/GAP.md#cover', 'docs/GAP.md#freeze',
+                 'docs/GAP.md#three', 'docs/GAP.md#cost', 'docs/GAP-SHORT.md#cycle',
+                 'Lean/Multipartite/PartGap.lean', 'Lean/Multipartite/GapCore.lean',
+                 'Lean/Multipartite/GapQuota.lean', 'Lean/Multipartite/GapStar.lean',
+                 'scripts/check_part_gap.py', 'scripts/check_gap_core.py',
+                 'scripts/check_gap_budget.py'} <= set(all_links),
+                f'{path} missing unit demand theorem or witnesses')
         require({'Lean/Incidence/LocalFlag.lean', 'docs/PART-LINK.md#transfer',
                  'scripts/check_local_flag.py', 'docs/PART-LINK.md#test', 'docs/PART-LINK.md#host',
                  'docs/PART-LINK.md#rigid', 'docs/PART-LINK.md#isolate',

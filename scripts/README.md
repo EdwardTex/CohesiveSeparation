@@ -29,6 +29,7 @@ done
 | Rank isolation · 跨阶冻结 | [Sharp profile and isolation](../docs/RANK-ISOLATION.md) | [Physical records, all other ranks](check_face_shadow.py) · [Five local optima](check_face_port.py) |
 | Top faces and frozen histories · 顶层面与冻结历程 | [Face budget](../docs/FACE-BRANCH.md) · [history](../docs/HUB-ONLINE.md#history) | [rank product](check_face_branch.py) · [local port](check_face_port.py) · [history](check_hub_history.py) |
 | Triangle transversals · 覆盖数 | [HUBS](../docs/HUBS.md) · [online](../docs/HUB-ONLINE.md) · [transfer](../docs/HUB-TRANSFER.md) | [boundary](check_hub_boundary.py) · [host](check_hub_truss.py) · [higher levels](check_hub_lifts.py) · [direction](check_hub_direction.py) |
+| Unit demands at arbitrary gaps · 任意阶差 | [Proof scope](../docs/GAP.md#audit) · [Finite search](../docs/GAP-SHORT.md#verify) | [36 physical hosts](check_part_gap.py) · [Vertex cases](check_gap_core.py) · [Six optima and cycle families](check_gap_budget.py) |
 | Signs, time and directions · 三类投影 | [Transfer](../docs/PART-LINK.md#transfer) | [Five-vertex inputs and directed circuits](check_local_flag.py) |
 | Higher ranks · 高阶多部团 | [Budget search](../docs/PART-LINK.md#examples) · [Scope](../docs/PART-LINK.md#audit) | [Search, local tests and physical circuits](check_part_link.py) |
 | Positive profiles · 任意逐部正向量 | [Isolation and counts](../docs/PART-BUDGET.md#audit) | [Physical circuits, old tables and scalar ranks](check_part_budget.py) |
