@@ -33,6 +33,10 @@ All counts compare the two snapshots. The paper also gives a mixed-edit result f
 
 When the number of parts is itself an input, [profile change detection (中文)](DIMENSION.md) is NP-complete for both families, even when at most one object changes. The exact count of new maximal thresholds encodes the number of satisfying assignments. [Rank-four enumeration (中文)](RANK4.md) gives a separate implication for arbitrary-width CNF and revisits the earlier fixed-width assumption.
 
+## Upper bounds on negative support
+
+[Signed graphs (中文)](SIGNED.md) studies maximal vertex sets with bounded negative degree and maximal edge sets with bounded unbalanced support. For every fixed positive support threshold k ≥ 2 and cap r ≥ 0, deciding whether one positive edge insertion creates a new maximal solution is Σ₂ᴾ-complete for Core and NP-complete for Truss. Deciding whether any old maximal solution disappears is Σ₂ᴾ-complete for both. The constructions allow disconnected solutions. With cap zero and b negative edges or unbalanced triangles, the sharp maximum number of births and losses on each side is 2^b for Core and 3^b for Truss. The [enumerator](scripts/signed_enum.py) also supports positive caps.
+
 ## Check the proofs
 
 Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file pins Lean 4.19.0. The proofs use Lean's standard library. The audit uses Bash and Python 3.
@@ -45,9 +49,12 @@ python3 -B scripts/check_delta.py
 python3 -B scripts/check_parts.py
 python3 -B scripts/check_profiles.py
 python3 -B scripts/check_padding.py
+python3 -B scripts/check_signed.py
+python3 -B scripts/check_signed_delta.py
+python3 -B scripts/check_signed_enum.py
 ```
 
-The script builds 108 library modules and prints the transitive axiom dependencies of 153 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+The script builds 114 library modules and prints the transitive axiom dependencies of 178 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
 
 ## Build the paper
 

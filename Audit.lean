@@ -1,3 +1,6 @@
+import SignedBudget
+import SignedBranches
+import SignedCNF
 import ProfileFront
 import SelectorPadding
 import PartCircuit
@@ -180,3 +183,28 @@ import SilentBitruss
 #print axioms SelectorPadding.short
 #print axioms SelectorPadding.cutoff
 #print axioms SelectorPadding.reduction
+#print axioms SignedRing.follow
+#print axioms SignedRing.Layout.undo
+#print axioms SignedRing.Layout.sound
+#print axioms SignedRing.Layout.complete
+#print axioms SignedRing.Layout.maximalIff
+#print axioms SignedCNF.same
+#print axioms SignedCNF.decode
+#print axioms SignedCNF.classify
+#print axioms SignedCNF.inject
+#print axioms SignedCNF.flip
+#print axioms SignedSeal.level
+#print axioms SignedSeal.strip
+#print axioms SignedSeal.edit
+#print axioms SignedSeal.changes
+#print axioms SignedQuant.silent
+#print axioms SignedQuant.losses
+#print axioms SignedQuant.births
+#print axioms SignedQuant.uniqueOld
+#print axioms SignedBranches.low
+#print axioms SignedBranches.top
+#print axioms SignedBranches.loss
+#print axioms SignedBranches.repair
+#print axioms SignedBudget.cover
+#print axioms SignedBudget.recover
+#print axioms SignedBudget.capacity
