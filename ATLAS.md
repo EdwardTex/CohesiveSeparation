@@ -35,7 +35,7 @@
 | 二部 Bi-Core | 一岸 1 在 AC⁰，(2,2) 为 L 完全，其余固定正阈值对 P 完全 | (2,2) 多对数，其余双坐标≥2 有零变下界，D=2 | (2,2) 在 NC²，高阈值 P 障碍 | [归约](docs/BIPARTITE.md)，L BiCoreBoundary、BiLadder |
 | 二部 Bitruss | 蝴蝶 1 在 AC⁰，固定 k≥2 为 P 完全 | k≥2 有零变下界。k=1 有第 1 层变化位下界 | k≥2 有 P 障碍 | [归约](docs/BIPARTITE.md)，L BiEndpoint、BiGap、BiTwo |
 | 多部 Multi-Core | 各异部 3 或三部 (1,1,2)，P 完全 | 全正向量零变下界 | P 障碍 | P C，L [PartCircuit](Lean/Multipartite/PartCircuit.lean)、[PartOnline](Lean/Multipartite/PartOnline.lean) |
-| 多部 Motif-Truss | [四部 (3,1,1,1) 单团新生 P 完全](docs/ONE-BIRTH.md#static) | [全正向量零变下界](docs/ONE-BIRTH.md#online) | [变化位随阈值从 AC⁰ 至 P 完全](docs/ONE-BIRTH.md#classification) | P C，L [PartFaces](Lean/Multipartite/PartFaces.lean)、[PartCone](Lean/Multipartite/PartCone.lean)、[PartProbe](Lean/Multipartite/PartProbe.lean) |
+| 多部 Motif-Truss | [至少四部的每个正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [任意目标的零变下界](docs/PART-BUDGET.md#cost) · [单团](docs/ONE-BIRTH.md#online) | [变化位随阈值从 AC⁰ 至 P 完全](docs/ONE-BIRTH.md#classification) | P C，L [PartFaces](Lean/Multipartite/PartFaces.lean)、[PartCone](Lean/Multipartite/PartCone.lean)、[PartProbe](Lean/Multipartite/PartProbe.lean) |
 | 时序 Core | 交图 3 为 P 完全。事件半径 1 下 2 为 NL 完全，3 为 P 完全 | 交图与事件全尺度零变下界 | 事件 2 在 NC²，3 有 P 障碍 | P D，L [TimeOnline](Lean/Temporal/TimeOnline.lean) |
 | 时序 Truss | 交图支撑 3、事件半径 2 支撑 2 均 P 完全 | 交图与事件全尺度零变下界 | P 障碍 | P D，L [TimeTiles](Lean/Temporal/TimeTiles.lean) |
 | 符号 Core | 正负度 (3,1)，P 完全 | 零变下界 | P 障碍 | L SignedPair，P E |
@@ -76,6 +76,8 @@
 - 单独问旧单元的**支撑 2 成员位**是否改变，L=0 时分界移到 B=4。B≤3 可维护整个第 2 层，单步至多一个旧成员位改变，任意成员查询 O(1)，更新摊还时间为 [O(N^(35/72) log N)](docs/BISTREAM.md)，包括正例。B=4 已有 [OMv 条件下界](docs/BIPARTITE.md#switch)。
 
 <a name="multipartite"></a>
+
+**任意正 Truss 向量。** [多团新生定理](docs/PART-BUDGET.md#result)允许同时冻结全部逐部正 Core、其他正 Truss 向量和所有标量阶。其[三种复杂度归约](docs/PART-BUDGET.md#cost)均以真实插边为单位。
 
 **C。** 固定部数 p≥3。每点复制到每一部，原边在不同部间复制全部 p(p−1) 次。每个点在每一异部都有一份原邻居，每条边在每个第三部都有一份原公共邻居。对相等阈值逐轮归纳即得静态等价。动态可固定三部。完整参数模型中每个部 j 有一个阈值，顶点只检查自身以外的部，边只检查两个端点部以外的部。
 

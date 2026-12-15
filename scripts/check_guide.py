@@ -58,6 +58,11 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'docs/PART-BUDGET.md#count', 'docs/PART-BUDGET.md#switch',
+                 'docs/PART-BUDGET.md#freeze', 'scripts/check_part_budget.py',
+                 'Lean/Multipartite/PartBudget.lean', 'Lean/Multipartite/PartProduct.lean',
+                 'Lean/Multipartite/PartShield.lean', 'Lean/Multipartite/PartStrip.lean'}
+                <= {url for row in matrix for url in row}, f'{path} missing multipartite isolation')
         require({'docs/KEYED.md#compiler', 'docs/ONE-BIRTH.md#host', 'docs/ONE-BIRTH.md#online',
                  'Lean/Incidence/Keyed.lean', 'Lean/Multipartite/PartFaces.lean'}
                 <= {url for row in matrix for url in row}, f'{path} missing one-birth proof links')

@@ -1,3 +1,7 @@
+import PartStrip
+import PartShield
+import PartProduct
+import PartBudget
 import FaceReplica
 import FaceProduct
 import FaceGuard
@@ -752,3 +756,41 @@ import SilentBitruss
 #print axioms FaceReplica.freeze
 #print axioms FaceCopies.rankDrop
 #print axioms FaceReplica.freezeOptimal
+#print axioms PartBudget.greatestT
+#print axioms PartBudget.lift
+#print axioms PartBudget.before
+#print axioms PartBudget.first
+#print axioms PartBudget.cause
+#print axioms PartBudget.completeKey
+#print axioms PartBudget.injectKeys
+#print axioms PartBudget.budget
+#print axioms PartBudget.required
+#print axioms PartBudget.atMinimum
+#print axioms PartBudget.endpoint
+#print axioms PartBudget.isolate
+#print axioms PartBudget.backupArm
+#print axioms PartBudget.groupBirths
+#print axioms PartBudget.exactBudget
+#print axioms PartBudget.lossless
+#print axioms PartProduct.positive
+#print axioms PartProduct.exchange
+#print axioms PartProduct.grow
+#print axioms PartProduct.branches
+#print axioms PartProduct.budget
+#print axioms PartShield.supply
+#print axioms PartShield.exclude
+#print axioms PartShield.privateDead
+#print axioms PartShield.missing
+#print axioms PartShield.localize
+#print axioms PartShield.noRegion
+#print axioms PartShield.ceiling
+#print axioms PartShield.coreBox
+#print axioms PartStrip.path
+#print axioms PartStrip.endpoints
+#print axioms PartStrip.project
+#print axioms PartStrip.expand
+#print axioms PartStrip.exactGate
+#print axioms PartStrip.quiet
+#print axioms PartStrip.same
+#print axioms PartStrip.circuit
+#print axioms PartStrip.silent

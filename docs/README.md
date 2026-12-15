@@ -12,6 +12,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 | Can a single rank pair carry the computation? 其他阶全部冻结时，哪一阶可以计算？ | [顶点到高阶对象](RANK-ISOLATION.md#host) · [同时冻结](RANK-ISOLATION.md#freeze) | [每阶新增量](RANK-ISOLATION.md#profile) · [English](../THEOREMS.md#isolation) |
 | When is the first promotion already P-complete? 首次晋升与计算困难何时重合？ | [局部最小值](FACE-BRANCH.md#local) · [指数界](FACE-BRANCH.md#count) | [最优预算接线](FACE-BRANCH.md#host) · [English](../THEOREMS.md#branch) |
 | How many vertices meet every triangle? 覆盖全部三角形需要几个点？ | [两点与三点](HUBS.md) | [在线分界](HUB-ONLINE.md) · [单弧与跨图归约](HUB-TRANSFER.md) · [English](../THEOREMS.md#hubs) |
+| Can any positive Truss vector carry the computation? 能否任意指定目标向量？ | [新生预算](PART-BUDGET.md#result) · [三角形线路](PART-BUDGET.md#circuit) | [同时冻结](PART-BUDGET.md#freeze) · [English](../THEOREMS.md#part-budget) |
 | Can one edit encode an entire support system? 一条插边能表达哪些支撑系统？ | [多需求、去重与接口](KEYED.md) | [一团新生的精确分界](ONE-BIRTH.md) · [English](../THEOREMS.md#universal) |
 | What links peeling and maximal solutions? 几个新生极大面才可能打破冻结？ | [面关联图与分界定理](INCIDENCE.md) | [端口归约](PORTS.md) · [证明路线](INCIDENCE.md#plan) |
 | How do types change the boundary? 同色替补为什么重要？ | [多项需求与整层重算](COLOR.md#pins) | [图与超图区别](COLOR.md#graph) · [匹配构造与归约](COLOR-HARD.md) |

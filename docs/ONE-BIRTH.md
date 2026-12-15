@@ -2,6 +2,8 @@
 
 [English theorem](../THEOREMS.md#universal) · [统一归约](KEYED.md#compiler) · [前一版九团构造](POSITIVE.md#truss) · [Lean](../Lean/Multipartite/PartFaces.lean) · [实体图回归](../scripts/check_one_birth.py)
 
+**多团推广。** [任意正向量的隔离定理](PART-BUDGET.md#result)给出了边对象在单团以上的计算门槛，以及高阶对象的乘积下界。
+
 <a name="classification"></a>
 
 ## 1. 问题和分界
