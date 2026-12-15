@@ -1,4 +1,5 @@
-import ColorGraph
+import ColorSharp
+import ColorLocal
 import FaceBarrier
 import PortTransfer
 import BiTerminal
@@ -597,3 +598,47 @@ import SilentBitruss
 #print axioms ColorLayer.replaceEdited
 #print axioms ColorLayer.graphRule
 #print axioms ColorLayer.graphBarrier
+
+#print axioms ColorLayer.minimize
+#print axioms ColorLayer.Least.object
+#print axioms ColorLayer.notTogether
+#print axioms ColorLayer.through
+#print axioms ColorLayer.variation
+#print axioms ColorLayer.varies.outside
+#print axioms ColorLayer.twoThrough
+#print axioms ColorLayer.slots
+#print axioms ColorLayer.swapShape
+#print axioms ColorLayer.exchange
+#print axioms ColorLayer.expose
+
+#print axioms ColorLayer.pack
+#print axioms ColorLayer.single.unique
+#print axioms ColorLayer.offerCount
+#print axioms ColorLayer.varyingCount
+#print axioms ColorLayer.twoColors
+#print axioms ColorLayer.vacant
+#print axioms ColorLayer.stableColor
+#print axioms ColorLayer.position
+#print axioms ColorLayer.single.paysFor
+#print axioms ColorLayer.pays.unique
+#print axioms ColorLayer.second
+
+#print axioms ColorLayer.payments
+#print axioms ColorLayer.sameType
+#print axioms ColorLayer.absentUnique
+#print axioms ColorLayer.absentFixed
+#print axioms ColorLayer.sharpCount
+#print axioms ColorLayer.sharpFresh
+#print axioms ColorLayer.sharpRule
+#print axioms ColorLayer.sharpBarrier
+
+#print axioms ColorLayer.recompute
+#print axioms ColorLayer.detect
+#print axioms ColorLayer.relabel
+#print axioms ColorLayer.shadowGood
+#print axioms ColorLayer.starLift
+#print axioms ColorLayer.starFresh
+#print axioms ColorLayer.starDirect
+#print axioms ColorLayer.starReduce
+#print axioms ColorLayer.starFlag
+#print axioms ColorLayer.selectRed

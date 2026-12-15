@@ -10,6 +10,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 |---|---|---|
 | What links peeling and maximal solutions? 几个新生极大面才可能打破冻结？ | [面关联图与分界定理](INCIDENCE.md) | [端口归约](PORTS.md) · [证明路线](INCIDENCE.md#plan) |
 | How do types change the boundary? 同色替补为什么重要？ | [多项需求与整层重算](COLOR.md#pins) | [图与超图区别](COLOR.md#graph) · [匹配构造与归约](COLOR-HARD.md) |
+| Which births matter? 首次解冻与局部判据失效有何区别？ | [三条分界与闭星](SHARP.md) | [匹配构造](ATTAIN.md) · [并行判据](SHARP.md#parallel) |
 | Can Core simulate other peeling problems? 核怎样转移到边支撑？ | [Core → triangle / butterfly](MATRIX.md) | [有向与符号提升](../ATLAS.md#directed) |
 | Can a zero-change sequence be hard? 零变序列为什么仍有下界？ | [向量开关、变化位和回滚](ONLINE.md) | [有限字长、读写与超时](WORDRAM.md) |
 | When is a biclique change informative? 闭合二部团变化能限制哪些更新？ | [阈值分类与归约](BIPARTITE.md) | [支撑 2 的在线上界](BISTREAM.md) |

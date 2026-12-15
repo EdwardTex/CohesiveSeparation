@@ -1,6 +1,6 @@
 # 达到带类型分界的实体图
 
-[分界和符号](COLOR.md#boundary) · [标量构造](PORTS.md) · [实体图回归](../scripts/check_colored.py) · [中文首页](../README.zh.md#contributions) · [English](../README.md#contributions)
+[分界和符号](COLOR.md#boundary) · [多项支撑与旧表归约](ATTAIN.md) · [标量构造](PORTS.md) · [实体图回归](../scripts/check_colored.py) · [中文首页](../README.zh.md#contributions) · [English](../README.md#contributions)
 
 本页固定一种对象型 r 和一种见证型 s≥r。颜色只规定计数，允许所有颜色组合的 p 元组。编辑插入一条型为 e 的 p 元组 E。除特别声明外，输入没有额外禁止集。取 e≤r，且存在被编辑触及的增长色。d 是所有增长色上 rᵢ−eᵢ 的最小值，D 只在被触及的增长色上取最小值。B 计新生极大面。每个构造都保证没有失效极大面。
 
@@ -93,4 +93,4 @@ $$B=2+2q-a=d+2+\max(0,d+2-p).$$
 
 ## 验证范围
 
-运行 `python3 -B scripts/check_colored.py`。脚本直接从 p 元组重建见证、含编辑元组的极大面及其可替补点。单点流检查端口和背景层号，反馈、两组扩张、对称构造与异色替补各检查真、假实例。只有显式声明的对称构造可能输入额外禁止集。[Lean](../Lean/Incidence/ColorGraph.lean)覆盖带禁止集秩上界的冻结侧和[抽象端口传递](../Lean/Incidence/PortTransfer.lean)。本页的实体图布局、复杂度归约及一般 p 的构造上界为纸笔推导。若两组构造的新生数严格小于 D+2，本页未在该更小预算证明在线下界。
+运行 `python3 -B scripts/check_colored.py`。脚本直接从 p 元组重建见证、含编辑元组的极大面及其可替补点。单点流检查端口和背景层号，反馈、两组扩张、对称构造与异色替补各检查真、假实例。只有显式声明的对称构造可能输入额外禁止集。[Lean](../Lean/Incidence/ColorGraph.lean)覆盖带禁止集秩上界的冻结侧和[抽象端口传递](../Lean/Incidence/PortTransfer.lean)。本页的实体图布局、复杂度归约及一般 p 的构造上界为纸笔推导。若两组构造的新生数严格小于 D+2，[每步恰有一个旧成员变化的条件下界](ATTAIN.md#query)适用于该较小预算。对全冻结流仍未解决。

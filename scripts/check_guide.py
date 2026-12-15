@@ -51,12 +51,14 @@ def check(path):
         require(len(contributions) == 2, f'{path} missing contributions')
         spotlight = contributions[1].split('<a name="core"></a>', 1)[0]
         require(r'B_{\min}=\max(1,r-p+2)' in spotlight, f'{path} missing birth threshold')
+        require(r'U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V)' in spotlight,
+                f'{path} missing uniform-rank thresholds')
         require(r'T=\min(D+2,2d+2)' in spotlight, f'{path} missing typed threshold')
         for row in [r for r in spotlight.splitlines() if r.startswith('|')][2:]:
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
-        require(len(matrix) >= 6, f'{path} missing contribution rows')
+        require(len(matrix) >= 9, f'{path} missing contribution rows')
         for family in ('core', 'truss', 'clique'):
             part = body.split(f'<a name="{family}"></a>', 1)[1].split('<a name=', 1)[0]
             rows = [r for r in part.splitlines() if r.startswith('|')][2:]

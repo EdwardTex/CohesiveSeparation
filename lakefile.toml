@@ -3,7 +3,8 @@ version = "0.1.0"
 defaultTargets = [
   # Incidence
   "Incidence", "FaceCount", "FaceBarrier", "PortTransfer",
-  "ColorCount", "ColorLayer", "ColorEdit", "ColorGraph",
+  "ColorCount", "ColorLayer", "ColorEdit", "ColorSelect", "ColorLocal",
+  "ColorGraph", "ColorSwap", "ColorCharge", "ColorSharp",
   # Directed
   "Cohesive", "Transfer", "Bridge", "Layers", "Maximal", "Simulations", "RankBound",
   "DirectedFreeze", "ArcLift",
@@ -46,6 +47,21 @@ defaultTargets = [
 ]
 
 # Incidence
+[[lean_lib]]
+name = "ColorSelect"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "ColorLocal"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "ColorSwap"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "ColorCharge"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "ColorSharp"
+srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "ColorCount"
 srcDir = "Lean/Incidence"

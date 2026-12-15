@@ -22,6 +22,7 @@ done
 |---|---|---|
 | Face incidence · 面关联图 | [INCIDENCE](../docs/INCIDENCE.md) · [PORTS](../docs/PORTS.md) | [All families on five vertices](check_faces.py) · [Port checks](check_incidence.py) · 加 `--full` 覆盖至 r=5 的双端开关与至 r=3 的单点开关 |
 | Typed faces · 带类型的面 | [COLOR](../docs/COLOR.md) · [COLOR-HARD](../docs/COLOR-HARD.md) | [Multi-demand peeling](check_color_layer.py) · [Uniform edges and switches](check_colored.py) |
+| Sharp thresholds · 三条分界 | [SHARP](../docs/SHARP.md) · [ATTAIN](../docs/ATTAIN.md) | [闭星、反馈与固定秩实现](check_color_star.py) |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
 | Multipartite · 多部 | [POSITIVE](../docs/POSITIVE.md) · [DIMENSION](../docs/DIMENSION.md) | [parts](check_parts.py) · [profiles](check_profiles.py) |

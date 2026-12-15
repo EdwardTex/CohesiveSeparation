@@ -16,9 +16,21 @@ For fixed 2≤p≤s and 1≤r<s, insert a p-edge into a uniform hypergraph with 
 
 At the boundary, the [physical construction](docs/PORTS.md) proves the layout, actual birth count and zero losses on paper. The same fixed levels k≥max(1,p−r)+3 give P-complete static membership and one-edit change, and an OMv-conditional online barrier. The physical proof and complexity claims are outside the Lean transfer lemma. The [feedback construction](docs/COLOR-HARD.md#switch) gives the one-edit result at this lower level. At three levels higher, at most one old membership needs to change. See [port tests](scripts/check_incidence.py) and [feedback tests](scripts/check_colored.py).
 
+<a name="thresholds"></a>
+
 ## Typed objects and simultaneous demands
 
-Fix one object profile. Under a small birth budget, an active new witness must lie in one facet meeting all demand thresholds. The [old graph computation](docs/COLOR.md#pins) also works with losses. With same-color replacements, the sharp single-demand birth count is d+2 for hereditary families and min(D+2,2d+2) for graphs, using the [growth and edit assumptions](docs/COLOR.md#boundary). The [matching layouts](docs/COLOR-HARD.md) and complexity reductions use paper proofs. The lower bound for any bounded obstruction size is formalized.
+The [face incidence graph](docs/INCIDENCE.md#model) stores all feasible vertex sets, with arcs adding one vertex. Fix one object profile $r$ and witness profiles $s^a\ge r$. Each coordinate counts vertices of one color. Witnesses of type $a$ require every contained object to survive and contribute one unit to each of them. A layer is the greatest set of objects meeting every threshold $k_a$. Insert a missing $p$-edge with profile $e\le r$. A birth is a new maximal clique, of any profile. The support requirements can be simultaneous and distinct.
+
+Suppose at least one color used by the edit grows in some requirement. Minimize $r_i-e_i$ over all growing colors for $d$, or only over growing colors touched by the edit for $D$. Define $U=d+2+\max(0,d+2-p)$, $V=D+2$ and $T=\min(U,V)$. The budget $B$ counts births. Here is the [sharp result](docs/SHARP.md).
+
+1. For $B<U$, every surviving new object belongs to one born facet providing all requirements. The proof chooses a counterexample lying in the fewest facets. Exchanging one vertex forces distinct facets. Counting a facet only at its last omitted vertex avoids double counting. [At U](docs/ATTAIN.md#one), two facets can jointly sustain a new object that neither can sustain alone.
+2. For $B<V$, restrict peeling to the closed star of the edit, the sets whose union with the inserted edge is feasible. New membership is exact there. Force the old objects surviving there to stay, then peel on the old graph to recover all old memberships. The flag is true exactly when some forced old object was previously absent. With fixed parameters and the old table, it is in [uniform AC⁰](docs/SHARP.md#parallel). [At V](docs/ATTAIN.md#feedback), the flag can be P-complete even with this table, with a separate conditional online bound.
+3. If each deleted edit vertex in each born facet can be replaced by an outside vertex of the same color in the old graph, no old label changes for $B<T$. [At T](docs/ATTAIN.md#two) an old label can change and flag detection from the two snapshots can be P-complete for fixed positive thresholds. A general hereditary family with the same replacement promise needs just d+2 births. Merely forbidding losses can allow one birth to suffice in a [two-color example](docs/COLOR-HARD.md#weak).
+
+**A query separation at the same budget.** In the single-witness-profile case with $U<V$, set $B=U$. For one fixed threshold, given its old table, detecting at least one promotion is in uniform AC⁰. Detecting at least two, or testing a designated old object, is P-complete. The [online reduction](docs/ATTAIN.md#query) for the latter two tasks needs the time guarantee only on histories with exactly one old promotion per insertion. The all-frozen case at U remains open.
+
+The first two upper bounds on computation allow losses. These results apply to unrestricted color patterns in a uniform hypergraph. For restricted graphs check the [model assumptions](docs/COLOR.md#model). The physical layouts, circuit sizes and complexity reductions are paper proofs. The following formal results establish the combinatorial lower bounds and membership formulas.
 
 | Logical step | Formal entry |
 |---|---|
@@ -27,8 +39,13 @@ Fix one object profile. Under a small birth budget, an active new witness must l
 | Determine new membership, recompute old membership, detect a change and prove freezing | [ColorLayer.fresh, reduce, flag, barrier, inert](Lean/Incidence/ColorEdit.lean) |
 | Cover a forbidden set of arbitrary bounded size and specialize to graphs | [ColorLayer.obstruction, rankFresh, rankRule, rankBarrier, rankTwo](Lean/Incidence/ColorGraph.lean) |
 | Count facets through a point and separate the two graph budgets | [ColorLayer.popular, graphFresh, replaceEdited, graphRule, graphBarrier](Lean/Incidence/ColorGraph.lean) |
+| Minimize containing facets and force a swap | [ColorLayer.minimize, exchange, expose](Lean/Incidence/ColorSwap.lean) |
+| A facet pays for only one omitted vertex | [ColorLayer.stableColor, second](Lean/Incidence/ColorCharge.lean) |
+| Optimal rank bound, single-facet formula and freezing | [ColorLayer.sharpCount, sharpFresh, sharpRule, sharpBarrier](Lean/Incidence/ColorSharp.lean) |
+| Select the edited coordinates independently | [ColorLayer.selectRed](Lean/Incidence/ColorSelect.lean) |
+| Closed-star transfer, membership and change | [ColorLayer.relabel, shadowGood, starFresh, starReduce, starFlag](Lean/Incidence/ColorLocal.lean) |
 
-[Independent exhaustive checks](scripts/check_color_layer.py) cover finite families on five vertices for selected profiles. The [rectangle application](docs/COLOR.md#rectangles) also checks every single-birth insertion on a 3×3 matrix with four support requirements.
+[Star and boundary checks](scripts/check_color_star.py) include uniform ranks 2–4 and a feedback circuit. [Independent exhaustive checks](scripts/check_color_layer.py) cover finite families on five vertices for selected profiles. The [rectangle application](docs/COLOR.md#rectangles) also checks every single-birth insertion on a 3×3 matrix with four support requirements.
 
 ## Manuscript
 

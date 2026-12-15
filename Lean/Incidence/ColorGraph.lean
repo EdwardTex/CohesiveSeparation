@@ -1,4 +1,4 @@
-import ColorEdit
+import ColorSelect
 
 namespace ColorLayer
 open DeltaFamily ColorCount Mass
@@ -127,11 +127,6 @@ theorem graphFresh (h : hereditary P) (d : FaceCount.Ground M.D)
     live M P X ↔ seed M P E X := by
   exact rankFresh h d (rankTwo pair) cover rs low (by simpa using few) e
 
-def touched (c : V → I) (E : SetOf V) (i : I) := ∃ x, E x ∧ c x = i
-
-def editedBudget (M : Model V I J) (E : SetOf V) (b : Nat) :=
-  ∀ j i, M.r i < M.s j i → touched M.c E i → size M.D M.c E i + b ≤ M.r i + 1
-
 /-- Retain X on untouched types. Only the edited types have to pay
     for excluding competitors. -/
 theorem replaceEdited (h : hereditary P) (d : FaceCount.Ground M.D)
@@ -139,47 +134,12 @@ theorem replaceEdited (h : hereditary P) (d : FaceCount.Ground M.D)
     (rs : ∀ j i, M.r i ≤ M.s j i) (a : P W) (w : wit M j W)
     (e : sub E W) (x : sub X W) (n : obj M X) :
     ∃ Y, sub E Y ∧ sub Y W ∧ obj M Y ∧ ∀ F, birth P E F → sub Y F → sub X F := by
-  let U := fun z => W z ∧ (touched M.c E (M.c z) ∨ X z)
-  have eu : sub E U := fun z p => ⟨e z p,.inl ⟨z,p,rfl⟩⟩
-  obtain ⟨m,i⟩ := NetDelta.complete h d.all a
-  have b := (cover _).mp (birthIff.mpr ⟨m,comp e i⟩)
-  obtain ⟨A,o,t,f,g⟩ := FaceBarrier.hit d eu (L.erase (PrefixEnum.greedy P M.D W))
-  let B := fun z => A z ∨ (X z ∧ ¬touched M.c E (M.c z))
-  have bw : sub B W := fun z p => p.elim (fun u => (t z u).1) (fun u => x z u.1)
-  have bound : ∀ v, size M.D M.c B v ≤ M.r v := by
-    intro v
-    by_cases touch : touched M.c E v
-    · have ba : sub (part M.c B v) (part M.c A v) := by
-        rintro z ⟨p|p,q⟩
-        · exact ⟨p,q⟩
-        exact (p.2 (q.symm ▸ touch)).elim
-      by_cases u : M.r v < M.s j v
-      · have c := low j v u touch
-        have l := List.length_erase_of_mem b
-        have z := List.length_pos_of_mem b
-        have r := FaceCount.splitSize M.D o
-        have y : size M.D M.c (FaceCount.rest A E) v ≤ num M.D (FaceCount.rest A E) :=
-          Mass.mono _ (fun _ _ u => u.1)
-        apply Nat.le_trans (show size M.D M.c B v ≤ size M.D M.c A v from
-          Mass.mono _ (fun _ _ => ba _))
-        rw [ColorCount.split M.D M.c o]
-        omega
-      exact Nat.le_trans (less (D:=M.D) (c:=M.c) bw v) (by
-        rw [show size M.D M.c W v = M.s j v from w v]; omega)
-    rw [←n v]
-    apply Mass.mono
-    rintro z _ ⟨p|p,q⟩
-    · exact ⟨(t z p).2.resolve_left (by rw [q]; exact touch),q⟩
-    exact ⟨p.1,q⟩
-  obtain ⟨Y,u,v,r⟩ := complete d bw bound
-    (fun k => Nat.le_trans (rs j k) (Nat.le_of_eq (w k).symm))
-  refine ⟨Y,fun z p => u z (.inl (o z p)),v,r,?_⟩
-  intro F y z
-  by_cases f : F = PrefixEnum.greedy P M.D W
-  · exact f.symm ▸ comp x i
-  have t := g F ((List.mem_erase_of_ne f).mpr ((cover _).mp y))
-    (fun _ p => z _ (u _ (.inl p)))
-  exact fun _ p => t _ ⟨x _ p,.inr p⟩
+  obtain ⟨Y,i,t,r,l,k⟩ := selectRed ⟨h,d,rs,cover,low⟩ a w e n (fun _ p => x _ p.1)
+  refine ⟨Y,i,t,r,?_⟩
+  intro F y z v p
+  by_cases u : touched M.c E (M.c v)
+  · exact k F y (fun _ q => z _ q.1) v ⟨x _ p,u⟩
+  exact z v (l v ⟨p,u⟩)
 
 theorem rankRule (h : hereditary P) (d : FaceCount.Ground M.D)
     {p : Nat} (rank : rankAtMost P p) (cover : ∀ F, birth P E F ↔ F ∈ L)

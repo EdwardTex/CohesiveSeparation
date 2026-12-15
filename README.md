@@ -21,17 +21,22 @@ $$B_{\min}=\max(1,r-p+2).$$
 
 For an ordinary edge insertion this gives **1** for Core, **2** for edges supported by triangles and **3** for triangles supported by four-cliques. Write $b=\max(1,p-r)$. For $p>r$ every actual insertion reaches the boundary or exceeds it.
 
-**What changes when vertices have types?** Count each color separately in the inserted edge $e$, object $r$ and witness $s$, with $e\le r\le s$. A color grows when $s_i>r_i$. Let $d$ be the minimum of $r_i-e_i$ over growing colors and $D$ the minimum over growing colors used by the edit. If the edit touches none, old labels always freeze. Otherwise assume [same-color replacement](docs/COLOR.md#model). In every new maximal clique, removing either endpoint must allow an outside vertex of that color to take its place in the old graph. The sharp boundary for ordinary graphs is
+**Three thresholds for typed vertices.** Count colors in the inserted edge $e$, object $r$ and each witness $s^a$, with $e\le r\le s^a$. A color grows if any witness needs more of it than the object does. Let $d$ be the minimum of $r_i-e_i$ over growing colors and $D$ the minimum over growing colors used by the edit. If the edit touches none, old labels always freeze. Otherwise assume [same-color replacement](docs/COLOR.md#model). In each new maximal clique, removing any vertex of the inserted edge must allow an outside vertex of that color to take its place in the old graph.
 
-$$T=\min(D+2,2d+2).$$
+For **every uniform rank** $p\ge2$, the first birth count permitting an old label to change is $T$.
 
-For a red–red insertion with $r=(4,1)$ and $s=(5,2)$, the first possible change needs **four** new maximal cliques. An arbitrary hereditary family needs **three** maximal faces. If replacements may switch colors, even **one** birth with no losses can suffice.
+$$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
+
+For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **where support comes from** and **what can be computed locally**. With $p=3$, $e=(3,0)$, $r=(9,3)$ and $s=(10,4)$ at level 4, seven births can change old labels. At seven the global change flag is still in AC⁰ given the old membership table. At eight it can be P-complete even with that table. [English theorem guide](THEOREMS.md#thresholds)
 
 | What we prove | Evidence and scope |
 |---|---|
 | **Uniform ranks below the boundary.** With no losses, all old labels freeze. Even with losses, each new object's label is the largest support it gets from a single containing clique. | [Proof and AC⁰ consequence](docs/INCIDENCE.md#theorem) · [Lean theorem](Lean/Incidence/FaceBarrier.lean) · [Counting](Lean/Incidence/FaceCount.lean) · [Finite tests](scripts/check_faces.py) |
 | Static membership is P-complete at every fixed level $k\ge b+3$. **At the uniform-rank boundary** with no losses, one-edit change is P-complete too. The online flag has a conditional square-root barrier under OMv. | [Physical construction](docs/PORTS.md) · [Single edit](docs/PORTS.md#static) · [Online reduction](docs/PORTS.md#online) · [Lean under port hypotheses](Lean/Incidence/PortTransfer.lean) · [Tests](scripts/check_incidence.py) · [Feedback](docs/COLOR-HARD.md#switch) |
-| **Typed boundary.** We prove the two minima above control different steps. We give matching constructions on ordinary graphs and bounds for uniform hypergraphs. | [Thresholds](docs/COLOR.md#boundary) · [Lean lower bound for bounded obstruction size](Lean/Incidence/ColorGraph.lean) · [Constructions and reductions](docs/COLOR-HARD.md) · [Tests](scripts/check_colored.py) |
+| **Below U**, a new object survives exactly when one new maximal clique containing it meets every demand. **At T**, a change becomes possible under same-color replacement. | [Proof](docs/SHARP.md#count) · [Lean](Lean/Incidence/ColorSharp.lean) · [Matching examples](docs/ATTAIN.md#one) · [Old labels](docs/ATTAIN.md#two) |
+| **Below V**, peeling on the union of the new cliques’ face families suffices to test the flag given old membership. **At V**, even that flag can be P-complete. | [Local proof](docs/SHARP.md#star) · [Lean](Lean/Incidence/ColorLocal.lean) · [AC⁰ circuits](docs/SHARP.md#parallel) · [Feedback and OMv](docs/ATTAIN.md#feedback) · [Tests](scripts/check_color_star.py) |
+| **One change or two?** With one witness profile, $B=U<V$ and the old table, detecting any change is in AC⁰. Detecting a second change or querying a designated old object can be P-complete at the same level. The online bound allows exactly one promotion per negative step. | [Proof and conditional online bound](docs/ATTAIN.md#query) · [Checks](scripts/check_color_star.py) |
+| **Single support demand.** Same-color replacement and zero losses can give different thresholds. | [Comparison](docs/COLOR.md#boundary) · [Graph case](Lean/Incidence/ColorGraph.lean) · [Constructions](docs/COLOR-HARD.md) · [Tests](scripts/check_colored.py) |
 | **Multiple support requirements.** Under the stated budgets, a new object survives exactly when one maximal face containing it meets every requirement. Old membership can be recomputed on the old graph by forcing certain objects to stay. | [Proof and AC⁰ flag](docs/COLOR.md#pins) · [Counting](Lean/Incidence/ColorCount.lean) · [Descent](Lean/Incidence/ColorLayer.lean) · [Recomputation](Lean/Incidence/ColorEdit.lean) · [Exhaustive checks](scripts/check_color_layer.py) |
 | **Reverse direction.** How much can maximal cliques change under frozen Core and Truss labels? | [Exact extremum in the manuscript](#papers) · [Lean](Lean/Extremal/SaturationExact.lean) · [Three frozen hypergraph labels](docs/UNIFORM-SEAL.md) |
 | **Bipartite graphs.** With one birth per insertion and a fixed list of rectangle sizes, flag updates cost O(1) on all-negative histories after polynomial preprocessing. | [Endpoint test](docs/COLOR.md#rectangles) · [Full support-two Bitruss maintenance](docs/BISTREAM.md) · [Four-birth lower bound](docs/BIPARTITE.md#switch) |
@@ -134,11 +139,12 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
 python3 -B scripts/check_color_layer.py
+python3 -B scripts/check_color_star.py
 python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [167 modules](lakefile.toml) · [529 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [172 modules](lakefile.toml) · [569 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

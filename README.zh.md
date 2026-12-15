@@ -21,17 +21,22 @@ $$B_{\min}=\max(1,r-p+2).$$
 
 例如普通图插边，Core 的分界是 **1**，三角形支撑边时分界是 **2**，四团支撑三角形时分界是 **3**。记 $b=\max(1,p-r)$。当 $p>r$ 时，每次实际插入都至少达到分界。
 
-**保留点的类型后，分界怎样变？** 把编辑边、对象和见证的各色点数分别记为 $e,r,s$，假设 $e\le r\le s$。称 $s_i>r_i$ 的颜色为增长色。$d$ 是所有增长色中 $r_i-e_i$ 的最小值，$D$ 只在编辑触及的增长色上取最小值。若编辑未触及增长色，旧标签永远冻结。否则，假设每个新生极大团去掉任一编辑端点后，都能在旧图中补入一个与该端点同色的外点。在这一[同色替补](docs/COLOR.md#model)条件下，普通图的精确分界为
+**带类型的三条分界。** 用各色点数向量 $e,r,s^a$ 表示编辑边、对象和各项见证，假设 $e\le r\le s^a$。某色只要在一项见证中需要的点数比对象多，就称为增长色。$d$ 是所有增长色中 $r_i-e_i$ 的最小值，$D$ 只在编辑触及的增长色上取最小值。若未触及增长色，旧标签永远冻结。否则假设每个新生极大团去掉编辑边中任一点后，都能在旧图中补入一个与该点同色的外点。
 
-$$T=\min(D+2,2d+2).$$
+在这一[同色替补](docs/COLOR.md#model)条件下，对**任意均匀秩** $p\ge2$，旧标签首次可能改变所需的新生极大团数是 $T$。
 
-例如插入红红边，$r=(4,1)$，$s=(5,2)$。普通图至少需要 **4** 个新生极大团才可能打破冻结。一般向下封闭族只需 **3** 个新生极大面。允许异色替补时，即使没有失效，**1** 个新生团也可以打破冻结。
+$$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
+
+普通图取 $T=\min(D+2,2d+2)$。两个分量分别回答**支撑来自哪里**和**哪些变化能局部判定**。例如 $p=3$，$e=(3,0)$，$r=(9,3)$，$s=(10,4)$，取第 4 层。新生七个极大面就可能改变旧标签。此时给出旧成员表，全局变化位仍在 AC⁰。新生八个时，即使给出旧表也能 P 完全。[英文定理导读](THEOREMS.md#thresholds)
 
 | 本项目证明的结论 | 证明入口与范围 |
 |---|---|
 | **标量分界以下**，无失效时所有旧层号冻结。即使允许失效，新对象的层号也恰好是单个包含它的团能给出的最大支撑。 | [证明与 AC⁰ 推论](docs/INCIDENCE.md#theorem) · [Lean 主定理](Lean/Incidence/FaceBarrier.lean) · [计数引理](Lean/Incidence/FaceCount.lean) · [穷举](scripts/check_faces.py) |
 | 每个固定层 $k\ge b+3$ 的静态成员判定 P 完全。**恰到标量分界**且无失效时，单步变化判定也 P 完全，在线变化位在 OMv 下有条件平方根下界。 | [实体构造](docs/PORTS.md) · [单步判定](docs/PORTS.md#static) · [在线归约](docs/PORTS.md#online) · [Lean 端口条件下的等价](Lean/Incidence/PortTransfer.lean) · [回归](scripts/check_incidence.py) · [低层反馈归约](docs/COLOR-HARD.md#switch) |
-| **带类型的分界**。两个最小值分别控制新对象的判定和旧对象的冻结。普通图有匹配构造，均匀超图给出上下界。 | [参数区间](docs/COLOR.md#boundary) · [有界秩下界 Lean](Lean/Incidence/ColorGraph.lean) · [实体构造与归约](docs/COLOR-HARD.md) · [回归](scripts/check_colored.py) |
+| **低于 U**，新对象存活当且仅当有一个包含它的新生极大面同时满足全部需求。**达到 T**，即使有同色替补也能改变旧标签。 | [计数证明](docs/SHARP.md#count) · [Lean](Lean/Incidence/ColorSharp.lean) · [匹配构造](docs/ATTAIN.md#one) · [旧标签](docs/ATTAIN.md#two) |
+| **低于 V**，在全部新生极大面的子面族上剥离，对照旧成员表就能判定全局变化。**达到 V**，给出旧表也能 P 完全。 | [局部证明](docs/SHARP.md#star) · [Lean](Lean/Incidence/ColorLocal.lean) · [AC⁰ 电路](docs/SHARP.md#parallel) · [反馈归约与 OMv](docs/ATTAIN.md#feedback) · [测试](scripts/check_color_star.py) |
+| **一次变化与两次变化**。单项支撑，$B=U<V$ 且给出旧成员表。问有无变化在 AC⁰，问是否至少两处变化或指定对象是否变化，在同一层就能 P 完全。在线下界允许负例每步恰有一次变化。 | [证明与在线条件下界](docs/ATTAIN.md#query) · [复验](scripts/check_color_star.py) |
+| **单项支撑**。同色替补和无失效可以给出不同的分界。 | [对照](docs/COLOR.md#boundary) · [普通图情形](Lean/Incidence/ColorGraph.lean) · [实体构造](docs/COLOR-HARD.md) · [回归](scripts/check_colored.py) |
 | **多项支撑需求**。在相应预算内，新对象存活必须有同一极大面满足全部需求。强制保留一批对象后，可在旧图上重算全部旧成员。 | [证明与 AC⁰ 变化位](docs/COLOR.md#pins) · [逐色计数](Lean/Incidence/ColorCount.lean) · [下降](Lean/Incidence/ColorLayer.lean) · [重算](Lean/Incidence/ColorEdit.lean) · [穷举](scripts/check_color_layer.py) |
 | **反向分离**，Core、Truss 冻结时，极大团族最多能变化多大？ | [原稿精确极值](#papers) · [Lean](Lean/Extremal/SaturationExact.lean) · [超图三重冻结](docs/UNIFORM-SEAL.md) |
 | **二部图**。每步一个新生闭合二部团，固定多项矩形支撑的变化位在多项式预处理后可在全负流上每步 O(1) 报告。 | [端点判据](docs/COLOR.md#rectangles) · [Bitruss 第 2 层完整维护](docs/BISTREAM.md) · [四次新生下界](docs/BIPARTITE.md#switch) |
@@ -134,11 +139,12 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
 python3 -B scripts/check_color_layer.py
+python3 -B scripts/check_color_star.py
 python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [167 个模块](lakefile.toml) · [529 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [172 个模块](lakefile.toml) · [569 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -9,8 +9,10 @@ variable {V I J : Type} {P : Family V} {E X F : SetOf V}
 def seed (M : Model V I J) (P : Family V) (E X : SetOf V) :=
   obj M X ∧ ∃ F, birth P E F ∧ sub X F ∧ fits M F X
 
-def pinned (M : Model V I J) (P : Family V) (E X : SetOf V) :=
-  ∃ S, S X ∧ ∀ Y, S Y → old P E Y ∧ obj M Y ∧ (seed M P E Y ∨ enough M (old P E) S Y)
+def retain (M : Model V I J) (P : Family V) (E : SetOf V) (A : Family V) (X : SetOf V) :=
+  ∃ S, S X ∧ ∀ Y, S Y → old P E Y ∧ obj M Y ∧ (A Y ∨ enough M (old P E) S Y)
+
+def pinned (M : Model V I J) (P : Family V) (E : SetOf V) := retain M P E (seed M P E)
 
 theorem forced (d : FaceCount.Ground M.D) (h : hereditary P) (z : seed M P E X) :
     live M P X := by
@@ -50,9 +52,10 @@ theorem localRule (h : hereditary P) (d : FaceCount.Ground M.D)
 
 /-- Recompute on the old incidence graph only. Seeded old objects
     are exempt from the threshold. All other old witnesses are unchanged. -/
-theorem reduce (h : hereditary P) (d : FaceCount.Ground M.D)
-    (rule : direct M P E)
-    (x : old P E X) : live M P X ↔ pinned M P E X := by
+theorem recompute (h : hereditary P) {A : Family V}
+    (keepA : ∀ Y, A Y → live M P Y)
+    (rule : ∀ j W X, active M P (live M P) j W → sub E W → obj M X → sub X W → A X)
+    (x : old P E X) : live M P X ↔ retain M P E A X := by
   constructor
   · intro l
     let S := fun Y => old P E Y ∧ live M P Y
@@ -60,7 +63,7 @@ theorem reduce (h : hereditary P) (d : FaceCount.Ground M.D)
     rintro Y ⟨u,v⟩
     obtain ⟨_,n,t⟩ := greatest Y v
     refine ⟨u,n,?_⟩
-    by_cases no : seed M P E Y
+    by_cases no : A Y
     · exact .inl no
     right
     intro j
@@ -77,19 +80,20 @@ theorem reduce (h : hereditary P) (d : FaceCount.Ground M.D)
     refine ⟨T,?_,.inl l⟩
     rintro Y (t|t)
     · obtain ⟨a,b,c|c⟩ := v _ t
-      · exact keep Y (forced d h c)
+      · exact keep Y (keepA _ c)
       exact ⟨a.1,b,mapEnough c (fun _ z => z.1) (fun _ z => .inl z)⟩
     exact keep Y t
 
-theorem flag (h : hereditary P) (d : FaceCount.Ground M.D)
-    (rule : direct M P E) :
+theorem detect (h : hereditary P) {A : Family V}
+    (keepA : ∀ Y, A Y → live M P Y)
+    (rule : ∀ j W X, active M P (live M P) j W → sub E W → obj M X → sub X W → A X) :
     (∃ X, old P E X ∧ live M P X ∧ ¬live M (old P E) X) ↔
-    ∃ X, old P E X ∧ seed M P E X ∧ ¬live M (old P E) X := by
+    ∃ X, old P E X ∧ A X ∧ ¬live M (old P E) X := by
   constructor
   · rintro ⟨X,x,l,n⟩
     apply Classical.byContradiction
     intro no
-    obtain ⟨S,p,t⟩ := (reduce h d rule x).mp l
+    obtain ⟨S,p,t⟩ := (recompute h keepA rule x).mp l
     let T := fun Y => S Y ∨ live M (old P E) Y
     have keep (Y) (v : live M (old P E) Y) :
         old P E Y ∧ obj M Y ∧ enough M (old P E) T Y := by
@@ -102,7 +106,18 @@ theorem flag (h : hereditary P) (d : FaceCount.Ground M.D)
       exact ⟨a,b,mapEnough c (fun _ z => z) (fun _ z => .inl z)⟩
     exact keep Y q
   · rintro ⟨X,a,b,n⟩
-    exact ⟨X,a,forced d h b,n⟩
+    exact ⟨X,a,keepA _ b,n⟩
+
+theorem reduce (h : hereditary P) (d : FaceCount.Ground M.D)
+    (rule : direct M P E)
+    (x : old P E X) : live M P X ↔ pinned M P E X :=
+  recompute h (fun _ => forced d h) rule x
+
+theorem flag (h : hereditary P) (d : FaceCount.Ground M.D)
+    (rule : direct M P E) :
+    (∃ X, old P E X ∧ live M P X ∧ ¬live M (old P E) X) ↔
+    ∃ X, old P E X ∧ seed M P E X ∧ ¬live M (old P E) X :=
+  detect h (fun _ => forced d h) rule
 
 def backup (M : Model V I J) (P : Family V) (E : SetOf V) :=
   ∀ F, birth P E F → ∀ x, E x →
