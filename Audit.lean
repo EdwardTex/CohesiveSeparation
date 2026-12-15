@@ -1,3 +1,4 @@
+import ProfileAxis
 import Capped
 import SilentCones
 import Cone
@@ -55,3 +56,7 @@ import SilentBitruss
 #print axioms SilentCones.query
 #print axioms SilentCore.cutoff
 #print axioms Capped.labels
+#print axioms ProfileAxis.slice
+#print axioms ProfileAxis.rigid
+#print axioms SignedPair.profile
+#print axioms Batch.frozen

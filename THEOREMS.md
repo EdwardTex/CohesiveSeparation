@@ -35,3 +35,5 @@ The supplemental implications rely on their layout, realization, or wiring premi
 [Core to butterfly support and silent negative instances](MATRIX.md) · [ButterflyCone](ButterflyCone.lean) · [SilentCones.query](SilentCones.lean)
 
 [All-level certificate](Capped.lean) · [Physical regression checks](scripts/check_caps.py)
+
+[Profile coordinates, signed matching and intermediate snapshots](ProfileAxis.lean) · [Matrix and scope](ATLAS.md)

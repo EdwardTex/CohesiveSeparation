@@ -1,6 +1,6 @@
 name = "CohesiveLean"
 version = "0.1.0"
-defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit", "Cone", "ButterflyCone", "SilentCones", "Capped"]
+defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit", "Cone", "ButterflyCone", "SilentCones", "Capped", "ProfileAxis"]
 [[lean_lib]]
 name = "Cohesive"
 [[lean_lib]]
@@ -218,3 +218,6 @@ name = "SilentCones"
 
 [[lean_lib]]
 name = "Capped"
+
+[[lean_lib]]
+name = "ProfileAxis"
