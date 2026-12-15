@@ -1,3 +1,4 @@
+import TriangleCap
 import ProfileAxis
 import Capped
 import SilentCones
@@ -60,3 +61,9 @@ import SilentBitruss
 #print axioms ProfileAxis.rigid
 #print axioms SignedPair.profile
 #print axioms Batch.frozen
+#print axioms TriangleBlock.extend
+#print axioms TriangleBlock.strip
+#print axioms TriangleCap.labels
+#print axioms TriangleCap.edit
+#print axioms TriangleCap.frozen
+#print axioms TriangleCap.backQuery
