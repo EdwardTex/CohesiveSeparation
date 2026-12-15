@@ -1,3 +1,4 @@
+import TwoBirthOnline
 import ButterflyCap
 import TriangleCap
 import ProfileAxis
@@ -74,3 +75,23 @@ import SilentBitruss
 #print axioms ButterflyCap.edit
 #print axioms ButterflyCap.frozen
 #print axioms ButterflyCap.backQuery
+#print axioms Online.query
+#print axioms Online.start
+#print axioms Online.singleStep
+#print axioms Online.answers
+#print axioms Online.edits
+#print axioms Online.allFrozen
+#print axioms Online.flag
+#print axioms Online.silence
+#print axioms HostSize.quadratic
+#print axioms Rollback.accounting
+#print axioms Rollback.outcome
+#print axioms Rollback.cutoff
+#print axioms Online.transfer
+#print axioms TwoBirthHost.labels
+#print axioms TwoBirthHost.four
+#print axioms TwoBirthHost.actual
+#print axioms TwoBirthHost.frozen
+#print axioms TwoBirthHost.flag
+#print axioms TwoBirthHost.sparse
+#print axioms TwoBirthHost.transfer

@@ -1,6 +1,6 @@
 name = "CohesiveLean"
 version = "0.1.0"
-defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit", "Cone", "ButterflyCone", "SilentCones", "Capped", "ProfileAxis", "BlockTools", "TriangleBlock", "TriangleCap", "ButterflyBlock", "ButterflyCap"]
+defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit", "Cone", "ButterflyCone", "SilentCones", "Capped", "ProfileAxis", "BlockTools", "TriangleBlock", "TriangleCap", "ButterflyBlock", "ButterflyCap", "OnlineDAG", "OnlineHosts", "HostSize", "Rollback", "OnlineReduction", "TwoBirthHost", "TwoBirthDelta", "TwoBirthOnline"]
 [[lean_lib]]
 name = "Cohesive"
 [[lean_lib]]
@@ -236,3 +236,27 @@ name = "ButterflyBlock"
 
 [[lean_lib]]
 name = "ButterflyCap"
+
+[[lean_lib]]
+name = "OnlineDAG"
+
+[[lean_lib]]
+name = "OnlineHosts"
+
+[[lean_lib]]
+name = "HostSize"
+
+[[lean_lib]]
+name = "Rollback"
+
+[[lean_lib]]
+name = "OnlineReduction"
+
+[[lean_lib]]
+name = "TwoBirthHost"
+
+[[lean_lib]]
+name = "TwoBirthDelta"
+
+[[lean_lib]]
+name = "TwoBirthOnline"

@@ -41,3 +41,18 @@ The supplemental implications rely on their layout, realization, or wiring premi
 [Physical triangle blocks](TriangleBlock.lean) · [TriangleCap.labels, edit, frozen, backQuery](TriangleCap.lean)
 
 [Physical butterfly blocks](ButterflyBlock.lean) · [ButterflyCap.labels, edit, frozen, backQuery](ButterflyCap.lean)
+
+## Online reductions
+
+The [dynamic extension](ONLINE.md) is separate from the manuscript. Its asymptotic lower bounds use the OMv conjecture and a word RAM simulation argument outside Lean.
+
+| Finite statement | Entry points |
+|---|---|
+| Bilinear query, empty initial switches, and one insertion or idle slot | [Online.query, start, singleStep](OnlineDAG.lean) |
+| Three physical hosts, exact edits, frozen thresholds | [Online.answers, edits, allFrozen](OnlineHosts.lean) |
+| Quadratic list covers for physical vertices and edge records | [HostSize.quadratic](HostSize.lean) |
+| Bounded execution, timeout, and exact memory restoration | [Rollback.accounting, outcome, cutoff](Rollback.lean) |
+| Change flag, negative sequences, and online readout | [Online.flag, silence, transfer](OnlineReduction.lean) |
+| Truss profile for overlapping five-vertex cliques | [TwoBirthHost.labels](TwoBirthHost.lean) |
+| Classification of maximal-clique births and exclusion of losses | [TwoBirthHost.delta, noLoss](TwoBirthDelta.lean) |
+| Constant cores, two births per insertion, physical size and rollback reduction | [TwoBirthHost.four, actual, frozen, flag, sparse, transfer](TwoBirthOnline.lean) |
