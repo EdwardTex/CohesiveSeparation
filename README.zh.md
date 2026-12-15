@@ -13,4 +13,4 @@ Anxin Tian、Huiwen Yang
 
 装好 elan、Bash 和 Python 3 后，在仓库根目录运行 `bash scripts/check.sh`。脚本构建 73 个 Lean 4.19.0 模块并检查 42 个入口的公理依赖。正文包含数学证明和部分长证明的阅读指引。附加模块中带具体图实现前提的定理不能单独推出复杂度分类。本稿使用 AI 辅助研究和写作，尚未经同行评议。
 
-[跨结构复杂度矩阵与归约证明](MATRIX.md)
+[7 × 3 × 3 复杂度总表](ATLAS.md) · [归约与分离证明](MATRIX.md)

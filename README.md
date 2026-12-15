@@ -45,4 +45,4 @@ pdflatex -halt-on-error main.tex
 
 This is a research manuscript with AI-assisted proof development and writing. No peer review or priority claim is implied. The finite statements are specified in Lean. The prose includes proof guides and asymptotic consequences. Supplemental modules on motif systems prove implications under explicit hypotheses. They do not certify end-to-end P-completeness or dynamic data-structure lower bounds.
 
-[Cross-structure complexity matrix (中文)](MATRIX.md)
+[Complexity matrix (中文)](ATLAS.md) · [Reduction proofs (中文)](MATRIX.md)
