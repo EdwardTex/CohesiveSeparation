@@ -1,3 +1,6 @@
+import TimeTiles
+import SpanSAT
+import TimeGaps
 import SignedBudget
 import SignedBranches
 import SignedCNF
@@ -208,3 +211,46 @@ import SilentBitruss
 #print axioms SignedBudget.cover
 #print axioms SignedBudget.recover
 #print axioms SignedBudget.capacity
+#print axioms TimeWire.Stream.route
+#print axioms TimeWire.Stream.mono
+#print axioms TimeWire.Wiring.pins
+#print axioms TimeWire.Wiring.project
+#print axioms TimeWire.Wiring.expand
+#print axioms TimeWire.Wiring.readout
+#print axioms TimeWire.Wiring.query
+#print axioms TimeWire.Pad.privateEnd
+#print axioms TimeWire.Pad.lowScale
+#print axioms TimeWire.Pad.high
+#print axioms TimeWire.Pad.noThree
+#print axioms TimeWire.Pad.silent
+#print axioms TimeWire.OnlineHost.exactFrame
+#print axioms TimeWire.OnlineHost.one
+#print axioms TimeWire.OnlineHost.profile
+#print axioms TimeWire.OnlineHost.answer
+#print axioms TimeWire.OnlineHost.flag
+#print axioms TimeTiles.spanIff
+#print axioms TimeTiles.decode
+#print axioms TimeTiles.evaluate
+#print axioms TimeTiles.project
+#print axioms TimeTiles.expand
+#print axioms TimeTiles.noCycle
+#print axioms TimeTiles.profile
+#print axioms TimeTiles.answer
+#print axioms SpanDelta.only
+#print axioms SpanDelta.grow
+#print axioms SpanDelta.birth
+#print axioms SpanDelta.widen
+#print axioms SpanDelta.vertexLoss
+#print axioms SpanDelta.timeLoss
+#print axioms SpanDelta.losses
+#print axioms SpanDelta.unique
+#print axioms TimeGaps.edit
+#print axioms TimeGaps.turned
+#print axioms TimeGaps.spend
+#print axioms TimeGaps.bound
+#print axioms TimeGaps.between
+#print axioms TimeGaps.children
+#print axioms SpanSAT.unblocked
+#print axioms SpanSAT.births
+#print axioms SpanSAT.timeFace
+#print axioms SpanSAT.losses
