@@ -1,17 +1,36 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [论文](#papers) · [专题证明](docs/README.md) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [论文](#papers) · [复验](#verify)
 
-如果每个点的核数和每条旧边的 Truss 层号都保持不变，极大团族还能变化多大？反过来，即使一整段更新都没有改变旧标签，**判定是否发生变化**需要多少时间？
+**一次编辑至少要新生多少个极大解，才可能改变一个旧对象的剥离层号？** 我们在同一张[面关联图](docs/INCIDENCE.md#model)上研究这个问题。每个节点是一个可行顶点集，向上走一步就多选一个顶点。选两层读支撑，走到不能再扩张的节点读极大解。
 
-[原稿](paper/main.pdf)从插边出发回答第一个问题。下面用**七种图型、三类结构、静态与动态及并行三个维度**组织后续研究。点击表格中的结论可直接跳转到证明。另有[定理与 Lean 对照表](THEOREMS.md)和[形式化源码目录](Lean/README.md)。
+| 读数 | 对象 | 数什么 |
+|---|---|---|
+| Core | 顶点 | 留下的关联边 |
+| Truss | 边 | 留下的关联三角形 |
+| 高阶支撑 $(r,s)$ | 大小为 $r$ 的可行集 | 包含它的 $s$ 元可行集，且其中所有 $r$ 元子集都存活 |
+| Clique 解族 | 可行集 | 极大解及其新生与失效 |
 
-| 从问题出发 | 证明入口 |
+<a name="contributions"></a>
+
+## 原创研究与证明
+
+**精确分界。** 在均匀超图中补一条缺失的 $p$ 元边，$p=2$ 就是普通图。固定 $2\le p\le s,\;1\le r<s$。若没有极大团失效，能使**至少一个旧对象的 $(r,s)$ 层号改变**的最小新生极大团数为
+
+$$B_{\min}=\max(1,r-p+2).$$
+
+例如普通图插边，Core 的分界是 **1**，三角形支撑边时分界是 **2**，四团支撑三角形时分界是 **3**。记 $b=\max(1,p-r)$。当 $p>r$ 时，每次实际插入都至少达到分界。
+
+| 本项目证明的结论 | 证明入口与范围 |
 |---|---|
-| 两次插边能否达到双重冻结下的极值？ | [精确界与反向分离](#papers) · [Lean 证明](Lean/Extremal/SaturationExact.lean) |
-| 零变化的更新为什么仍然可能很难？ | [在线归约](docs/ONLINE.md) · [有限字长 RAM](docs/WORDRAM.md) |
-| 新生三个与四个闭合二部团有何差别？ | [支撑 2 的在线算法](docs/BISTREAM.md) · [四次新生的归约](docs/BIPARTITE.md#switch) |
-| 如果只想知道哪些旧解失效？ | [失效与联合报告](docs/ENUMERATION.md#loss) · [混合批次](docs/NET.md) |
+| **分界以下**，所有旧层号冻结。即使允许失效，新对象的层号也恰好是单个包含它的团能给出的最大支撑。 | [证明与 AC⁰ 推论](docs/INCIDENCE.md#theorem) · [Lean 主定理](Lean/Incidence/FaceBarrier.lean) · [计数引理](Lean/Incidence/FaceCount.lean) · [穷举](scripts/check_faces.py) |
+| 每个固定层 $k\ge b+6$ 的静态成员判定 P 完全。**恰到分界**且无失效时，单步变化判定也 P 完全，在线变化位在 OMv 下有条件平方根下界。 | [实体构造](docs/PORTS.md) · [单步判定](docs/PORTS.md#static) · [在线归约](docs/PORTS.md#online) · [Lean 端口条件下的等价](Lean/Incidence/PortTransfer.lean) · [回归](scripts/check_incidence.py) |
+| **反向分离**，Core、Truss 冻结时，极大团族最多能变化多大？ | [原稿精确极值](#papers) · [Lean](Lean/Extremal/SaturationExact.lean) · [超图三重冻结](docs/UNIFORM-SEAL.md) |
+| **带岸别约束的推广**，二部图的分界怎样变化？ | [Bitruss 第 2 层完整维护](docs/BISTREAM.md) · [四次新生下界](docs/BIPARTITE.md#switch) |
+
+前两项是本仓库新提出并推导的研究结果。按阶数计算支撑已有 [Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) 等先行工作。这里单列本项目的证明与[引用依据](docs/REFERENCES.md)，首创性仍待核查。[七图型对照与反例](docs/INCIDENCE.md#scope)解释哪些信息不能丢掉。[证明路线](docs/INCIDENCE.md#plan)列出有向、符号、时序和带类型模型还缺的迁移条件。
+
+下方用**七种图型、三类结构、三个复杂度维度**检验统一理论。另见[专题证明](docs/README.md)、[定理对照表](THEOREMS.md)和[Lean 目录](Lean/README.md)。
 
 ### 如何读表
 
@@ -45,13 +64,13 @@
 |---|---|---|---|---|
 | 无向 | [三角形支撑 3 为 P 完全](docs/MATRIX.md#triangle) | [每步只生两个团，变化位仍有零变下界](docs/ONLINE.md#two) | [P 障碍](docs/MATRIX.md#triangle) | [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] |
 | 有向 | [环流 (3,3) 为 P 完全](ATLAS.md#directed) | [零变下界](ATLAS.md#directed) · [无反向弧版本](ATLAS.md#oriented) | [P 障碍](ATLAS.md#directed) | [Lean](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
-| 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [第 2 层变化位分界](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiStreamReplay.lean) · [OMv][omv] |
+| 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | 多部 | [四部 (1,1,2,1) 为 P 完全](docs/POSITIVE.md#truss) | [零变下界](docs/POSITIVE.md#time) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [成员判定有 P 障碍](docs/POSITIVE.md#truss) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
 | 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
 | 符号 | [平衡三角形支撑 3 为 P 完全](ATLAS.md#signed) | [零变下界](ATLAS.md#signed) · [单边改号](docs/RESIGN.md#three) | [P 障碍](ATLAS.md#signed) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
 | 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) | [均有 P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] |
 
-**同一结构，任务不同，分界也不同。** 每步至多新生三个闭合二部团且无失效时，[支撑 2 的变化位](docs/BISTREAM.md)在所有合法序列上可用摊还 $O(N^{35/72}\log N)$ 时间维护。[四次新生](docs/BIPARTITE.md#switch)已足以触发条件平方根下界。如果问的是**任意层号**有无变化，两次新生就够了。见[参考实现](scripts/bitruss_stream.py)。
+**同一结构，任务不同，分界也不同。** 每步至多新生三个闭合二部团且无失效时，[支撑 2 的全部成员位](docs/BISTREAM.md)可在 O(1) 时间查询，在所有合法序列上可用摊还 $O(N^{35/72}\log N)$ 时间维护。[四次新生](docs/BIPARTITE.md#switch)已足以触发条件平方根下界。如果问的是**任意层号**有无变化，两次新生就够了。见[参考实现](scripts/bitruss_stream.py)。
 
 <a name="clique"></a>
 
@@ -104,10 +123,12 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_faces.py
+python3 -B scripts/check_incidence.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [154 个模块](lakefile.toml) · [441 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [163 个模块](lakefile.toml) · [495 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

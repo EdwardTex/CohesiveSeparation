@@ -2,6 +2,22 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+## Face incidence graph and the first possible label change
+
+For fixed 2≤p≤s and 1≤r<s, insert a p-edge into a uniform hypergraph with no maximal clique losses. The minimum birth count allowing a change in an old (r,s) label is **max(1,r−p+2)**. The lower side works for any finite hereditary family under one relaxed prohibition. For p>r, every real insertion has a birth. See the [argument](docs/INCIDENCE.md#theorem) and [roadmap](docs/INCIDENCE.md#plan).
+
+| Logical step | Formal entry |
+|---|---|
+| An old change has a direct witness somewhere | [Incidence.boundary](Lean/Incidence/Incidence.lean) |
+| Moving support from one complete block to another | [FaceCount.embed, transport](Lean/Incidence/FaceCount.lean) |
+| A small birth budget gives a local condition, then strict descent handles overlapping facets | [FaceBarrier.small, descend](Lean/Incidence/FaceBarrier.lean) |
+| Exact new-object formula even with losses, all old levels frozen without losses | [FaceBarrier.fresh, frozen, barrier](Lean/Incidence/FaceBarrier.lean) |
+| Membership equivalence under a port layout with permanent witnesses | [Incidence.strip, attach, transfer](Lean/Incidence/PortTransfer.lean) |
+
+At the boundary, the [physical construction](docs/PORTS.md) proves the layout, actual birth count and zero losses on paper. The same fixed levels k≥max(1,p−r)+6 give P-complete static membership and one-edit change, and an OMv-conditional online barrier. The physical proof and complexity claims are outside the Lean transfer lemma. See the [independent checks](scripts/check_incidence.py).
+
+## Manuscript
+
 The table below follows the manuscript. For the broader research program, use the [topic index](Lean/README.md) to locate the corresponding Lean module and proof note.
 
 Read each statement with its Lean hypotheses. In the undirected results, freezing means equality of threshold memberships for all vertices and all **old** edges. Write C, T, D for the vertex-label count, old-edge-label count and maximal-clique symmetric difference.
@@ -67,7 +83,7 @@ The [dynamic extension](docs/ONLINE.md) is separate from the manuscript. The [fi
 
 ## Support-two Bitruss maintenance
 
-The [dynamic flag algorithm](docs/BISTREAM.md) assumes at most three births and no losses of closed bicliques at every insertion. The amortized RAM analysis is in the note.
+The [full layer algorithm](docs/BISTREAM.md) assumes at most three births and no losses of closed bicliques at every insertion. The amortized RAM analysis is in the note.
 
 | Finite statement | Entry points |
 |---|---|
@@ -75,4 +91,7 @@ The [dynamic flag algorithm](docs/BISTREAM.md) assumes at most three births and 
 | Filtering preserves all unsaturated rows, with at most three pivots | [filterStep, threePivots](Lean/Bipartite/BiStreamScan.lean) |
 | Capped intersections from a covering family of segments | [later, combine, capped](Lean/Bipartite/BiStreamIndex.lean) |
 | Chronological replay and exact pair queries | [replayCorrect, validReplay, lookup](Lean/Bipartite/BiStreamReplay.lean) |
+| Persistent weighted counters across epoch boundaries | [correction, insertPrefix, snapshotBudget](Lean/Bipartite/BiPrefix.lean) |
+| The new cell, exclusion of propagation and at most one changed old cell | [newCell](Lean/Bipartite/BiLevel.lean) · [outside, locate, oneOld](Lean/Bipartite/BiLocal.lean) |
+| Backward argument for late middle cells and bounded scans | [rewind, bornLookup](Lean/Bipartite/BiHistory.lean) · [disjointScans, maintain](Lean/Bipartite/BiTerminal.lean) |
 | Arithmetic of the product and reporting bounds | [products, reporting, smaller](Lean/Bipartite/BiStreamCost.lean) |

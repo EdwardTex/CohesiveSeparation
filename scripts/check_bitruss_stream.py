@@ -18,7 +18,12 @@ def audit(ds):
         for i, j in cells:
             rows[i].add(j)
         for i, j in product(range(n), repeat=2):
-            assert side.count(i, j) == min(3, len(rows[i] & rows[j])), (i, j, rows, ds.cells)
+            w = rows[i] & rows[j]
+            assert side.lookup(i, j) == (min(3, len(w)), next(iter(w)) if len(w) == 1 else None)
+        for i, j in product(side.heavy, repeat=2):
+            if i != j:
+                w = set(side.base_row[i]) & set(side.base_row[j])
+                assert side.common[i, j] == len(w) and side.sums[i, j] == sum(w)
 
 
 def step(ds, key):
@@ -26,6 +31,11 @@ def step(ds, key):
     bit = ds.insert(*key)
     new = labels(ds.cells, butterflies(ds.cells))
     assert bit == any(old[e] < 2 <= new[e] for e in old), (ds.cells, key)
+    changed = {e for e in old if old[e] < 2 <= new[e]}
+    assert len(changed) <= 1 and ds.changes == changed
+    assert ds.live == {e for e in new if new[e] >= 2}
+    assert ds.contains(*key) == (new[key] >= 2)
+    assert ds.stats['arms charged'] <= 2*sum(map(len, ds.new_row))
     audit(ds)
     return bit
 
@@ -95,6 +105,28 @@ def nested():
     print('PASS. Nested stream', dict(ds.stats))
 
 
+def terminal():
+    # A positive answer needs the lone column returned by a row lookup.
+    # Its two hits are beyond the first two samples. Force an epoch reset
+    # between the arm insertion and the probe in both orientations.
+    for flip, positive in product((False, True), repeat=2):
+        cells = {(i, j) for i in (0, 5) for j in (1, 2, 3)}
+        cells |= {(i, j) for i in (1, 2, 3) for j in (0, 4)}
+        cells.update([(4, 3), (4, 5), (5, 5), (1, 5), (2, 5), (3, 5)])
+        if positive:
+            cells.add((3, 3))
+        if flip:
+            cells = {(j, i) for i, j in cells}
+        ds = TwoLayer(6, 6, cells, 48, 1, 2)
+        for key in ((0, 4) if flip else (4, 0), (0, 0)):
+            b, l = delta(ds.cells | {key}, key)
+            assert b <= 3 and not l
+            step(ds, key)
+        assert ds.contains(0, 0) == positive
+        assert ds.stats['terminal scans'] and ds.stats['arms charged'] == 1
+    print('PASS. Both terminal scan directions, both outcomes across rebuilds.')
+
+
 def multiply():
     rng = Random(23)
     for n in (1, 2, 4, 8, 16):
@@ -104,6 +136,7 @@ def multiply():
 
 if __name__ == '__main__':
     multiply()
+    terminal()
     nested()
     streams()
     exhaust()

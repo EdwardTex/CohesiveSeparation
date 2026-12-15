@@ -1,6 +1,8 @@
 name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
+  # Incidence
+  "Incidence", "FaceCount", "FaceBarrier", "PortTransfer",
   # Directed
   "Cohesive", "Transfer", "Bridge", "Layers", "Maximal", "Simulations", "RankBound",
   "DirectedFreeze", "ArcLift",
@@ -8,6 +10,7 @@ defaultTargets = [
   "BiFreeze", "Crown", "CrownCycle", "BicliqueBudget", "BiBoundary", "BiTwo", "BiGap",
   "BiCoreBoundary", "BiEndpoint", "BiLadder", "BiStream", "BiStreamCost", "BiStreamIndex",
   "BiStreamReplay", "BiStreamScan",
+  "BiLevel", "BiLocal", "BiHistory", "BiTerminal", "BiPrefix",
   # Online
   "OnlineDAG", "OnlineHosts", "OnlineReduction", "Rollback", "TwoBirthHost", "TwoBirthDelta",
   "TwoBirthOnline", "HostSize", "WordAPI", "WordBanks", "WordDriver", "WordHosts", "WordRAM",
@@ -41,6 +44,20 @@ defaultTargets = [
   "SaturationExact", "Threshold", "Faces",
 ]
 
+# Incidence
+[[lean_lib]]
+name = "Incidence"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceCount"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceBarrier"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "PortTransfer"
+srcDir = "Lean/Incidence"
+
 # Directed
 [[lean_lib]]
 name = "Cohesive"
@@ -71,6 +88,21 @@ name = "ArcLift"
 srcDir = "Lean/Directed"
 
 # Bipartite
+[[lean_lib]]
+name = "BiLevel"
+srcDir = "Lean/Bipartite"
+[[lean_lib]]
+name = "BiLocal"
+srcDir = "Lean/Bipartite"
+[[lean_lib]]
+name = "BiHistory"
+srcDir = "Lean/Bipartite"
+[[lean_lib]]
+name = "BiTerminal"
+srcDir = "Lean/Bipartite"
+[[lean_lib]]
+name = "BiPrefix"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
 name = "BiFreeze"
 srcDir = "Lean/Bipartite"

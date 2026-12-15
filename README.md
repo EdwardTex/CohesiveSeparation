@@ -1,17 +1,36 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Papers](#papers) · [Proof notes](docs/README.md) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Papers](#papers) · [Verification](#verify)
 
-How much can the family of maximal cliques change while every vertex keeps its core number and every old edge keeps its truss number? And how hard is it to **detect** a change when the answer is usually no?
+**How many maximal solutions must appear before a single edit can change an old peeling label?** We study this question on one [face incidence graph](docs/INCIDENCE.md#model). Its nodes are feasible vertex sets. An upward arc adds one vertex. Read two ranks for support, or follow the arcs to the maximal sets.
 
-The [manuscript](paper/main.pdf) answers the first question for edge insertions. The matrices below track the second question across **seven graph types, three families and three complexity axes**. Each result links to its argument. Most detailed notes are in Chinese. The [theorem map](THEOREMS.md) and [Lean source guide](Lean/README.md) give English entry points.
+| Readout | Objects | What counts |
+|---|---|---|
+| Core | Vertices | Surviving incident edges |
+| Truss | Edges | Surviving incident triangles |
+| Higher ranks $(r,s)$ | Feasible sets of size $r$ | Size-$s$ supersets whose every size-$r$ subset survives |
+| Clique family | Feasible sets | Maximal sets, births and losses |
 
-| Start with a question | Follow the proof |
+<a name="contributions"></a>
+
+## Our results and proofs
+
+**Sharp boundary.** Insert one missing $p$-edge in a uniform hypergraph, including ordinary graphs when $p=2$. Fix $2\le p\le s,\;1\le r<s$. If no maximal clique is lost, the first birth count that permits **any old $(r,s)$ label to change** is
+
+$$B_{\min}=\max(1,r-p+2).$$
+
+For an ordinary edge insertion this gives **1** for Core, **2** for edges supported by triangles and **3** for triangles supported by four-cliques. Write $b=\max(1,p-r)$. For $p>r$ every actual insertion reaches the boundary or exceeds it.
+
+| What we prove | Evidence and scope |
 |---|---|
-| Can two inserted edges cause the largest possible change under both freezes? | [Exact bound and converse](#papers) · [Lean proof](Lean/Extremal/SaturationExact.lean) |
-| Can a zero-change update still be expensive? | [Online reduction](docs/ONLINE.md) · [Finite word RAM](docs/WORDRAM.md) |
-| When do three versus four biclique births matter? | [Support-two algorithm](docs/BISTREAM.md) · [Four-birth reduction](docs/BIPARTITE.md#switch) |
-| What if I need only the solutions that disappear? | [Losses vs joint reporting](docs/ENUMERATION.md#loss) · [Mixed batches](docs/NET.md) |
+| **Below the boundary**, all old labels freeze. Even with losses, each new object's label is the largest support it gets from a single containing clique. | [Proof and AC⁰ consequence](docs/INCIDENCE.md#theorem) · [Lean theorem](Lean/Incidence/FaceBarrier.lean) · [Counting](Lean/Incidence/FaceCount.lean) · [Finite tests](scripts/check_faces.py) |
+| Static membership is P-complete at every fixed level $k\ge b+6$. **At the boundary** with no losses, one-edit change is P-complete too. The online flag has a conditional square-root barrier under OMv. | [Physical construction](docs/PORTS.md) · [Single edit](docs/PORTS.md#static) · [Online reduction](docs/PORTS.md#online) · [Lean under port hypotheses](Lean/Incidence/PortTransfer.lean) · [Tests](scripts/check_incidence.py) |
+| **Reverse direction.** How much can maximal cliques change under frozen Core and Truss labels? | [Exact extremum in the manuscript](#papers) · [Lean](Lean/Extremal/SaturationExact.lean) · [Three frozen hypergraph labels](docs/UNIFORM-SEAL.md) |
+| **Beyond uniform ranks.** How do two-shore constraints affect the boundary? | [Full support-two Bitruss maintenance](docs/BISTREAM.md) · [Four-birth lower bound](docs/BIPARTITE.md#switch) |
+
+The first two rows are new research notes in this repository. [Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) supplies the earlier support framework. We distinguish our proofs from [cited results](docs/REFERENCES.md) and make no priority claim. The [seven-model comparison](docs/INCIDENCE.md#scope) gives counterexamples to a direct transfer. The [proof plan](docs/INCIDENCE.md#plan) identifies which directed, signed, temporal and typed models still need a transfer theorem.
+
+The matrices below track **seven graph types, three families and three complexity axes**. For details see the [notes](docs/README.md), [theorem map](THEOREMS.md) and [Lean guide](Lean/README.md). Most research notes are in Chinese.
 
 ### Reading the matrices
 
@@ -45,13 +64,13 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 |---|---|---|---|---|
 | Undirected | [Triangle support 3 P-complete](docs/MATRIX.md#triangle) | [Frozen LB even for the flag, two births](docs/ONLINE.md#two) | [P barrier](docs/MATRIX.md#triangle) | [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
 | Directed | [Cycle/flow (3,3) P-complete](ATLAS.md#directed) | [Frozen LB](ATLAS.md#directed) · [without reverse arcs](ATLAS.md#oriented) | [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/Layers.lean) · [D-truss model][directed] |
-| Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [level-2 flag boundary](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiStreamReplay.lean) · [OMv][omv] |
+| Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Four parts (1,1,2,1) P-complete](docs/POSITIVE.md#truss) | [Frozen LB](docs/POSITIVE.md#time) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Membership P barrier](docs/POSITIVE.md#truss) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support 3 P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) · [sign flips](docs/RESIGN.md#three) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
 | Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
 
-**Why the task matters.** With at most three closed biclique births and no losses per insertion, the [support-two flag](docs/BISTREAM.md) takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
+**Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
 
 <a name="clique"></a>
 
@@ -104,10 +123,12 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_faces.py
+python3 -B scripts/check_incidence.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [154 modules](lakefile.toml) · [441 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [163 modules](lakefile.toml) · [495 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

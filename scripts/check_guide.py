@@ -47,6 +47,15 @@ def check(path):
     all_links = links(path, body, refs)
     matrix = []
     if path.parent == ROOT and path.name in ('README.md', 'README.zh.md'):
+        contributions = body.split('<a name="contributions"></a>', 1)
+        require(len(contributions) == 2, f'{path} missing contributions')
+        spotlight = contributions[1].split('<a name="core"></a>', 1)[0]
+        require(r'B_{\min}=\max(1,r-p+2)' in spotlight, f'{path} missing birth threshold')
+        for row in [r for r in spotlight.splitlines() if r.startswith('|')][2:]:
+            targets = links(path, row, refs)
+            require(targets, f'{path} missing contribution evidence in {row}')
+            matrix.append(targets)
+        require(len(matrix) >= 4, f'{path} missing contribution rows')
         for family in ('core', 'truss', 'clique'):
             part = body.split(f'<a name="{family}"></a>', 1)[1].split('<a name=', 1)[0]
             rows = [r for r in part.splitlines() if r.startswith('|')][2:]
@@ -72,7 +81,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language and matching proof links.')
+          'link occurrences, 63 complexity cells per language and matching contribution and matrix proof links.')
 
 
 if __name__ == '__main__':

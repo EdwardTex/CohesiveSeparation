@@ -6,6 +6,10 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+## Common framework · 统一理论的文献起点
+
+[Sarıyüce et al., *Nucleus Decompositions for Identifying Hierarchy of Dense Subgraphs*](https://sariyuce.com/papers/tweb17.pdf) defines support through cliques of two different sizes. [Shi et al., parallel nucleus decomposition](https://www.vldb.org/pvldb/vol15/p583-shi.pdf) studies work and span. Our [facet budget theorem](INCIDENCE.md#theorem) and [reductions](PORTS.md) concern updates and the number of maximal solutions. They use threshold membership without a connectivity request. The papers supply the earlier model. They do not serve as proofs of the new bounds.
+
 ## Decision and online bounds · 判定与在线界
 
 | External source | Role · 用途 | Repository proof |

@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Face incidence · 面关联图 | [INCIDENCE](../docs/INCIDENCE.md) · [PORTS](../docs/PORTS.md) | [All families on five vertices](check_faces.py) · [Port checks](check_incidence.py) · 加 `--full` 覆盖至 r=5 的双端开关与至 r=3 的单点开关 |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
 | Multipartite · 多部 | [POSITIVE](../docs/POSITIVE.md) · [DIMENSION](../docs/DIMENSION.md) | [parts](check_parts.py) · [profiles](check_profiles.py) |

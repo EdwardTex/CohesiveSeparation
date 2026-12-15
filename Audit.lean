@@ -1,3 +1,7 @@
+import FaceBarrier
+import PortTransfer
+import BiTerminal
+import BiPrefix
 import BiStreamCost
 import WordDriver
 import BiLadder
@@ -491,3 +495,66 @@ import SilentBitruss
 #print axioms BiStream.products
 #print axioms BiStream.reporting
 #print axioms BiStream.smaller
+
+#print axioms Incidence.greatest
+#print axioms Incidence.lift
+#print axioms Incidence.boundary
+
+#print axioms FaceCount.gap
+#print axioms FaceCount.plus
+#print axioms FaceCount.fill
+#print axioms FaceCount.splitSize
+#print axioms FaceCount.embed
+#print axioms FaceCount.transport
+
+#print axioms FaceBarrier.extension
+#print axioms FaceBarrier.block
+#print axioms FaceBarrier.hit
+#print axioms FaceBarrier.small
+#print axioms FaceBarrier.descend
+#print axioms FaceBarrier.fresh
+#print axioms FaceBarrier.backup
+#print axioms FaceBarrier.frozen
+#print axioms FaceBarrier.barrier
+
+#print axioms Incidence.strip
+#print axioms Incidence.attach
+#print axioms Incidence.transfer
+
+#print axioms BiStream.flipEdit
+#print axioms BiStream.flipChain
+#print axioms BiStream.insideLevel
+#print axioms BiStream.newCell
+#print axioms BiStream.weakSingle
+#print axioms BiStream.weakArm
+#print axioms BiStream.twoArms
+
+#print axioms BiStream.liftOld
+#print axioms BiStream.outside
+#print axioms BiStream.locate
+#print axioms BiStream.oneOld
+
+#print axioms BiStream.History.inc
+#print axioms BiStream.History.keeps
+#print axioms BiStream.intactFlip
+#print axioms BiStream.History.reverse
+#print axioms BiStream.wedgeCount
+#print axioms BiStream.countWedge
+#print axioms BiStream.oldArms.flip
+#print axioms BiStream.previousFork
+#print axioms BiStream.rewind
+#print axioms BiStream.scanSound
+#print axioms BiStream.scanComplete
+#print axioms BiStream.bornLookup
+
+#print axioms BiStream.accept
+#print axioms BiStream.singleton
+#print axioms BiStream.finalRow
+#print axioms BiStream.terminal
+#print axioms BiStream.disjointScans
+#print axioms BiStream.limitedIff
+#print axioms BiStream.maintain
+
+#print axioms BiStream.correction
+#print axioms BiStream.insertPrefix
+#print axioms BiStream.snapshotBudget

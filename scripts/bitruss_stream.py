@@ -1,4 +1,4 @@
-"""Exact insertion stream for the support-two change bit under B<=3, L=0.
+"""Full support-two membership and changes under B<=3, L=0.
 
 The two orientations use the same capped common-neighbor index. This is
 a reference implementation. Python sets and dictionaries stand in for
@@ -8,6 +8,8 @@ The user of the structure supplies the promises, never the new bicliques.
 
 from collections import Counter, defaultdict
 from itertools import chain, islice, product
+
+from check_caps import butterflies, labels
 
 
 def combine(a, b, sign=1):
@@ -46,7 +48,7 @@ def neighbors(n, edges):
     result = [[] for _ in range(n)]
     for i, j in edges:
         result[i].append(j)
-    return result
+    return [sorted(row) for row in result]
 
 
 def remember(buf, item):
@@ -54,10 +56,32 @@ def remember(buf, item):
         buf.add(item)
 
 
+class Prefix:
+    """The first t entries of each column persist across epoch boundaries."""
+
+    def __init__(self, m, edges, t):
+        self.t = t
+        self.rows = [set() for _ in range(m)]
+        self.counts, self.sums = Counter(), Counter()
+        for i, c in edges:
+            self.add(i, c)
+
+    def add(self, i, c):
+        early = self.rows[c]
+        if len(early) >= self.t:
+            return
+        for j in early:
+            for pair in ((i, j), (j, i)):
+                self.counts[pair] += 1
+                self.sums[pair] += c
+        early.add(i)
+
+
 class Side:
     """Rows are the sets being compared. Columns are their elements."""
 
-    def __init__(self, n, m, edges, threshold, block, stats):
+    def __init__(self, n, m, edges, threshold, block, stats, prefix):
+        self.prefix = prefix
         self.t, self.g, self.stats = threshold, block, stats
         self.base = set(edges)
         self.rows = neighbors(n, self.base)
@@ -70,7 +94,7 @@ class Side:
         self.big_set = set(self.big)
         self.blocks = [self.heavy[i:i+self.g] for i in range(0, len(self.heavy), self.g)]
         self.group = {i: b for b, rows in enumerate(self.blocks) for i in rows}
-        self.diff, self.common = {}, Counter()
+        self.diff, self.common, self.sums = {}, Counter(), Counter()
         self.build()
         self.delta, self.times = [], {}
         self.col_edits = defaultdict(list)
@@ -80,16 +104,21 @@ class Side:
         self.stack = []
 
     def build(self):
-        # Counts over the heavy-row blocks. Light base columns are scanned.
+        # Counts over the heavy-row blocks. Light columns already contribute through the prefix.
         g = self.g
         panels = [self.big[i:i+g] for i in range(0, len(self.big), g)]
         for c in self.big:
             for d in [None]+self.big:
                 self.diff[c, d] = []
+        # Snapshot ONLY heavy pairs. The prefix counters continue changing.
+        for x, y in product(self.heavy, repeat=2):
+            self.common[x, y] = self.prefix.counts[x, y]
+            self.sums[x, y] = self.prefix.sums[x, y]
         for block in self.blocks:
-            def matrix(rows, cols):
+            def matrix(rows, cols, early=False):
                 return [[int(i < len(rows) and j < len(cols) and
-                             (rows[i], cols[j]) in self.base)
+                             (rows[i], cols[j]) in self.base and
+                             (not early or rows[i] in self.prefix.rows[cols[j]]))
                          for j in range(g)] for i in range(g)]
 
             def transpose(a):
@@ -105,16 +134,20 @@ class Side:
                     for i, c in enumerate(cols):
                         for j, d in enumerate(other):
                             self.diff[c, d].append(degree[i]-both[i][j])
-                for other in self.blocks:
-                    both = mul(transpose(left), transpose(matrix(other, cols)))
-                    for i, x in enumerate(block):
-                        for j, y in enumerate(other):
-                            self.common[x, y] += both[i][j]
-        for c, rows in enumerate(self.cols):
-            if c not in self.big_set:
-                small = [i for i in rows if i in self.heavy_set]
-                for x, y in product(small, repeat=2):
-                    self.common[x, y] += 1
+                # Pairs not covered by the prefix occur only in big columns.
+                for early, sign in ((False, 1), (True, -1)):
+                    panel = matrix(block, cols, early)
+                    weighted = [[v*cols[j] if j < len(cols) else 0
+                                 for j, v in enumerate(row)] for row in panel]
+                    for other in self.blocks:
+                        right = transpose(matrix(other, cols, early))
+                        both = mul(panel, right)
+                        sums = mul(weighted, right)
+                        for i, x in enumerate(block):
+                            for j, y in enumerate(other):
+                                if x != y:
+                                    self.common[x, y] += sign*both[i][j]
+                                    self.sums[x, y] += sign*sums[i][j]
 
     def has(self, i, c, time):
         return (i, c) in self.base or self.times.get((i, c), time+1) < time
@@ -191,6 +224,7 @@ class Side:
 
     def add(self, x, c):
         time = len(self.delta)
+        self.prefix.add(x, c)
         self.times[x, c] = time
         self.delta.append((x, c))
         self.rows[x].append(c)
@@ -207,17 +241,21 @@ class Side:
         self.stack.append(self.summarize(start, time+1))
 
     def count(self, x, y):
-        """Return min(3, number of current common columns)."""
+        return self.lookup(x, y)[0]
+
+    def lookup(self, x, y):
+        """Capped count plus the common column when there is exactly one."""
         if x == y:
-            return min(3, len(self.rows[x]))
+            return min(3, len(self.rows[x])), self.rows[x][0] if len(self.rows[x]) == 1 else None
         now = len(self.delta)
         if x in self.heavy_set and y in self.heavy_set:
-            old = self.common[x, y]
+            old, total = self.common[x, y], self.sums[x, y]
         else:
             a, b = (x, y) if x not in self.heavy_set else (y, x)
-            old = sum((b, c) in self.base for c in self.base_row[a])
+            shared = [c for c in self.base_row[a] if (b, c) in self.base]
+            old, total = len(shared), sum(shared)
         if old >= 3:
-            return 3
+            return 3, None
         found = set()
 
         def check(c):
@@ -237,7 +275,8 @@ class Side:
                 else:
                     for c in raw.get(a, ()):
                         check(c)
-        return min(3, old+len(found))
+        size = min(3, old+len(found))
+        return size, total+sum(found) if size == 1 else None
 
 
 class TwoLayer:
@@ -253,13 +292,24 @@ class TwoLayer:
         self.g = min(self.g, 1 << (max(n, m, 1)-1).bit_length())
         self.n, self.m = n, m
         self.cells = set(cells)
+        self.live = {e for e, k in labels(self.cells, butterflies(self.cells)).items() if k >= 2}
+        self.changes = set()
+        self.prefix = Prefix(m, self.cells, self.t)
+        self.dual = Prefix(n, ((y, x) for x, y in self.cells), self.t)
+        # Initial cross counts. Two opposite arms determine one middle cell.
+        self.start = Counter()
+        for (i, y), (x, j) in product(self.cells, repeat=2):
+            if (x, y) not in self.cells and (i, j) in self.cells:
+                self.start[x, y] += 1
+        self.new_row = [[] for _ in range(n)]
+        self.new_col = [[] for _ in range(m)]
         self.stats = Counter()
         self.rebuild()
 
     def rebuild(self):
-        self.row = Side(self.n, self.m, self.cells, self.t, self.g, self.stats)
+        self.row = Side(self.n, self.m, self.cells, self.t, self.g, self.stats, self.prefix)
         self.col = Side(self.m, self.n, ((c, r) for r, c in self.cells),
-                        self.t, self.g, self.stats)
+                        self.t, self.g, self.stats, self.dual)
         self.stats['epochs'] += 1
 
     def axis(self, edge, col):
@@ -267,19 +317,50 @@ class TwoLayer:
             return True
         return len(edge) == 2 and col.count(*edge) == 3
 
+    def contains(self, x, y):
+        return (x, y) in self.live
+
+    def incident(self, x, y, i, row, col):
+        # A cross cell (i,j) has a partner in its row or its column.
+        size, j = row.lookup(x, i)
+        return size >= 2 or (size == 1 and col.count(y, j) >= 2)
+
+    def born_live(self, x, y, a, t):
+        if len(a) <= 2:
+            return sum(self.row.count(x, i) for i in a) >= 2
+        if len(t) <= 2:
+            return sum(self.col.count(y, j) for j in t) >= 2
+        if self.start[x, y] >= 2:
+            return True
+        if sum(self.row.count(x, i) for i in a[:2]) >= 2:
+            return True
+        if sum(self.col.count(y, j) for j in t[:2]) >= 2:
+            return True
+        # No other row or column covers the enlarged endpoint. Both
+        # endpoints are now finished for the rest of this promised stream.
+        self.stats['terminal scans'] += 1
+        self.stats['arms charged'] += len(self.new_col[y])+len(self.new_row[x])
+        if any(self.incident(x, y, i, self.row, self.col) for i in self.new_col[y]):
+            return True
+        return any(self.incident(y, x, j, self.col, self.row) for j in self.new_row[x])
+
     def insert(self, x, y):
         if (x, y) in self.cells:
             raise ValueError('not a missing cell')
         if len(self.row.delta) == self.t**2:
             self.rebuild()
         a, t = self.col.rows[y], self.row.rows[x]
-        if not self.axis(a, self.row):
-            answer = sum(self.row.count(x, i) for i in a) >= 2
-        elif not self.axis(t, self.col):
-            answer = sum(self.col.count(y, j) for j in t) >= 2
-        else:
-            answer = False
+        self.changes = set()
+        if self.born_live(x, y, a, t):
+            self.live.add((x, y))
+            if not self.axis(a, self.row):
+                self.changes.update((i, y) for i in a if self.row.count(x, i))
+            if not self.axis(t, self.col):
+                self.changes.update((x, j) for j in t if self.col.count(y, j))
+            self.live.update(self.changes)
         self.cells.add((x, y))
+        self.new_row[x].append(y)
+        self.new_col[y].append(x)
         self.row.add(x, y)
         self.col.add(y, x)
-        return answer
+        return bool(self.changes)

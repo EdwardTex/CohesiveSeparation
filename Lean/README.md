@@ -8,12 +8,13 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| [Incidence](Incidence/) · 统一理论 | [Incidence](Incidence/Incidence.lean) · [FaceCount](Incidence/FaceCount.lean) · [FaceBarrier](Incidence/FaceBarrier.lean) · [PortTransfer](Incidence/PortTransfer.lean) | [冻结侧](../docs/INCIDENCE.md) · [困难侧](../docs/PORTS.md) |
 | [Extremal](Extremal/) · 冻结极值 | [SaturationExact](Extremal/SaturationExact.lean) · [Tight](Extremal/Tight.lean) | [PDF §§2–3](../paper/main.pdf) |
 | [Separation](Separation/) · 反向分离 | [JointThreshold](Separation/JointThreshold.lean) · [TwoNew](Separation/TwoNew.lean) | [PDF §4](../paper/main.pdf) |
 | [Directed](Directed/) · 有向提升 | [Layers](Directed/Layers.lean) · [DirectedFreeze](Directed/DirectedFreeze.lean) | [PDF §5.2](../paper/main.pdf) · [directed reduction](../ATLAS.md#directed) |
 | [Peeling](Peeling/) · 剥离与门 | [Cone](Peeling/Cone.lean) · [ButterflyCone](Peeling/ButterflyCone.lean) · [GateFamily](Peeling/GateFamily.lean) | [reductions](../docs/MATRIX.md) |
 | [Online](Online/) · 在线归约 | [OnlineReduction](Online/OnlineReduction.lean) · [WordDriver](Online/WordDriver.lean) | [online](../docs/ONLINE.md) · [word RAM](../docs/WORDRAM.md) |
-| [Bipartite](Bipartite/) · 二部 | [BiFreeze](Bipartite/BiFreeze.lean) · [BiTwo](Bipartite/BiTwo.lean) · [BiStreamReplay](Bipartite/BiStreamReplay.lean) | [PDF §5.1](../paper/main.pdf) · [thresholds](../docs/BIPARTITE.md) · [stream](../docs/BISTREAM.md) |
+| [Bipartite](Bipartite/) · 二部 | [BiFreeze](Bipartite/BiFreeze.lean) · [BiTwo](Bipartite/BiTwo.lean) · [BiPrefix](Bipartite/BiPrefix.lean) · [BiTerminal](Bipartite/BiTerminal.lean) | [PDF §5.1](../paper/main.pdf) · [thresholds](../docs/BIPARTITE.md) · [stream](../docs/BISTREAM.md) |
 | [Multipartite](Multipartite/) · 多部与标签 | [PartProfile](Multipartite/PartProfile.lean) · [ProfileAxis](Multipartite/ProfileAxis.lean) · [ProfileSAT](Multipartite/ProfileSAT.lean) | [fixed](../docs/POSITIVE.md) · [variable](../docs/DIMENSION.md) |
 | [Temporal](Temporal/) · 时序 | [TimeWire](Temporal/TimeWire.lean) · [TimeTiles](Temporal/TimeTiles.lean) · [SpanDelta](Temporal/SpanDelta.lean) | [events and intervals](../docs/TEMPORAL.md) |
 | [Signed](Signed/) · 符号 | [SignCover](Signed/SignCover.lean) · [SignedRing](Signed/SignedRing.lean) · [FlipPeel](Signed/FlipPeel.lean) | [caps](../docs/SIGNED.md) · [sign flips](../docs/RESIGN.md) |
