@@ -23,6 +23,10 @@ All counts compare the two snapshots. The paper also gives a mixed-edit result f
 
 [Online reductions and proof scope (中文)](ONLINE.md) give a conditional time lower bound for just one bit per insertion, indicating whether any old truss label changed. Each insertion creates exactly two maximal cliques, destroys none and keeps every core number at four. Under the OMv conjecture, deterministic exact algorithms with polynomial preprocessing cannot guarantee amortized update time O(N^(1/2−ε)) even when the guarantee is required only on all-negative sequences. N bounds vertices plus edges. This extension is separate from the PDF.
 
+## Enumeration and counting
+
+[Enumeration matrix and proofs (中文)](ENUMERATION.md) separate joint reporting from reporting only losses. After one edge insertion, all maximal-clique changes can be listed with polynomial delay. Deciding whether any old maximal clique disappears is NP-complete even with frozen core and old truss labels. For closed bicliques allowing empty shores, the same decision is in AC⁰. The [reference algorithms](scripts/enumerate_delta.py) include balanced cliques, induced transitive tournaments and 3-uniform hypercliques.
+
 ## Check the proofs
 
 Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file pins Lean 4.19.0. The proofs use Lean's standard library. The audit uses Bash and Python 3.
@@ -31,9 +35,10 @@ Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file 
 git clone https://github.com/EdwardTex/CohesiveSeparation.git
 cd CohesiveSeparation
 bash scripts/check.sh
+python3 -B scripts/check_delta.py
 ```
 
-The script builds 87 library modules and prints the transitive axiom dependencies of 78 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+The script builds 95 library modules and prints the transitive axiom dependencies of 103 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
 
 ## Build the paper
 

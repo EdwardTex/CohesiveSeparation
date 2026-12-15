@@ -1,3 +1,8 @@
+import LocalRules
+import LinkWalk
+import FrozenLoss
+import GuardedRank
+import BiLoss
 import TwoBirthOnline
 import ButterflyCap
 import TriangleCap
@@ -95,3 +100,28 @@ import SilentBitruss
 #print axioms TwoBirthHost.flag
 #print axioms TwoBirthHost.sparse
 #print axioms TwoBirthHost.transfer
+#print axioms DeltaFamily.birthIff
+#print axioms DeltaFamily.lossIff
+#print axioms DeltaFamily.unique
+#print axioms DeltaFamily.liftIff
+#print axioms DeltaFamily.project
+#print axioms PrefixEnum.productive
+#print axioms PrefixEnum.exact
+#print axioms LocalRules.mandatory
+#print axioms LocalRules.signed
+#print axioms LocalRules.ordered
+#print axioms LossSAT.births
+#print axioms LossSAT.losses
+#print axioms LossSAT.lossInjective
+#print axioms FrozenLoss.flat
+#print axioms LossSAT.profiles
+#print axioms LossSAT.oneEdit
+#print axioms LossSAT.physicalBirth
+#print axioms LossSAT.physicalLoss
+#print axioms BiLoss.loss
+#print axioms BiLoss.existsLoss
+#print axioms GuardedRank.births
+#print axioms GuardedRank.unique
+#print axioms GuardedRank.noLoss
+#print axioms LinkWalk.injective
+#print axioms LinkWalk.reach
