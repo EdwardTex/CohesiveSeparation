@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| What if every color group has its own quota? 每组缺色的配额不同时怎么办？ | [两遍判据](QUOTA.md#test) · [替补](QUOTA.md#common) · [隔离](QUOTA.md#isolate) | [无界分离](QUOTA-COUNT.md#jump) · [重数投影](QUOTA-COUNT.md#star) · [English](../THEOREMS.md#quota) |
 | Which maximal faces matter? 哪些极大面决定计算？ | [任意阶差的全 1 定理](GAP.md#result) · [不同阶的隔离](GAP.md#freeze) | [无全色新生](GAP-SHORT.md#result) · [图型分离](GAP-SHORT.md#cycle) · [English](../THEOREMS.md#gap) |
 | Why do higher ranks freeze? 高阶对象为什么不会跟着晋升？ | [严格增长](FACE-COPIES.md#drop) · [共享替身](FACE-COPIES.md#compression) | [接线证明](FACE-COPIES.md#port) · [English](../THEOREMS.md#copies) |
 | Can a single rank pair carry the computation? 其他阶全部冻结时，哪一阶可以计算？ | [顶点到高阶对象](RANK-ISOLATION.md#host) · [同时冻结](RANK-ISOLATION.md#freeze) | [每阶新增量](RANK-ISOLATION.md#profile) · [English](../THEOREMS.md#isolation) |

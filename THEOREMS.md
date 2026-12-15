@@ -2,6 +2,30 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="quota"></a>
+
+## Arbitrary positive quotas on a single incidence graph
+
+Fix $2\le e\le r$, $s=r+h<p$, $h\ge1$. In a $p$-partite $e$-uniform input require each surviving $r$-face to have at least $t_J>0$ distinct active $s$-faces for **each set** $J$ of $h$ missing colors. All $r$-subsets of each witness must survive. Insert one record with color set $U$ and zero maximal face losses. Count all maximal births. Let $a=r-e$, $q=p-e$, $d$ be the largest quota on an entirely exterior group, $k$ the largest overall, and $c$ the number of endpoint colors common to all groups with quota above one. Set $c=e$ if all quotas are one. [Full statement](docs/QUOTA.md#result)
+
+| Input condition | First new survivor $\beta$ | First old promotion $\alpha$ | Global flag reduction budget $\gamma$ |
+|---|---|---|---|
+| Full births allowed, $d=1$ | 1 | $a+2$ if $c=e$ and $k\le e$, otherwise 1 | $a+2$ if $k\le c+1$, otherwise 1 |
+| Full births allowed, $d>1$ | First viable link | $\beta$ | First deficit |
+| Full births forbidden | First viable short link | $\beta$ | First deficit in a short link |
+
+**Two peeling passes.** Use the cone consisting of the new facets and all their subfaces. First exempt old objects. The new survivors are exactly the solution on the record's link at ranks $(a,a+h)$. Mark all old objects in candidate new witnesses as ports. Then pin just these ports, peel the entire cone and check every port quota. If all pass, the ports certify themselves in every host. The global flag is precisely a missing old port bit. If a port fails, even external support at every port cannot increase its internal count beyond that of the pinned solution. In the last two rows private replacements cannot contribute. A feedback wire can therefore supply the final missing unit while an edit supplies a different essential unit, even in the same quota. [Proof](docs/QUOTA.md#test) · [Wiring](docs/QUOTA.md#feedback) · [Lean boundary](Lean/Incidence/KeyedDeficit.lean) · [Lean cone](Lean/Multipartite/QuotaCone.lean)
+
+**Why $c$ matters.** Zero losses guarantee an individual same-color replacement for every endpoint of a full birth. The original and the $c$ replacements have distinct extensions for every high request. Before insertion the $e$ replacements suffice if every high request includes all endpoints and none needs more than $e$ credits. Private replacements outside the common colors can be eliminated by a high request omitting their color. [Proof](docs/QUOTA.md#common) · [Lean bundle and counting lemmas](Lean/Multipartite/QuotaBlock.lean)
+
+**Consequences.** Below $\gamma$ the global flag with correct target bits is in uniform AC⁰. At $\gamma$ static membership and one-step designated and global promotion are P-complete. The latter reductions can supply all positive old tables at the same ranks and preserve every other positive profile, even on yes instances. Uniform NC decomposition would imply P = NC. Under OMv the amortized square-root barrier holds even with supplied births and timing restricted to histories with all those old profiles frozen. The reduction also preserves every scalar level with witness rank below the number of parts, and all scalar levels when full births are forbidden. [Isolation](docs/QUOTA.md#isolate) · [Costs and sources](docs/QUOTA.md#cost) · [Audit scope](docs/QUOTA.md#audit)
+
+**One expensive group.** Let $a=1$ and raise just one exterior group to $d\ge2$. All models have $\alpha=\beta=d$. Ordinary, balanced and simultaneous cliques have $\gamma=2d$ for $h=1,2$, dropping to $d+1$ for $h\ge3$. Transitive tournaments and $e\ge3$ inputs have $\gamma=d+1$ for every gap. A single additional short facet can join two partial assignments once at least three colors are requested. For smaller gaps the directed or higher-arity model can forbid a triple. [Proof](docs/QUOTA-COUNT.md#jump)
+
+**No full birth.** At $a=0$ minimize the sum of nonnegative omission counts $m_i$ subject to $\sum_{i\notin J}m_i\ge t_J$ for every exterior group. This is the common value of all three budgets. For constant exterior quota $d$ it equals $d+h\lceil d/(q-h)\rceil$. More generally, for any rank and multiplicatively separable exterior quotas the budgets coincide and strictly increase with $a$ for fixed exterior data. The same strict step holds when the union of all elevated exterior groups has size at most $a+1+h$. A plain star projection can merge keys. Among colors missed by at least one facet, maximize the active population divided by the color weight, take a least-used vertex of that color and duplicate it to the population size. The copies compensate for the erased coordinate, while the facet count strictly decreases. [Proof](docs/QUOTA-COUNT.md#star) · [Lean multiplicity bound](Lean/Incidence/QuotaTransfer.lean) · [Finite solver](scripts/check_quota_cone.py)
+
+**When $e>r$** no object is new. A single short birth suffices for P-complete promotion for $s<p$, except the three-part unit vertex core in NL. In three parts any raised vertex quota permits a two-input rule. The vertex reduction only needs the target table. [Proof](docs/QUOTA.md#vertex)
+
 <a name="gap"></a>
 
 ## Unit support for every missing color set

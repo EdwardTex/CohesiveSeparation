@@ -66,6 +66,14 @@ def check(path):
         require({'docs/KEYED.md#port', 'Lean/Incidence/KeyedPort.lean',
                  'THEOREMS.md#part-link', 'docs/PART-LINK.md#gap', 'docs/PART-LINK.md#examples'} <= set(all_links),
                 f'{path} missing general port test or examples')
+        require({'THEOREMS.md#quota', 'docs/QUOTA.md#result', 'docs/QUOTA.md#test',
+                 'docs/QUOTA.md#vertex', 'docs/QUOTA.md#cost', 'docs/QUOTA.md#isolate',
+                 'docs/QUOTA-COUNT.md#jump', 'docs/QUOTA-COUNT.md#star',
+                 'Lean/Incidence/KeyedDeficit.lean', 'Lean/Incidence/QuotaTransfer.lean',
+                 'Lean/Multipartite/QuotaCone.lean', 'Lean/Multipartite/QuotaBlock.lean',
+                 'scripts/check_quota_cone.py', 'scripts/check_quota_hosts.py',
+                 'scripts/check_quota_star.py'} <= set(all_links),
+                f'{path} missing quota classification or tests')
         require({'THEOREMS.md#gap', 'docs/GAP.md#cover', 'docs/GAP.md#freeze',
                  'docs/GAP.md#three', 'docs/GAP.md#cost', 'docs/GAP-SHORT.md#cycle',
                  'Lean/Multipartite/PartGap.lean', 'Lean/Multipartite/GapCore.lean',

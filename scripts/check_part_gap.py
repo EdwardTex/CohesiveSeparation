@@ -26,13 +26,13 @@ def test_table(colors, p, i, j, witnesses):
             rule.append((x, keys[parts-tags(colors, x)]))
         rules.append(rule)
 
-    def peel(t):
+    def peel(t, pinned=frozenset()):
         levels = [t.get(k, 1) for k in keys]
         counts = {x: [0]*len(keys) for x in queries}
         for rule in rules:
             for x, key in rule:
                 counts[x][key] += 1
-        todo = [x for x, req in queries.items() if any(counts[x][k] < levels[k] for k in req)]
+        todo = [x for x, req in queries.items() if x not in pinned and any(counts[x][k] < levels[k] for k in req)]
         alive = set(queries)
         removed = set()
         while todo:
@@ -46,7 +46,7 @@ def test_table(colors, p, i, j, witnesses):
                 removed.add(z)
                 for y, k in rules[z]:
                     counts[y][k] -= 1
-                    if counts[y][k] == levels[k]-1:
+                    if y not in pinned and counts[y][k] == levels[k]-1:
                         todo.append(y)
         return alive
 

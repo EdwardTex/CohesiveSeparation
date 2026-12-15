@@ -4,7 +4,7 @@ defaultTargets = [
   # Incidence
   "FaceShadow", "FaceProduct", "FaceGuard", "FaceCopies", "FaceReplica",
   "FaceBranch", "HubHistory",
-  "Keyed", "KeyedPort", "LocalFlag", "PartFaces", "PartBudget", "PartProduct", "PartRigid", "PartLink", "PartGap", "GapStar", "GapQuota", "GapCore", "PartShield", "PartStrip", "HubTruss", "ThreeHub", "HubOrientation",
+  "Keyed", "KeyedPort", "QuotaCone", "QuotaBlock", "QuotaTransfer", "KeyedDeficit", "LocalFlag", "PartFaces", "PartBudget", "PartProduct", "PartRigid", "PartLink", "PartGap", "GapStar", "GapQuota", "GapCore", "PartShield", "PartStrip", "HubTruss", "ThreeHub", "HubOrientation",
   "Incidence", "FaceCount", "FaceBarrier", "PortTransfer",
   "ColorCount", "ColorLayer", "ColorEdit", "ColorSelect", "ColorLocal",
   "ColorGraph", "ColorSwap", "ColorCharge", "ColorSharp",
@@ -659,4 +659,16 @@ name = "GapQuota"
 srcDir = "Lean/Multipartite"
 [[lean_lib]]
 name = "GapCore"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "KeyedDeficit"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "QuotaTransfer"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "QuotaCone"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "QuotaBlock"
 srcDir = "Lean/Multipartite"

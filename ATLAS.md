@@ -8,6 +8,8 @@
 
 **每组缺色各需一份支撑。** 在 $p$ 部 $e$ 均匀图上，$e\le r+h<p$，补出 $h$ 种颜色的全 1 目标与标量层号首次晋升的预算公式相同，见[任意阶差定理](docs/GAP.md#result)。两种读数可以[同时隔离](docs/GAP.md#freeze)。若所有全色面也必须冻结，最小预算变成[链接极值](docs/GAP-SHORT.md#result)，且普通图和传递团间有[无界差距](docs/GAP-SHORT.md#cycle)。
 
+**逐组配额。** [两遍剥离](docs/QUOTA.md#test)和[端点交集](docs/QUOTA.md#common)判定任意正配额的三道门槛。[只提高一个外部组](docs/QUOTA-COUNT.md#jump)，普通图补两色和补三色的困难预算已可相差任意大。跨图型仅对[列明的逐色语义](docs/QUOTA.md#transfer)转移。
+
 本表选择可比较的精确问题。每行含静态、动态、并行三格。符号表示有证明的界，不能理解为各格已得到最优时间。原论文的[冻结分离](paper/main.pdf)与[跨结构归约](docs/MATRIX.md)分别控制输出规模和判定成本。
 
 <a name="models"></a>
@@ -36,7 +38,7 @@
 | 有向 D-Truss | [所有固定正阈值对，P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-ONLINE.md#hard) | 从 (1,1) 起有 P 障碍 | L [HubOrientation](Lean/Peeling/HubOrientation.lean)、DirectedFreeze，P A |
 | 二部 Bi-Core | 一岸 1 在 AC⁰，(2,2) 为 L 完全，其余固定正阈值对 P 完全 | (2,2) 多对数，其余双坐标≥2 有零变下界，D=2 | (2,2) 在 NC²，高阈值 P 障碍 | [归约](docs/BIPARTITE.md)，L BiCoreBoundary、BiLadder |
 | 二部 Bitruss | 蝴蝶 1 在 AC⁰，固定 k≥2 为 P 完全 | k≥2 有零变下界。k=1 有第 1 层变化位下界 | k≥2 有 P 障碍 | [归约](docs/BIPARTITE.md)，L BiEndpoint、BiGap、BiTwo |
-| 多部 Multi-Core | [全 1 三部 NL 完全，四部起 P 完全](docs/GAP.md#core)。三部 (1,1,2) 为 P 完全 | [全 1 目标下界](docs/GAP.md#cost)，全正向量零变下界 | 三部全 1 在 NC²，其余所列有 P 障碍 | [GapCore](Lean/Multipartite/GapCore.lean)，P C，L [PartCircuit](Lean/Multipartite/PartCircuit.lean)、[PartOnline](Lean/Multipartite/PartOnline.lean) |
+| 多部 Multi-Core | [全 1 三部 NL 完全，四部起 P 完全](docs/GAP.md#core)。[三部起其余固定正向量 P 完全](docs/QUOTA.md#vertex) | [全 1 目标下界](docs/GAP.md#cost)，全正向量零变下界 | 三部全 1 在 NC²，其余所列有 P 障碍 | [GapCore](Lean/Multipartite/GapCore.lean)，P C，L [PartCircuit](Lean/Multipartite/PartCircuit.lean)、[PartOnline](Lean/Multipartite/PartOnline.lean) |
 | 多部 Motif-Truss | [至少四部的每个正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [任意目标的零变下界](docs/PART-BUDGET.md#cost) · [单团](docs/ONE-BIRTH.md#online) | [变化位随阈值从 AC⁰ 至 P 完全](docs/ONE-BIRTH.md#classification) | P C，L [PartFaces](Lean/Multipartite/PartFaces.lean)、[PartCone](Lean/Multipartite/PartCone.lean)、[PartProbe](Lean/Multipartite/PartProbe.lean) |
 | 时序 Core | 交图 3 为 P 完全。事件半径 1 下 2 为 NL 完全，3 为 P 完全 | 交图与事件全尺度零变下界 | 事件 2 在 NC²，3 有 P 障碍 | P D，L [TimeOnline](Lean/Temporal/TimeOnline.lean) |
 | 时序 Truss | 交图支撑 3、事件半径 2 支撑 2 均 P 完全 | 交图与事件全尺度零变下界 | P 障碍 | P D，L [TimeTiles](Lean/Temporal/TimeTiles.lean) |

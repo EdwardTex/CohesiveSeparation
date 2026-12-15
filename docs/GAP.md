@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md) · [English statement](../THEOREMS.md#gap) · [禁止新生全色面](GAP-SHORT.md) · [核验范围](#audit)
 
+各组配额可分别提高到任意正整数，见[三道门槛](QUOTA.md#result)和[跨图型分离](QUOTA-COUNT.md#jump)。本页的单位需求另有跨对象阶、见证阶同时隔离的加强。
+
 <a name="result"></a>
 
 ## 1. 同一个关联图的三个读数

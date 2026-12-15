@@ -1,3 +1,7 @@
+import QuotaBlock
+import QuotaCone
+import QuotaTransfer
+import KeyedDeficit
 import GapCore
 import GapQuota
 import GapStar
@@ -861,3 +865,31 @@ import SilentBitruss
 #print axioms GapCore.project
 #print axioms GapCore.expand
 #print axioms GapCore.gateExact
+#print axioms KeyedDeficit.pin
+#print axioms KeyedDeficit.cap
+#print axioms KeyedDeficit.exactPins
+#print axioms KeyedDeficit.harder
+#print axioms KeyedDeficit.test
+#print axioms KeyedDeficit.ceiling
+#print axioms KeyedDeficit.saturate
+#print axioms KeyedDeficit.useful
+#print axioms KeyedDeficit.classify
+#print axioms KeyedDeficit.shared
+#print axioms QuotaTransfer.copies
+#print axioms QuotaTransfer.listSize
+#print axioms QuotaTransfer.cancel
+#print axioms QuotaTransfer.pay
+#print axioms QuotaTransfer.weighted
+#print axioms QuotaTransfer.project
+#print axioms QuotaTransfer.charge
+#print axioms QuotaCone.edit
+#print axioms QuotaCone.onCone
+#print axioms QuotaCone.upperExact
+#print axioms QuotaCone.ports
+#print axioms QuotaCone.lift
+#print axioms QuotaCone.object
+#print axioms QuotaCone.lookup
+#print axioms QuotaCone.trigger
+#print axioms QuotaBlock.supply
+#print axioms QuotaBlock.rows
+#print axioms QuotaBlock.collision

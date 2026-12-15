@@ -2,6 +2,8 @@
 
 [主定理与记号](GAP.md#result) · [English](../THEOREMS.md#gap) · [有限求解器](../scripts/check_gap_budget.py)
 
+非单位需求可用[两遍判据](QUOTA.md#test)。乘积配额的星投影需要[复制以补偿重数](QUOTA-COUNT.md#star)。
+
 <a name="result"></a>
 
 ## 1. 把额外的冻结条件变成有限极值问题

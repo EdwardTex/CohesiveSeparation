@@ -19,6 +19,19 @@
 
 ## 原创研究与证明
 
+### 极大解只变一点，什么时候已经能承载计算？
+
+**我们的任意正配额判据。** 每组缺色都可以要求不同数量的见证。第一遍只剥离新对象。第二遍只让候选新见证里的旧对象免检，测量它们合在一起能得到多少支撑。缺额给出接入电路的位置。允许全色团新生时，还要计算同色替补能补上多少份。[英文定理](THEOREMS.md#quota) · [两遍判据](docs/QUOTA.md#test) · [全色情形](docs/QUOTA.md#common)
+
+**一个同时区分图型与阶差的例子。** 对象比插入的记录多一个点。选一组与记录不相交的 $h$ 种颜色，要求 $d\ge2$ 份见证，其他组各需一份。见证至少留出一种备用颜色，极大面零失效。各模型首次晋升都需 $d$ 个新生面。下表是给出旧表后，全局晋升位达到 P 完全所需的新生数。
+
+| 面语义 | 补一色或两色 | 补三色及以上 |
+|---|---|---|
+| [普通团、平衡团、同步团](docs/QUOTA-COUNT.md#jump) | $2d$ | $d+1$ |
+| [传递锦标赛或记录阶至少为 3 的超图团](docs/QUOTA.md#transfer) | $d+1$ | $d+1$ |
+
+在这些预算上，[同一阶对的其他正向量可全部冻结](docs/QUOTA.md#isolate)。[静态、动态与并行结论](docs/QUOTA.md#cost) · [禁止全色新生](docs/QUOTA-COUNT.md#star) · [证明范围](docs/QUOTA.md#audit)
+
 ### 一张关联图，三个复杂度问题
 
 **我们的任意阶差定理。** 在 $p$ 部图中，每部用一种颜色，每条记录有 $e$ 个点。一个面最多取每色一点，且其中每个 $e$ 元组都有记录。取齐所有颜色的是全色面，其余称短面。
@@ -104,6 +117,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 本项目证明的结论 | 证明入口与范围 |
 |---|---|
+| **任意正配额。** Lean 覆盖接口判据、键合并的计数界、编辑锥和全色互证。实体实现及复杂度为纸笔证明。 | [KeyedDeficit](Lean/Incidence/KeyedDeficit.lean) · [QuotaCone](Lean/Multipartite/QuotaCone.lean) · [QuotaBlock](Lean/Multipartite/QuotaBlock.lean) · [QuotaTransfer](Lean/Incidence/QuotaTransfer.lean) · [求解器](scripts/check_quota_cone.py) · [实体测试](scripts/check_quota_hosts.py) · [降阶](scripts/check_quota_star.py) |
 | **任意阶差的全 1 需求。** Lean 覆盖下降、最高阶读数、星投影和顶点规则。实体构造与复杂度归约为纸笔证明。 | [PartGap](Lean/Multipartite/PartGap.lean) · [GapQuota](Lean/Multipartite/GapQuota.lean) · [GapStar](Lean/Multipartite/GapStar.lean) · [GapCore](Lean/Multipartite/GapCore.lean) · [接线](docs/GAP.md#wire) · [复算](scripts/check_part_gap.py) · [Core](scripts/check_gap_core.py) · [求解器](scripts/check_gap_budget.py) |
 | **任意阶差的同时冻结。** Lean 已证明极小实例中的阈值下降、压缩与展开、接口保护和真实局部超图上的冻结。预算比较及外部接线为纸笔证明。 | [严格增长](docs/FACE-COPIES.md#drop) · [共享替身](docs/FACE-COPIES.md#compression) · [接口](docs/FACE-COPIES.md#port) · [Lean 关联图](Lean/Incidence/FaceCopies.lean) · [Lean 超图](Lean/Incidence/FaceReplica.lean) · [复算](scripts/check_face_copies.py) · [English](THEOREMS.md#copies) |
 | **跨阶隔离。** Lean 已证明过滤、从极小性提取接口、一般秩的最高项下界、三角形对应及给定删除次序的冻结定理。其余系数、匹配构造和复杂度为纸笔证明。 | [过滤](docs/RANK-ISOLATION.md#shadow) · [Lean](Lean/Incidence/FaceShadow.lean) · [计数](docs/RANK-ISOLATION.md#profile) · [Lean](Lean/Incidence/FaceProduct.lean) · [隔离](docs/RANK-ISOLATION.md#freeze) · [Lean](Lean/Incidence/FaceGuard.lean) · [实体复算](scripts/check_face_shadow.py) |
@@ -148,7 +162,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 无向 | [2 为 L 完全](docs/BIPARTITE.md#low) · [3 为 P 完全](ATLAS.md#core-hardness) | [2 多对数](docs/BIPARTITE.md#low) · [3 零变下界](docs/ONLINE.md#hosts) | [2 在 NC²](docs/BIPARTITE.md#low) · [3 有 P 障碍](ATLAS.md#core-hardness) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
 | 有向 | [(1,1) NL 完全](docs/GAP.md#three) · [入出 (3,3) 为 P 完全](ATLAS.md#directed) | [全 1 目标下界](docs/GAP.md#cost) · [零变下界](ATLAS.md#directed) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [出发问题][cf] |
 | 二部 | [一岸为 1 在 AC⁰，(2,2) 为 L 完全](docs/BIPARTITE.md#low) · [其余正阈值对 P 完全](docs/BIPARTITE.md#core) | [(2,2) 多对数](docs/BIPARTITE.md#low) · [高阈值对零变下界](docs/BIPARTITE.md#core) | [低阈值在 NC²](docs/BIPARTITE.md#low) · [高阈值有 P 障碍](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [命题 6][cf] |
-| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] |
+| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] |
 | 时序 | [半径 ≥1 时第 2 层 NL 完全](docs/TEMPORAL.md#reachability) · [≥3 为 P 完全](docs/TEMPORAL.md#core) | [全半径零变下界](docs/TEMPORAL.md#time) | [2 在 NC²](docs/TEMPORAL.md#reachability) · [≥3 有 P 障碍](docs/TEMPORAL.md#core) | [Lean](Lean/Temporal/TimeWire.lean) · [事件模型][events] |
 | 符号 | [正负度双下限 (3,1) 为 P 完全](ATLAS.md#signed) | [零变下界](ATLAS.md#signed) | [P 障碍](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [另见负度上限][caps] |
 | 均匀超图 | [诱导超边度 ≥2 为 P 完全](docs/UNIFORM.md#core) · [跨阶隔离](docs/RANK-ISOLATION.md#host) | [仅新生一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [电路问题][cvp] |
@@ -164,7 +178,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] |
 | 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
 | 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
-| 多部 | [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
+| 多部 | [任意阶差与正配额](docs/QUOTA.md#result) · [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [配额下界](docs/QUOTA.md#cost) · [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
 | 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
 | 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) | [P 障碍](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
 | 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [均有 P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] |
@@ -245,7 +259,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [196 个模块](lakefile.toml) · [769 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [200 个模块](lakefile.toml) · [797 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584
