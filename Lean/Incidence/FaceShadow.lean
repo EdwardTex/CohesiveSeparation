@@ -101,7 +101,7 @@ theorem interface (d : Ground D) (h : uniform D p P) (e : num D E = p)
     (a : ∀ W, C W → sub E W ∧ P W ∧ num D W = s)
     (rel : relative D E r k C) (w : ∃ W, C W)
     (pr : p ≤ r) (rs : r ≤ s) (k2 : 2 ≤ k) {x : V} (u : E x) :
-    ∃ T, num D T = r ∧ ¬sub E T ∧ (∃ W, C W ∧ sub T W) ∧
+    ∃ T, num D T = r ∧ ¬sub E T ∧ sub (drop E x) T ∧ (∃ W, C W ∧ sub T W) ∧
       ¬Many k (fun W => C W ∧ sub T W) := by
   obtain ⟨W,m⟩ := w
   obtain ⟨i,_,n⟩ := a W m

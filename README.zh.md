@@ -11,6 +11,10 @@
 | 高阶支撑 $(r,s)$ | 大小为 $r$ 的可行集 | 包含它的 $s$ 元可行集，且其中所有 $r$ 元子集都存活 |
 | Clique 解族 | 可行集 | 极大解及其新生与失效 |
 
+**统一证明路线**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑能改变哪些见证](docs/KEYED.md#boundary) → [何时能承载计算](docs/INCIDENCE.md#plan)。静态问谁能存活，动态问一次真实编辑能否改变旧答案，并行问同一组依赖能否模拟电路求值。极大解沿扩张关系单独读取，可以和三条复杂度轴逐一比较。
+
+[原稿的 Core、Truss 冻结分离](paper/main.pdf)从旧标签不变出发，问极大团可以改变多少。下面的结果反向提问，已知极大团只发生最少量的变化，还有多少计算能藏在一个指定的剥离层里？
+
 <a name="contributions"></a>
 
 ## 原创研究与证明
@@ -22,8 +26,10 @@
 **统一定理。** 考虑最大团大小至多 $s$ 的 $p$ 均匀超图，包括普通图 $p=2$，也可以要求 $s$ 部。用 $(i,j)$ 表示由 $j$ 面共同支撑 $i$ 面。选定目标 $(r,s)$ 和支撑 $k\ge2$。在一次插入带来的新见证中，只检查包含新记录的对象。使这个局部剥离留下见证的最小极大面新生数记为 $\beta$。[定理](docs/RANK-ISOLATION.md#theorem) · [English](THEOREMS.md#isolation) · [有限求解](docs/FACE-BRANCH.md#local)
 
 - **低于 $\beta$**，所有旧对象在目标层冻结，即使允许极大面失效。
-- **恰好 $\beta$**，除[普通二核](docs/BIPARTITE.md#low)外，即使零失效并给出全部目标旧层号，判定有无晋升已是 P 完全。只对全部目标旧层号冻结的历程计时，在线仍有 OMv 条件平方根障碍。
-- **同时冻结**。当 $k=2$、$p>r$ 或 $s-r\le p+1$ 时，困难实例还可保持其余所有 $p\le j\le s,1\le i<j$ 坐标的旧层号不变。[证明](docs/RANK-ISOLATION.md#freeze)
+- **恰好 $\beta$**，除[普通二核](docs/BIPARTITE.md#low)外，静态成员判定为 P 完全，一致 NC 分解将推出 P = NC。即使零失效并给出全部目标旧层号，判定有无晋升也为 P 完全。只对全部目标旧层号冻结的历程计时，在线仍有 OMv 条件平方根障碍。
+- **同时冻结**。任意固定 $k\ge2$、任意阶差都成立。无论目标是否晋升，其余所有 $p\le j\le s,1\le i<j$ 坐标的全部旧层号都能保持不变。[证明](docs/RANK-ISOLATION.md#freeze)
+
+**为什么目标可以独立变化？** 固定 $p,s,k$ 和输入类。从 $r=p$ 起，触发首次晋升所需的最小新生数 $\beta_r$ 随对象阶严格增加。在最优实例中，最多用 $\max(p,k-1)$ 个共享替身点就能让更高阶对象提前获得足够支撑，同时保留目标的计算能力。[严格增长](docs/FACE-COPIES.md#drop) · [反例与修正](docs/FACE-COPIES.md#example) · [有向、符号和单时刻的标量推论](docs/FACE-COPIES.md#transfer)
 
 **支撑二的精确值。** $p>r$ 时只需一团。否则一般类取 $b=p-1$，多部类取 $b=1$。写 $r+1-p=ub+a$，$0\le a<b$，则
 
@@ -31,7 +37,7 @@ $$\beta=(b+1)^u(a+1).$$
 
 同一构造还同时达到[每一阶的最小新增量](docs/RANK-ISOLATION.md#profile)。当支撑为 3 且 $s=r+2,r=p+1$ 时，五种限制给出 **4、5、6、7、8** 五个不同答案。证明借用了[已有面数极值方法](docs/REFERENCES.md)，用局部支撑推出编辑下界，再将极小实例接入计算归约。[统一证明路线](docs/INCIDENCE.md#plan)
 
-下文的线性门槛允许更大极大面，并问任一层号能否变化。原稿从 Core、Truss 冻结反推极大解数量，研究同一张关联图上的另一方向。
+下文的线性门槛允许更大极大面，并问任一层号能否变化。
 
 ### 三角形覆盖数的分界
 
@@ -63,6 +69,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 本项目证明的结论 | 证明入口与范围 |
 |---|---|
+| **任意阶差的同时冻结。** Lean 已证明极小实例中的阈值下降、压缩与展开、接口保护和真实局部超图上的冻结。预算比较及外部接线为纸笔证明。 | [严格增长](docs/FACE-COPIES.md#drop) · [共享替身](docs/FACE-COPIES.md#compression) · [接口](docs/FACE-COPIES.md#port) · [Lean 关联图](Lean/Incidence/FaceCopies.lean) · [Lean 超图](Lean/Incidence/FaceReplica.lean) · [复算](scripts/check_face_copies.py) · [English](THEOREMS.md#copies) |
 | **跨阶隔离。** Lean 已证明过滤、从极小性提取接口、一般秩的最高项下界、三角形对应及给定删除次序的冻结定理。其余系数、匹配构造和复杂度为纸笔证明。 | [过滤](docs/RANK-ISOLATION.md#shadow) · [Lean](Lean/Incidence/FaceShadow.lean) · [计数](docs/RANK-ISOLATION.md#profile) · [Lean](Lean/Incidence/FaceProduct.lean) · [隔离](docs/RANK-ISOLATION.md#freeze) · [Lean](Lean/Incidence/FaceGuard.lean) · [实体复算](scripts/check_face_shadow.py) |
 | **首次晋升的复杂度。** 顶层见证的局部最小值同时决定冻结和计算困难。Lean 覆盖抽取、分支计数与换点，实体构造及计时为纸笔证明。 | [计数](docs/FACE-BRANCH.md#count) · [接线](docs/FACE-BRANCH.md#host) · [代价](docs/FACE-BRANCH.md#cost) · [覆盖数](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [乘积复算](scripts/check_face_branch.py) · [接口复算](scripts/check_face_port.py) |
 | **同一冻结承诺下的查询分离。** 两点独立覆盖，每边至多两个三角形，每步至多失效一团。只对全冻结历程计时，第二层变化位最坏 O(1)，任一层号变化位仍有 OMv 条件平方根障碍。 | [算法与下界](docs/HUB-ONLINE.md#history) · [Lean](Lean/Peeling/HubHistory.lean) · [检验](scripts/check_hub_history.py) |
@@ -177,6 +184,7 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_shadow.py
+python3 -B scripts/check_face_copies.py
 python3 -B scripts/check_face_branch.py
 python3 -B scripts/check_face_port.py
 python3 -B scripts/check_hub_history.py
@@ -195,7 +203,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [182 个模块](lakefile.toml) · [646 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [184 个模块](lakefile.toml) · [672 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

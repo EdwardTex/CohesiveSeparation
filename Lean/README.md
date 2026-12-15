@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| 共享替身与任意阶差 | [FaceCopies](Incidence/FaceCopies.lean) · [FaceReplica](Incidence/FaceReplica.lean) | [极小实例降阶](../docs/FACE-COPIES.md#drop) · [压缩与展开](../docs/FACE-COPIES.md#compression) · [接口保护](../docs/FACE-COPIES.md#port) |
 | 局部极小性与跨阶冻结 | [FaceShadow](Incidence/FaceShadow.lean) · [FaceProduct](Incidence/FaceProduct.lean) · [FaceGuard](Incidence/FaceGuard.lean) | [记录过滤](../docs/RANK-ISOLATION.md#shadow) · [乘积下界](../docs/RANK-ISOLATION.md#profile) · [见证删除次序](../docs/RANK-ISOLATION.md#freeze) |
 | 顶层见证与在线历程 | [FaceBranch](Incidence/FaceBranch.lean) · [HubHistory](Peeling/HubHistory.lean) | [分支与换点](../docs/FACE-BRANCH.md#local) · [限制二核](../docs/HUB-ONLINE.md#history) |
 | 覆盖数与方向 | [HubTruss](Peeling/HubTruss.lean) · [ThreeHub](Peeling/ThreeHub.lean) · [HubOrientation](Peeling/HubOrientation.lean) | [三角形覆盖](../docs/HUBS.md) · [定向证明](../docs/HUB-TRANSFER.md#directed) |

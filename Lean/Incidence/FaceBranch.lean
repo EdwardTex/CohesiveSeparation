@@ -293,7 +293,7 @@ theorem extract (her : hereditary P) (g : gain P D E r s k) :
 theorem port {C : Family V} {v x : V} (d : Ground D) (e : E x)
     (all : ∀ W, C W → sub E W) (ready : relative D E r k C)
     (fails : ¬relative D E r k (fun W => C W ∧ W v)) :
-    ∃ T, num D T = r ∧ ¬sub E T ∧ (∃ W, C W ∧ sub T W) ∧
+    ∃ T, num D T = r ∧ ¬sub E T ∧ sub (drop E x) T ∧ (∃ W, C W ∧ sub T W) ∧
       ¬Many k (fun W => C W ∧ sub T W) := by
   apply Classical.byContradiction
   intro no
@@ -308,7 +308,7 @@ theorem port {C : Family V} {v x : V} (d : Ground D) (e : E x)
   have w : sub T W := fun _ p => p.1.elim (h _) (fun g => g.symm ▸ b)
   have j : ¬sub E T := fun f => (f x e).2 rfl
   have m : Many k (fun Y => C Y ∧ sub T Y) :=
-    Classical.byContradiction fun q => no ⟨T,by omega,j,⟨W,a,w⟩,q⟩
+    Classical.byContradiction fun q => no ⟨T,by omega,j,fun _ h => ⟨.inl (u _ h.1),h.2⟩,⟨W,a,w⟩,q⟩
   apply BlockTools.mono _ m
   rintro Y ⟨g,i⟩
   refine ⟨⟨g,i v ⟨.inr rfl,fun a => t (a.symm ▸ u x e)⟩⟩,?_⟩

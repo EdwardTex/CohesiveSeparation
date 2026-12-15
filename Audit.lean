@@ -1,3 +1,4 @@
+import FaceReplica
 import FaceProduct
 import FaceGuard
 import FaceBranch
@@ -725,3 +726,29 @@ import SilentBitruss
 #print axioms FaceGuard.freeze
 #print axioms FaceGuard.triangle
 #print axioms FaceGuard.unique
+#print axioms FaceCopies.swap
+#print axioms FaceCopies.distinct
+#print axioms FaceCopies.compress
+#print axioms FaceCopies.expand
+#print axioms FaceCopies.exactSheet
+#print axioms FaceCopies.bound
+#print axioms FaceCopies.enough
+#print axioms FaceCopies.freeze
+#print axioms FaceCopies.covered
+#print axioms FaceCopies.privateRelative
+#print axioms FaceCopies.blocked
+#print axioms FaceCopies.protectedPort
+#print axioms FaceReplica.card
+#print axioms FaceReplica.uniformHost
+#print axioms FaceReplica.classify
+#print axioms FaceReplica.births
+#print axioms FaceReplica.lossless
+#print axioms FaceReplica.incidence
+#print axioms FaceReplica.inject
+#print axioms FaceReplica.read
+#print axioms FaceReplica.unpack
+#print axioms FaceReplica.pack
+#print axioms FaceReplica.replay
+#print axioms FaceReplica.freeze
+#print axioms FaceCopies.rankDrop
+#print axioms FaceReplica.freezeOptimal

@@ -25,6 +25,7 @@ done
 | Sharp thresholds · 三条分界 | [SHARP](../docs/SHARP.md) · [ATTAIN](../docs/ATTAIN.md) | [闭星、反馈与固定秩实现](check_color_star.py) |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
+| Shared replacements · 共享替身 | [Exact projection and counterexamples](../docs/FACE-COPIES.md#example) | [Compare compressed support with physical peeling](check_face_copies.py) |
 | Rank isolation · 跨阶冻结 | [Sharp profile and isolation](../docs/RANK-ISOLATION.md) | [Physical records, all other ranks](check_face_shadow.py) · [Five local optima](check_face_port.py) |
 | Top faces and frozen histories · 顶层面与冻结历程 | [Face budget](../docs/FACE-BRANCH.md) · [history](../docs/HUB-ONLINE.md#history) | [rank product](check_face_branch.py) · [local port](check_face_port.py) · [history](check_hub_history.py) |
 | Triangle transversals · 覆盖数 | [HUBS](../docs/HUBS.md) · [online](../docs/HUB-ONLINE.md) · [transfer](../docs/HUB-TRANSFER.md) | [boundary](check_hub_boundary.py) · [host](check_hub_truss.py) · [higher levels](check_hub_lifts.py) · [direction](check_hub_direction.py) |

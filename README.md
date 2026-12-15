@@ -11,6 +11,10 @@
 | Higher ranks $(r,s)$ | Feasible sets of size $r$ | Size-$s$ supersets whose every size-$r$ subset survives |
 | Clique family | Feasible sets | Maximal sets, births and losses |
 
+**Proof roadmap**　[Encode seven input models](docs/KEYED.md#model) → [identify the witnesses touched by one edit](docs/KEYED.md#boundary) → [test which dependencies can encode computation](docs/INCIDENCE.md#plan). Static membership asks who survives. Dynamic maintenance asks whether one input edit changes an old answer. Parallel complexity asks whether the same dependencies can simulate circuit evaluation. Extension arcs let us compare maximal solutions with all three.
+
+[Our frozen Core and Truss manuscript](paper/main.pdf) asks how much the maximal clique family can change while old labels stay fixed. The result below asks the converse. With the smallest possible change in maximal cliques, how hard can one chosen peeling problem be?
+
 <a name="contributions"></a>
 
 ## Our results and proofs
@@ -22,8 +26,10 @@
 **Our theorem.** Consider $p$-uniform hypergraphs with clique number at most $s$, including ordinary graphs at $p=2$. We also treat the $s$-partite restriction. Write $(i,j)$ for $i$-faces jointly supported by $j$-faces. Fix a target $(r,s)$ and support $k\ge2$. Among new witnesses, check support only on objects containing the inserted record. Let $\beta$ be the fewest maximal births allowing a witness to survive this local peeling. [Statement](docs/RANK-ISOLATION.md#theorem) · [English guide](THEOREMS.md#isolation) · [Finite search](docs/FACE-BRANCH.md#local)
 
 - **Below $\beta$**, all old memberships at the target level freeze, even allowing losses.
-- **At $\beta$**, except for the [ordinary 2-core](docs/BIPARTITE.md#low), detecting any promotion is P-complete even with zero losses and all old target labels supplied. Under OMv the online flag faces a square-root barrier even when time is charged only on histories with all old target labels frozen.
-- **Simultaneous freezing** holds on hard instances if $k=2$, $p>r$ or $s-r\le p+1$. All other coordinates with $p\le j\le s,1\le i<j$ can retain every old label. [Proof](docs/RANK-ISOLATION.md#freeze)
+- **At $\beta$**, except for the [ordinary 2-core](docs/BIPARTITE.md#low), static membership is P-complete, so a uniform NC decomposition would imply P = NC. Detecting any promotion is also P-complete even with zero losses and all old target labels supplied. Under OMv the online flag faces a square-root barrier even when time is charged only on histories with all old target labels frozen.
+- **Simultaneous freezing** holds for every fixed $k\ge2$ and every rank gap. All other coordinates with $p\le j\le s,1\le i<j$ can retain every old label, even when the target changes. [Proof](docs/RANK-ISOLATION.md#freeze)
+
+**Why can one target change independently?** Fix $p,s,k$ and the input class. Starting at $r=p$, the minimum number of births $\beta_r$ needed for a first promotion increases strictly with object rank. At a minimum site, at most $\max(p,k-1)$ shared replacement points suffice to protect the higher ranks while preserving the computation at the target. [Strict growth](docs/FACE-COPIES.md#drop) · [Counterexamples and repair](docs/FACE-COPIES.md#example) · [Scalar transfers to ordered, signed and single-time inputs](docs/FACE-COPIES.md#transfer)
 
 **Exact values at support two.** One birth suffices if $p>r$. Otherwise set $b=p-1$ in general and $b=1$ under the partite restriction. Write $r+1-p=ub+a$ with $0\le a<b$. Then
 
@@ -31,7 +37,7 @@ $$\beta=(b+1)^u(a+1).$$
 
 The same construction minimizes [new faces at every rank](docs/RANK-ISOLATION.md#profile) simultaneously. At support three with $s=r+2,r=p+1$, five restrictions give **4, 5, 6, 7 and 8** births. We adapt [earlier face-counting methods](docs/REFERENCES.md) to local support and turn a minimum instance into a computational reduction. [Proof plan](docs/INCIDENCE.md#plan)
 
-The linear threshold below allows larger maximal cliques and asks about a change at any level. Our manuscript studies the reverse direction, from frozen Core and Truss labels to the size of the change in maximal solutions.
+The linear threshold below allows larger maximal cliques and asks about a change at any level.
 
 ### How many vertices meet all the triangles?
 
@@ -63,6 +69,7 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 
 | What we prove | Evidence and scope |
 |---|---|
+| **Freezing across arbitrary rank gaps.** Lean proves the threshold drop at minimal sites, compression and expansion, port protection and freezing on the physical local hypergraph. Budget comparisons and external wiring are paper proofs. | [Growth](docs/FACE-COPIES.md#drop) · [Shared replacements](docs/FACE-COPIES.md#compression) · [Port](docs/FACE-COPIES.md#port) · [Lean incidence](Lean/Incidence/FaceCopies.lean) · [Lean hypergraph](Lean/Incidence/FaceReplica.lean) · [Tests](scripts/check_face_copies.py) · [English](THEOREMS.md#copies) |
 | **Rank isolation.** Lean covers filtering, the interface from minimality, the unrestricted top coefficient lower bound, the triangle correspondence and freezing given an elimination order. The other coefficients, matching hosts and complexity arguments are paper proofs. | [Filtering](docs/RANK-ISOLATION.md#shadow) · [Lean](Lean/Incidence/FaceShadow.lean) · [Counting](docs/RANK-ISOLATION.md#profile) · [Lean](Lean/Incidence/FaceProduct.lean) · [Isolation](docs/RANK-ISOLATION.md#freeze) · [Lean](Lean/Incidence/FaceGuard.lean) · [Physical tests](scripts/check_face_shadow.py) |
 | **Complexity at the first promotion.** A local optimum controls freezing and hardness for maximal witnesses. Lean covers extraction, branching and exchange. Graph realization and timing are paper proofs. | [Counting](docs/FACE-BRANCH.md#count) · [Construction](docs/FACE-BRANCH.md#host) · [Costs](docs/FACE-BRANCH.md#cost) · [Cover size](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [Products](scripts/check_face_branch.py) · [Interfaces](scripts/check_face_port.py) |
 | **Two flags on fully frozen histories.** With two independent covering vertices, at most two triangles per edge and at most one loss, the level-two flag takes worst-case O(1). The full-label flag still has a conditional square-root barrier under OMv. | [Algorithm and lower bound](docs/HUB-ONLINE.md#history) · [Lean](Lean/Peeling/HubHistory.lean) · [Tests](scripts/check_hub_history.py) |
@@ -177,6 +184,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_shadow.py
+python3 -B scripts/check_face_copies.py
 python3 -B scripts/check_face_branch.py
 python3 -B scripts/check_face_port.py
 python3 -B scripts/check_hub_history.py
@@ -195,7 +203,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [182 modules](lakefile.toml) · [646 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [184 modules](lakefile.toml) · [672 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

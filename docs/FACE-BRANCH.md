@@ -2,7 +2,7 @@
 
 [English](../THEOREMS.md#branch) · [面关联图](INCIDENCE.md#model) · [计数与接口 Lean](../Lean/Incidence/FaceBranch.lean) · [实体检验](../scripts/check_face_branch.py) · [局部检验](../scripts/check_face_port.py)
 
-**后续推广。** [跨阶隔离定理](RANK-ISOLATION.md#theorem)已覆盖无分部限制的均匀超图和顶点对象。它还给出支撑二时每阶的最小新增量。下文保留两类较早的构造和更细的相邻阶覆盖参数。
+**后续推广。** [跨阶隔离定理](RANK-ISOLATION.md#theorem)已覆盖无分部限制的均匀超图和顶点对象。它还给出支撑二时每阶的最小新增量。[共享替身](FACE-COPIES.md#port)替换第 4 节的独立补面后，可在任意支撑 $k\ge2$ 和任意阶差同时冻结其余坐标。下文保留两类较早的构造和更细的相邻阶覆盖参数。
 
 <a name="result"></a>
 

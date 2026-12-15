@@ -74,7 +74,10 @@ def check(path):
         require({'docs/RANK-ISOLATION.md#shadow', 'docs/RANK-ISOLATION.md#profile',
                  'docs/RANK-ISOLATION.md#freeze', 'Lean/Incidence/FaceShadow.lean',
                  'Lean/Incidence/FaceProduct.lean', 'Lean/Incidence/FaceGuard.lean',
-                 'scripts/check_face_shadow.py'} <= {url for row in matrix for url in row},
+                 'scripts/check_face_shadow.py', 'docs/FACE-COPIES.md#drop',
+                 'docs/FACE-COPIES.md#compression', 'docs/FACE-COPIES.md#port',
+                 'Lean/Incidence/FaceCopies.lean', 'Lean/Incidence/FaceReplica.lean',
+                 'scripts/check_face_copies.py'} <= {url for row in matrix for url in row},
                 f'{path} missing rank isolation evidence')
         require(len(matrix) >= 17, f'{path} missing contribution rows')
         for family in ('core', 'truss', 'clique'):

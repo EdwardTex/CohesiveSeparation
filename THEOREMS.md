@@ -10,7 +10,7 @@ Take simple $p$-uniform inputs with clique number at most $s$, optionally restri
 
 **Choose any target $(r,s)$, including vertices.** For support $k\ge2$ the [local minimum](#branch) still governs the first promotion without a partition. At that minimum, with zero losses, static membership, a designated old promotion and the global promotion flag are P-complete. The same conditional OMv bounds hold on histories with all old target labels frozen. The exception is the ordinary 2-core, where one birth can change membership but the [problem is L-complete](docs/BIPARTITE.md#low) and admits polylogarithmic updates. [Full statement](docs/RANK-ISOLATION.md#theorem)
 
-**Isolation.** If $k=2$, $p>r$ or $s-r\le p+1$, all other coordinates can have every old label frozen even on positive instances. For example, in a tripartite graph with one new maximal triangle and no losses, the ordinary core and edge truss can both freeze while detecting a vertex entering triangle support two is P-complete. [Vertex and higher-rank constructions](docs/RANK-ISOLATION.md#host) · [Proof of isolation](docs/RANK-ISOLATION.md#freeze)
+**Isolation.** For every fixed $k\ge2$ and every rank gap, all other coordinates can have every old label frozen even on positive instances. For example, in a tripartite graph with one new maximal triangle and no losses, the ordinary core and edge truss can both freeze while detecting a vertex entering triangle support two is P-complete. [Vertex and higher-rank constructions](docs/RANK-ISOLATION.md#host) · [Proof of isolation](docs/RANK-ISOLATION.md#freeze)
 
 **Minimum growth at every rank.** For $p\le r$, set $b=p-1$ without a partition and $b=1$ with the partite restriction. Write $r+1-p=ub+a$, $0\le a<b$. At support two the minimum birth count is $(b+1)^u(a+1)$. Put $F_c(x)=(1+x)^{c+1}-x^{c+1}$. The minimum number of all new $(p+j)$-faces equals the coefficient of $x^j$ in
 
@@ -19,6 +19,31 @@ $$(1+x)^{s-r-1}F_b(x)^u F_a(x).$$
 One construction attains all coefficients at once and realizes the hardness results. The proof adapts a missing-face argument of [Goff, Klee and Novik, Theorem 3.1](https://arxiv.org/pdf/0907.1669#page=5) to a family of surviving witnesses in an ambient complex. It requires no homology hypothesis. At $k=3,r=p+1,s=r+2$, the new unrestricted cases give **4** births for $p\ge4$ and **5** for $p=3$, alongside the earlier **6, 7, 8** examples. [Proof and comparison](docs/RANK-ISOLATION.md#profile)
 
 [FaceShadow](Lean/Incidence/FaceShadow.lean) proves filtering and the interface from inclusion minimality. [FaceProduct](Lean/Incidence/FaceProduct.lean) proves the unrestricted leading coefficient lower bound. [FaceGuard](Lean/Incidence/FaceGuard.lean) proves the triangle correspondence and freezing under a witness elimination order and endpoint protection. Other coefficients, matching hosts, the physical protection construction, and complexity bounds are paper proofs. [Rank tests](scripts/check_face_shadow.py) · [All five interfaces](scripts/check_face_port.py)
+
+<a name="copies"></a>
+
+## Strict growth and shared replacements
+
+Fix the input class, $p,s$ and $k\ge2$. Write $\beta_r$ for the minimum number of maximal births allowing a nonempty family of new $s$-faces that supports all its $r$-subfaces containing the inserted record $E$ at level $k$. For $p\le r<i<s$,
+
+$$\beta_i\ge\left\lceil\frac{s-p+1}{s-p}\,\beta_r\right\rceil>\beta_r.$$
+
+**Why the threshold drops at a minimum site.** If a family is feasible at rank $i$ and level $k$, it is feasible at $r$ by enlarging subfaces within a witness. At a minimal rank-$r$ site the exchange lemma would then supply an old $r$-face $T$ containing all but one point of $E$, with between one and $k-1$ extensions in that family. Enlarge $T\cup E$ to an $i$-face in one extension. Its $k$ extensions all contain $T$, a contradiction. For the quantitative bound, each exterior point used by a surviving witness at rank $i$ yields a feasible rank-$r$ site by filtering on that point together with $E$. Count the incidences of at least $s-p+1$ such points with maximal births. [Detailed proof](docs/FACE-COPIES.md#drop)
+
+**How the construction works.** Filter the minimum site on $E$, so every top face contains $E$. Make $m=\max(p,k-1)$ copies of its post-edit records, replacing one point of $E$ by a fresh point per copy and covering every point of $E$. All copies are present initially. Only the original $E$ is inserted. No clique of size at least $p$ can mix two replacements or use one with its original. Every possible lost facet already extends in a copy. Both the new faces and maximal births are preserved. [Physical proof](docs/FACE-COPIES.md#physical)
+
+For a family $H$ of original top faces, let $d_H(X)$ count its members containing $X$. At level $t$ and rank $i$, the active witnesses at the isolated site are exactly all available realizations of the largest $H$ satisfying the following test for every $i$-subface $X$ of its members. Use $b=0$ before insertion and $b=1$ afterwards.
+
+| Subface | Required support | Reason |
+|---|---|---|
+| $X$ meets $E$ | $d_H(X)\ge t$ | In any active copy through the projected subface, exchange one anchor for the replaced point. The incidence column stays identical. Supports for that private point must be distinct within one copy. With only original witnesses the count holds directly. |
+| $X$ misses $E$ | $(m+b)d_H(X)\ge t$ | The very same subface appears in every realization. |
+
+Conversely, take all available realizations of any family passing both tests. The first row is satisfied within each copy and the second across copies. For $i>r$ the first row already rules out any nonempty family at $t\ge k$ by the threshold drop. Below $k$ the second row holds automatically. Every old subface of an active new witness omits an anchor, so it already survives in the copy replacing that anchor. [Exact correspondence](docs/FACE-COPIES.md#compression)
+
+**Preserving the target.** The rest of the host meets the site in at most $r$ points per attachment. It cannot supply a private subface at target rank. Hence every active copy at level $k$ projects into the greatest locally feasible rank-$r$ family. Since $T$ meets $E$, the same exchange would require at least $k$ distinct extensions of $T$ in that family. Thus copies cannot support $T$ at level $k$. The original logical connection still determines its promotion. Lower coordinates use the earlier descending protection order. [Connection proof](docs/FACE-COPIES.md#port) · [Which graph models preserve every scalar coordinate](docs/FACE-COPIES.md#transfer)
+
+[FaceCopies](Lean/Incidence/FaceCopies.lean) proves the threshold drop, both directions of the support test and port exclusion. [FaceReplica](Lean/Incidence/FaceReplica.lean) proves clique classification, exact births, zero losses and local freezing from actual records. The numerical budget comparison and the global reduction remain paper proofs. [Independent tests](scripts/check_face_copies.py) compare physical and compressed peeling, reproduce failures of two weaker constructions, and exercise both states of a wired site.
 
 <a name="branch"></a>
 
