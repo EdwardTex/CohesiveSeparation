@@ -1,3 +1,5 @@
+import ProfileFront
+import SelectorPadding
 import PartCircuit
 import PartSize
 import PartProbe
@@ -156,3 +158,25 @@ import SilentBitruss
 #print axioms PartCircuit.flag
 #print axioms PartCircuit.edgeSignal
 #print axioms PartCircuit.edgeFlag
+#print axioms ProfileLogic.free
+#print axioms ProfileLogic.bounded
+#print axioms ProfileLogic.profile
+#print axioms ProfileCode.anti
+#print axioms ProfileCode.decode
+#print axioms ProfileCode.eval
+#print axioms ProfileCode.edit
+#print axioms ProfileCode.change
+#print axioms ProfileCode.frontier
+#print axioms ProfileCode.strictFace
+#print axioms ProfileCode.unique
+#print axioms ProfileCode.sat
+#print axioms ProfileCode.coreChange
+#print axioms ProfileCode.trussChange
+#print axioms ProfileFront.post
+#print axioms ProfileFront.birth
+#print axioms ProfileFront.loss
+#print axioms ProfileFront.sameFace
+#print axioms SelectorPadding.test
+#print axioms SelectorPadding.short
+#print axioms SelectorPadding.cutoff
+#print axioms SelectorPadding.reduction
