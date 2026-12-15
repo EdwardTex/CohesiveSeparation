@@ -49,6 +49,12 @@ For cliques requiring γ contacts per pair in every window of width W, one inser
 
 [Flipping one sign (中文)](RESIGN.md) gives a sharp threshold for balanced Truss maintenance. When exactly two maximal balanced cliques change, only the edited edge can change level. With one loss and two births, detecting a level change is P-complete, even with frozen positive and negative Core profiles. The online lower bound assumes OMv. These results are separate from the PDF.
 
+## Uniform hypergraphs
+
+For each fixed rank r ≥ 3, [three peeling problems (中文)](UNIFORM.md) have P-complete membership and single-insertion change detection at every fixed threshold k ≥ 2. One maximal hyperclique birth with no losses suffices for the Core and intersection-triangle reductions. Simplex support requires two changes. The online bounds assume OMv.
+
+[Freezing all three label families (中文)](UNIFORM-SEAL.md) still permits exponentially many births and losses. An insertion can be extended to preserve every changed hyperclique as a vertex set under this freeze exactly when no lost hyperclique has size r. These results are separate from the PDF.
+
 ## Check the proofs
 
 Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file pins Lean 4.19.0. The proofs use Lean's standard library. The audit uses Bash and Python 3.
@@ -69,9 +75,12 @@ python3 -B scripts/check_time_clique.py
 python3 -B scripts/check_span_sat.py
 python3 -B scripts/check_net_delta.py
 python3 -B scripts/check_sign_edit.py
+python3 -B scripts/check_uniform.py
+python3 -B scripts/check_uniform_seal.py
+python3 -B scripts/check_uniform_dense.py
 ```
 
-The script builds 127 library modules and prints the transitive axiom dependencies of 262 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+The script builds 135 library modules and prints the transitive axiom dependencies of 317 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
 
 ## Build the paper
 
