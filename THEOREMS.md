@@ -14,7 +14,21 @@ For fixed 2≤p≤s and 1≤r<s, insert a p-edge into a uniform hypergraph with 
 | Exact new-object formula even with losses, all old levels frozen without losses | [FaceBarrier.fresh, frozen, barrier](Lean/Incidence/FaceBarrier.lean) |
 | Membership equivalence under a port layout with permanent witnesses | [Incidence.strip, attach, transfer](Lean/Incidence/PortTransfer.lean) |
 
-At the boundary, the [physical construction](docs/PORTS.md) proves the layout, actual birth count and zero losses on paper. The same fixed levels k≥max(1,p−r)+6 give P-complete static membership and one-edit change, and an OMv-conditional online barrier. The physical proof and complexity claims are outside the Lean transfer lemma. See the [independent checks](scripts/check_incidence.py).
+At the boundary, the [physical construction](docs/PORTS.md) proves the layout, actual birth count and zero losses on paper. The same fixed levels k≥max(1,p−r)+3 give P-complete static membership and one-edit change, and an OMv-conditional online barrier. The physical proof and complexity claims are outside the Lean transfer lemma. The [feedback construction](docs/COLOR-HARD.md#switch) gives the one-edit result at this lower level. At three levels higher, at most one old membership needs to change. See [port tests](scripts/check_incidence.py) and [feedback tests](scripts/check_colored.py).
+
+## Typed objects and simultaneous demands
+
+Fix one object profile. Under a small birth budget, an active new witness must lie in one facet meeting all demand thresholds. The [old graph computation](docs/COLOR.md#pins) also works with losses. With same-color replacements, the sharp single-demand birth count is d+2 for hereditary families and min(D+2,2d+2) for graphs, using the [growth and edit assumptions](docs/COLOR.md#boundary). The [matching layouts](docs/COLOR-HARD.md) and complexity reductions use paper proofs. The lower bound for any bounded obstruction size is formalized.
+
+| Logical step | Formal entry |
+|---|---|
+| Complete a prescribed profile and transfer capacity by color | [ColorCount.complete, embed, transport](Lean/Incidence/ColorCount.lean) |
+| Select a new object and descend across witness types | [ColorLayer.small, descend](Lean/Incidence/ColorLayer.lean) |
+| Determine new membership, recompute old membership, detect a change and prove freezing | [ColorLayer.fresh, reduce, flag, barrier, inert](Lean/Incidence/ColorEdit.lean) |
+| Cover a forbidden set of arbitrary bounded size and specialize to graphs | [ColorLayer.obstruction, rankFresh, rankRule, rankBarrier, rankTwo](Lean/Incidence/ColorGraph.lean) |
+| Count facets through a point and separate the two graph budgets | [ColorLayer.popular, graphFresh, replaceEdited, graphRule, graphBarrier](Lean/Incidence/ColorGraph.lean) |
+
+[Independent exhaustive checks](scripts/check_color_layer.py) cover finite families on five vertices for selected profiles. The [rectangle application](docs/COLOR.md#rectangles) also checks every single-birth insertion on a 3×3 matrix with four support requirements.
 
 ## Manuscript
 

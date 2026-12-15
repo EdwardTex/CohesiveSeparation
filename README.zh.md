@@ -15,20 +15,28 @@
 
 ## 原创研究与证明
 
-**精确分界。** 在均匀超图中补一条缺失的 $p$ 元边，$p=2$ 就是普通图。固定 $2\le p\le s,\;1\le r<s$。若没有极大团失效，能使**至少一个旧对象的 $(r,s)$ 层号改变**的最小新生极大团数为
+**标量精确分界。** 在均匀超图中补一条缺失的 $p$ 元边，$p=2$ 就是普通图。固定 $2\le p\le s,\;1\le r<s$。若没有极大团失效，能使**至少一个旧对象的 $(r,s)$ 层号改变**的最小新生极大团数为
 
 $$B_{\min}=\max(1,r-p+2).$$
 
 例如普通图插边，Core 的分界是 **1**，三角形支撑边时分界是 **2**，四团支撑三角形时分界是 **3**。记 $b=\max(1,p-r)$。当 $p>r$ 时，每次实际插入都至少达到分界。
 
+**保留点的类型后，分界怎样变？** 把编辑边、对象和见证的各色点数分别记为 $e,r,s$，假设 $e\le r\le s$。称 $s_i>r_i$ 的颜色为增长色。$d$ 是所有增长色中 $r_i-e_i$ 的最小值，$D$ 只在编辑触及的增长色上取最小值。若编辑未触及增长色，旧标签永远冻结。否则，假设每个新生极大团去掉任一编辑端点后，都能在旧图中补入一个与该端点同色的外点。在这一[同色替补](docs/COLOR.md#model)条件下，普通图的精确分界为
+
+$$T=\min(D+2,2d+2).$$
+
+例如插入红红边，$r=(4,1)$，$s=(5,2)$。普通图至少需要 **4** 个新生极大团才可能打破冻结。一般向下封闭族只需 **3** 个新生极大面。允许异色替补时，即使没有失效，**1** 个新生团也可以打破冻结。
+
 | 本项目证明的结论 | 证明入口与范围 |
 |---|---|
-| **分界以下**，所有旧层号冻结。即使允许失效，新对象的层号也恰好是单个包含它的团能给出的最大支撑。 | [证明与 AC⁰ 推论](docs/INCIDENCE.md#theorem) · [Lean 主定理](Lean/Incidence/FaceBarrier.lean) · [计数引理](Lean/Incidence/FaceCount.lean) · [穷举](scripts/check_faces.py) |
-| 每个固定层 $k\ge b+6$ 的静态成员判定 P 完全。**恰到分界**且无失效时，单步变化判定也 P 完全，在线变化位在 OMv 下有条件平方根下界。 | [实体构造](docs/PORTS.md) · [单步判定](docs/PORTS.md#static) · [在线归约](docs/PORTS.md#online) · [Lean 端口条件下的等价](Lean/Incidence/PortTransfer.lean) · [回归](scripts/check_incidence.py) |
+| **标量分界以下**，无失效时所有旧层号冻结。即使允许失效，新对象的层号也恰好是单个包含它的团能给出的最大支撑。 | [证明与 AC⁰ 推论](docs/INCIDENCE.md#theorem) · [Lean 主定理](Lean/Incidence/FaceBarrier.lean) · [计数引理](Lean/Incidence/FaceCount.lean) · [穷举](scripts/check_faces.py) |
+| 每个固定层 $k\ge b+3$ 的静态成员判定 P 完全。**恰到标量分界**且无失效时，单步变化判定也 P 完全，在线变化位在 OMv 下有条件平方根下界。 | [实体构造](docs/PORTS.md) · [单步判定](docs/PORTS.md#static) · [在线归约](docs/PORTS.md#online) · [Lean 端口条件下的等价](Lean/Incidence/PortTransfer.lean) · [回归](scripts/check_incidence.py) · [低层反馈归约](docs/COLOR-HARD.md#switch) |
+| **带类型的分界**。两个最小值分别控制新对象的判定和旧对象的冻结。普通图有匹配构造，均匀超图给出上下界。 | [参数区间](docs/COLOR.md#boundary) · [有界秩下界 Lean](Lean/Incidence/ColorGraph.lean) · [实体构造与归约](docs/COLOR-HARD.md) · [回归](scripts/check_colored.py) |
+| **多项支撑需求**。在相应预算内，新对象存活必须有同一极大面满足全部需求。强制保留一批对象后，可在旧图上重算全部旧成员。 | [证明与 AC⁰ 变化位](docs/COLOR.md#pins) · [逐色计数](Lean/Incidence/ColorCount.lean) · [下降](Lean/Incidence/ColorLayer.lean) · [重算](Lean/Incidence/ColorEdit.lean) · [穷举](scripts/check_color_layer.py) |
 | **反向分离**，Core、Truss 冻结时，极大团族最多能变化多大？ | [原稿精确极值](#papers) · [Lean](Lean/Extremal/SaturationExact.lean) · [超图三重冻结](docs/UNIFORM-SEAL.md) |
-| **带岸别约束的推广**，二部图的分界怎样变化？ | [Bitruss 第 2 层完整维护](docs/BISTREAM.md) · [四次新生下界](docs/BIPARTITE.md#switch) |
+| **二部图**。每步一个新生闭合二部团，固定多项矩形支撑的变化位在多项式预处理后可在全负流上每步 O(1) 报告。 | [端点判据](docs/COLOR.md#rectangles) · [Bitruss 第 2 层完整维护](docs/BISTREAM.md) · [四次新生下界](docs/BIPARTITE.md#switch) |
 
-前两项是本仓库新提出并推导的研究结果。按阶数计算支撑已有 [Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) 等先行工作。这里单列本项目的证明与[引用依据](docs/REFERENCES.md)，首创性仍待核查。[七图型对照与反例](docs/INCIDENCE.md#scope)解释哪些信息不能丢掉。[证明路线](docs/INCIDENCE.md#plan)列出有向、符号、时序和带类型模型还缺的迁移条件。
+以上是本项目围绕极大解与剥离关系提出并推导的研究结果。按阶数计算支撑已有 [Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) 等先行工作。这里单列本项目的证明与[引用依据](docs/REFERENCES.md)，首创性仍待核查。[七图型对照与反例](docs/INCIDENCE.md#scope)解释哪些信息不能丢掉。[证明路线](docs/INCIDENCE.md#plan)列出有向、符号、时序和带类型模型还缺的迁移条件。
 
 下方用**七种图型、三类结构、三个复杂度维度**检验统一理论。另见[专题证明](docs/README.md)、[定理对照表](THEOREMS.md)和[Lean 目录](Lean/README.md)。
 
@@ -64,7 +72,7 @@ $$B_{\min}=\max(1,r-p+2).$$
 |---|---|---|---|---|
 | 无向 | [三角形支撑 3 为 P 完全](docs/MATRIX.md#triangle) | [每步只生两个团，变化位仍有零变下界](docs/ONLINE.md#two) | [P 障碍](docs/MATRIX.md#triangle) | [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] |
 | 有向 | [环流 (3,3) 为 P 完全](ATLAS.md#directed) | [零变下界](ATLAS.md#directed) · [无反向弧版本](ATLAS.md#oriented) | [P 障碍](ATLAS.md#directed) | [Lean](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
-| 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
+| 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | 多部 | [四部 (1,1,2,1) 为 P 完全](docs/POSITIVE.md#truss) | [零变下界](docs/POSITIVE.md#time) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [成员判定有 P 障碍](docs/POSITIVE.md#truss) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
 | 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
 | 符号 | [平衡三角形支撑 3 为 P 完全](ATLAS.md#signed) | [零变下界](ATLAS.md#signed) · [单边改号](docs/RESIGN.md#three) | [P 障碍](ATLAS.md#signed) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
@@ -125,10 +133,12 @@ bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
+python3 -B scripts/check_color_layer.py
+python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [163 个模块](lakefile.toml) · [495 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [167 个模块](lakefile.toml) · [529 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

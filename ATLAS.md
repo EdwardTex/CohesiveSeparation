@@ -2,7 +2,9 @@
 
 [中文首页](README.zh.md) · [English](README.md) · [论文与证明](THEOREMS.md) · [复验](scripts/README.md)
 
-**先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。带坐标、时间或符号的关系还需分别检查，不能直接套用这一公式。
+**先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
+
+**带类型的推广。** 固定一种对象型，可以分项要求多种见证。[种子公式](docs/COLOR.md#pins)在小预算下给出新成员、旧图重算及 AC⁰ 变化位判据。单项需求下，[普通图分界与均匀超图区间](docs/COLOR.md#boundary)同时依赖所有增长色与编辑触及的增长色。[困难侧](docs/COLOR-HARD.md)允许任意颜色组合的边，故二部、多部、时间与符号等受限输入仍须核对宿主。
 
 本表选择可比较的精确问题。每行含静态、动态、并行三格。符号表示有证明的界，不能理解为各格已得到最优时间。原论文的[冻结分离](paper/main.pdf)与[跨结构归约](docs/MATRIX.md)分别控制输出规模和判定成本。
 

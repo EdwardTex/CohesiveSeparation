@@ -9,6 +9,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
 | [Incidence](Incidence/) · 统一理论 | [Incidence](Incidence/Incidence.lean) · [FaceCount](Incidence/FaceCount.lean) · [FaceBarrier](Incidence/FaceBarrier.lean) · [PortTransfer](Incidence/PortTransfer.lean) | [冻结侧](../docs/INCIDENCE.md) · [困难侧](../docs/PORTS.md) |
+| [Incidence](Incidence/) · 带类型的面 | [ColorCount](Incidence/ColorCount.lean) · [ColorLayer](Incidence/ColorLayer.lean) · [ColorEdit](Incidence/ColorEdit.lean) · [ColorGraph](Incidence/ColorGraph.lean) | [多需求与图分界](../docs/COLOR.md) · [纸笔归约](../docs/COLOR-HARD.md) |
 | [Extremal](Extremal/) · 冻结极值 | [SaturationExact](Extremal/SaturationExact.lean) · [Tight](Extremal/Tight.lean) | [PDF §§2–3](../paper/main.pdf) |
 | [Separation](Separation/) · 反向分离 | [JointThreshold](Separation/JointThreshold.lean) · [TwoNew](Separation/TwoNew.lean) | [PDF §4](../paper/main.pdf) |
 | [Directed](Directed/) · 有向提升 | [Layers](Directed/Layers.lean) · [DirectedFreeze](Directed/DirectedFreeze.lean) | [PDF §5.2](../paper/main.pdf) · [directed reduction](../ATLAS.md#directed) |

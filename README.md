@@ -15,20 +15,28 @@
 
 ## Our results and proofs
 
-**Sharp boundary.** Insert one missing $p$-edge in a uniform hypergraph, including ordinary graphs when $p=2$. Fix $2\le p\le s,\;1\le r<s$. If no maximal clique is lost, the first birth count that permits **any old $(r,s)$ label to change** is
+**Sharp boundary for uniform ranks.** Insert one missing $p$-edge in a uniform hypergraph, including ordinary graphs when $p=2$. Fix $2\le p\le s,\;1\le r<s$. If no maximal clique is lost, the first birth count that permits **any old $(r,s)$ label to change** is
 
 $$B_{\min}=\max(1,r-p+2).$$
 
 For an ordinary edge insertion this gives **1** for Core, **2** for edges supported by triangles and **3** for triangles supported by four-cliques. Write $b=\max(1,p-r)$. For $p>r$ every actual insertion reaches the boundary or exceeds it.
 
+**What changes when vertices have types?** Count each color separately in the inserted edge $e$, object $r$ and witness $s$, with $e\le r\le s$. A color grows when $s_i>r_i$. Let $d$ be the minimum of $r_i-e_i$ over growing colors and $D$ the minimum over growing colors used by the edit. If the edit touches none, old labels always freeze. Otherwise assume [same-color replacement](docs/COLOR.md#model). In every new maximal clique, removing either endpoint must allow an outside vertex of that color to take its place in the old graph. The sharp boundary for ordinary graphs is
+
+$$T=\min(D+2,2d+2).$$
+
+For a red–red insertion with $r=(4,1)$ and $s=(5,2)$, the first possible change needs **four** new maximal cliques. An arbitrary hereditary family needs **three** maximal faces. If replacements may switch colors, even **one** birth with no losses can suffice.
+
 | What we prove | Evidence and scope |
 |---|---|
-| **Below the boundary**, all old labels freeze. Even with losses, each new object's label is the largest support it gets from a single containing clique. | [Proof and AC⁰ consequence](docs/INCIDENCE.md#theorem) · [Lean theorem](Lean/Incidence/FaceBarrier.lean) · [Counting](Lean/Incidence/FaceCount.lean) · [Finite tests](scripts/check_faces.py) |
-| Static membership is P-complete at every fixed level $k\ge b+6$. **At the boundary** with no losses, one-edit change is P-complete too. The online flag has a conditional square-root barrier under OMv. | [Physical construction](docs/PORTS.md) · [Single edit](docs/PORTS.md#static) · [Online reduction](docs/PORTS.md#online) · [Lean under port hypotheses](Lean/Incidence/PortTransfer.lean) · [Tests](scripts/check_incidence.py) |
+| **Uniform ranks below the boundary.** With no losses, all old labels freeze. Even with losses, each new object's label is the largest support it gets from a single containing clique. | [Proof and AC⁰ consequence](docs/INCIDENCE.md#theorem) · [Lean theorem](Lean/Incidence/FaceBarrier.lean) · [Counting](Lean/Incidence/FaceCount.lean) · [Finite tests](scripts/check_faces.py) |
+| Static membership is P-complete at every fixed level $k\ge b+3$. **At the uniform-rank boundary** with no losses, one-edit change is P-complete too. The online flag has a conditional square-root barrier under OMv. | [Physical construction](docs/PORTS.md) · [Single edit](docs/PORTS.md#static) · [Online reduction](docs/PORTS.md#online) · [Lean under port hypotheses](Lean/Incidence/PortTransfer.lean) · [Tests](scripts/check_incidence.py) · [Feedback](docs/COLOR-HARD.md#switch) |
+| **Typed boundary.** We prove the two minima above control different steps. We give matching constructions on ordinary graphs and bounds for uniform hypergraphs. | [Thresholds](docs/COLOR.md#boundary) · [Lean lower bound for bounded obstruction size](Lean/Incidence/ColorGraph.lean) · [Constructions and reductions](docs/COLOR-HARD.md) · [Tests](scripts/check_colored.py) |
+| **Multiple support requirements.** Under the stated budgets, a new object survives exactly when one maximal face containing it meets every requirement. Old membership can be recomputed on the old graph by forcing certain objects to stay. | [Proof and AC⁰ flag](docs/COLOR.md#pins) · [Counting](Lean/Incidence/ColorCount.lean) · [Descent](Lean/Incidence/ColorLayer.lean) · [Recomputation](Lean/Incidence/ColorEdit.lean) · [Exhaustive checks](scripts/check_color_layer.py) |
 | **Reverse direction.** How much can maximal cliques change under frozen Core and Truss labels? | [Exact extremum in the manuscript](#papers) · [Lean](Lean/Extremal/SaturationExact.lean) · [Three frozen hypergraph labels](docs/UNIFORM-SEAL.md) |
-| **Beyond uniform ranks.** How do two-shore constraints affect the boundary? | [Full support-two Bitruss maintenance](docs/BISTREAM.md) · [Four-birth lower bound](docs/BIPARTITE.md#switch) |
+| **Bipartite graphs.** With one birth per insertion and a fixed list of rectangle sizes, flag updates cost O(1) on all-negative histories after polynomial preprocessing. | [Endpoint test](docs/COLOR.md#rectangles) · [Full support-two Bitruss maintenance](docs/BISTREAM.md) · [Four-birth lower bound](docs/BIPARTITE.md#switch) |
 
-The first two rows are new research notes in this repository. [Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) supplies the earlier support framework. We distinguish our proofs from [cited results](docs/REFERENCES.md) and make no priority claim. The [seven-model comparison](docs/INCIDENCE.md#scope) gives counterexamples to a direct transfer. The [proof plan](docs/INCIDENCE.md#plan) identifies which directed, signed, temporal and typed models still need a transfer theorem.
+These results link changes in maximal solutions to peeling complexity. [Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) supplies the earlier support framework. We distinguish our proofs from [cited results](docs/REFERENCES.md) and make no priority claim. The [seven-model comparison](docs/INCIDENCE.md#scope) gives counterexamples to a direct transfer. The [proof plan](docs/INCIDENCE.md#plan) identifies which directed, signed, temporal and typed models still need a transfer theorem.
 
 The matrices below track **seven graph types, three families and three complexity axes**. For details see the [notes](docs/README.md), [theorem map](THEOREMS.md) and [Lean guide](Lean/README.md). Most research notes are in Chinese.
 
@@ -64,7 +72,7 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 |---|---|---|---|---|
 | Undirected | [Triangle support 3 P-complete](docs/MATRIX.md#triangle) | [Frozen LB even for the flag, two births](docs/ONLINE.md#two) | [P barrier](docs/MATRIX.md#triangle) | [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
 | Directed | [Cycle/flow (3,3) P-complete](ATLAS.md#directed) | [Frozen LB](ATLAS.md#directed) · [without reverse arcs](ATLAS.md#oriented) | [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/Layers.lean) · [D-truss model][directed] |
-| Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
+| Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Four parts (1,1,2,1) P-complete](docs/POSITIVE.md#truss) | [Frozen LB](docs/POSITIVE.md#time) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Membership P barrier](docs/POSITIVE.md#truss) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support 3 P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) · [sign flips](docs/RESIGN.md#three) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
@@ -125,10 +133,12 @@ bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
+python3 -B scripts/check_color_layer.py
+python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [163 modules](lakefile.toml) · [495 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [167 modules](lakefile.toml) · [529 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -1,3 +1,4 @@
+import ColorGraph
 import FaceBarrier
 import PortTransfer
 import BiTerminal
@@ -558,3 +559,41 @@ import SilentBitruss
 #print axioms BiStream.correction
 #print axioms BiStream.insertPrefix
 #print axioms BiStream.snapshotBudget
+
+#print axioms ColorCount.restrict
+#print axioms ColorCount.less
+#print axioms ColorCount.pieces
+#print axioms ColorCount.complete
+#print axioms ColorCount.split
+#print axioms ColorCount.embed
+#print axioms ColorCount.transport
+
+#print axioms ColorLayer.small
+#print axioms ColorLayer.mapEnough
+#print axioms ColorLayer.greatest
+#print axioms ColorLayer.lift
+#print axioms ColorLayer.move
+#print axioms ColorLayer.block
+#print axioms ColorLayer.descend
+
+#print axioms ColorLayer.forced
+#print axioms ColorLayer.incident
+#print axioms ColorLayer.fresh
+#print axioms ColorLayer.localRule
+#print axioms ColorLayer.reduce
+#print axioms ColorLayer.flag
+#print axioms ColorLayer.freeze
+#print axioms ColorLayer.replacement
+#print axioms ColorLayer.barrier
+#print axioms ColorLayer.inert
+
+#print axioms ColorLayer.popular
+#print axioms ColorLayer.obstruction
+#print axioms ColorLayer.rankFresh
+#print axioms ColorLayer.rankTwo
+#print axioms ColorLayer.rankRule
+#print axioms ColorLayer.rankBarrier
+#print axioms ColorLayer.graphFresh
+#print axioms ColorLayer.replaceEdited
+#print axioms ColorLayer.graphRule
+#print axioms ColorLayer.graphBarrier
