@@ -1,3 +1,7 @@
+import LocalFlag
+import PartLink
+import KeyedPort
+import PartRigid
 import PartStrip
 import PartShield
 import PartProduct
@@ -794,3 +798,32 @@ import SilentBitruss
 #print axioms PartStrip.same
 #print axioms PartStrip.circuit
 #print axioms PartStrip.silent
+#print axioms PartRigid.start
+#print axioms PartRigid.down
+#print axioms PartRigid.perm
+#print axioms PartRigid.force
+#print axioms PartRigid.floor
+#print axioms PartRigid.extra
+#print axioms PartRigid.adjacent
+#print axioms PartRigid.complete
+#print axioms PartRigid.constrained
+#print axioms PartRigid.through
+#print axioms PartRigid.satAt
+#print axioms PartRigid.allAt
+#print axioms PartRigid.unit
+#print axioms PartRigid.every
+#print axioms PartRigid.box
+#print axioms KeyedPort.upper
+#print axioms KeyedPort.persist
+#print axioms KeyedPort.direct
+#print axioms KeyedPort.automatic
+#print axioms PartLink.edit
+#print axioms PartLink.previous
+#print axioms PartLink.localize
+#print axioms PartLink.test
+#print axioms PartRigid.fullCover
+#print axioms PartRigid.ofFlag
+#print axioms LocalFlag.normalize
+#print axioms LocalFlag.signed
+#print axioms LocalFlag.temporal
+#print axioms PartRigid.saturatedThrough

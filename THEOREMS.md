@@ -2,6 +2,32 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="part-link"></a>
+
+## When does an old table suffice?
+
+**A theorem for keyed incidence graphs.** Suppose an insertion preserves old rules and their dependencies, and every rule for a new object is new. Exempt old objects from their tests and peel the new objects. For every new rule of an existing recipient and applicable demand whose dependencies pass this upper test, collect its old recipient and old prerequisites. If any old object gains membership, one of the collected objects does. If all collected objects are guaranteed to survive after the edit, the flag is exactly a missing old bit among them. The upper test then recovers every new bit too. Restrict the post-edit solution to old objects to prove the first statement, and adjoin all upper-test survivors to prove the second. This works with duplicate keys. [Proof](docs/KEYED.md#port) · [Lean](Lean/Incidence/KeyedPort.lean)
+
+**Application to higher ranks.** Fix $p\ge r+2$, $r\ge3$, and a positive profile $t$. Keep the greatest set of $r$-cliques admitting, in each missing part $i$, at least $t_i$ extension vertices whose resulting clique has every $r$-subset alive. Insert $xy$ with endpoint demands $k\ge l$. The budget bounds maximal clique births, including short cliques, with zero losses. Write $\beta$ for first possible survival of a new object and $\alpha$ for first possible promotion of an old one. The finite test below gives $\gamma$. With a correct old membership table, the global promotion flag is in uniform AC⁰ below $\gamma$ and P-complete at $\gamma$. [Statement](docs/PART-LINK.md#result)
+
+| Demands outside the endpoints | Endpoints | $(\beta,\alpha,\gamma)$ |
+|---|---|---|
+| All one | $(1,1)$ | $(1,r,r)$ |
+| All one | $(2,1)$ | $(1,1,r)$ |
+| All one | Other | $(1,1,1)$ |
+| Some above one | $(1,1)$ | $(\beta,\beta,\text{first deficit})$ |
+| Some above one | Other | $(\beta,\beta,\beta)$ |
+
+**Finite test.** Each maximal clique of the common neighborhood gives one birth. Peel its $(r-2)$-cliques using exterior demands to obtain $H$. Let $W$ consist of $(r-1)$-cliques all of whose codimension-one faces are in $H$. Among $r$-cliques whose codimension-one faces lie in $W$, peel using exterior demands to get $Q$. Minimize the birth count subject to nonempty $H$ for $\beta$. A deficit means some $M$ in $W$ has fewer than $t_i$ extensions in $Q$ in a missing exterior part $i$. With unit endpoint demands and no deficit, take all $xyH,xW,yW,Q$ together. They support each other and contain every candidate old recipient. At fixed budget the common neighborhood has bounded size. [Proof](docs/PART-LINK.md#test) · [Lean specialization](Lean/Multipartite/PartLink.lean)
+
+**Extremal structure.** Put $m=r-1$. The product $P$ of the largest $m$ exterior demands equals $\beta$ exactly when at most $m$ exterior demands exceed one. At equality the entire common neighborhood must be complete multipartite with sizes given by the demands. An extra active point in a selected part $i$ costs at least $P/t_i$ more births. With at most $m$ births every member of $W$ extends to a full transversal. For a finite search bound, glue one complete exterior box of the required sizes on each codimension-one face of an $m$-clique. The clique has no extensions and the budget is one plus $m$ times the product of all exterior demands. [Proof](docs/PART-LINK.md#rigid) · [Lean](Lean/Multipartite/PartRigid.lean) · [Examples](docs/PART-LINK.md#examples) · [Solver](scripts/check_part_link.py)
+
+**Hard side.** Leave one old arm $yM$ unprotected. Reserve one endpoint support for $x$ and one deficient exterior support for a feedback circuit. Lift the triangle wiring by the shared clique $M-h$ for a chosen $h$ in $M$. Guard the old faces of each strictly higher profile's standalone post-edit solution in advance. This freezes all other positive profiles at the same rank, including on yes instances. At $\gamma$, static membership and one-step designated or global promotion are P-complete even with all old positive tables for the update. Uniform NC decomposition would give P = NC. Under OMv the flag rules out amortized $O(N^{1/2-\varepsilon})$ updates even with supplied births and timing only on fully frozen histories. Below $\gamma$, on target-frozen histories the target flag takes O(1) with supplied facets or amortized $O(\sqrt N)$ with raw edges. [Wiring](docs/PART-LINK.md#host) · [Isolation](docs/PART-LINK.md#isolate) · [Costs](docs/PART-LINK.md#cost) · [Scope of formal verification](docs/PART-LINK.md#audit)
+
+**Transfer with arbitrary signs or multiple timestamps.** It suffices that the faces containing the inserted pair reduce to cliques of one graph on compatible common neighbors. For balanced cliques, the signs incident to one endpoint determine all vertex labels up to a global flip. For simultaneous cliques with at most one record per pair, the insertion fixes the timestamp. Both models inherit the same three budgets, counting extensions by missing part. For transitive tournaments in arbitrary orientations, split common neighbors into three ordered intervals around the new arc. Cycles within one interval still matter. The same classification uses minima over oriented links with transitive faces, so numerical equality with the undirected minima is not assumed. [Transfer proof](docs/PART-LINK.md#transfer) · [Lean for signs and time](Lean/Incidence/LocalFlag.lean) · [Tests](scripts/check_local_flag.py)
+
+**An unbounded gap between graph types.** For $p=5,r=3$, endpoint demands $(1,1)$ and exterior demands $(1,d,1)$ with $d\ge2$, both first-survival and first-promotion budgets equal $d$. The global flag threshold is $2d$ for ordinary, balanced or simultaneous cliques, but $d+1$ for transitive tournaments. At $d$ births each low-demand survivor must occur in every facet. At $d+1$ make one of the $d$ triangles through the same low-demand pair cyclic. It contributes two maximal arcs and leaves one missing support. [Proof and directed search](docs/PART-LINK.md#gap)
+
 <a name="isolation"></a>
 
 ## One hard coordinate among frozen ranks

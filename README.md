@@ -19,6 +19,23 @@
 
 ## Our results and proofs
 
+### When can an old table tell us whether anything changes?
+
+**Our general test.** For an insertion in a keyed incidence graph, exempt old objects and peel only new ones. Collect the old objects involved in the new witnesses that remain usable. If all collected objects are guaranteed to survive after the edit, looking up their old bits decides whether any old object gains membership. The same test gives every new object's answer. [Theorem](docs/KEYED.md#port) · [Lean proof](Lean/Incidence/KeyedPort.lean)
+
+**Three thresholds from one test.** Peel triangles in a five-part graph. In each missing part, require enough vertices extending a triangle to a four-clique whose triangles all survive. Insert one edge with zero losses. Fix the other three demands at $(1,2,1)$. Every entry below counts newly born maximal cliques.
+
+| Endpoint demands | First new survivor $\beta$ | First old promotion $\alpha$ | P-completeness budget $\gamma$ for the global flag with an old table |
+|---|---|---|---|
+| $(1,1)$ | 2 | 2 | [4](docs/PART-LINK.md#examples) |
+| $(2,1)$ | 2 | 2 | [2](docs/PART-LINK.md#host) |
+
+In the first row two births can change old answers, yet the flag is in uniform AC⁰ through three births. Raising just one endpoint demand lets two births encode a circuit. [Derivation and reproducible examples](docs/PART-LINK.md#examples)
+
+For every fixed $r\ge3,p\ge r+2$ and positive profile, finite search on the common neighborhood determines all three budgets. At all ones they are $(1,r,r)$. At $\gamma$, static membership and one-step promotion are P-complete, all other positive profiles can freeze, and online updates face a conditional square-root barrier under OMv. [Classification](docs/PART-LINK.md#result) · [English theorem](THEOREMS.md#part-link) · [Verification scope](docs/PART-LINK.md#audit)
+
+**An unbounded gap across graph types.** Keep both endpoint demands at 1 and set the other three to $(1,d,1)$, $d\ge2$. The first old promotion costs $d$ births in all four models. The global flag threshold is **$2d$ for ordinary, balanced and simultaneous cliques, but $d+1$ for transitive tournaments**. One directed cycle removes exactly the support that the circuit needs to test. [Proof and solver](docs/PART-LINK.md#gap) · [Model restrictions](docs/PART-LINK.md#transfer)
+
 ### Can one coordinate carry the computation while all others freeze?
 
 **Yes.** Insert one edge in a tripartite graph. Exactly one maximal triangle is born, with no losses. All old core numbers and edge truss labels freeze. Yet detecting whether any **vertex** enters triangle support two is P-complete. [From three edge types to three vertex types](docs/RANK-ISOLATION.md#host)
@@ -81,6 +98,8 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Recovering new witnesses.** Lean covers arbitrary signs and simultaneous cliques. The three ordered intervals for directed inputs are a paper proof. | [Transfer](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [Tests](scripts/check_local_flag.py) |
+| **Old tables and higher ranks.** Lean proves the general test, its face specialization, product rigidity and the full-cover lemma. Deficits, physical wiring and costs have paper proofs. | [Test](docs/PART-LINK.md#test) · [Lean](Lean/Multipartite/PartLink.lean) · [Equality](docs/PART-LINK.md#rigid) · [Lean](Lean/Multipartite/PartRigid.lean) · [Circuit](docs/PART-LINK.md#host) · [Profile isolation](docs/PART-LINK.md#isolate) · [Costs](docs/PART-LINK.md#cost) · [Solver and tests](scripts/check_part_link.py) |
 | **Multipartite profile isolation.** Lean covers the product bound, exact counts, protection conditions and the logical circuit correspondence. Physical wiring, full tables and complexity are paper proofs. | [Counting](docs/PART-BUDGET.md#count) · [Lean](Lean/Multipartite/PartProduct.lean) · [Switch](docs/PART-BUDGET.md#switch) · [Lean](Lean/Multipartite/PartBudget.lean) · [Freezing](docs/PART-BUDGET.md#freeze) · [Lean](Lean/Multipartite/PartShield.lean) · [Logic](Lean/Multipartite/PartStrip.lean) · [Tests](scripts/check_part_budget.py) |
 | **Multiple object types.** The result extends to fixed $r$-cliques in at least $r+2$ parts. At the low threshold, frozen streams take O(1) per supplied facet or O(√N) amortized per raw edge, with a matching conditional exponent under OMv. | [Local theorem](docs/ONE-BIRTH.md#local) · [Lean](Lean/Multipartite/PartFaces.lean) · [Physical construction](docs/ONE-BIRTH.md#host) · [Online proof](docs/ONE-BIRTH.md#online) · [Graph tests](scripts/check_one_birth.py) · [Stream tests](scripts/check_one_stream.py) |
 | **Uniform ranks below the boundary.** With no losses, all old labels freeze. Even with losses, each new object's label is the largest support it gets from a single containing clique. | [Proof and AC⁰ consequence](docs/INCIDENCE.md#theorem) · [Lean theorem](Lean/Incidence/FaceBarrier.lean) · [Counting](Lean/Incidence/FaceCount.lean) · [Finite tests](scripts/check_faces.py) |
@@ -130,7 +149,7 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 | Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) | [L vs P at support 2](docs/HUBS.md#boundary) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
 | Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
-| Multipartite | [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
+| Multipartite | [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) | [P barrier](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
 | Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
@@ -200,6 +219,8 @@ python3 -B scripts/check_hub_direction.py
 python3 -B scripts/check_keyed.py
 python3 -B scripts/check_one_birth.py
 python3 -B scripts/check_part_budget.py
+python3 -B scripts/check_part_link.py
+python3 -B scripts/check_local_flag.py
 python3 -B scripts/check_one_stream.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
@@ -209,7 +230,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [188 modules](lakefile.toml) · [710 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [192 modules](lakefile.toml) · [739 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -19,6 +19,23 @@
 
 ## 原创研究与证明
 
+### 旧答案可能改变时，只查旧表够不够？
+
+**我们的统一判据。** 在带计数键的关联图上做单调插入时，先让旧对象免检，只剥离新对象。找出仍可能起作用的新见证涉及的旧对象。若它们在编辑后必然存活，判定是否有旧晋升只要查这些旧位，同时就知道所有新对象的答案。[一般定理](docs/KEYED.md#port) · [Lean 证明](Lean/Incidence/KeyedPort.lean)
+
+**同一个判据给出三个门槛。** 在五部图上剥离三点团。每个缺部都要有足够多的扩展点，使扩成的四点团内所有三点团存活。插一条边，零失效，其他三部的需求固定为 $(1,2,1)$。下表的数字都数新生极大团。
+
+| 两端需求 | 首次有新对象存活 $\beta$ | 首次有旧对象晋升 $\alpha$ | 给旧表的全局变化位达到 P 完全的预算 $\gamma$ |
+|---|---|---|---|
+| $(1,1)$ | 2 | 2 | [4](docs/PART-LINK.md#examples) |
+| $(2,1)$ | 2 | 2 | [2](docs/PART-LINK.md#host) |
+
+第一行新生两团就能改变答案，至多三团时全局变化位还在一致 AC⁰。第二行只提高一端的需求，两团就能接入电路。[数值证明与复算](docs/PART-LINK.md#examples)
+
+对所有固定 $r\ge3,p\ge r+2$ 和正向量，三个门槛都能从共同邻域有限求出。全 1 时为 $(1,r,r)$。在 $\gamma$ 处，静态成员和一步晋升均 P 完全，其他正向量可同时冻结，在线仍有 OMv 条件平方根障碍。[完整分类](docs/PART-LINK.md#result) · [English](THEOREMS.md#part-link) · [验证范围](docs/PART-LINK.md#audit)
+
+**跨图型的差距可以任意大。** 两端需求都为 1，其他三部改为 $(1,d,1)$，$d\ge2$。四种模型首次旧晋升都需要 $d$ 个新生团。给旧表的全局变化位，**普通团、平衡团、同步团的困难门槛为 $2d$，传递锦标赛只需 $d+1$**。一个有向环恰好去掉了线路需要检验的那份支撑。[证明与求解程序](docs/PART-LINK.md#gap) · [各模型限制](docs/PART-LINK.md#transfer)
+
 ### 只让一个坐标承担计算，其余层号能否全部冻结？
 
 **可以。** 在三部图上插入一条边，恰好新生一个极大三角形，零失效。普通度核和边 Truss 的全部旧层号都冻结。此时按三角形数剥离**顶点**，问是否有顶点进入支撑二层，已经是 P 完全问题。[三类边如何变成三类顶点](docs/RANK-ISOLATION.md#host)
@@ -81,6 +98,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **还原新见证。** Lean 覆盖任意边号与同步团。有向图的三段拼接为纸笔证明。 | [跨图型](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [测试](scripts/check_local_flag.py) |
+| **旧表与高阶门槛。** Lean 证明一般判据、多部面实例、乘积等号与全色覆盖。缺额、接线和代价为纸笔证明。 | [判据](docs/PART-LINK.md#test) · [Lean](Lean/Multipartite/PartLink.lean) · [等号](docs/PART-LINK.md#rigid) · [Lean](Lean/Multipartite/PartRigid.lean) · [接线](docs/PART-LINK.md#host) · [向量隔离](docs/PART-LINK.md#isolate) · [代价](docs/PART-LINK.md#cost) · [求解与测试](scripts/check_part_link.py) |
 | **逐部向量隔离。** Lean 覆盖乘积下界、精确计数、保护条件和逻辑线路等价。实体接线、完整旧表和复杂度为纸笔证明。 | [计数](docs/PART-BUDGET.md#count) · [Lean](Lean/Multipartite/PartProduct.lean) · [开关](docs/PART-BUDGET.md#switch) · [Lean](Lean/Multipartite/PartBudget.lean) · [冻结](docs/PART-BUDGET.md#freeze) · [Lean](Lean/Multipartite/PartShield.lean) · [逻辑](Lean/Multipartite/PartStrip.lean) · [复算](scripts/check_part_budget.py) |
 | **多种对象型。** 从边推广到任意固定 $r$ 点团、至少 $r+2$ 部。低阈值下给新生团或只给插边，零变化流上分别可达 O(1) 与摊还 O(√N)，后者在 OMv 下指数匹配。 | [局部定理](docs/ONE-BIRTH.md#local) · [Lean](Lean/Multipartite/PartFaces.lean) · [实体构造](docs/ONE-BIRTH.md#host) · [在线证明](docs/ONE-BIRTH.md#online) · [图测试](scripts/check_one_birth.py) · [在线测试](scripts/check_one_stream.py) |
 | **标量分界以下**，无失效时所有旧层号冻结。即使允许失效，新对象的层号也恰好是单个包含它的团能给出的最大支撑。 | [证明与 AC⁰ 推论](docs/INCIDENCE.md#theorem) · [Lean 主定理](Lean/Incidence/FaceBarrier.lean) · [计数引理](Lean/Incidence/FaceCount.lean) · [穷举](scripts/check_faces.py) |
@@ -130,7 +149,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] |
 | 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
 | 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
-| 多部 | [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
+| 多部 | [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
 | 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
 | 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) | [P 障碍](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
 | 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [均有 P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] |
@@ -200,6 +219,8 @@ python3 -B scripts/check_hub_direction.py
 python3 -B scripts/check_keyed.py
 python3 -B scripts/check_one_birth.py
 python3 -B scripts/check_part_budget.py
+python3 -B scripts/check_part_link.py
+python3 -B scripts/check_local_flag.py
 python3 -B scripts/check_one_stream.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
@@ -209,7 +230,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [188 个模块](lakefile.toml) · [710 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [192 个模块](lakefile.toml) · [739 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

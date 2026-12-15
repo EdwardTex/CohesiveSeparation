@@ -4,7 +4,7 @@ defaultTargets = [
   # Incidence
   "FaceShadow", "FaceProduct", "FaceGuard", "FaceCopies", "FaceReplica",
   "FaceBranch", "HubHistory",
-  "Keyed", "PartFaces", "PartBudget", "PartProduct", "PartShield", "PartStrip", "HubTruss", "ThreeHub", "HubOrientation",
+  "Keyed", "KeyedPort", "LocalFlag", "PartFaces", "PartBudget", "PartProduct", "PartRigid", "PartLink", "PartShield", "PartStrip", "HubTruss", "ThreeHub", "HubOrientation",
   "Incidence", "FaceCount", "FaceBarrier", "PortTransfer",
   "ColorCount", "ColorLayer", "ColorEdit", "ColorSelect", "ColorLocal",
   "ColorGraph", "ColorSwap", "ColorCharge", "ColorSharp",
@@ -636,3 +636,15 @@ srcDir = "Lean/Multipartite"
 [[lean_lib]]
 name = "PartStrip"
 srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartRigid"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "KeyedPort"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "PartLink"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "LocalFlag"
+srcDir = "Lean/Incidence"

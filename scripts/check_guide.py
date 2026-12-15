@@ -54,10 +54,24 @@ def check(path):
         require(r'U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V)' in spotlight,
                 f'{path} missing uniform-rank thresholds')
         require(r'T=\min(D+2,2d+2)' in spotlight, f'{path} missing typed threshold')
-        for row in [r for r in spotlight.splitlines() if r.startswith('|')][2:]:
+        lines = spotlight.splitlines()
+        for i, row in enumerate(lines):
+            if not row.startswith('|') or re.fullmatch(r'\|[-| ]+\|', row):
+                continue
+            if i+1 < len(lines) and lines[i+1].startswith('|---'):
+                continue
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'docs/KEYED.md#port', 'Lean/Incidence/KeyedPort.lean',
+                 'THEOREMS.md#part-link', 'docs/PART-LINK.md#gap', 'docs/PART-LINK.md#examples'} <= set(all_links),
+                f'{path} missing general port test or examples')
+        require({'Lean/Incidence/LocalFlag.lean', 'docs/PART-LINK.md#transfer',
+                 'scripts/check_local_flag.py', 'docs/PART-LINK.md#test', 'docs/PART-LINK.md#host',
+                 'docs/PART-LINK.md#rigid', 'docs/PART-LINK.md#isolate',
+                 'docs/PART-LINK.md#cost', 'Lean/Multipartite/PartLink.lean',
+                 'Lean/Multipartite/PartRigid.lean', 'scripts/check_part_link.py'}
+                <= {url for row in matrix for url in row}, f'{path} missing high-rank budgets')
         require({'docs/PART-BUDGET.md#count', 'docs/PART-BUDGET.md#switch',
                  'docs/PART-BUDGET.md#freeze', 'scripts/check_part_budget.py',
                  'Lean/Multipartite/PartBudget.lean', 'Lean/Multipartite/PartProduct.lean',
