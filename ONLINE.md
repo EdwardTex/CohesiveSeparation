@@ -75,12 +75,15 @@
 
 [Rollback.lean](Rollback.lean) 证明在显式步数预算下，超时读出正确、日志长度不超过预算、旧内存完全恢复。Online.transfer 与 TwoBirthHost.transfer 将任意有限向量流的有限步模拟结果化为逐对布尔积。输入程序须对每对向量正确停机，只有零变化运行需要满足步数预算。
 
-Lean 中单步是抽象的确定性转移，地址和字均用自然数表示。Lean 没有限制一步能做多少计算，也没有计入初始化向量程序的计算时间。从标准 word RAM 到该抽象机的常数开销实现、候选表的生成时间、渐近指数换算以及外部 OMv 假设均属于纸笔论证。新证明以 Prop 邻接关系和存在见证定义为基础，原论文的布尔图与列表计数另有形式化，两套表示间的通用转换未在这里形式化。
+另有一条[有限字长 RAM 证明](WORDRAM.md)，覆盖第 2、3 节的四个构造。它从插入、查询的逐次正确性和冻结历史的摊还指令界出发，用分代暂存代替日志回滚。[WordRAM.simulate 和 reduction](WordDriver.lean) 证明首次装载写入数、在线答案、时钟步数和读写量。对整数 1≤s≤n，若 Us≤Cn、Qs≤Cn²，整个在线阶段至多用 (4C+6)n³/s 个时钟步，其中 U、Q 是更新和查询的指令预算。
+
+有限字长版本从给定程序、堆和编号表开始。生成这些输入的多项式成本、通用机器编译、渐近换算和 OMv 推论仍为纸笔论证。图构造以 Prop 邻接关系和存在见证定义为基础，原论文的布尔图与列表计数另有形式化，两套表示间的通用转换未在这里形式化。
 
 执行以下命令核验。独立的 Python 回归程序穷举 n=1,2 的全部矩阵与向量对，重新计算每个快照的核数、旧边层号及极大团族。
 
 ```sh
 bash scripts/check.sh
+lake env lean --run scripts/check_word.lean
 python3 -B scripts/check_caps.py
 python3 -B scripts/check_online.py
 ```

@@ -44,7 +44,7 @@ The supplemental implications rely on their layout, realization, or wiring premi
 
 ## Online reductions
 
-The [dynamic extension](ONLINE.md) is separate from the manuscript. Its asymptotic lower bounds use the OMv conjecture and a word RAM simulation argument outside Lean.
+The [dynamic extension](ONLINE.md) is separate from the manuscript. The [finite word RAM reduction](WORDRAM.md) starts from a supplied program, heap and layout. Uniform preprocessing, general machine compilation and the asymptotic OMv corollary remain paper arguments.
 
 | Finite statement | Entry points |
 |---|---|
@@ -56,3 +56,7 @@ The [dynamic extension](ONLINE.md) is separate from the manuscript. Its asymptot
 | Truss profile for overlapping five-vertex cliques | [TwoBirthHost.labels](TwoBirthHost.lean) |
 | Classification of maximal-clique births and exclusion of losses | [TwoBirthHost.delta, noLoss](TwoBirthDelta.lean) |
 | Constant cores, two births per insertion, physical size and rollback reduction | [TwoBirthHost.four, actual, frozen, flag, sparse, transfer](TwoBirthOnline.lean) |
+| Word instructions, precise cutoff and tagged memory | [exactTime](WordRAM.lean), [replay, bounded](WordBanks.lean), [stream, safe](WordStream.lean) |
+| Fixed switch table, four physical layouts, per-call interface | [physical](WordSchedule.lean), [names, promised](WordHosts.lean), [Layout.complete, transfer](WordAPI.lean) |
+| Bank addressing, instruction decoding and installation | [disjoint, unpack_pack, installed](WordSpace.lean) |
+| Online answers, traffic, finite speedup and setup bounds | [simulate, prefixBits, reduction, capacity, setup](WordDriver.lean) |

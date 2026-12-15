@@ -1,3 +1,4 @@
+import WordDriver
 import BiLadder
 import BiCoreBoundary
 import BiEndpoint
@@ -411,3 +412,52 @@ import SilentBitruss
 #print axioms BiLadder.probe
 #print axioms BiLadder.read
 #print axioms BiThreshold.pin
+
+#print axioms WordRAM.invoke
+#print axioms WordRAM.exactTime
+#print axioms WordRAM.coherent
+#print axioms WordRAM.fresh
+#print axioms WordRAM.update
+#print axioms WordRAM.oneStep
+#print axioms WordRAM.replay
+#print axioms WordRAM.bounded
+#print axioms WordRAM.stream
+#print axioms WordRAM.online
+#print axioms WordRAM.safe
+#print axioms WordRAM.target
+#print axioms WordRAM.backBit
+#print axioms WordRAM.switch
+#print axioms WordRAM.absent
+#print axioms WordRAM.scheduled
+#print axioms WordRAM.physical
+#print axioms WordRAM.Layout.length
+#print axioms WordRAM.Layout.billAppend
+#print axioms WordRAM.Layout.amount
+#print axioms WordRAM.Layout.join
+#print axioms WordRAM.Layout.append
+#print axioms WordRAM.Layout.initialSegment
+#print axioms WordRAM.Layout.complete
+#print axioms WordRAM.Layout.contract
+#print axioms WordRAM.Layout.transfer
+#print axioms WordRAM.number
+#print axioms WordRAM.names
+#print axioms WordRAM.idle
+#print axioms WordRAM.promised
+#print axioms WordRAM.coreLayout
+#print axioms WordRAM.triLayout
+#print axioms WordRAM.biLayout
+#print axioms WordRAM.twoLayout
+#print axioms WordRAM.address
+#print axioms WordRAM.disjoint
+#print axioms WordRAM.small
+#print axioms WordRAM.unpack_pack
+#print axioms WordRAM.filled
+#print axioms WordRAM.installed
+#print axioms WordRAM.scans
+#print axioms WordRAM.simulate
+#print axioms WordRAM.pairBound
+#print axioms WordRAM.cubic
+#print axioms WordRAM.capacity
+#print axioms WordRAM.setup
+#print axioms WordRAM.prefixBits
+#print axioms WordRAM.reduction
