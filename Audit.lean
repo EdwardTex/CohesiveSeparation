@@ -1,3 +1,4 @@
+import Capped
 import SilentCones
 import Cone
 import Threshold
@@ -53,3 +54,4 @@ import SilentBitruss
 #print axioms ButterflyCone.membership
 #print axioms SilentCones.query
 #print axioms SilentCore.cutoff
+#print axioms Capped.labels
