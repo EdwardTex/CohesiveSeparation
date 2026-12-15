@@ -1,6 +1,6 @@
 name = "CohesiveLean"
 version = "0.1.0"
-defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit", "Cone", "ButterflyCone", "SilentCones", "Capped", "ProfileAxis", "BlockTools", "TriangleBlock", "TriangleCap", "ButterflyBlock", "ButterflyCap", "OnlineDAG", "OnlineHosts", "HostSize", "Rollback", "OnlineReduction", "TwoBirthHost", "TwoBirthDelta", "TwoBirthOnline", "DeltaFamily", "PrefixEnum", "LossSAT", "FrozenLoss", "LocalRules", "BiLoss", "GuardedRank", "LinkWalk", "PartProfile", "PartCore", "PartBlock", "PartCone", "PartOnline", "PartSize", "PartProbe", "PartCircuit", "ProfileLogic", "ProfileCode", "ProfileSAT", "SelectorPadding", "ProfileFront", "SignedRing", "SignedCNF", "SignedSeal", "SignedQuant", "SignedBranches", "SignedBudget", "TimeWire", "TimePad", "TimeOnline", "TimeTiles", "SpanDelta", "TimeGaps", "SpanSAT", "NetDelta", "BiBatch", "FlipSAT", "SignEdit", "FlipPeel", "DenseSchedule", "UniformChange", "GateFamily", "GateOnline", "RankLift", "HyperTriangle", "UniformSeal", "ZeroLayer", "UniformParts"]
+defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit", "Cone", "ButterflyCone", "SilentCones", "Capped", "ProfileAxis", "BlockTools", "TriangleBlock", "TriangleCap", "ButterflyBlock", "ButterflyCap", "OnlineDAG", "OnlineHosts", "HostSize", "Rollback", "OnlineReduction", "TwoBirthHost", "TwoBirthDelta", "TwoBirthOnline", "DeltaFamily", "PrefixEnum", "LossSAT", "FrozenLoss", "LocalRules", "BiLoss", "GuardedRank", "LinkWalk", "PartProfile", "PartCore", "PartBlock", "PartCone", "PartOnline", "PartSize", "PartProbe", "PartCircuit", "ProfileLogic", "ProfileCode", "ProfileSAT", "SelectorPadding", "ProfileFront", "SignedRing", "SignedCNF", "SignedSeal", "SignedQuant", "SignedBranches", "SignedBudget", "TimeWire", "TimePad", "TimeOnline", "TimeTiles", "SpanDelta", "TimeGaps", "SpanSAT", "NetDelta", "BiBatch", "FlipSAT", "SignEdit", "FlipPeel", "DenseSchedule", "UniformChange", "GateFamily", "GateOnline", "RankLift", "HyperTriangle", "UniformSeal", "ZeroLayer", "UniformParts", "BiBoundary", "BiTwo", "BiGap", "BiEndpoint", "BiCoreBoundary", "BiLadder"]
 [[lean_lib]]
 name = "Cohesive"
 [[lean_lib]]
@@ -404,3 +404,21 @@ name = "ZeroLayer"
 
 [[lean_lib]]
 name = "UniformParts"
+
+[[lean_lib]]
+name = "BiBoundary"
+
+[[lean_lib]]
+name = "BiTwo"
+
+[[lean_lib]]
+name = "BiGap"
+
+[[lean_lib]]
+name = "BiEndpoint"
+
+[[lean_lib]]
+name = "BiCoreBoundary"
+
+[[lean_lib]]
+name = "BiLadder"

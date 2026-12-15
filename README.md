@@ -55,6 +55,12 @@ For each fixed rank r ≥ 3, [three peeling problems (中文)](UNIFORM.md) have 
 
 [Freezing all three label families (中文)](UNIFORM-SEAL.md) still permits exponentially many births and losses. An insertion can be extended to preserve every changed hyperclique as a vertex set under this freeze exactly when no lost hyperclique has size r. These results are separate from the PDF.
 
+## Bipartite thresholds
+
+[Closed biclique changes and peeling (中文)](BIPARTITE.md) separate the cost of a single decision from online maintenance. Even when just one closed biclique is born and none disappear, detecting any change to old butterfly levels from scratch is P-complete. With initial preprocessing, the [online algorithm](scripts/bipartite_updates.py) takes O(1) per insertion on all-negative sequences with one birth per step. Two births and no losses suffice for the conditional OMv lower bound.
+
+For bipartite Core, every fixed pair with both thresholds at least two and one at least three has P-complete membership and change detection. The reductions preserve all butterfly levels. These results are separate from the PDF.
+
 ## Check the proofs
 
 Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file pins Lean 4.19.0. The proofs use Lean's standard library. The audit uses Bash and Python 3.
@@ -78,9 +84,12 @@ python3 -B scripts/check_sign_edit.py
 python3 -B scripts/check_uniform.py
 python3 -B scripts/check_uniform_seal.py
 python3 -B scripts/check_uniform_dense.py
+python3 -B scripts/check_biboundary.py
+python3 -B scripts/check_bipartite.py
+python3 -B scripts/check_bione.py
 ```
 
-The script builds 135 library modules and prints the transitive axiom dependencies of 317 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+The script builds 141 library modules and prints the transitive axiom dependencies of 365 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
 
 ## Build the paper
 

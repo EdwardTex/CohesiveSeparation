@@ -1,3 +1,7 @@
+import BiLadder
+import BiCoreBoundary
+import BiEndpoint
+import BiGap
 import UniformParts
 import RankLift
 import GateOnline
@@ -359,3 +363,51 @@ import SilentBitruss
 #print axioms UniformParts.append
 #print axioms UniformParts.births
 #print axioms UniformParts.losses
+#print axioms BiBoundary.edge
+#print axioms BiBoundary.top
+#print axioms BiBoundary.bottom
+#print axioms BiBoundary.extrema
+#print axioms BiBoundary.unique
+#print axioms BiBoundary.spareIff
+#print axioms BiBoundary.backups
+#print axioms BiBoundary.twice
+#print axioms BiBoundary.move
+#print axioms BiBoundary.rectangle
+#print axioms BiBoundary.levelGood
+#print axioms BiBoundary.incident
+#print axioms BiBoundary.necessary
+#print axioms BiBoundary.one
+#print axioms BiBoundary.mirror
+#print axioms BiBoundary.rich
+#print axioms BiBoundary.wide
+#print axioms BiBoundary.branch
+#print axioms BiBoundary.inner
+#print axioms BiBoundary.arm
+#print axioms BiBoundary.rowTest
+#print axioms BiBoundary.decision
+#print axioms BiBoundary.pairRow
+#print axioms BiBoundary.nested
+#print axioms BiBoundary.threeBirths
+#print axioms BiBoundary.area
+#print axioms BiBoundary.pairs
+#print axioms BiBoundary.count
+#print axioms BiBoundary.boundKey
+#print axioms BiBoundary.narrow
+#print axioms BiBoundary.cover
+#print axioms BiBoundary.gap
+#print axioms BiBoundary.clone
+#print axioms BiBoundary.minimum
+#print axioms BiBoundary.inserted
+#print axioms BiBoundary.full
+#print axioms BiThreshold.uses
+#print axioms BiThreshold.preserve
+#print axioms BiThreshold.need
+#print axioms BiThreshold.one
+#print axioms BiThreshold.high
+#print axioms BiThreshold.isolate
+#print axioms BiLadder.along
+#print axioms BiLadder.line
+#print axioms BiLadder.layout
+#print axioms BiLadder.probe
+#print axioms BiLadder.read
+#print axioms BiThreshold.pin
