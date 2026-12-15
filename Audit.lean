@@ -1,3 +1,5 @@
+import FaceProduct
+import FaceGuard
 import FaceBranch
 import HubHistory
 import HubOrientation
@@ -704,3 +706,22 @@ import SilentBitruss
 #print axioms HubHistory.restricted
 #print axioms FaceBranch.extract
 #print axioms FaceBranch.port
+#print axioms FaceShadow.retained
+#print axioms FaceShadow.close
+#print axioms FaceShadow.forces
+#print axioms FaceShadow.allTop
+#print axioms FaceShadow.births
+#print axioms FaceShadow.preserve
+#print axioms FaceShadow.fails
+#print axioms FaceShadow.interface
+#print axioms FaceProduct.cost
+#print axioms FaceProduct.shrink
+#print axioms FaceProduct.obstruction
+#print axioms FaceProduct.grow
+#print axioms FaceProduct.localBound
+#print axioms FaceProduct.promotion
+#print axioms FaceGuard.low
+#print axioms FaceGuard.ceiling
+#print axioms FaceGuard.freeze
+#print axioms FaceGuard.triangle
+#print axioms FaceGuard.unique

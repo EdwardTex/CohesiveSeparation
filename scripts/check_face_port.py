@@ -1,4 +1,4 @@
-"""Enumerate three local optima and attach their physical support blocks."""
+"""Enumerate five local optima and attach their physical support blocks."""
 from itertools import combinations, count, product
 
 from check_face_branch import peel, subsets
@@ -7,8 +7,10 @@ from check_face_branch import peel, subsets
 def local(p, b):
     # r = p+1, s = p+3, k = 3. Link vertices start after E.
     e = frozenset(range(p))
-    pool = range(p, p+(7 if b == 7 else 6))
-    if b == 7:
+    pool = range(p, p+(6 if b in (6, 8) else b))
+    if b <= 5:
+        link = [frozenset(p+(i+j) % b for j in range(3)) for i in range(b)]
+    elif b == 7:
         link = [t for t in subsets(pool, 3)
                 if all((x-y) % 7 not in (1, 6) for x, y in combinations(t, 2))]
     else:
@@ -60,9 +62,12 @@ def check(p, b):
         return w
 
     def protect(x, level):
-        groups = [[v]+[next(fresh) for _ in range(level-1)] for v in x]
-        groups.append([next(fresh) for _ in range(level)])
-        groups.append([next(fresh)])
+        # For q=2 a balanced binary block gives four supports per face.
+        # Use this smaller block on the always-protected side. The two
+        # tested ports still have degree at most three outside level two.
+        groups = [[v, next(fresh)] for v in x]
+        groups.append([next(fresh), next(fresh)])
+        groups.append([next(fresh)] if level == 2 else [next(fresh), next(fresh)])
         fixed.update(map(frozenset, product(*groups)))
 
     def unit(x):
@@ -76,8 +81,7 @@ def check(p, b):
     for z in subsets(wire, r):
         if z not in (t, y):
             protect(z, 3)
-    # Protect all other old link faces to 3. Here every such face has
-    # at most two local witnesses, so 3 suffices in place of beta.
+    # Every other old link face has at most two local witnesses.
     for z in old:
         assert sum(z <= w for w in tops) <= 2
         protect(z, 2 if z == t else 3)
@@ -102,5 +106,5 @@ def check(p, b):
 
 
 if __name__ == '__main__':
-    for p, b in [(3, 6), (2, 7), (2, 8)]:
+    for p, b in [(4, 4), (3, 5), (3, 6), (2, 7), (2, 8)]:
         check(p, b)

@@ -8,6 +8,8 @@
 
 ## Common framework · 统一理论的文献起点
 
+[Nevo, *Remarks on Missing Faces and Generalized Lower Bounds on Face Numbers*](https://pi.math.cornell.edu/~eranevo/homepage/MissingFaces6e.pdf#page=2) introduces the join of simplex boundaries used in this extremal problem. [Goff, Klee and Novik, *Balanced complexes and complexes without large missing faces*, Theorem 3.1 and Lemma 3.2](https://arxiv.org/pdf/0907.1669#page=5) prove the corresponding face bound under a top homology condition. Our [rank profile](RANK-ISOLATION.md#profile) uses a local support assumption, bounds all new faces of one physical edit, and connects the bound to computational hardness.
+
 [Sarıyüce et al., *Nucleus Decompositions for Identifying Hierarchy of Dense Subgraphs*](https://sariyuce.com/papers/tweb17.pdf) defines support through cliques of two different sizes. [Shi et al., parallel nucleus decomposition](https://www.vldb.org/pvldb/vol15/p583-shi.pdf) studies work and span. Our [facet budget theorem](INCIDENCE.md#theorem) and [reductions](PORTS.md) concern updates and the number of maximal solutions. They use threshold membership without a connectivity request. The papers supply the earlier model. They do not serve as proofs of the new bounds.
 
 ## Decision and online bounds · 判定与在线界

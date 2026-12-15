@@ -70,7 +70,13 @@ def check(path):
                  'scripts/check_face_port.py', 'docs/HUB-ONLINE.md#history',
                  'Lean/Peeling/HubHistory.lean', 'scripts/check_hub_history.py'}
                 <= {url for row in matrix for url in row}, f'{path} missing rank or history evidence')
-        require(len(matrix) >= 16, f'{path} missing contribution rows')
+        require(r'\beta=(b+1)^u(a+1)' in spotlight, f'{path} missing unpartitioned threshold')
+        require({'docs/RANK-ISOLATION.md#shadow', 'docs/RANK-ISOLATION.md#profile',
+                 'docs/RANK-ISOLATION.md#freeze', 'Lean/Incidence/FaceShadow.lean',
+                 'Lean/Incidence/FaceProduct.lean', 'Lean/Incidence/FaceGuard.lean',
+                 'scripts/check_face_shadow.py'} <= {url for row in matrix for url in row},
+                f'{path} missing rank isolation evidence')
+        require(len(matrix) >= 17, f'{path} missing contribution rows')
         for family in ('core', 'truss', 'clique'):
             part = body.split(f'<a name="{family}"></a>', 1)[1].split('<a name=', 1)[0]
             rows = [r for r in part.splitlines() if r.startswith('|')][2:]

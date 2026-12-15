@@ -15,17 +15,23 @@
 
 ## Our results and proofs
 
-### When does the first possible promotion already encode a P-complete problem?
+### Can one coordinate carry the computation while all others freeze?
 
-**Our unifying theorem.** Take the newly born maximal faces and check support only on objects containing the inserted record. Let $\beta$ be the fewest births that can leave a witness after this local peeling. In the two classes below, **the same $\beta$** governs the first promotion, one-step hardness and a conditional online lower bound. [Proof](docs/FACE-BRANCH.md#result) · [English guide](THEOREMS.md#branch)
+**Yes.** Insert one edge in a tripartite graph. Exactly one maximal triangle is born, with no losses. All old core numbers and edge truss labels freeze. Yet detecting whether any **vertex** enters triangle support two is P-complete. [From three edge types to three vertex types](docs/RANK-ISOLATION.md#host)
 
-Consider ordinary graphs of clique number at most $s$, or $s$-partite $p$-uniform hypergraphs. Insert a $p$-edge, with $p=2$ for ordinary graphs. Fix $2\le r<s$ and ask whether an old $r$-face supported by $s$-faces can enter level $k\ge2$.
+**Our theorem.** Consider $p$-uniform hypergraphs with clique number at most $s$, including ordinary graphs at $p=2$. We also treat the $s$-partite restriction. Write $(i,j)$ for $i$-faces jointly supported by $j$-faces. Fix a target $(r,s)$ and support $k\ge2$. Among new witnesses, check support only on objects containing the inserted record. Let $\beta$ be the fewest maximal births allowing a witness to survive this local peeling. [Statement](docs/RANK-ISOLATION.md#theorem) · [English guide](THEOREMS.md#isolation) · [Finite search](docs/FACE-BRANCH.md#local)
 
-- **Below $\beta$**, every old membership at that level freezes, even allowing losses.
-- **At $\beta$**, detecting any promotion is P-complete even with zero losses and all old labels supplied. Under OMv the online flag faces a square-root barrier even when time is charged only on fully frozen histories.
-- **Exact values** follow from a [finite local search](docs/FACE-BRANCH.md#local). For $p\le r$, support two gives $2^{r-p+1}$ and adjacent ranks $s=r+1$ give $k^{r-p+1}$. When $k=3,s=r+2,r=p+1$, higher-rank partite hypergraphs, ordinary graphs and partite graphs give [6, 7 and 8](docs/FACE-BRANCH.md#count), respectively.
+- **Below $\beta$**, all old memberships at the target level freeze, even allowing losses.
+- **At $\beta$**, except for the [ordinary 2-core](docs/BIPARTITE.md#low), detecting any promotion is P-complete even with zero losses and all old target labels supplied. Under OMv the online flag faces a square-root barrier even when time is charged only on histories with all old target labels frozen.
+- **Simultaneous freezing** holds on hard instances if $k=2$, $p>r$ or $s-r\le p+1$. All other coordinates with $p\le j\le s,1\le i<j$ can retain every old label. [Proof](docs/RANK-ISOLATION.md#freeze)
 
-This theorem requires maximal witnesses. The linear threshold below allows larger cliques and asks about a change at any level. Our original extremal question goes the other way, from frozen Core and Truss labels to changes in maximal cliques. [Proof plan](docs/INCIDENCE.md#plan)
+**Exact values at support two.** One birth suffices if $p>r$. Otherwise set $b=p-1$ in general and $b=1$ under the partite restriction. Write $r+1-p=ub+a$ with $0\le a<b$. Then
+
+$$\beta=(b+1)^u(a+1).$$
+
+The same construction minimizes [new faces at every rank](docs/RANK-ISOLATION.md#profile) simultaneously. At support three with $s=r+2,r=p+1$, five restrictions give **4, 5, 6, 7 and 8** births. We adapt [earlier face-counting methods](docs/REFERENCES.md) to local support and turn a minimum instance into a computational reduction. [Proof plan](docs/INCIDENCE.md#plan)
+
+The linear threshold below allows larger maximal cliques and asks about a change at any level. Our manuscript studies the reverse direction, from frozen Core and Truss labels to the size of the change in maximal solutions.
 
 ### How many vertices meet all the triangles?
 
@@ -57,6 +63,7 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 
 | What we prove | Evidence and scope |
 |---|---|
+| **Rank isolation.** Lean covers filtering, the interface from minimality, the unrestricted top coefficient lower bound, the triangle correspondence and freezing given an elimination order. The other coefficients, matching hosts and complexity arguments are paper proofs. | [Filtering](docs/RANK-ISOLATION.md#shadow) · [Lean](Lean/Incidence/FaceShadow.lean) · [Counting](docs/RANK-ISOLATION.md#profile) · [Lean](Lean/Incidence/FaceProduct.lean) · [Isolation](docs/RANK-ISOLATION.md#freeze) · [Lean](Lean/Incidence/FaceGuard.lean) · [Physical tests](scripts/check_face_shadow.py) |
 | **Complexity at the first promotion.** A local optimum controls freezing and hardness for maximal witnesses. Lean covers extraction, branching and exchange. Graph realization and timing are paper proofs. | [Counting](docs/FACE-BRANCH.md#count) · [Construction](docs/FACE-BRANCH.md#host) · [Costs](docs/FACE-BRANCH.md#cost) · [Cover size](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [Products](scripts/check_face_branch.py) · [Interfaces](scripts/check_face_port.py) |
 | **Two flags on fully frozen histories.** With two independent covering vertices, at most two triangles per edge and at most one loss, the level-two flag takes worst-case O(1). The full-label flag still has a conditional square-root barrier under OMv. | [Algorithm and lower bound](docs/HUB-ONLINE.md#history) · [Lean](Lean/Peeling/HubHistory.lean) · [Tests](scripts/check_hub_history.py) |
 | **Two structural parameters.** Three covering vertices suffice for cyclic computation. At every fixed support $k\ge3$, the minimum feasible cover size $k$ already allows P-completeness. | [Two vertices](docs/HUBS.md#easy) · [Lean](Lean/Peeling/HubTruss.lean) · [Three vertices](docs/HUBS.md#host) · [Lean](Lean/Peeling/ThreeHub.lean) · [Higher levels](docs/HUBS.md#higher) · [Tests](scripts/check_hub_lifts.py) |
@@ -98,7 +105,7 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 | Multipartite | [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) | [Positive profiles frozen LB](docs/POSITIVE.md#time) | [P barrier](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) | [All radii frozen LB](docs/TEMPORAL.md#time) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
 | Signed | [Positive/negative minima (3,1) P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
-| Uniform hypergraph | [Induced degree ≥2 P-complete](docs/UNIFORM.md#core) | [Frozen LB with one birth](docs/UNIFORM.md#time) | [P barrier](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [circuit problem][cvp] |
+| Uniform hypergraph | [Induced degree ≥2 P-complete](docs/UNIFORM.md#core) · [rank isolation](docs/RANK-ISOLATION.md#host) | [Frozen LB with one birth](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [P barrier](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [circuit problem][cvp] |
 
 <a name="truss"></a>
 
@@ -114,7 +121,7 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 | Multipartite | [Four or more parts, P-complete with one birth](docs/ONE-BIRTH.md#static) | [Frozen LB and low-threshold algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Old table, flag in AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) | [P barrier](docs/HUB-TRANSFER.md#other) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
-| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
+| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
 
@@ -169,6 +176,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_shadow.py
 python3 -B scripts/check_face_branch.py
 python3 -B scripts/check_face_port.py
 python3 -B scripts/check_hub_history.py
@@ -187,7 +195,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [179 modules](lakefile.toml) · [627 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [182 modules](lakefile.toml) · [646 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

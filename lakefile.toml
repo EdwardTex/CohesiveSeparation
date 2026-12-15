@@ -2,6 +2,7 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceShadow", "FaceProduct", "FaceGuard",
   "FaceBranch", "HubHistory",
   "Keyed", "PartFaces", "HubTruss", "ThreeHub", "HubOrientation",
   "Incidence", "FaceCount", "FaceBarrier", "PortTransfer",
@@ -608,3 +609,12 @@ srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "HubHistory"
 srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "FaceShadow"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceProduct"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceGuard"
+srcDir = "Lean/Incidence"

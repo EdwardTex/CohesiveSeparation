@@ -2,6 +2,8 @@
 
 [English](../THEOREMS.md#branch) · [面关联图](INCIDENCE.md#model) · [计数与接口 Lean](../Lean/Incidence/FaceBranch.lean) · [实体检验](../scripts/check_face_branch.py) · [局部检验](../scripts/check_face_port.py)
 
+**后续推广。** [跨阶隔离定理](RANK-ISOLATION.md#theorem)已覆盖无分部限制的均匀超图和顶点对象。它还给出支撑二时每阶的最小新增量。下文保留两类较早的构造和更细的相邻阶覆盖参数。
+
 <a name="result"></a>
 
 ## 1. 同一条分界上的三个问题
@@ -126,4 +128,4 @@ $d\le k$ 时，只需检查对象所在关联分量中每个对象是否都满 $
 
 ## 6. 证明边界
 
-[FaceBranch](../Lean/Incidence/FaceBranch.lean) 给出第 2 节抽取与换点、第 3 节分支计数和第 5 节覆盖下界。[ThreeHub](../Lean/Peeling/ThreeHub.lean)给出基础行列公式。极小化时保留记录的论证、实体粘合、复杂度及计时仍是纸笔证明。[乘积复算](../scripts/check_face_branch.py)检查插入、失效、整层标签与投影，也测试非相邻阶的若干乘积参数。[接口复算](../scripts/check_face_port.py)检查 6、7、8 例和支撑预算。有限搜索不等于通用闭式公式。仍待刻画哪些非整次幂达到分支下界，以及没有分部的高秩超图能否保留相同的接口。
+[FaceBranch](../Lean/Incidence/FaceBranch.lean) 给出第 2 节抽取与换点、第 3 节分支计数和第 5 节覆盖下界。[ThreeHub](../Lean/Peeling/ThreeHub.lean)给出基础行列公式。[FaceShadow](../Lean/Incidence/FaceShadow.lean)已证明过滤与包含极小性到接口的推论。实体粘合、复杂度及计时仍是纸笔证明。[乘积复算](../scripts/check_face_branch.py)检查插入、失效、整层标签与投影，也测试非相邻阶的若干乘积参数。[接口复算](../scripts/check_face_port.py)检查包括 6、7、8 在内的五例及支撑预算。有限搜索不等于通用闭式公式。仍待刻画哪些非整次幂达到分支下界，以及更高支撑的逐阶最小新增量能否同时达到。

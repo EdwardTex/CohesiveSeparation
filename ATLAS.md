@@ -205,13 +205,13 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 ## 跨阶统一结论
 
-[有限局部优化](docs/FACE-BRANCH.md#result)同时决定普通图 $\omega\le s$ 与 $s$ 部均匀宿主的首次第 $k$ 层晋升、单步 P 完全和在线条件下界。相邻阶有[覆盖数和支撑上限](docs/FACE-BRANCH.md#width)的联合限制。[两点独立覆盖的在线分界](docs/HUB-ONLINE.md#history)解决了每步至多一次失效、每边至多两个三角形、只在全冻结历程计时的问题。第二层变化位最坏 O(1)，完整层号变化位有 OMv 条件平方根障碍。
+[有限局部优化](docs/FACE-BRANCH.md#result)与[跨阶隔离定理](docs/RANK-ISOLATION.md#theorem)同时覆盖 $\omega\le s$ 的普通图、任意均匀秩及多部限制，包含顶点对象。普通二核有 L 算法。其余固定 $k\ge2$ 的目标在首次晋升预算上即有单步 P 完全和在线条件下界。支撑二时还能[同时达到每阶最小新增量](docs/RANK-ISOLATION.md#profile)，并[冻结其他坐标](docs/RANK-ISOLATION.md#freeze)。相邻阶有[覆盖数和支撑上限](docs/FACE-BRANCH.md#width)的联合限制。[两点独立覆盖的在线分界](docs/HUB-ONLINE.md#history)解决了每步至多一次失效、每边至多两个三角形、只在全冻结历程计时的问题。第二层变化位最坏 O(1)，完整层号变化位有 OMv 条件平方根障碍。
 
 <a name="open"></a>
 
 ## 仍需闭合的缺口
 
-[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。仍需给出普通图 $s-r>1,k>2$ 及多部非整次幂情形的一般闭式，形式化极小化和粘合构造。
+[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。仍需给出普通图 $s-r>1,k>2$ 及多部非整次幂情形的一般闭式，形式化逐阶新增量和粘合构造。对于 $k>2,p\le r,s-r>p+1$，仍需判断同一见证阶的更大对象能否都冻结。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，分析滑窗过期。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。

@@ -2,6 +2,24 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="isolation"></a>
+
+## One hard coordinate among frozen ranks
+
+Take simple $p$-uniform inputs with clique number at most $s$, optionally restricted to $s$ parts. Write $(i,j)$ for the level of an $i$-face under joint support by $j$-faces. Consider all $p\le j\le s$, $1\le i<j$. A single $p$-edge is inserted. All parameters are fixed.
+
+**Choose any target $(r,s)$, including vertices.** For support $k\ge2$ the [local minimum](#branch) still governs the first promotion without a partition. At that minimum, with zero losses, static membership, a designated old promotion and the global promotion flag are P-complete. The same conditional OMv bounds hold on histories with all old target labels frozen. The exception is the ordinary 2-core, where one birth can change membership but the [problem is L-complete](docs/BIPARTITE.md#low) and admits polylogarithmic updates. [Full statement](docs/RANK-ISOLATION.md#theorem)
+
+**Isolation.** If $k=2$, $p>r$ or $s-r\le p+1$, all other coordinates can have every old label frozen even on positive instances. For example, in a tripartite graph with one new maximal triangle and no losses, the ordinary core and edge truss can both freeze while detecting a vertex entering triangle support two is P-complete. [Vertex and higher-rank constructions](docs/RANK-ISOLATION.md#host) · [Proof of isolation](docs/RANK-ISOLATION.md#freeze)
+
+**Minimum growth at every rank.** For $p\le r$, set $b=p-1$ without a partition and $b=1$ with the partite restriction. Write $r+1-p=ub+a$, $0\le a<b$. At support two the minimum birth count is $(b+1)^u(a+1)$. Put $F_c(x)=(1+x)^{c+1}-x^{c+1}$. The minimum number of all new $(p+j)$-faces equals the coefficient of $x^j$ in
+
+$$(1+x)^{s-r-1}F_b(x)^u F_a(x).$$
+
+One construction attains all coefficients at once and realizes the hardness results. The proof adapts a missing-face argument of [Goff, Klee and Novik, Theorem 3.1](https://arxiv.org/pdf/0907.1669#page=5) to a family of surviving witnesses in an ambient complex. It requires no homology hypothesis. At $k=3,r=p+1,s=r+2$, the new unrestricted cases give **4** births for $p\ge4$ and **5** for $p=3$, alongside the earlier **6, 7, 8** examples. [Proof and comparison](docs/RANK-ISOLATION.md#profile)
+
+[FaceShadow](Lean/Incidence/FaceShadow.lean) proves filtering and the interface from inclusion minimality. [FaceProduct](Lean/Incidence/FaceProduct.lean) proves the unrestricted leading coefficient lower bound. [FaceGuard](Lean/Incidence/FaceGuard.lean) proves the triangle correspondence and freezing under a witness elimination order and endpoint protection. Other coefficients, matching hosts, the physical protection construction, and complexity bounds are paper proofs. [Rank tests](scripts/check_face_shadow.py) · [All five interfaces](scripts/check_face_port.py)
+
 <a name="branch"></a>
 
 ## When does the first possible promotion already encode computation?
@@ -14,7 +32,7 @@ Fix $2\le r<s$, $2\le p\le s$ and support $k\ge2$. Insert a $p$-edge $E$ in an $
 
 **Values.** Put $q=s-r$ and assume $p\le r$. In the partite case $km^{r-p}\le\beta\le kM^{r-p}$ where $m=\lceil k^{1/q}\rceil$ and $M$ is the least possible largest factor in a product of $q$ positive integers equal to $k$. Both input classes have $\beta=2^{r-p+1}$ for $k=2$ and $\beta=k^{r-p+1}$ for $q=1$. At $q=2,k=3,r=p+1$ one gets **6** for partite rank at least three, **7** for ordinary graphs and **8** for partite graphs. [Counting proof](docs/FACE-BRANCH.md#count) · [Transversals](docs/FACE-BRANCH.md#width)
 
-[FaceBranch](Lean/Incidence/FaceBranch.lean) proves extraction, the exchange under a failed restriction, branching, coordinate counting and the adjacent-rank cover bound. Minimality, the physical host and complexity transfers are paper proofs. [Product tests](scripts/check_face_branch.py) · [Interface tests](scripts/check_face_port.py)
+[FaceBranch](Lean/Incidence/FaceBranch.lean) proves extraction, the exchange under a failed restriction, branching, coordinate counting and the adjacent-rank cover bound. The later [filtering proof](Lean/Incidence/FaceShadow.lean) derives failure from inclusion minimality. The physical host and complexity transfers are paper proofs. [Product tests](scripts/check_face_branch.py) · [Interface tests](scripts/check_face_port.py)
 
 <a name="hubs"></a>
 
