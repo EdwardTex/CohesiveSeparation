@@ -15,6 +15,18 @@
 
 ## 原创研究与证明
 
+### 何时第一次可能晋升，就已经能表达 P 完全问题？
+
+**本项目的统一定理。** 把一次插入新生的极大面取出来，只对包含新记录的对象检查支撑。使这个局部剥离留下见证的最小新生数记为 $\beta$。在下列两类输入上，**同一个 $\beta$** 决定首次晋升、单步计算困难和在线条件下界。[定理与证明](docs/FACE-BRANCH.md#result) · [English](THEOREMS.md#branch)
+
+考虑团数至多 $s$ 的普通图，或 $s$ 部 $p$ 均匀超图。插入一条 $p$ 元边，普通图取 $p=2$。固定 $2\le r<s$，问由 $s$ 面支撑的旧 $r$ 面能否进入第 $k\ge2$ 层。
+
+- **低于 $\beta$**，所有旧对象在该层冻结，允许极大面失效。
+- **恰好 $\beta$**，即使零失效且给出全部旧层号，判定有无晋升已是 P 完全。即使只在全部旧层号冻结的历程上计时，在线仍有 OMv 条件平方根障碍。
+- **精确值**可用[有限局部搜索](docs/FACE-BRANCH.md#local)求出。$p\le r$ 时，支撑 2 给出 $2^{r-p+1}$，相邻阶 $s=r+1$ 给出 $k^{r-p+1}$。当 $k=3,s=r+2,r=p+1$，高秩多部超图、普通图、多部普通图的答案分别是 [6、7、8](docs/FACE-BRANCH.md#count)。
+
+这条定理要求见证本身极大。下文的线性门槛允许更大极大面，并问任一层号能否变化。原稿中 Core 与 Truss 冻结时的团族极值，研究的是从剥离读数反推极大解的方向。[统一证明路线](docs/INCIDENCE.md#plan)
+
 ### 三角形覆盖数的分界
 
 **在同一张面关联图上量两个数。** $h$ 是碰到所有三角形最少要选的点数，$d$ 是一条边最多参加的三角形数。对支撑 2 的 Truss，$h\le2$ 或 $d\le2$ 时成员判定在 L，两个上界同时为 2 就已 L 完全。放宽到 **$h=d=3$，判定 P 完全**。即使已给全部旧层号、所有点核数恒为 4、每次只新生两个极大团且没有失效，问有无旧边晋升仍然困难。[定理与证明](docs/HUBS.md#boundary) · [English](THEOREMS.md#hubs)
@@ -45,8 +57,10 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 本项目证明的结论 | 证明入口与范围 |
 |---|---|
+| **首次晋升的复杂度。** 顶层见证的局部最小值同时决定冻结和计算困难。Lean 覆盖抽取、分支计数与换点，实体构造及计时为纸笔证明。 | [计数](docs/FACE-BRANCH.md#count) · [接线](docs/FACE-BRANCH.md#host) · [代价](docs/FACE-BRANCH.md#cost) · [覆盖数](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [乘积复算](scripts/check_face_branch.py) · [接口复算](scripts/check_face_port.py) |
+| **同一冻结承诺下的查询分离。** 两点独立覆盖，每边至多两个三角形，每步至多失效一团。只对全冻结历程计时，第二层变化位最坏 O(1)，任一层号变化位仍有 OMv 条件平方根障碍。 | [算法与下界](docs/HUB-ONLINE.md#history) · [Lean](Lean/Peeling/HubHistory.lean) · [检验](scripts/check_hub_history.py) |
 | **两个结构参数。** 三点覆盖承载循环计算。每个固定支撑 $k\ge3$，最小可行覆盖数 $k$ 已能达到 P 完全。 | [两点公式](docs/HUBS.md#easy) · [Lean](Lean/Peeling/HubTruss.lean) · [三点图](docs/HUBS.md#host) · [Lean](Lean/Peeling/ThreeHub.lean) · [高阈值](docs/HUBS.md#higher) · [测试](scripts/check_hub_lifts.py) |
-| **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
+| **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
 | **多种对象型。** 从边推广到任意固定 $r$ 点团、至少 $r+2$ 部。低阈值下给新生团或只给插边，零变化流上分别可达 O(1) 与摊还 O(√N)，后者在 OMv 下指数匹配。 | [局部定理](docs/ONE-BIRTH.md#local) · [Lean](Lean/Multipartite/PartFaces.lean) · [实体构造](docs/ONE-BIRTH.md#host) · [在线证明](docs/ONE-BIRTH.md#online) · [图测试](scripts/check_one_birth.py) · [在线测试](scripts/check_one_stream.py) |
@@ -155,6 +169,9 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_branch.py
+python3 -B scripts/check_face_port.py
+python3 -B scripts/check_hub_history.py
 python3 -B scripts/check_hub_boundary.py
 python3 -B scripts/check_hub_truss.py
 python3 -B scripts/check_hub_lifts.py
@@ -170,7 +187,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [177 个模块](lakefile.toml) · [608 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [179 个模块](lakefile.toml) · [627 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

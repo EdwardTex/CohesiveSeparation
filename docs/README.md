@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| When is the first promotion already P-complete? 首次晋升与计算困难何时重合？ | [局部最小值](FACE-BRANCH.md#local) · [指数界](FACE-BRANCH.md#count) | [最优预算接线](FACE-BRANCH.md#host) · [English](../THEOREMS.md#branch) |
 | How many vertices meet every triangle? 覆盖全部三角形需要几个点？ | [两点与三点](HUBS.md) | [在线分界](HUB-ONLINE.md) · [单弧与跨图归约](HUB-TRANSFER.md) · [English](../THEOREMS.md#hubs) |
 | Can one edit encode an entire support system? 一条插边能表达哪些支撑系统？ | [多需求、去重与接口](KEYED.md) | [一团新生的精确分界](ONE-BIRTH.md) · [English](../THEOREMS.md#universal) |
 | What links peeling and maximal solutions? 几个新生极大面才可能打破冻结？ | [面关联图与分界定理](INCIDENCE.md) | [端口归约](PORTS.md) · [证明路线](INCIDENCE.md#plan) |

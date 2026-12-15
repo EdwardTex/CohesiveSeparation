@@ -2,6 +2,7 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceBranch", "HubHistory",
   "Keyed", "PartFaces", "HubTruss", "ThreeHub", "HubOrientation",
   "Incidence", "FaceCount", "FaceBarrier", "PortTransfer",
   "ColorCount", "ColorLayer", "ColorEdit", "ColorSelect", "ColorLocal",
@@ -600,4 +601,10 @@ name = "ThreeHub"
 srcDir = "Lean/Peeling"
 [[lean_lib]]
 name = "HubOrientation"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "FaceBranch"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "HubHistory"
 srcDir = "Lean/Peeling"

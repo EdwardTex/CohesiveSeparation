@@ -1,4 +1,5 @@
 """Re-use one row-column incidence in cores and transversal-tight higher trusses."""
+from collections import Counter
 from itertools import combinations, product
 from check_caps import labels, triangle_motifs
 from check_hub_truss import Host, clauses
@@ -35,7 +36,14 @@ def test(program, k):
         assert set(core.values()) <= {k-1, k}
         assert {i for i, (_, r) in enumerate(host.probe[:len(d)]) if core[r] == k} == simulate(
             d, links, switches, step)
-        lifted = source | set(product(base, hubs)) | component
+        capped = source | set(product(base, hubs))
+        triangles = list(triangle_motifs(capped))
+        assert max(Counter(e for t in triangles for e in t).values()) <= k+1
+        tight = labels(capped, triangles)
+        assert all(t == min(core[x] for x in e if x in base) for e, t in tight.items())
+        if step:
+            assert sum(key[switches[step-1]] in t for t in triangles) == k
+        lifted = capped | component
         assert all(len(set().union(*t) & set(hubs)) > 0 for t in triangle_motifs(lifted))
         levels = labels(lifted, triangle_motifs(lifted))
         assert set(levels.values()) == {k-1, k} or set(levels.values()) == {k}
@@ -59,4 +67,4 @@ if __name__ == '__main__':
         for bit in (False, True):
             test(([2, 1, 2, 2, 1], [(0, 1), (1, 2), (1, 3), (2, 4), (3, 0 if bit else 4)],
                   [3, 0, 2]), k)
-    print('PASS. Three thresholds, 24 paired snapshots, all core and truss labels.')
+    print('PASS. Three thresholds, 24 snapshots with both hub graphs, all core and truss labels.')

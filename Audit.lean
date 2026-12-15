@@ -1,3 +1,5 @@
+import FaceBranch
+import HubHistory
 import HubOrientation
 import PartFaces
 import ColorSharp
@@ -683,3 +685,22 @@ import SilentBitruss
 #print axioms ThreeHub.closed
 #print axioms ThreeHub.orientLift
 #print axioms HubTruss.width
+#print axioms FaceBranch.first
+#print axioms FaceBranch.extensions
+#print axioms FaceBranch.grow
+#print axioms FaceBranch.births
+#print axioms FaceBranch.binary
+#print axioms FaceBranch.adjacent
+#print axioms FaceBranch.width
+#print axioms FaceBranch.box
+#print axioms FaceBranch.partite
+#print axioms FaceBranch.transversal
+#print axioms HubHistory.initial
+#print axioms HubHistory.extend
+#print axioms HubHistory.frozenStep
+#print axioms HubHistory.quiet
+#print axioms HubHistory.propagate
+#print axioms HubHistory.confined
+#print axioms HubHistory.restricted
+#print axioms FaceBranch.extract
+#print axioms FaceBranch.port

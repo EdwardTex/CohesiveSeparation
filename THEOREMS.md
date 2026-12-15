@@ -2,6 +2,20 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="branch"></a>
+
+## When does the first possible promotion already encode computation?
+
+Fix $2\le r<s$, $2\le p\le s$ and support $k\ge2$. Insert a $p$-edge $E$ in an $s$-partite uniform hypergraph, or an ordinary edge in a graph with clique number at most $s$. Count every new maximal clique. A witness is an $s$-clique supporting all its $r$-subsets together.
+
+**Local optimization.** Take the new witnesses and peel only on $r$-faces containing $E$. Minimize births subject to a nonempty remainder. This minimum $\beta$ is computable by a [finite search](docs/FACE-BRANCH.md#local). Below it no old level-$k$ membership changes, even allowing losses. At it, with zero losses and all old labels supplied, detecting any promotion and querying a designated old object are P-complete. Static membership is P-complete too. Even supplying the new cliques leaves the [conditional online barrier](docs/FACE-BRANCH.md#cost) on histories with every old label frozen.
+
+**Why the same threshold?** Every promotion needs a surviving new witness. In a minimum solution, restricting to the witnesses using a varying point must break local support, since retaining all facets through that point would otherwise lower the cost. Exchanging that point for an edited endpoint gives an old object receiving between one and $k-1$ local witnesses. One additional witness connects this object to a [logical row](docs/FACE-BRANCH.md#host) for $k\ge3$. At support two a direct product suffices. For $p>r$ one birth suffices.
+
+**Values.** Put $q=s-r$ and assume $p\le r$. In the partite case $km^{r-p}\le\beta\le kM^{r-p}$ where $m=\lceil k^{1/q}\rceil$ and $M$ is the least possible largest factor in a product of $q$ positive integers equal to $k$. Both input classes have $\beta=2^{r-p+1}$ for $k=2$ and $\beta=k^{r-p+1}$ for $q=1$. At $q=2,k=3,r=p+1$ one gets **6** for partite rank at least three, **7** for ordinary graphs and **8** for partite graphs. [Counting proof](docs/FACE-BRANCH.md#count) · [Transversals](docs/FACE-BRANCH.md#width)
+
+[FaceBranch](Lean/Incidence/FaceBranch.lean) proves extraction, the exchange under a failed restriction, branching, coordinate counting and the adjacent-rank cover bound. Minimality, the physical host and complexity transfers are paper proofs. [Product tests](scripts/check_face_branch.py) · [Interface tests](scripts/check_face_port.py)
+
 <a name="hubs"></a>
 
 ## Triangle transversals, multiplicities and one-arc reductions
@@ -22,6 +36,8 @@ The hard one-step instances come with all old labels and create exactly two maxi
 **Online.** With two fixed nonadjacent covering vertices and $d\le2$, zero losses give worst-case O(log N) updates. Allow one loss per step and raw insertions cost amortized O(√N), optimal in the exponent under OMv even if time is bounded only on histories with no level-two promotions. Two losses suffice for the same lower bound under complete label freezing. Providing the new maximal cliques restores the logarithmic algorithm in both cases. With three covering vertices and $d\le3$, even this list cannot beat the conditional barrier at zero losses. [Algorithms](docs/HUB-ONLINE.md#alg) · [Sampling and promise handling](docs/HUB-ONLINE.md#lower) · [Three-vertex lower bound](docs/HUB-ONLINE.md#hard)
 
 **Directed.** Orient the ring rows alternately. Each row edge has one cyclic and one transitive witness when the whole row is present. Each column used in the lifted solution has both signs. The resulting directed Truss membership and one-arc change flag are P-complete even at $(1,1)$ without reverse arcs. A single maximal transitive tournament is born and none is lost. Private triangles preserve the single-coordinate labels on negative streams. The construction extends to every fixed positive pair. [Directed proof](docs/HUB-TRANSFER.md#directed) · [Seven input models and size conditions](docs/HUB-TRANSFER.md#input)
+
+**Which flag is requested?** With two fixed independent covering vertices, $d\le2$ and at most one loss, charge time only on histories where all old labels freeze. The level-two flag now takes O(1) worst-case time. The full-label flag still has a conditional square-root barrier, even with one birth and an empty second layer. The algorithm must be correct on every legal history. [Algorithm and reduction](docs/HUB-ONLINE.md#history) · [Lean projection](Lean/Peeling/HubHistory.lean) · [Tests](scripts/check_hub_history.py)
 
 **Proof scope.** [HubTruss](Lean/Peeling/HubTruss.lean) proves the two-cover formulas, multiplicity-two criterion and general width bound. [ThreeHub](Lean/Peeling/ThreeHub.lean) certifies the physical graph and its row equations. [HubOrientation](Lean/Peeling/HubOrientation.lean) proves the directed projection and lift given both row signs at each used column. Ring allocation, padding, complexity classes and RAM arguments are paper proofs. [Exhaustive checks](scripts/check_hub_boundary.py) · [Compiler](scripts/check_hub_truss.py) · [Core lift](scripts/check_hub_lifts.py) · [Directed templates](scripts/check_hub_direction.py)
 

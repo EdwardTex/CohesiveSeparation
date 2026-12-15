@@ -65,7 +65,12 @@ def check(path):
                  'Lean/Peeling/HubTruss.lean', 'Lean/Peeling/ThreeHub.lean',
                  'Lean/Peeling/HubOrientation.lean'} <= {url for row in matrix for url in row},
                 f'{path} missing triangle transversal proof links')
-        require(len(matrix) >= 14, f'{path} missing contribution rows')
+        require({'docs/FACE-BRANCH.md#host', 'docs/FACE-BRANCH.md#cost',
+                 'Lean/Incidence/FaceBranch.lean', 'scripts/check_face_branch.py',
+                 'scripts/check_face_port.py', 'docs/HUB-ONLINE.md#history',
+                 'Lean/Peeling/HubHistory.lean', 'scripts/check_hub_history.py'}
+                <= {url for row in matrix for url in row}, f'{path} missing rank or history evidence')
+        require(len(matrix) >= 16, f'{path} missing contribution rows')
         for family in ('core', 'truss', 'clique'):
             part = body.split(f'<a name="{family}"></a>', 1)[1].split('<a name=', 1)[0]
             rows = [r for r in part.splitlines() if r.startswith('|')][2:]

@@ -15,6 +15,18 @@
 
 ## Our results and proofs
 
+### When does the first possible promotion already encode a P-complete problem?
+
+**Our unifying theorem.** Take the newly born maximal faces and check support only on objects containing the inserted record. Let $\beta$ be the fewest births that can leave a witness after this local peeling. In the two classes below, **the same $\beta$** governs the first promotion, one-step hardness and a conditional online lower bound. [Proof](docs/FACE-BRANCH.md#result) · [English guide](THEOREMS.md#branch)
+
+Consider ordinary graphs of clique number at most $s$, or $s$-partite $p$-uniform hypergraphs. Insert a $p$-edge, with $p=2$ for ordinary graphs. Fix $2\le r<s$ and ask whether an old $r$-face supported by $s$-faces can enter level $k\ge2$.
+
+- **Below $\beta$**, every old membership at that level freezes, even allowing losses.
+- **At $\beta$**, detecting any promotion is P-complete even with zero losses and all old labels supplied. Under OMv the online flag faces a square-root barrier even when time is charged only on fully frozen histories.
+- **Exact values** follow from a [finite local search](docs/FACE-BRANCH.md#local). For $p\le r$, support two gives $2^{r-p+1}$ and adjacent ranks $s=r+1$ give $k^{r-p+1}$. When $k=3,s=r+2,r=p+1$, higher-rank partite hypergraphs, ordinary graphs and partite graphs give [6, 7 and 8](docs/FACE-BRANCH.md#count), respectively.
+
+This theorem requires maximal witnesses. The linear threshold below allows larger cliques and asks about a change at any level. Our original extremal question goes the other way, from frozen Core and Truss labels to changes in maximal cliques. [Proof plan](docs/INCIDENCE.md#plan)
+
 ### How many vertices meet all the triangles?
 
 **Measure two quantities on one face incidence graph.** Let $h$ be the minimum number of vertices meeting every triangle and $d$ the maximum number of triangles containing one edge. Support-two Truss membership is in L if $h\le2$ or $d\le2$, and L-complete even with both bounds. At **$h=d=3$ it is P-complete**. Detecting any old promotion remains P-complete with all old labels supplied, every core number fixed at 4, exactly two maximal clique births and no losses. [Theorem and proof](docs/HUBS.md#boundary) · [English guide](THEOREMS.md#hubs)
@@ -45,8 +57,10 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 
 | What we prove | Evidence and scope |
 |---|---|
+| **Complexity at the first promotion.** A local optimum controls freezing and hardness for maximal witnesses. Lean covers extraction, branching and exchange. Graph realization and timing are paper proofs. | [Counting](docs/FACE-BRANCH.md#count) · [Construction](docs/FACE-BRANCH.md#host) · [Costs](docs/FACE-BRANCH.md#cost) · [Cover size](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [Products](scripts/check_face_branch.py) · [Interfaces](scripts/check_face_port.py) |
+| **Two flags on fully frozen histories.** With two independent covering vertices, at most two triangles per edge and at most one loss, the level-two flag takes worst-case O(1). The full-label flag still has a conditional square-root barrier under OMv. | [Algorithm and lower bound](docs/HUB-ONLINE.md#history) · [Lean](Lean/Peeling/HubHistory.lean) · [Tests](scripts/check_hub_history.py) |
 | **Two structural parameters.** Three covering vertices suffice for cyclic computation. At every fixed support $k\ge3$, the minimum feasible cover size $k$ already allows P-completeness. | [Two vertices](docs/HUBS.md#easy) · [Lean](Lean/Peeling/HubTruss.lean) · [Three vertices](docs/HUBS.md#host) · [Lean](Lean/Peeling/ThreeHub.lean) · [Higher levels](docs/HUBS.md#higher) · [Tests](scripts/check_hub_lifts.py) |
-| **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. Allowing one loss yields a conditional square-root barrier for the level-two flag. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
+| **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
 | **Multiple object types.** The result extends to fixed $r$-cliques in at least $r+2$ parts. At the low threshold, frozen streams take O(1) per supplied facet or O(√N) amortized per raw edge, with a matching conditional exponent under OMv. | [Local theorem](docs/ONE-BIRTH.md#local) · [Lean](Lean/Multipartite/PartFaces.lean) · [Physical construction](docs/ONE-BIRTH.md#host) · [Online proof](docs/ONE-BIRTH.md#online) · [Graph tests](scripts/check_one_birth.py) · [Stream tests](scripts/check_one_stream.py) |
@@ -155,6 +169,9 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_branch.py
+python3 -B scripts/check_face_port.py
+python3 -B scripts/check_hub_history.py
 python3 -B scripts/check_hub_boundary.py
 python3 -B scripts/check_hub_truss.py
 python3 -B scripts/check_hub_lifts.py
@@ -170,7 +187,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [177 modules](lakefile.toml) · [608 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [179 modules](lakefile.toml) · [627 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584
