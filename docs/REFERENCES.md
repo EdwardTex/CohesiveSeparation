@@ -33,12 +33,16 @@
 | Kim et al., [Effective and Efficient Core Computation in Signed Networks](https://arxiv.org/abs/2203.13712) | Negative-degree **upper** bound · 有别于正负度双下限 | [非单调上限](SIGNED.md) · [双下限](../ATLAS.md#signed) |
 | Qin et al., [Truss Decomposition in Hypergraphs](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=3) | Pairwise intersections with empty triple intersection · 交集三角形 | [交集支撑](UNIFORM.md#intersection) · [另一个模型为单纯形支撑](UNIFORM.md#simplex) |
 
+<a name="enumeration-work"></a>
+
 ## Existence and enumeration · 存在与枚举
 
 | External source | Role · 用途 | Repository proof |
 |---|---|---|
 | Karp, [Reducibility Among Combinatorial Problems](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/karp.pdf) | CLIQUE with input size threshold · 可变大小的团 | [普通图与变体](../ATLAS.md#clique-transfer) · [超团](../ATLAS.md#hyperclique) |
 | Peeters, [The maximum edge biclique problem is NP-complete](https://cgi.di.uoa.gr/~vassilis/co/biclique.pdf) | The introduction recalls hardness of the balanced decision problem. We use equal shore sizes. | [平衡双岸特例](../ATLAS.md#biclique) |
+| Boros, Gurvich, Elbassioni and Khachiyan, [An efficient incremental algorithm for generating all maximal independent sets in hypergraphs of bounded dimension](https://doi.org/10.1142/S0129626400000251) | Incremental parallel generation given a list · 已知表的增量并行归约 | [预算枚举](RANK-CAP.md#cost) · [已知表缺项](KNOWN-GAP.md#gap) |
+| [Efficient Enumeration of k-Plexes and k-Defective Cliques](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.IPEC.2025.22) | Static enumeration background · 静态枚举背景 | [有界局部缺陷与任意批次净差](KNOWN-GAP.md#defect) |
 | Cohen–Sagiv, [Generating All Maximal Induced Subgraphs](https://arxiv.org/abs/cs/0410039) | Hereditary enumeration and restricted instances · 遗传族枚举 | [局部生成](ENUMERATION.md#delay) |
 | Das et al., [Incremental Maintenance of Maximal Cliques in a Dynamic Graph](https://arxiv.org/abs/1601.06311) · Das–Tirthapura, [A Change-Sensitive Algorithm for Maintaining Maximal Bicliques](https://arxiv.org/abs/1707.08272) | Prior incremental enumeration algorithms · 增量维护背景 | [单侧失效](ENUMERATION.md#loss) · [二部净差](NET.md#biclique) |
 | [Geometric Amortization of Enumeration Algorithms](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2023.18) | From prefix bounds to delay · 从累计工作到逐项延迟 | [混合批次](NET.md) · [区间团](TEMPORAL.md#delay) |

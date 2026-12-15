@@ -1,3 +1,8 @@
+import KnownGap
+import RankJoin
+import RankCharge
+import StarBatch
+import DefectRegion
 import NetMerge
 import NetRoute
 import NetRegion
@@ -981,3 +986,35 @@ import SilentBitruss
 #print axioms SunBatch.assignment
 #print axioms SunBatch.losses
 #print axioms SunBatch.injective
+
+#print axioms RankJoin.swap
+#print axioms RankJoin.shrink
+#print axioms RankJoin.extend
+#print axioms RankJoin.lift
+#print axioms RankJoin.grow
+#print axioms RankJoin.join
+#print axioms RankJoin.normalize
+#print axioms RankJoin.split
+#print axioms RankCharge.compress
+#print axioms RankCharge.account
+#print axioms RankCharge.branch
+#print axioms StarBatch.pure
+#print axioms StarBatch.internal
+#print axioms StarBatch.births
+#print axioms StarBatch.kept
+#print axioms StarBatch.complete
+#print axioms StarBatch.detect
+#print axioms StarBatch.assignment
+#print axioms StarBatch.losses
+#print axioms StarBatch.injective
+#print axioms DefectRegion.localForm
+#print axioms DefectRegion.region
+#print axioms DefectRegion.her
+#print axioms DefectRegion.cover
+#print axioms DefectRegion.compact
+#print axioms DefectRegion.decode
+#print axioms DefectRegion.templates
+
+#print axioms KnownGap.gap
+#print axioms KnownGap.witness
+#print axioms KnownGap.unique

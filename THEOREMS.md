@@ -2,6 +2,36 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="rank-cap"></a>
+
+## Projection, edit degree and bounded lists
+
+A budget query outputs every distinct solution up to $K$ or an overflow flag if there are more. The budget is unary or polynomially bounded, with a separate result for fixed $K$. Circuits are logspace-uniform. The dynamic task compares explicit endpoint snapshots on the same vertex set and reports both directions. The bounds count input reading and do not require an old solution list.
+
+**Static theorem.** For forbidden sets of rank at most fixed $r\ge2$, budgeted enumeration of maximal independent sets lies in $\mathrm{NC}^{2r-1}$. This includes mandatory vertices, minimal transversals by complementation, uniform hypercliques by forbidding missing records, and the joint difference after a single insertion. [Proof](docs/RANK-CAP.md#result)
+
+Split the ground set in half and extend each target projection to a maximal face on its half. For each pair $A,B$ of such faces compute the maximal faces of their union. Fixing $J\subseteq B$, let $M_A(J)$ denote the maximal subsets of $A$ compatible with $J$. Every relevant forbidden set crosses the two sides, so these lists have rank at most $r-1$ after contraction. Each entry extends to a maximal face of the union with that same projection. All subdomain and conditional lists are therefore bounded by the final count.
+
+Start with all $J$ of size at most $r-1$. To validate a proposed projection $X$, enumerate $Y\in M_B(X)$ and retain the pair exactly when $X\in M_A(Y)$. If $X\in M_A(J)$, extending $J$ inside $B$ guarantees at least one such pair. In each subsequent round try intersections of up to $r$ retained left projections. For a target $X\in M_A(J)$, partition $J$ into $r$ nearly equal blocks. Omit each block in turn and extend $X$ to a maximal left projection. Every excluded left vertex is blocked by a forbidden set using at most $r-1$ vertices of $J$. At least one omission preserves that obstruction. Thus the $r$ projections intersect in exactly $X$. Logarithmically many rounds suffice at each level of the balanced split tree. Each increase of rank adds two to the depth exponent, starting at three for graphs. [Join](docs/RANK-CAP.md#join) · [Lean](Lean/Enumeration/RankJoin.lean) · [Simulation](scripts/rank_cap.py)
+
+**Counting theorem.** Let $P,Q$ be hereditary, with obstructions for $Q$ of size at most $r$. For $Q$-feasible $A$, let $M_m$ count the locally maximal $P$-faces in $A$ omitting at most $m$ points of $A$. With $L$ losses and $B$ births on $n$ vertices,
+
+$$
+M_m\le L+B^r+(n+1)^{r-1}(r-1)^m.
+$$
+
+Complete a local face $X$ globally in $P$. Its intersection with $A$ recovers $X$, so genuine losses account for at most $L$ candidates. For a common completion choose a minimal set $J$ of its exterior points making $X$ maximal in $A$ under $Q$. If $|J|\ge r$, omit one of $r$ distinct points at a time. All $r$ projections strictly extend $X$, hence extend to direct births, and the intersection lemma recovers $X$. Otherwise there are at most $(n+1)^{r-1}$ choices for $J$. Each residual obstruction in $A$ has at most $r-1$ points. Branch on one omitted point of an obstruction at most $m$ times. [Proof](docs/EDIT-DEGREE.md#charge) · [Lean classification and branching](Lean/Enumeration/RankCharge.lean)
+
+**Dynamic consequence.** For fixed uniform rank $r\ge3$, mixed edits of bounded vertex degree have budget circuits in $\mathrm{NC}^{2r-1}$ and in AC⁰ for fixed budgets. Within a direct change, let $b$ be the number of missing opposite records. Greedily packing records at intersection-graph distance at least three yields an induced matching of size $m=\Omega(b)$ under the degree bound. Its union has $r^m$ local choices. The counting theorem implies $b=O(\log(n+D+2))$, where $D=L+B$. With $D\le K$ this allows polynomial tables of all possible deletions. For constant $K$, small moduli isolate the sparse edit positions and constant-depth tables count the occupied buckets. A separate [local list criterion](docs/EDIT-DEGREE.md#upper) covers dense edits and transfers the static delay question. [Fixed-budget proof](docs/EDIT-DEGREE.md#fixed) · [Tests](scripts/check_rank_cap.py)
+
+**One exceptional vertex.** Insert one record per variable consisting of a common point and a private petal of size $r-1$. The only birth contains these points. The losses omit one value per petal. A clause vertex tests an omitted value through the presence of all other values. Unary restrictions retain precisely the two Boolean values. Thus $D=1+\#\mathrm{SAT}$, even with all old core, simplex and intersection-triangle labels frozen. Deciding overflow at $K=1$ is NP-complete and output-polynomial joint enumeration would imply P=NP. [Physical construction](docs/EDIT-DEGREE.md#star) · [Lean assignment correspondence](Lean/Enumeration/StarBatch.lean) · [Tests](scripts/check_star_batch.py)
+
+**Constant budgets and known lists.** For any hereditary AC⁰ feasibility test, if there are at most $K$ maximal faces each can be isolated with at most $K-1$ mandatory points. Recover each by testing every single extension of that seed. At most $K$ further points can witness a missed solution. When a polynomial list is already known, a local move toward a missing face of greatest overlap exposes a seed with no known extension. If local moves can be generated in AC⁰, at most $K$ rounds recover all missing items or detect overflow. In the [extension theorem](#net-route), projections of local moves from direct changes already cover every region candidate extending to a common solution. Thus the ordinary, balanced and ordered models admit AC⁰ for fixed joint budgets, as do frequency intervals with fixed quota. [Proof](docs/KNOWN-GAP.md#apply) · [Lean](Lean/Enumeration/KnownGap.lean) · [Tests](scripts/check_constant_cap.py)
+
+**Bounded local defects.** Under symmetric incompatibility, each vertex can impose a hereditary rule on at most $d$ incompatible neighbors, with fixed $d$. The incompatible neighbors of an added vertex and their own incompatible neighbors in the solution occupy at most $d^2$ old positions. Guessing those positions yields domains supporting every feasible extension, and the same domains generate all one-point local maxima. This gives polynomial joint delay and space for arbitrary batches, AC⁰ for fixed budgets and $\mathrm{NC}^{2d+3}$ for polynomial budgets. For k-plexes $d=k-1$. No minimum size or connectivity constraint is imposed. [Proof](docs/KNOWN-GAP.md#defect) · [Lean](Lean/Enumeration/DefectRegion.lean) · [Tests](scripts/check_defect_delta.py)
+
+The structural lemmas are formalized. Uniform circuit construction, asymptotic counts, and the physical SAT and freezing reductions use mathematical arguments. The [related papers](docs/REFERENCES.md#enumeration-work) concern incremental generation and static k-plex enumeration.
+
 <a name="net-route"></a>
 
 ## From extension arcs to joint enumeration and parallel output budgets

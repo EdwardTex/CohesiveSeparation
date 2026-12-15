@@ -118,7 +118,7 @@ class Search:
         self.V, self.sign, self.span = V, sign, span
         self.rules = model(kind, a)
         self.ok = self.rules[0]
-        self.other = model(kind, b)[0]
+        self.other, self.reverse_local = model(kind, b)
         self.order = sorted(V)
         direct, indirect = {}, {}
 
@@ -164,10 +164,11 @@ class Search:
                     yield None
 
 
-def compare(V, searches):
+def compare(V, searches, local_bound=None):
     """All direct ticks precede all extension ticks, before scheduling."""
     n = len(V)
-    p = sum(len(job.jobs[0])+(1+n*(n+2))*len(job.jobs[1]) for job in searches)
+    h = n+2 if local_bound is None else local_bound
+    p = sum(len(job.jobs[0])+(1+n*h)*len(job.jobs[1]) for job in searches)
 
     def ticks():
         for phase in (0, 1):

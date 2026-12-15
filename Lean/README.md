@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Projections · 投影与编辑度 | [RankJoin](Enumeration/RankJoin.lean) · [RankCharge](Enumeration/RankCharge.lean) · [StarBatch](Enumeration/StarBatch.lean) | [降秩合并](../docs/RANK-CAP.md#split) · [分类计数](../docs/EDIT-DEGREE.md#charge) · [单中心归约](../docs/EDIT-DEGREE.md#star) |
+| Missing answers · 已知表与缺陷 | [KnownGap](Enumeration/KnownGap.lean) · [DefectRegion](Enumeration/DefectRegion.lean) | [缺项](../docs/KNOWN-GAP.md#gap) · [扩张域](../docs/KNOWN-GAP.md#defect) |
 | Net changes · 联合净差 | [NetRegion](Enumeration/NetRegion.lean) · [NetRoute](Enumeration/NetRoute.lean) · [NetSpan](Enumeration/NetSpan.lean) | [路径计数](../docs/NET-ROUTE.md#walk) · [区间](../docs/NET-ROUTE.md#time) |
 | Merging and hardness · 合并与下界 | [NetMerge](Enumeration/NetMerge.lean) · [SunBatch](Enumeration/SunBatch.lean) | [切口](../docs/NET-CAP.md#pivot) · [赋值对应](../docs/SUN-BATCH.md#sat) |
 | Sliding windows · 滑窗 | [BandPeel](Incidence/BandPeel.lean) · [SlideClock](Temporal/SlideClock.lean) | [边界表](../docs/SLIDE.md#band) · [时钟](../docs/SLIDE-CORE.md#guard) |

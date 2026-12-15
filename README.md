@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -19,6 +19,25 @@
 
 ## Our results and proofs
 
+<a name="rank-cap"></a>
+
+### What makes a batch of hyperedges hard?
+
+**Our projection theorem.** Split the vertices in two. For a family with minimal obstructions of size at most $r$, the intersection of at most $r$ simpler projections recovers each target projection. This gives a [parallel static algorithm](docs/RANK-CAP.md#split) and a [lower bound on the number of actual changes](docs/EDIT-DEGREE.md#charge). Both use the extension arcs of the same face incidence graph. [English proof outline](THEOREMS.md#rank-cap)
+
+The budget query lists every answer if there are at most $K$ and signals overflow otherwise. The batch query counts births and losses together. Fix the uniform rank $r\ge3$. A vertex's **edit degree** counts only the changed records containing it.
+
+| Query | Fixed budget | Polynomial budget |
+|---|---|---|
+| Static maximal hypercliques or one insertion | [AC⁰](docs/KNOWN-GAP.md#static) | [$\mathrm{NC}^{2r-1}$](docs/RANK-CAP.md#result) |
+| Any batch with bounded edit degree | [AC⁰](docs/EDIT-DEGREE.md#fixed) | [$\mathrm{NC}^{2r-1}$](docs/EDIT-DEGREE.md#upper) |
+| One unbounded vertex, all others edited at most once | [Overflow at $K=1$ is NP-complete](docs/EDIT-DEGREE.md#star) | [NP-hard with one birth and three frozen peeling labels](docs/EDIT-DEGREE.md#result) |
+| Maximal k-plexes, fixed $k$, any batch | [AC⁰](docs/KNOWN-GAP.md#apply) | [$\mathrm{NC}^{2k+1}$ and polynomial joint delay](docs/KNOWN-GAP.md#defect) |
+
+For instance, at rank three, any matching of inserted triples admits the parallel algorithm. Letting the triples share a single vertex suffices to encode SAT. The static and single-insertion NC⁵ bounds leave polynomial delay open.
+
+[Lean join](Lean/Enumeration/RankJoin.lean) · [Counting](Lean/Enumeration/RankCharge.lean) · [SAT](Lean/Enumeration/StarBatch.lean) · [List completion](Lean/Enumeration/KnownGap.lean) · [Defects](Lean/Enumeration/DefectRegion.lean) · [Rank tests](scripts/check_rank_cap.py) · [Star tests](scripts/check_star_batch.py) · [Fixed budgets](scripts/check_constant_cap.py) · [Defect tests](scripts/check_defect_delta.py)
+
 <a name="net-route"></a>
 
 ### When can we list the changes without listing all old solutions?
@@ -33,7 +52,9 @@
 | Closed bicliques allowing empty shores | [Polynomial delay and space on either side](docs/NET.md#biclique) | [NC²](docs/NET-CAP.md#rows) |
 | Uniform hypercliques, fixed $r\ge3$ | [One birth and exactly one loss per satisfying assignment](docs/SUN-BATCH.md#sat) | [Deciding $D>1$ is NP-complete](docs/SUN-BATCH.md#result) |
 
-**Why the last row differs.** Insert records sharing $r-2$ vertices with disjoint remaining pairs. The hardness survives [three frozen peeling labels](docs/SUN-BATCH.md#freeze). Sharing $r-1$ vertices [reduces the delay question to static transversal enumeration](docs/SUN-BATCH.md#cover). Rank three with one insertion remains open.
+[For a fixed budget](docs/KNOWN-GAP.md#apply) the first four rows admit AC⁰, with fixed frequency in the interval row.
+
+**A second restriction on the last row.** Insert records sharing $r-2$ vertices with disjoint remaining pairs. The hardness survives [three frozen peeling labels](docs/SUN-BATCH.md#freeze). Sharing $r-1$ vertices [reduces the delay question to static transversal enumeration](docs/SUN-BATCH.md#cover). Rank three with one insertion remains open.
 
 [Lean path argument](Lean/Enumeration/NetRoute.lean) · [Regions](Lean/Enumeration/NetRegion.lean) · [Intervals](Lean/Enumeration/NetSpan.lean) · [Merge](Lean/Enumeration/NetMerge.lean) · [SAT correspondence](Lean/Enumeration/SunBatch.lean) · [Enumeration tests](scripts/check_net_route.py) · [Hypergraph tests](scripts/check_sun_batch.py)
 
@@ -262,6 +283,7 @@ A **maximal** solution admits no extension. A **maximum** solution has largest s
 | One insertion, report births and losses | [Polynomial delay](docs/ENUMERATION.md#delay) for the graph families above. [Rank three](docs/ENUMERATION.md#rank-three) has a cumulative bound. Polynomial delay remains open there. | [Code](scripts/enumerate_delta.py) · [Cohen–Sagiv][enum] |
 | Report only losses | [Existence is NP-complete](docs/ENUMERATION.md#loss) even under both undirected freezes. [Closed bicliques](docs/ENUMERATION.md#biclique) allowing empty shores admit AC⁰ detection and polynomial delay. | [Lean](Lean/Enumeration/FrozenLoss.lean) · [bicliques][mb] |
 | Arbitrary batches | [Joint enumeration](docs/NET-ROUTE.md#result) · [intervals](docs/NET-ROUTE.md#time) · [one-sided bicliques](docs/NET.md#biclique) | [Graphs](scripts/net_delta.py) · [intervals](scripts/time_clique.py) · [budget simulation](scripts/net_cap.py) |
+| Complete a known list or compare k-plexes | [Constant budgets](docs/KNOWN-GAP.md#gap) · [local rules](docs/KNOWN-GAP.md#defect) | [List completion](scripts/constant_cap.py) · [k-plexes](scripts/defect_delta.py) · [hypergraphs](scripts/rank_cap.py) |
 | Count changes | [#P-completeness under polynomial-time Turing reductions](docs/ENUMERATION.md#count) · [hypergraph delay implications](docs/RANK4.md) | [Lean](Lean/Enumeration/SelectorPadding.lean) |
 | Vary the model | [Variable part count](docs/DIMENSION.md) · [negative support caps](docs/SIGNED.md) · [single sign flip](docs/RESIGN.md) | [Lean](Lean/Multipartite/ProfileSAT.lean) · [signed model][caps] |
 
@@ -286,6 +308,10 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_rank_cap.py
+python3 -B scripts/check_star_batch.py
+python3 -B scripts/check_constant_cap.py
+python3 -B scripts/check_defect_delta.py
 python3 -B scripts/check_net_route.py
 python3 -B scripts/check_sun_batch.py
 python3 -B scripts/check_batch_cap.py
@@ -315,7 +341,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [210 modules](lakefile.toml) · [869 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [215 modules](lakefile.toml) · [899 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -20,6 +20,8 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Fixed rank · 固定秩 | [Projections](../docs/RANK-CAP.md) · [Edit degree](../docs/EDIT-DEGREE.md) | [Tables](rank_cap.py) · [Rank and budgets](check_rank_cap.py) · [Single center](check_star_batch.py) |
+| Known lists and defects · 已知表与缺陷 | [Fixed budgets](../docs/KNOWN-GAP.md) | [Completion](constant_cap.py) · [Tests](check_constant_cap.py) · [Defects](defect_delta.py) · [Tests](check_defect_delta.py) |
 | Net changes · 联合净差 | [Regions](../docs/NET-ROUTE.md) · [Budget](../docs/NET-CAP.md) | [Snapshot and prefix checks](check_net_route.py) · [Sequential budget simulation](net_cap.py) |
 | Uniform batches · 均匀超图批次 | [Sunflowers](../docs/SUN-BATCH.md) | [Physical records and SAT](check_sun_batch.py) |
 | Unit-rate windows · 单位速率滑窗 | [SLIDE](../docs/SLIDE.md) · [Core](../docs/SLIDE-CORE.md) | [Boundary tables](check_band_peel.py) · [Truss](check_slide.py) · [Core](check_slide_core.py) |

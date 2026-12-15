@@ -63,6 +63,16 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'THEOREMS.md#rank-cap', 'Lean/Enumeration/RankJoin.lean',
+                 'Lean/Enumeration/RankCharge.lean', 'Lean/Enumeration/StarBatch.lean',
+                 'Lean/Enumeration/KnownGap.lean', 'Lean/Enumeration/DefectRegion.lean',
+                 'scripts/check_rank_cap.py', 'scripts/check_star_batch.py',
+                 'scripts/check_constant_cap.py', 'scripts/check_defect_delta.py',
+                 'docs/RANK-CAP.md#split', 'docs/EDIT-DEGREE.md#charge'} <= set(all_links)
+                and {'docs/RANK-CAP.md#result', 'docs/EDIT-DEGREE.md#upper',
+                     'docs/EDIT-DEGREE.md#fixed', 'docs/EDIT-DEGREE.md#star',
+                     'docs/KNOWN-GAP.md#static', 'docs/KNOWN-GAP.md#defect'}
+                <= {url for row in matrix for url in row}, f'{path} missing rank and defect proofs')
         require({'THEOREMS.md#net-route', 'Lean/Enumeration/NetRoute.lean',
                  'Lean/Enumeration/NetRegion.lean', 'Lean/Enumeration/NetSpan.lean',
                  'Lean/Enumeration/NetMerge.lean', 'Lean/Enumeration/SunBatch.lean',

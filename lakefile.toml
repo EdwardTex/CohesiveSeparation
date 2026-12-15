@@ -41,6 +41,7 @@ defaultTargets = [
   # Hypergraph
   "HyperTriangle", "RankLift", "UniformChange", "UniformParts", "UniformSeal", "ZeroLayer",
   # Enumeration
+  "KnownGap", "RankJoin", "RankCharge", "StarBatch", "DefectRegion",
   "NetMerge", "NetRoute", "NetRegion", "NetSpan", "SunBatch",
   "BiBatch", "BiLoss", "DeltaFamily", "DenseSchedule", "NetDelta", "PrefixEnum", "LinkWalk",
   "LocalRules", "FrozenLoss", "LossSAT", "GuardedRank", "SelectorPadding", "CliqueReadout",
@@ -425,6 +426,21 @@ name = "ZeroLayer"
 srcDir = "Lean/Hypergraph"
 
 # Enumeration
+[[lean_lib]]
+name = "KnownGap"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "RankJoin"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "RankCharge"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "StarBatch"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "DefectRegion"
+srcDir = "Lean/Enumeration"
 [[lean_lib]]
 name = "NetMerge"
 srcDir = "Lean/Enumeration"
