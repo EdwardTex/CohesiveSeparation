@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Birth thresholds · 新生门槛 | [FaceCube](Incidence/FaceCube.lean) · [FaceDyadic](Incidence/FaceDyadic.lean) · [FaceKernel](Incidence/FaceKernel.lean) | [冲突对取整](../docs/FACE-CUBE.md#proof) · [截面计数](../docs/FACE-KERNEL.md#pins) · [删行](../docs/FACE-KERNEL.md#formula) |
 | Projections · 投影与编辑度 | [RankJoin](Enumeration/RankJoin.lean) · [RankCharge](Enumeration/RankCharge.lean) · [StarBatch](Enumeration/StarBatch.lean) | [降秩合并](../docs/RANK-CAP.md#split) · [分类计数](../docs/EDIT-DEGREE.md#charge) · [单中心归约](../docs/EDIT-DEGREE.md#star) |
 | Missing answers · 已知表与缺陷 | [KnownGap](Enumeration/KnownGap.lean) · [DefectRegion](Enumeration/DefectRegion.lean) | [缺项](../docs/KNOWN-GAP.md#gap) · [扩张域](../docs/KNOWN-GAP.md#defect) |
 | Net changes · 联合净差 | [NetRegion](Enumeration/NetRegion.lean) · [NetRoute](Enumeration/NetRoute.lean) · [NetSpan](Enumeration/NetSpan.lean) | [路径计数](../docs/NET-ROUTE.md#walk) · [区间](../docs/NET-ROUTE.md#time) |

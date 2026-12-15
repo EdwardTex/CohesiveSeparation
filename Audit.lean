@@ -1,3 +1,6 @@
+import FaceCube
+import FaceDyadic
+import FaceKernel
 import KnownGap
 import RankJoin
 import RankCharge
@@ -91,6 +94,25 @@ import Transfer
 import TileCircuit
 import SilentAnchors
 import SilentBitruss
+
+#print axioms FaceCube.flip
+#print axioms FaceCube.join
+#print axioms FaceCube.clash
+#print axioms FaceCube.force
+#print axioms FaceCube.splitHit
+#print axioms FaceCube.next
+#print axioms FaceCube.cube
+#print axioms FaceDyadic.ceiling
+#print axioms FaceDyadic.saturate
+#print axioms FaceDyadic.insertBound
+#print axioms FaceDyadic.growth
+#print axioms FaceDyadic.births
+#print axioms FaceKernel.protect
+#print axioms FaceKernel.project
+#print axioms FaceKernel.transfer
+#print axioms FaceKernel.geometric
+#print axioms FaceKernel.holes
+#print axioms FaceKernel.premium
 
 #print axioms SaturationExact.upper
 #print axioms SaturationExact.saturation

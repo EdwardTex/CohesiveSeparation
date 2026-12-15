@@ -63,6 +63,13 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'Lean/Incidence/FaceCube.lean', 'Lean/Incidence/FaceDyadic.lean',
+                 'Lean/Incidence/FaceKernel.lean', 'scripts/check_face_cube.py',
+                 'scripts/check_face_kernel.py', 'docs/FACE-CUBE.md#cost'} <= set(all_links)
+                and {'THEOREMS.md#cube', 'THEOREMS.md#kernel', 'docs/FACE-CUBE.md#proof',
+                     'docs/FACE-CUBE.md#three', 'docs/FACE-KERNEL.md#result',
+                     'docs/FACE-KERNEL.md#formula'} <= {url for row in matrix for url in row},
+                f'{path} missing promotion thresholds')
         require({'THEOREMS.md#rank-cap', 'Lean/Enumeration/RankJoin.lean',
                  'Lean/Enumeration/RankCharge.lean', 'Lean/Enumeration/StarBatch.lean',
                  'Lean/Enumeration/KnownGap.lean', 'Lean/Enumeration/DefectRegion.lean',

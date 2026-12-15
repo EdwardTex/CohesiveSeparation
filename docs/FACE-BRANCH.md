@@ -128,4 +128,4 @@ $d\le k$ 时，只需检查对象所在关联分量中每个对象是否都满 $
 
 ## 6. 证明边界
 
-[FaceBranch](../Lean/Incidence/FaceBranch.lean) 给出第 2 节抽取与换点、第 3 节分支计数和第 5 节覆盖下界。[ThreeHub](../Lean/Peeling/ThreeHub.lean)给出基础行列公式。[FaceShadow](../Lean/Incidence/FaceShadow.lean)已证明过滤与包含极小性到接口的推论。实体粘合、复杂度及计时仍是纸笔证明。[乘积复算](../scripts/check_face_branch.py)检查插入、失效、整层标签与投影，也测试非相邻阶的若干乘积参数。[接口复算](../scripts/check_face_port.py)检查包括 6、7、8 在内的五例及支撑预算。有限搜索不等于通用闭式公式。仍待刻画哪些非整次幂达到分支下界，以及更高支撑的逐阶最小新增量能否同时达到。
+[FaceBranch](../Lean/Incidence/FaceBranch.lean) 给出第 2 节抽取与换点、第 3 节分支计数和第 5 节覆盖下界。[ThreeHub](../Lean/Peeling/ThreeHub.lean)给出基础行列公式。[FaceShadow](../Lean/Incidence/FaceShadow.lean)已证明过滤与包含极小性到接口的推论。实体粘合、复杂度及计时仍是纸笔证明。[乘积复算](../scripts/check_face_branch.py)检查插入、失效、整层标签与投影，也测试非相邻阶的若干乘积参数。[接口复算](../scripts/check_face_port.py)检查包括 6、7、8 在内的五例及支撑预算。后续的[普通图递推](FACE-CUBE.md#proof)与[多部图固定维数定理](FACE-KERNEL.md#result)给出更多精确值。更高支撑的逐阶最小新增量能否同时达到仍待研究。

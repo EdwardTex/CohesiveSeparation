@@ -2,6 +2,56 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="cube"></a>
+
+## From surviving witnesses to maximal births
+
+Insert a missing record $E$ of size $p$ into a simple $p$-uniform hypergraph of clique number at most $s$. A face has every internal record. Assume $2\le p\le r<s$, $k\ge2$, $d=r-p$ and $q=s-r$. A local certificate is a nonempty family $C$ of size-$s$ faces containing $E$ such that each occurring $r$-subset containing $E$ appears at least $k$ times. Write $\beta_d$ for the minimum number of maximal faces containing $E$ in such an instance, including short ones. These are exactly the births. Optimize separately with and without an $s$-partite restriction.
+
+**Why this number matters.** By [rank isolation](#isolation), fewer births preclude promotion of any old object at level $k$, even with losses. At the minimum with no losses, static membership and one-step promotion are P-complete. A uniform NC decomposition implies P = NC. Reporting an online promotion flag excludes amortized $O(N^{1/2-\varepsilon})$ under OMv in the [stated model](docs/FACE-BRANCH.md#cost). All other scalar rank pairs can [freeze simultaneously](#copies). The [ordered, signed and single-time restrictions](docs/FACE-COPIES.md#transfer) preserve these conclusions for ordinary graphs.
+
+**Rounding in graphs.** Let $p=2$ and $h=\lceil\log_2 k\rceil$. Set
+
+$$
+ A_0=k,\qquad A_1=\min(2^{1+h},2k+1),\qquad
+ A_{i+2}=\min(2^{i+2+h},2A_{i+1}+A_i).
+$$
+
+When $h>q$ use only the second arguments. Then $\beta_d\ge A_d$. When $h\le q$, take a complete multipartite common neighborhood of the two endpoints with $d+h$ binary parts and $q-h$ singletons. This attains $2^{d+h}$. Equality follows whenever the recurrence reaches this value, in particular for $d\ge5$ or dyadic $k$.
+
+To see the lower bound, pin a prefix occurring in $C$, leaving $i$ more vertices to reach object rank. At $i=0$ count $k$ rows. Otherwise consider nonadjacent pairs of used vertices outside the prefix. If some row misses both endpoints of a pair, pinning either endpoint gives disjoint counts of at least $A_{i-1}$. The missed row contributes one more if $i=1$. For $i\ge2$, by maximality it contains a blocker of each endpoint. Pin both blockers, padding to two vertices if they coincide. The resulting family avoids both endpoints and contributes at least $A_{i-2}$.
+
+Otherwise each row chooses one endpoint of every conflict. Each nontrivial connected component of the conflict graph is bipartite. A row takes one whole shore per component and all isolated points. The shores have equal size, since switching from a smaller to a larger shore would exceed the size cap. Every independent choice of shores gives a full physical clique. With $b$ components of this kind there are $2^b$ choices, at least the number of surviving rows, which is at least $2^i k$ by [binary branching](docs/FACE-BRANCH.md#count). Thus $i+h\le b\le i+q$. Before saturation the first five recurrence terms end at $70k+29>32\cdot2^h$. Saturation persists. When the second argument strictly exceeds the ceiling, equality forces exactly $d+h$ nontrivial components and no unused common neighbors. [Proof](docs/FACE-CUBE.md#proof)
+
+**Three thresholds.** For $k=3$ and every $q\ge2$, ordinary graphs have $\beta_0=3,\beta_1=7$ and $\beta_d=2^{d+2}$ for $d\ge2$. The complement of a seven-cycle joined to $q-2$ universal vertices attains seven. At $d=1$ requiring parts raises seven to eight. Indeed, six surviving rows would hit every conflict, forcing eight physical cliques. With seven rows and no extra births, each varying coordinate splits the rows three to four. Merge coordinates with identical minority supports. Between different classes all pairs involving a majority co-occur. Thus the rows are exactly the cliques, including the empty one, of the graph joining classes with intersecting minority supports. Each class belongs to three cliques and has degree at least two. At least three classes are necessary. Three already give a triangle and eight cliques, and more give at least nine by counting edges and singletons. For partite $p\ge3$, deleting opposite corners of a binary three-dimensional box and padding by singletons attains six. [Details](docs/FACE-CUBE.md#three)
+
+[FaceCube](Lean/Incidence/FaceCube.lean) proves rounding by recursively splitting a family that hits every conflict. [FaceDyadic](Lean/Incidence/FaceDyadic.lean) proves the two-argument lower recurrence from a global promotion and its saturation by step five. The purely local version, the stronger rule for $h>q$, rigidity and matching constructions use written proofs. [Graph tests](scripts/check_face_cube.py)
+
+<a name="kernel"></a>
+
+## Stabilization for partite inputs
+
+Fix $p,q,k$ and vary $d$ in $s$-partite inputs. Set $m=\lceil k^{1/q}\rceil$. After pinning $E$, a face is a partial assignment to $d+q$ coordinates avoiding forbidden patterns of width at most $p$. Conversely, omit every cross-part record containing any forbidden pattern. Every violation inside a face containing $E$ extends to a missing record there.
+
+**A constant on just $q$ coordinates.** Minimize the number $c$ of maximal partial assignments over systems of this kind with $q$ coordinates and at most $m$ values per coordinate. Require a nonempty relation $R$ of feasible complete rows in which every occurring pattern on $j$ coordinates has at least $\lceil k/m^j\rceil$ extensions, including $j=0$. Thus $k\le c\le m^q$. Put
+
+$$
+ J=\max\{j:m^j<k\},\quad S=J+(p-1)(m^q-k),\quad
+ H=\min\{i:(m+1)^ik\ge m^ic\}.
+$$
+
+Then $km^d\le\beta_d\le cm^d$ for all $d$, and **$\beta_d=cm^d$ if $c=k$ or $d\ge S+H-1$**. The upper bound adds $d$ independent coordinates of size $m$. Fixing $j$ original coordinates among $d$ pins leaves $j$ new coordinates free, enough to restore support $k$.
+
+**Proof.** Suppose every active domain has size at most $m$ and $d\ge S$. Branch to depth $d$ on any remaining coordinate with $m$ choices. Such a coordinate exists by extending the prefix to $d$ pins and using $k>(m-1)^q$. At a leaf $D$, the remaining $q$ active domains have at most $m^q-k$ complete assignments incompatible with $D$. For each, select one missing record. It uses at most $p-1$ coordinates of $D$. Their union $Z$ has size at most $d-J$.
+
+Project all active rows agreeing on $Z$ to the remaining $q$ coordinates. Each projection is compatible with $D$ by the selected records. For an occurring pattern of size $j\le J$, choose a preimage and retain its values on $d-j$ prefix coordinates including $Z$. Together with the pattern this fixes $d$ positions. At least $k$ rows agree, with at most $m^j$ preimages per projection. Larger patterns need just one extension. The projected family qualifies as $R$. Each leaf therefore costs at least $c$ maximal partial assignments. Restricting domains preserves the lower bound because two distinct restricted maximal assignments cannot extend to the same global one. Leaves disagree on a fixed coordinate.
+
+An oversized domain instead gives $m+1$ disjoint subproblems at depth $d-1$. If $c>k$, iterate the alternative for at most $H$ steps. Early stops have enough depth for the argument above. At the last step basic branching yields $(m+1)^Hkm^{d-H}\ge cm^d$. [Proof](docs/FACE-KERNEL.md#pins)
+
+**Closed forms.** Put $b=m-1$, let $a$ be the first index with $m^a b^{q-a}\ge k$, and set $t=q-a$, $z=\lceil k/m^a\rceil$. Then $c\ge m^az$ by branching on full domains for $a$ steps. Equality holds for $t\le p$ or $z=b^t$. Use $a$ free $m$-ary coordinates and delete $u=b^t-z$ rows from a box of side $b$ in dimension $t$. If $u>0$, minimality of $a$ gives $u<b^{t-1}$. Choose the holes on a zero-sum hyperplane modulo $b$. Every proper partial assignment extends. Fixing $j$ tail coordinates leaves $\ell=t-j\ge1$ free and loses at most $\min(u,b^{\ell-1})$ rows. The inequality $m^j(b^\ell-\min(u,b^{\ell-1}))\ge z$ is tightest at $u=b^{\ell-1}$ and follows from $(b+1)^j(b-1)\ge b^{j+1}-1$. In particular $p=2,q=3,k=28$ gives $\beta_d=28\cdot4^d$ at every depth. [Examples](docs/FACE-KERNEL.md#formula)
+
+[FaceKernel](Lean/Incidence/FaceKernel.lean) verifies the pin bound, projection counting under the stated coding hypotheses, the hole inequality and the final recurrence arithmetic. The full section construction and physical realization are written proofs. [Exact small solver](scripts/check_face_kernel.py) · [Remaining questions](ATLAS.md#open)
+
 <a name="rank-cap"></a>
 
 ## Projection, edit degree and bounded lists

@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -18,6 +18,24 @@
 <a name="contributions"></a>
 
 ## Our results and proofs
+
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+
+<a name="births"></a>
+
+### How many maximal cliques must appear before an old object can survive?
+
+**Our threshold theorem.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+
+| Model and range | Minimum births $\beta$ | Our proof |
+|---|---|---|
+| Ordinary graphs, $p=2,\ k\le2^q,\ d\ge5$ | $2^{d+h}$ | [Conflicts and rounding](docs/FACE-CUBE.md#proof) · [English](THEOREMS.md#cube) |
+| $k=3,\ d=1,\ q\ge2$ | **6** for partite hypergraphs with $p\ge3$, **7** for ordinary graphs, **8** for partite graphs | [Why parts matter](docs/FACE-CUBE.md#three) |
+| $s$-partite $p$-uniform hypergraphs, fixed $p,q,k$ and sufficiently large $d$ | $c\,m^d$ with $m=\lceil k^{1/q}\rceil$. Computing $c$ takes only $q$ coordinates | [Starting rank](docs/FACE-KERNEL.md#result) · [Closed forms](docs/FACE-KERNEL.md#formula) · [English](THEOREMS.md#kernel) |
+
+**One number connects three complexity axes.** Below $\beta$, every old membership at this level freezes. At $\beta$ with zero losses, static membership and one-step promotion are P-complete. Uniform NC decomposition would imply P = NC. Online promotion flags face a conditional square-root lower bound under OMv. [Costs and reductions](docs/FACE-CUBE.md#cost) · [Freezing the other ranks](docs/RANK-ISOLATION.md#theorem) · [Model transfers](docs/FACE-COPIES.md#transfer)
+
+**Proof status.** Lean checks [binary rounding](Lean/Incidence/FaceCube.lean), [the promotion bound and saturation by step five](Lean/Incidence/FaceDyadic.lean) and [section counting lemmas](Lean/Incidence/FaceKernel.lean). The matching constructions, full stabilization theorem and complexity reductions have written proofs. [Graph checks](scripts/check_face_cube.py) · [Partite solver](scripts/check_face_kernel.py) · [Open questions](ATLAS.md#open)
 
 <a name="rank-cap"></a>
 
@@ -341,7 +359,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [215 modules](lakefile.toml) · [899 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [218 modules](lakefile.toml) · [917 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

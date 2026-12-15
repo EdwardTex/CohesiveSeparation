@@ -1,6 +1,6 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
@@ -18,6 +18,24 @@
 <a name="contributions"></a>
 
 ## 原创研究与证明
+
+**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
+
+<a name="births"></a>
+
+### 多少个极大团新生，才能改变一个旧对象的存活状态？
+
+**我们的门槛定理。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+
+| 图型与条件 | 最小新生量 $\beta$ | 本仓库的证明 |
+|---|---|---|
+| 普通图，$p=2,\ k\le2^q,\ d\ge5$ | $2^{d+h}$ | [冲突对与取整](docs/FACE-CUBE.md#proof) · [English](THEOREMS.md#cube) |
+| $k=3,\ d=1,\ q\ge2$ | 多部超图 $p\ge3$ 为 **6**，普通图为 **7**，多部普通图为 **8** | [分部限制如何改变答案](docs/FACE-CUBE.md#three) |
+| $s$ 部 $p$ 均匀超图，固定 $p,q,k$，充分大的 $d$ | $c\,m^d$，$m=\lceil k^{1/q}\rceil$。常数 $c$ 只需在 $q$ 个坐标上求解 | [起点](docs/FACE-KERNEL.md#result) · [闭式区域](docs/FACE-KERNEL.md#formula) · [English](THEOREMS.md#kernel) |
+
+**同一个数连接三个复杂度维度。** 低于 $\beta$ 时，旧对象在该层全部冻结。恰达 $\beta$ 且零失效时，静态成员与一步晋升判定均 P 完全，一致 NC 全分解将推出 P = NC。在线报告晋升位在 OMv 下有条件平方根下界。[代价与归约](docs/FACE-CUBE.md#cost) · [其他阶同时冻结](docs/RANK-ISOLATION.md#theorem) · [可直接迁移的图型](docs/FACE-COPIES.md#transfer)
+
+**证明范围。** Lean 已核验[二分取整](Lean/Incidence/FaceCube.lean)、[晋升下界及第五步饱和](Lean/Incidence/FaceDyadic.lean)和[截面计数引理](Lean/Incidence/FaceKernel.lean)。匹配构造、完整稳定定理及复杂度归约为纸笔证明。[小图复算](scripts/check_face_cube.py) · [多部求解器](scripts/check_face_kernel.py) · [开放问题](ATLAS.md#open)
 
 <a name="rank-cap"></a>
 
@@ -341,7 +359,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [215 个模块](lakefile.toml) · [899 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [218 个模块](lakefile.toml) · [917 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

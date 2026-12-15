@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**固定支撑和最大面阶。** 此时改问旧对象能否进入第 $k$ 层。[普通图](docs/FACE-CUBE.md#result)在 $r-2\ge5,\ 2\le k\le 2^{s-r}$ 时最少需要 $2^{r-2+\lceil\log_2 k\rceil}$ 个新生面。[多部图](docs/FACE-KERNEL.md#result)固定 $p,s-r,k$ 后，最小值最终每阶乘 $\lceil k^{1/(s-r)}\rceil$。这些值直接代入[三个复杂度维度的分界](docs/RANK-ISOLATION.md#theorem)。
+
 **极大面预算查询。** 在列全解或确认超过 $K$ 项的任务中，固定秩 $r$ 的[静态与单次插入](docs/RANK-CAP.md#result)以及[常数编辑度的任意混合批次](docs/EDIT-DEGREE.md#upper)均有 $\mathrm{NC}^{2r-1}$ 上界，固定预算为 AC⁰。若 $r\ge3$，仅放开一个点的编辑度就能在[三重冻结下编码 SAT](docs/EDIT-DEGREE.md#star)。[固定缺陷规则](docs/KNOWN-GAP.md#defect)把联合延迟和空间界扩展到极大 k-plex。
 
 **连续定长滑窗。** 初窗在内每个时刻恰一条事件。[固定半径](docs/SLIDE.md#queue)的 Core、Truss 均能以最坏常数时间判断幸存层号变化。半径为窗宽六分之一时，[Core 单独承载 NL 或 P 完全问题](docs/SLIDE-CORE.md#result)，[Truss 也可单独承载 P 完全问题](docs/SLIDE.md#proof)，聚合图始终不变。符号图的[批量交换](docs/BATCH-CAP.md#result)另给出仅失一生一时按改号边数的分界。
@@ -225,7 +227,7 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 ## 仍需闭合的缺口
 
-[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。仍需给出普通图 $s-r>1,k>2$ 及多部非整次幂情形的一般闭式，形式化逐阶新增量和粘合构造。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。带键去重和时间约束下，哪些局部最优解仍允许这种构造，尚待刻画。
+[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图递推](docs/FACE-CUBE.md#result)在小阶未饱和区和 $k>2^{s-r},s-r>1$ 时仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面、逐阶新增量和粘合构造。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。带键去重和时间约束下，哪些局部最优解仍允许这种构造，尚待刻画。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，在[单位速率定长滑窗](docs/SLIDE.md#result)基础上分类中间增长半径，分析输入速率与更新代价之间的关系。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。

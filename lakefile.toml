@@ -2,6 +2,7 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceCube", "FaceDyadic", "FaceKernel",
   "BandPeel",
   "BatchCap",
   "LiteralSwitch",
@@ -57,6 +58,15 @@ defaultTargets = [
 ]
 
 # Incidence
+[[lean_lib]]
+name = "FaceCube"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceDyadic"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceKernel"
+srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "ColorSelect"
 srcDir = "Lean/Incidence"
