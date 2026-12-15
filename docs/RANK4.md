@@ -41,6 +41,6 @@
 
 生成填充边、建树、构造 R 和限量枚举都在所述时间内。即使 H 的编码是指数长，每个字典地址也只需 O(n+log L) 位，可计入多项式因子。
 
-**核验。** [SelectorPadding.lean](SelectorPadding.lean) 的 test、short、selector、large、cutoff、reduction 从块覆盖和同块两标签至多一次重合的假设出发，核验命中判据、四点界、选择型极小性和双向截止判据。有限域实例化、输入长计算和时间推论为纸笔证明。
+**核验。** [SelectorPadding.lean](../Lean/Enumeration/SelectorPadding.lean) 的 test、short、selector、large、cutoff、reduction 从块覆盖和同块两标签至多一次重合的假设出发，核验命中判据、四点界、选择型极小性和双向截止判据。有限域实例化、输入长计算和时间推论为纸笔证明。
 
 可运行 `python3 -B scripts/check_padding.py`，以 GF(8) 中的仿射标签、五个二选一的块及 81 组子句逐个对照幂集枚举。该测试单独验证填充与截止判据，未测渐近时间。

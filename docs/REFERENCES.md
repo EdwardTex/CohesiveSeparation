@@ -1,0 +1,37 @@
+# Papers and proof dependencies · 论文与证明依据
+
+[English](../README.md#papers) · [中文](../README.zh.md#papers) · [完整矩阵](../ATLAS.md) · [Lean](../Lean/README.md)
+
+**Repository manuscript · 仓库原稿**　Tian and Yang, [Two Edges Suffice](../paper/main.pdf) · [source](../paper/main.tex) · [proof map](../THEOREMS.md). Sections 2–4 prove the frozen-label extremum and reverse separation. Section 5 covers bipartite edits and a directed construction. The other results on the homepages are developed in the linked research notes.
+
+原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
+
+## Decision and online bounds · 判定与在线界
+
+| External source | Role · 用途 | Repository proof |
+|---|---|---|
+| Anderson–Mayr, *A P-complete problem and approximations to it* · [statement and report index](https://yancouto.github.io/p-completeness-compendium/problems/kcore/) | Designated-vertex 3-core hardness · 指定点的 3-core | [Core to Truss](MATRIX.md#triangle) · [Core to Bitruss](MATRIX.md#butterfly) |
+| Couto–Fernandes, [Hardness of Dynamic Core and Truss Decompositions](https://arxiv.org/pdf/2509.13584) | [Prop. 4](https://arxiv.org/pdf/2509.13584#page=15) uses truss index = support + 2. [Prop. 6](https://arxiv.org/pdf/2509.13584#page=19) concerns bicore. [§6](https://arxiv.org/pdf/2509.13584#page=43) gives low-threshold algorithms. | [低阈值](BIPARTITE.md#low) · [冻结加强](MATRIX.md#frozen) |
+| Greenlaw, Hoover and Ruzzo, [Limits to Parallel Computation](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138) | Monotone circuit value as a P-complete starting problem · 单调电路求值 | [多部](POSITIVE.md#core) · [二部](BIPARTITE.md#ladder) · [时序](TEMPORAL.md#core) · [超图](UNIFORM.md#core) |
+| Henzinger, Krinninger, Nanongkai and Saranurak, [Unifying and Strengthening Hardness for Dynamic Problems via the Online Matrix-Vector Multiplication Conjecture](https://arxiv.org/pdf/1511.06773#page=14) | Theorem 2.7, conditional OuMv lower bound after polynomial preprocessing · OMv 条件推论 | [旧标签变化位](ONLINE.md#time) · [有限字长模拟](WORDRAM.md) · [小团存在性](../ATLAS.md#clique-transfer) |
+| [Strassen multiplication lecture notes](https://cseweb.ucsd.edu/classes/wi12/cse202-a/lecture5-final.pdf#page=38) | Seven products per recursion level · 七乘法分块代价 | [支撑 2 在线上界](BISTREAM.md) |
+
+## Models · 结构定义
+
+| External source | Role · 用途 | Repository proof |
+|---|---|---|
+| Tian et al., [Maximal D-Truss Search in Dynamic Directed Graphs](https://www.vldb.org/pvldb/vol16/p2199-tian.pdf) | Directed cycle and flow triangles · 环式与流式支撑 | [互逆弧](../ATLAS.md#directed) · [七层构造](../ATLAS.md#oriented) |
+| Oettershagen, Konstantinidis and Italiano, [An Edge-Based Decomposition Framework for Temporal Networks](https://arxiv.org/abs/2309.11843) | Local time support · 事件支撑约定 | [Core](TEMPORAL.md#reachability) · [Truss](TEMPORAL.md#truss) |
+| [Fast maximal clique enumeration in weighted temporal networks](https://link.springer.com/article/10.1007/s13278-025-01539-3) | Sliding window frequency · 每窗频次条件 | [区间团定义与延迟](TEMPORAL.md#clique) |
+| Kim et al., [Effective and Efficient Core Computation in Signed Networks](https://arxiv.org/abs/2203.13712) | Negative-degree **upper** bound · 有别于正负度双下限 | [非单调上限](SIGNED.md) · [双下限](../ATLAS.md#signed) |
+| Qin et al., [Truss Decomposition in Hypergraphs](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=3) | Pairwise intersections with empty triple intersection · 交集三角形 | [交集支撑](UNIFORM.md#intersection) · [另一个模型为单纯形支撑](UNIFORM.md#simplex) |
+
+## Existence and enumeration · 存在与枚举
+
+| External source | Role · 用途 | Repository proof |
+|---|---|---|
+| Karp, [Reducibility Among Combinatorial Problems](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/karp.pdf) | CLIQUE with input size threshold · 可变大小的团 | [普通图与变体](../ATLAS.md#clique-transfer) · [超团](../ATLAS.md#hyperclique) |
+| Peeters, [The maximum edge biclique problem is NP-complete](https://cgi.di.uoa.gr/~vassilis/co/biclique.pdf) | The introduction recalls hardness of the balanced decision problem. We use equal shore sizes. | [平衡双岸特例](../ATLAS.md#biclique) |
+| Cohen–Sagiv, [Generating All Maximal Induced Subgraphs](https://arxiv.org/abs/cs/0410039) | Hereditary enumeration and restricted instances · 遗传族枚举 | [局部生成](ENUMERATION.md#delay) |
+| Das et al., [Incremental Maintenance of Maximal Cliques in a Dynamic Graph](https://arxiv.org/abs/1601.06311) · Das–Tirthapura, [A Change-Sensitive Algorithm for Maintaining Maximal Bicliques](https://arxiv.org/abs/1707.08272) | Prior incremental enumeration algorithms · 增量维护背景 | [单侧失效](ENUMERATION.md#loss) · [二部净差](NET.md#biclique) |
+| [Geometric Amortization of Enumeration Algorithms](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2023.18) | From prefix bounds to delay · 从累计工作到逐项延迟 | [混合批次](NET.md) · [区间团](TEMPORAL.md#delay) |

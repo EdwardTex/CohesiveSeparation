@@ -1,8 +1,10 @@
 # 跨图型复杂度矩阵
 
-[7 × 3 × 3 总表](ATLAS.md) · [Lean 定理索引](THEOREMS.md) · [D=2 时的一位变化判定下界](ONLINE.md)
+[7 × 3 × 3 总表](../ATLAS.md) · [Lean 定理索引](../THEOREMS.md) · [D=2 时的一位变化判定下界](ONLINE.md)
 
-[原论文](paper/main.pdf)证明了两个快照之间输出变化的极值。这里研究另一层问题。给定图、阈值及指定对象，判断对象是否存活。维护时对象可预先指定，更新后查询其存活位。并行分析区分同步剥离轮数与一般电路深度。
+[原论文](../paper/main.pdf)证明了两个快照之间输出变化的极值。这里研究另一层问题。给定图、阈值及指定对象，判断对象是否存活。维护时对象可预先指定，更新后查询其存活位。并行分析区分同步剥离轮数与一般电路深度。
+
+<a name="triangle"></a>
 
 ## 归约一　顶点核到三角形支撑
 
@@ -12,9 +14,11 @@
 
 **代价。** 固定 k 时，构造线性，按顶点编号和边表可对数空间输出。一条原边插入或删除恰对应一条目标边操作。每次快照间，固定阈值下共同存在的目标边中，改变存活位的边与改变核存活位的顶点一一对应。该结论只计该阈值，不能推出所有层号同时冻结。将最大阈值 K 用于辅助组大小，数学上同一构造适用于每个 k≤K，因为永久边至少有 K 个支撑。
 
-**复杂度推论。** 由 [Anderson–Mayr 的指定点 3-core 分类及文献索引](https://yancouto.github.io/p-completeness-compendium/problems/kcore/)，指定边支撑阈值 3 的成员判定是 P 完全的。上界可用逐轮删除。若有一致 NC 算法输出全部层号，则 P=NC。该分类已有更强的低阈值结果，见 [Couto–Fernandes，命题 4](https://arxiv.org/pdf/2509.13584)。这里强调同步轮次与单次编辑的同时保持。再取七层提升的阈值 (2k,3k)，[Layers.exactRounds](Layers.lean) 和 [Layers.maximal](Maximal.lean) 将上述对应传到无反向弧的有向图，原边操作扩展成常数条弧操作，比较时取整批结束的快照。
+**复杂度推论。** 由 [Anderson–Mayr 的指定点 3-core 分类及文献索引](https://yancouto.github.io/p-completeness-compendium/problems/kcore/)，指定边支撑阈值 3 的成员判定是 P 完全的。上界可用逐轮删除。若有一致 NC 算法输出全部层号，则 P=NC。该分类已有更强的低阈值结果，见 [Couto–Fernandes，命题 4](https://arxiv.org/pdf/2509.13584)。这里强调同步轮次与单次编辑的同时保持。再取七层提升的阈值 (2k,3k)，[Layers.exactRounds](../Lean/Directed/Layers.lean) 和 [Layers.maximal](../Lean/Directed/Maximal.lean) 将上述对应传到无反向弧的有向图，原边操作扩展成常数条弧操作，比较时取整批结束的快照。
 
-**核验范围。** [Cone.lean](Cone.lean) 中 exact、membership、edit、coreThree 分别核验同一 k 的逐轮等式、存在见证的双向投影、编辑位置及与 SilentCore 的定义衔接。edgeAt 允许非对称子关系，正向投影对它们同样成立，反向构造在简单图上总是对称。图规模、不同阈值共享辅助组、复杂度类和跨文件模型转换是纸笔推论。
+**核验范围。** [Cone.lean](../Lean/Peeling/Cone.lean) 中 exact、membership、edit、coreThree 分别核验同一 k 的逐轮等式、存在见证的双向投影、编辑位置及与 SilentCore 的定义衔接。edgeAt 允许非对称子关系，正向投影对它们同样成立，反向构造在简单图上总是对称。图规模、不同阈值共享辅助组、复杂度类和跨文件模型转换是纸笔推论。
+
+<a name="butterfly"></a>
 
 ## 归约二　顶点核到蝴蝶支撑
 
@@ -24,9 +28,11 @@
 
 **永久性。** 任取普通行 r 上的一条边 rc。若 c 是原列，取 c 的一个备用行 r'≠r。若 c 是辅助列，取任意与 r 不同的备用行。从不含 c 的辅助组中取 k 个列 d。每个 (r',d) 都补出一个不同的蝴蝶。这里假定至少一个原顶点，空图无待查对象。
 
-**精确性。** 查询行与 x 的边只能借另一条存活的查询边 y 形成蝴蝶。恰有一行同时接 x,y 当且仅当 xy 存在，方向唯一排除了重复计数。故支撑等于当前存活邻居数。逐轮等价、存在见证等价和单边更新见 [ButterflyCone.lean](ButterflyCone.lean) 的 exact、membership、edit。由指定点 3-core 归约得到指定边蝴蝶支撑阈值 3 的 P 完全性。上界枚举四元组后剥离即可。
+**精确性。** 查询行与 x 的边只能借另一条存活的查询边 y 形成蝴蝶。恰有一行同时接 x,y 当且仅当 xy 存在，方向唯一排除了重复计数。故支撑等于当前存活邻居数。逐轮等价、存在见证等价和单边更新见 [ButterflyCone.lean](../Lean/Peeling/ButterflyCone.lean) 的 exact、membership、edit。由指定点 3-core 归约得到指定边蝴蝶支撑阈值 3 的 P 完全性。上界枚举四元组后剥离即可。
 
 Lean 用全部 n(n+1) 个普通行名。知道允许更新的边集 H 时，只保留每个 x 的两行及每条候选边的一个行。删去的行只接一个原列，既不参与查询边的蝴蝶，也不影响上述备用行证明。因此固定 k 时压缩版顶点数和边数均为 O(n+|H|)。压缩步骤为纸笔论证。对未知更新域不能直接假设线性规模。
+
+<a name="omv"></a>
 
 ## 分离三　零旧对象变化下的条件时间下界
 
@@ -35,10 +41,12 @@ Lean 用全部 n(n+1) 个普通行名。知道允许更新的边集 H 时，只�
 **证明。**
 
 1. 预处理 d×d 布尔矩阵 M。建有界度 DAG，从 s 用二叉分叉树到 d 个行入口，每行经过可开关的弧进入自己的 d 叶分叉树。每列有一棵 d 叶汇聚树，Mᵢⱼ=1 时从行 i 的第 j 叶连到列 j 的第 i 叶。列出口经开关弧进入汇聚到 t 的树。各树使用独立顶点，所有入度和出度各至多 2。开关初始全关。每对向量 u,v 只需插入至多 2d 条开关弧，此时 s 可达 t 恰当 uᵀMv=1。
-2. 每个 DAG 点用一个缺端口边的 K₃,₃ 表示，每条弧连接起点左端口与终点右端口。最后再插入代表 t→s 的一条边。[SilentCore.query](SilentCore.lean) 保证之前每个前缀的核数全为 2，之后指定点进入 3-core 当且仅当可达。若不可达，全体核数仍为 2。图始终二部。对后两种查询使用归约一、二，[SilentCones.query](SilentCones.lean) 同时给出两个查询答案及负例中所有查询边均不存活。其余共同存在的边始终存活。候选边仅 O(d²) 条，故使用压缩版时三种构造均有 N=Θ(d²)。
-3. 每个在线向量对从预处理状态模拟。写内存时记录旧字，结束或超时后逆序还原，恢复的时间至多与模拟时间同阶。负例总预算为 O(d·N^(1/2−ε)+N^(1−ε)+d)。按保证取足够大的固定常数，超时即答 1，否则返回实际答案。负例不可能超时，逻辑见 [SilentCore.cutoff](SilentCore.lean)。因此 d 对总在线时间 O(d^(3−2ε)+d²)，违反 [Henzinger 等，定理 2.7](https://arxiv.org/pdf/1511.06773) 的方阵 OuMv 推论。回滚由归约模拟器执行，目标数据结构只接收插入。
+2. 每个 DAG 点用一个缺端口边的 K₃,₃ 表示，每条弧连接起点左端口与终点右端口。最后再插入代表 t→s 的一条边。[SilentCore.query](../Lean/Peeling/SilentCore.lean) 保证之前每个前缀的核数全为 2，之后指定点进入 3-core 当且仅当可达。若不可达，全体核数仍为 2。图始终二部。对后两种查询使用归约一、二，[SilentCones.query](../Lean/Peeling/SilentCones.lean) 同时给出两个查询答案及负例中所有查询边均不存活。其余共同存在的边始终存活。候选边仅 O(d²) 条，故使用压缩版时三种构造均有 N=Θ(d²)。
+3. 每个在线向量对从预处理状态模拟。写内存时记录旧字，结束或超时后逆序还原，恢复的时间至多与模拟时间同阶。负例总预算为 O(d·N^(1/2−ε)+N^(1−ε)+d)。按保证取足够大的固定常数，超时即答 1，否则返回实际答案。负例不可能超时，逻辑见 [SilentCore.cutoff](../Lean/Peeling/SilentCore.lean)。因此 d 对总在线时间 O(d^(3−2ε)+d²)，违反 [Henzinger 等，定理 2.7](https://arxiv.org/pdf/1511.06773) 的方阵 OuMv 推论。回滚由归约模拟器执行，目标数据结构只接收插入。
 
 **边界。** 这给出更新与查询的联合排除区域。计入新对象时每次至多多一个变化。Core 负例甚至冻结全部核数。归约一、二的两个支撑构造仅保证指定阈值的旧边位冻结。[在线归约](ONLINE.md)进一步证明，更新后只输出是否有旧标签变化也有条件下界，无需指定对象查询。该版本用有向链替换树，直接建立稀疏候选域并验证全部更新前缀、规模上界和抽象转移机上的回滚。[有限字长版本](WORDRAM.md)另给出含取指、装载写入和在线读写的分代模拟。树版构造及渐近时间推论为纸笔论证。
+
+<a name="frozen"></a>
 
 ## 加强四　从单阈值到所有旧边层号
 
@@ -57,12 +65,12 @@ Lean 用全部 n(n+1) 个普通行名。知道允许更新的边集 H 时，只�
 
 **推论。** 分离三使用的候选图为二部图，取 K=3，所有负例前缀的全部旧边层号均冻结。于是同一 OMv 联合排除区域对精确层号的维护也成立，即使速度保证仅覆盖全程零旧层号变化的序列。该推论仍需支持指定边读出。与原论文的极值结论合看，输出变化量既能在别的结构冻结时剧增，也可能在自身为零时仍不足以支付判定代价。
 
-**证据。** [Capped.labels](Capped.lean) 在显式单调性、查询读出、普通边支撑和删除秩条件下证明所有阈值的公式。两版另有直接从邻接关系出发的完整证明，见下文。运行 `python3 scripts/check_caps.py` 可对 K=3、H=K₃,₃ 的全部 512 个子图分别枚举物理三角形和蝴蝶，独立重算全部边层号。穷举仅用于回归测试。
+**证据。** [Capped.labels](../Lean/Peeling/Capped.lean) 在显式单调性、查询读出、普通边支撑和删除秩条件下证明所有阈值的公式。两版另有直接从邻接关系出发的完整证明，见下文。运行 `python3 scripts/check_caps.py` 可对 K=3、H=K₃,₃ 的全部 512 个子图分别枚举物理三角形和蝴蝶，独立重算全部边层号。穷举仅用于回归测试。
 
 
 ### 三角形版的实体图证明
 
-[TriangleCap.labels](TriangleCap.lean) 直接刻画整个阈值关系。固定宿主 H 和正整数 K，对简单无向、无三角形的 G⊆H，任取两个物理顶点 a,b 和自然数 k，有
+[TriangleCap.labels](../Lean/Peeling/TriangleCap.lean) 直接刻画整个阈值关系。固定宿主 H 和正整数 K，对简单无向、无三角形的 G⊆H，任取两个物理顶点 a,b 和自然数 k，有
 
 ```
 edgeAt (host H K G) k a b ↔ k ≤ K ∧ net H K G (coreAt G k) a b
@@ -70,21 +78,21 @@ edgeAt (host H K G) k a b ↔ k ≤ K ∧ net H K G (coreAt G k) a b
 
 右侧的 net 保留所有非查询边，只把查询边端点集换成原图的 k-core。因此公式也处理非边、孤立原点、缺失的开关、k=0 和 k>K。候选 H 在 Lean 中是有序对关系。每个方向各自粘块时，私有点仍然互不相交，开关本身只有一条无向边。相对于每对只粘一次的实现，这只改变固定 K 时的常数。
 
-- [TriangleBlock.extend 和 strip](TriangleBlock.lean) 验证完整块内的下界，以及超过 K 时可行子关系一定能剥去最外层私有点。对上界连续用两次 strip，再证底图普通边至多一个支撑。证明允许可行子关系不对称，反向构造本身对称。
-- [TriangleCap.edit、frozen、backQuery](TriangleCap.lean) 分别核验编辑位置、所有核数均为 2 的任意两快照间每条共同边的全部阈值，以及加回边后指定查询与可达性等价、负例全部旧边冻结。回边位置由 [SilentCore.oneEdge](SilentCore.lean) 给出。
-- 这些定理不依赖抽象证书或物理布局假设。K=3 时的二次规模上界见 [HostSize](HostSize.lean)，链式有界度 DAG 见 [OnlineDAG](OnlineDAG.lean)。下方的一般 K 精确计数和 RAM 上的复杂度推论仍是纸笔证明。
+- [TriangleBlock.extend 和 strip](../Lean/Peeling/TriangleBlock.lean) 验证完整块内的下界，以及超过 K 时可行子关系一定能剥去最外层私有点。对上界连续用两次 strip，再证底图普通边至多一个支撑。证明允许可行子关系不对称，反向构造本身对称。
+- [TriangleCap.edit、frozen、backQuery](../Lean/Peeling/TriangleCap.lean) 分别核验编辑位置、所有核数均为 2 的任意两快照间每条共同边的全部阈值，以及加回边后指定查询与可达性等价、负例全部旧边冻结。回边位置由 [SilentCore.oneEdge](../Lean/Peeling/SilentCore.lean) 给出。
+- 这些定理不依赖抽象证书或物理布局假设。K=3 时的二次规模上界见 [HostSize](../Lean/Online/HostSize.lean)，链式有界度 DAG 见 [OnlineDAG](../Lean/Online/OnlineDAG.lean)。下方的一般 K 精确计数和 RAM 上的复杂度推论仍是纸笔证明。
 
 ### 蝴蝶版的实体图证明
 
-[ButterflyCap.labels](ButterflyCap.lean) 直接使用稀疏候选集。将候选边任意定向且每对至多保留一个方向，记为 H。A⊆H 是当前打开的边，base A 忽略方向。对 K≥1、任何行 r、列 c 和阈值 k，有
+[ButterflyCap.labels](../Lean/Peeling/ButterflyCap.lean) 直接使用稀疏候选集。将候选边任意定向且每对至多保留一个方向，记为 H。A⊆H 是当前打开的边，base A 忽略方向。对 K≥1、任何行 r、列 c 和阈值 k，有
 
 ```
 atLevel (host H K A) k r c ↔ k ≤ K ∧ net H K A (coreAt (base A) k) r c
 ```
 
-- [ButterflyBlock.privateRow、privateCol、strip](ButterflyBlock.lean) 证明一个触及私有点的蝴蝶，其另一行由当前块确定，另一列只能从块内其余 K 列选取。该上界对任意可行子图成立。
-- [ButterflyCap.twoCols、unique](ButterflyCap.lean) 证明查询行只会借用原始候选行，两个不同的原列共同确定至多一个候选行。因此统计的是不同原邻居。两个私有层都剥去后，普通行列边至多有一个蝴蝶。
-- [ButterflyCap.edit、frozen、backQuery](ButterflyCap.lean) 分别给出唯一开关位置、全层号冻结以及负例冻结的可达性读出。应用于二部核时，把候选边从左向右定向即可。与归约二不同，这里不需要事后删除无用行。
+- [ButterflyBlock.privateRow、privateCol、strip](../Lean/Peeling/ButterflyBlock.lean) 证明一个触及私有点的蝴蝶，其另一行由当前块确定，另一列只能从块内其余 K 列选取。该上界对任意可行子图成立。
+- [ButterflyCap.twoCols、unique](../Lean/Peeling/ButterflyCap.lean) 证明查询行只会借用原始候选行，两个不同的原列共同确定至多一个候选行。因此统计的是不同原邻居。两个私有层都剥去后，普通行列边至多有一个蝴蝶。
+- [ButterflyCap.edit、frozen、backQuery](../Lean/Peeling/ButterflyCap.lean) 分别给出唯一开关位置、全层号冻结以及负例冻结的可达性读出。应用于二部核时，把候选边从左向右定向即可。与归约二不同，这里不需要事后删除无用行。
 
 ### 实体规模计数
 

@@ -1,0 +1,27 @@
+# Lean proof guide · 形式化证明目录
+
+[English](../README.md) · [中文](../README.zh.md) · [Theorem map](../THEOREMS.md) · [Audit](../Audit.lean)
+
+The folder groups are for navigation. Imports keep their original module names. For example, [BiStreamReplay](Bipartite/BiStreamReplay.lean) imports `BiStreamIndex`. The library source directories are set in [lakefile.toml](../lakefile.toml). Run commands at the repository root.
+
+文件按研究主题归档，原有导入名不变。在[审计入口](../Audit.lean)中搜索下表给出的命名空间或定理。完整前提以对应声明为准。阅读分类时，还要检查论文或专题证明中的图实现、归约代价与模型假设。
+
+| Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
+|---|---|---|
+| [Extremal](Extremal/) · 冻结极值 | [SaturationExact](Extremal/SaturationExact.lean) · [Tight](Extremal/Tight.lean) | [PDF §§2–3](../paper/main.pdf) |
+| [Separation](Separation/) · 反向分离 | [JointThreshold](Separation/JointThreshold.lean) · [TwoNew](Separation/TwoNew.lean) | [PDF §4](../paper/main.pdf) |
+| [Directed](Directed/) · 有向提升 | [Layers](Directed/Layers.lean) · [DirectedFreeze](Directed/DirectedFreeze.lean) | [PDF §5.2](../paper/main.pdf) · [directed reduction](../ATLAS.md#directed) |
+| [Peeling](Peeling/) · 剥离与门 | [Cone](Peeling/Cone.lean) · [ButterflyCone](Peeling/ButterflyCone.lean) · [GateFamily](Peeling/GateFamily.lean) | [reductions](../docs/MATRIX.md) |
+| [Online](Online/) · 在线归约 | [OnlineReduction](Online/OnlineReduction.lean) · [WordDriver](Online/WordDriver.lean) | [online](../docs/ONLINE.md) · [word RAM](../docs/WORDRAM.md) |
+| [Bipartite](Bipartite/) · 二部 | [BiFreeze](Bipartite/BiFreeze.lean) · [BiTwo](Bipartite/BiTwo.lean) · [BiStreamReplay](Bipartite/BiStreamReplay.lean) | [PDF §5.1](../paper/main.pdf) · [thresholds](../docs/BIPARTITE.md) · [stream](../docs/BISTREAM.md) |
+| [Multipartite](Multipartite/) · 多部与标签 | [PartProfile](Multipartite/PartProfile.lean) · [ProfileAxis](Multipartite/ProfileAxis.lean) · [ProfileSAT](Multipartite/ProfileSAT.lean) | [fixed](../docs/POSITIVE.md) · [variable](../docs/DIMENSION.md) |
+| [Temporal](Temporal/) · 时序 | [TimeWire](Temporal/TimeWire.lean) · [TimeTiles](Temporal/TimeTiles.lean) · [SpanDelta](Temporal/SpanDelta.lean) | [events and intervals](../docs/TEMPORAL.md) |
+| [Signed](Signed/) · 符号 | [SignCover](Signed/SignCover.lean) · [SignedRing](Signed/SignedRing.lean) · [FlipPeel](Signed/FlipPeel.lean) | [caps](../docs/SIGNED.md) · [sign flips](../docs/RESIGN.md) |
+| [Hypergraph](Hypergraph/) · 超图 | [RankLift](Hypergraph/RankLift.lean) · [HyperTriangle](Hypergraph/HyperTriangle.lean) · [UniformSeal](Hypergraph/UniformSeal.lean) | [three models](../docs/UNIFORM.md) · [freezing](../docs/UNIFORM-SEAL.md) |
+| [Enumeration](Enumeration/) · 枚举与净差 | [DeltaFamily](Enumeration/DeltaFamily.lean) · [BiBatch](Enumeration/BiBatch.lean) · [SelectorPadding](Enumeration/SelectorPadding.lean) | [single edits](../docs/ENUMERATION.md) · [mixed batches](../docs/NET.md) · [rank four](../docs/RANK4.md) |
+
+```sh
+bash scripts/check.sh
+lake env lean Lean/Bipartite/BiStreamReplay.lean
+lake env lean Audit.lean
+```

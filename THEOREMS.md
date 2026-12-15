@@ -1,17 +1,21 @@
 # Results and declaration map
 
+[English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
+
+The table below follows the manuscript. For the broader research program, use the [topic index](Lean/README.md) to locate the corresponding Lean module and proof note.
+
 Read each statement with its Lean hypotheses. In the undirected results, freezing means equality of threshold memberships for all vertices and all **old** edges. Write C, T, D for the vertex-label count, old-edge-label count and maximal-clique symmetric difference.
 
 | Manuscript result | Formal entry points |
 |---|---|
-| Frozen upper bound for arbitrary comparable graphs of order at least 9 | [SaturationExact.upper](SaturationExact.lean) |
-| Construction, attainment and budget equivalence | [Tight.sharp](Tight.lean), [SaturationExact.saturation](SaturationExact.lean), [Threshold.iff_budget](Threshold.lean) |
-| Complement counting bounds | [Atoms.unrestricted](Atoms.lean), [PathBound.lowDegree](PathBound.lean), [Heavy.sideOrClosed](Heavy.lean), [LastCase.cluster](LastCase.lean) |
-| One birth restricts levels, D = 1 implies T = 0 | [OneChange.oneLevel and frozen](OneChange.lean), [JointThreshold.necessary](JointThreshold.lean) |
-| C = n or all old edges change under one insertion | [CoreTruss](CoreTruss.lean), [ExactChannels](ExactChannels.lean) |
-| D = 2 with one birth and one loss, or two births | [JointThreshold.quadratic](JointThreshold.lean), [DoubleBirth.quadratic](TwoNew.lean) |
-| Bicore preservation and the square-host bound for closed projections | [BiFreeze.noInsertion](BiFreeze.lean), [BiFreeze.allBudgets and sharpSquare](CrownCycle.lean) |
-| Seven-layer rigidity and budget translation | [Cohesive.reduction](Cohesive.lean), [Cohesive.transfer](Transfer.lean) |
+| Frozen upper bound for arbitrary comparable graphs of order at least 9 | [SaturationExact.upper](Lean/Extremal/SaturationExact.lean) |
+| Construction, attainment and budget equivalence | [Tight.sharp](Lean/Extremal/Tight.lean), [SaturationExact.saturation](Lean/Extremal/SaturationExact.lean), [Threshold.iff_budget](Lean/Extremal/Threshold.lean) |
+| Complement counting bounds | [Atoms.unrestricted](Lean/Extremal/Atoms.lean), [PathBound.lowDegree](Lean/Extremal/PathBound.lean), [Heavy.sideOrClosed](Lean/Extremal/Heavy.lean), [LastCase.cluster](Lean/Extremal/LastCase.lean) |
+| One birth restricts levels, D = 1 implies T = 0 | [OneChange.oneLevel and frozen](Lean/Separation/OneChange.lean), [JointThreshold.necessary](Lean/Separation/JointThreshold.lean) |
+| C = n or all old edges change under one insertion | [CoreTruss](Lean/Separation/CoreTruss.lean), [ExactChannels](Lean/Separation/ExactChannels.lean) |
+| D = 2 with one birth and one loss, or two births | [JointThreshold.quadratic](Lean/Separation/JointThreshold.lean), [DoubleBirth.quadratic](Lean/Separation/TwoNew.lean) |
+| Bicore preservation and the square-host bound for closed projections | [BiFreeze.noInsertion](Lean/Bipartite/BiFreeze.lean), [BiFreeze.allBudgets and sharpSquare](Lean/Bipartite/CrownCycle.lean) |
+| Seven-layer rigidity and budget translation | [Cohesive.reduction](Lean/Directed/Cohesive.lean), [Cohesive.transfer](Lean/Directed/Transfer.lean) |
 
 The biclique count uses the closed-pair convention, including empty shores. The transfer theorem uses layer capacities. Completing physical host representations and deriving complexity-class claims are separate tasks.
 
@@ -19,44 +23,56 @@ The biclique count uses the closed-pair convention, including empty shores. The 
 
 | Scope | Entry points |
 |---|---|
-| Recover a loopless graph from all labelled maximal cliques | [CliqueReadout.recover](CliqueReadout.lean) |
-| Symmetric directed lifting | [DirectedFreeze](DirectedFreeze.lean) |
-| Round-by-round lifting and projection of supported witnesses | [Layers.exactRounds](Layers.lean), [Layers.maximal](Maximal.lean) |
-| Reachability and a bipartite 3-core gadget | [SilentCore.query](SilentCore.lean) |
-| Triangle and butterfly projection under realization or layout assumptions | [SilentAnchors.equivalence](SilentAnchors.lean), [SilentBitruss.transfer](SilentBitruss.lean) |
-| Finite motif inventories and Boolean circuit readout under wiring assumptions | [TilePeel.query](TilePeel.lean), [TileGeometry.allLabels](TileGeometry.lean), [TileCircuit](TileCircuit.lean) |
+| Recover a loopless graph from all labelled maximal cliques | [CliqueReadout.recover](Lean/Enumeration/CliqueReadout.lean) |
+| Symmetric directed lifting | [DirectedFreeze](Lean/Directed/DirectedFreeze.lean) |
+| Round-by-round lifting and projection of supported witnesses | [Layers.exactRounds](Lean/Directed/Layers.lean), [Layers.maximal](Lean/Directed/Maximal.lean) |
+| Reachability and a bipartite 3-core gadget | [SilentCore.query](Lean/Peeling/SilentCore.lean) |
+| Triangle and butterfly projection under realization or layout assumptions | [SilentAnchors.equivalence](Lean/Peeling/SilentAnchors.lean), [SilentBitruss.transfer](Lean/Peeling/SilentBitruss.lean) |
+| Finite motif inventories and Boolean circuit readout under wiring assumptions | [TilePeel.query](Lean/Temporal/TilePeel.lean), [TileGeometry.allLabels](Lean/Temporal/TileGeometry.lean), [TileCircuit](Lean/Temporal/TileCircuit.lean) |
 
 The supplemental implications rely on their layout, realization, or wiring premises. The repository does not assert that every motif family satisfies them. Only declarations listed in [Audit.lean](Audit.lean) are included in the explicit per-declaration audit. The build checks all library modules.
 
 ## Matrix extensions
 
-[Core to triangle support](MATRIX.md) · [Cone.exact, membership, edit, coreThree](Cone.lean)
+[Core to triangle support](docs/MATRIX.md) · [Cone.exact, membership, edit, coreThree](Lean/Peeling/Cone.lean)
 
-[Core to butterfly support and silent negative instances](MATRIX.md) · [ButterflyCone](ButterflyCone.lean) · [SilentCones.query](SilentCones.lean)
+[Core to butterfly support and silent negative instances](docs/MATRIX.md) · [ButterflyCone](Lean/Peeling/ButterflyCone.lean) · [SilentCones.query](Lean/Peeling/SilentCones.lean)
 
-[All-level certificate](Capped.lean) · [Physical regression checks](scripts/check_caps.py)
+[All-level certificate](Lean/Peeling/Capped.lean) · [Physical regression checks](scripts/check_caps.py)
 
-[Profile coordinates, signed matching and intermediate snapshots](ProfileAxis.lean) · [Matrix and scope](ATLAS.md)
+[Profile coordinates, signed matching and intermediate snapshots](Lean/Multipartite/ProfileAxis.lean) · [Matrix and scope](ATLAS.md)
 
-[Physical triangle blocks](TriangleBlock.lean) · [TriangleCap.labels, edit, frozen, backQuery](TriangleCap.lean)
+[Physical triangle blocks](Lean/Peeling/TriangleBlock.lean) · [TriangleCap.labels, edit, frozen, backQuery](Lean/Peeling/TriangleCap.lean)
 
-[Physical butterfly blocks](ButterflyBlock.lean) · [ButterflyCap.labels, edit, frozen, backQuery](ButterflyCap.lean)
+[Physical butterfly blocks](Lean/Peeling/ButterflyBlock.lean) · [ButterflyCap.labels, edit, frozen, backQuery](Lean/Peeling/ButterflyCap.lean)
 
 ## Online reductions
 
-The [dynamic extension](ONLINE.md) is separate from the manuscript. The [finite word RAM reduction](WORDRAM.md) starts from a supplied program, heap and layout. Uniform preprocessing, general machine compilation and the asymptotic OMv corollary remain paper arguments.
+The [dynamic extension](docs/ONLINE.md) is separate from the manuscript. The [finite word RAM reduction](docs/WORDRAM.md) starts from a supplied program, heap and layout. Uniform preprocessing, general machine compilation and the asymptotic OMv corollary remain paper arguments.
 
 | Finite statement | Entry points |
 |---|---|
-| Bilinear query, empty initial switches, and one insertion or idle slot | [Online.query, start, singleStep](OnlineDAG.lean) |
-| Three physical hosts, exact edits, frozen thresholds | [Online.answers, edits, allFrozen](OnlineHosts.lean) |
-| Quadratic list covers for physical vertices and edge records | [HostSize.quadratic](HostSize.lean) |
-| Bounded execution, timeout, and exact memory restoration | [Rollback.accounting, outcome, cutoff](Rollback.lean) |
-| Change flag, negative sequences, and online readout | [Online.flag, silence, transfer](OnlineReduction.lean) |
-| Truss profile for overlapping five-vertex cliques | [TwoBirthHost.labels](TwoBirthHost.lean) |
-| Classification of maximal-clique births and exclusion of losses | [TwoBirthHost.delta, noLoss](TwoBirthDelta.lean) |
-| Constant cores, two births per insertion, physical size and rollback reduction | [TwoBirthHost.four, actual, frozen, flag, sparse, transfer](TwoBirthOnline.lean) |
-| Word instructions, precise cutoff and tagged memory | [exactTime](WordRAM.lean), [replay, bounded](WordBanks.lean), [stream, safe](WordStream.lean) |
-| Fixed switch table, four physical layouts, per-call interface | [physical](WordSchedule.lean), [names, promised](WordHosts.lean), [Layout.complete, transfer](WordAPI.lean) |
-| Bank addressing, instruction decoding and installation | [disjoint, unpack_pack, installed](WordSpace.lean) |
-| Online answers, traffic, finite speedup and setup bounds | [simulate, prefixBits, reduction, capacity, setup](WordDriver.lean) |
+| Bilinear query, empty initial switches, and one insertion or idle slot | [Online.query, start, singleStep](Lean/Online/OnlineDAG.lean) |
+| Three physical hosts, exact edits, frozen thresholds | [Online.answers, edits, allFrozen](Lean/Online/OnlineHosts.lean) |
+| Quadratic list covers for physical vertices and edge records | [HostSize.quadratic](Lean/Online/HostSize.lean) |
+| Bounded execution, timeout, and exact memory restoration | [Rollback.accounting, outcome, cutoff](Lean/Online/Rollback.lean) |
+| Change flag, negative sequences, and online readout | [Online.flag, silence, transfer](Lean/Online/OnlineReduction.lean) |
+| Truss profile for overlapping five-vertex cliques | [TwoBirthHost.labels](Lean/Online/TwoBirthHost.lean) |
+| Classification of maximal-clique births and exclusion of losses | [TwoBirthHost.delta, noLoss](Lean/Online/TwoBirthDelta.lean) |
+| Constant cores, two births per insertion, physical size and rollback reduction | [TwoBirthHost.four, actual, frozen, flag, sparse, transfer](Lean/Online/TwoBirthOnline.lean) |
+| Word instructions, precise cutoff and tagged memory | [exactTime](Lean/Online/WordRAM.lean), [replay, bounded](Lean/Online/WordBanks.lean), [stream, safe](Lean/Online/WordStream.lean) |
+| Fixed switch table, four physical layouts, per-call interface | [physical](Lean/Online/WordSchedule.lean), [names, promised](Lean/Online/WordHosts.lean), [Layout.complete, transfer](Lean/Online/WordAPI.lean) |
+| Bank addressing, instruction decoding and installation | [disjoint, unpack_pack, installed](Lean/Online/WordSpace.lean) |
+| Online answers, traffic, finite speedup and setup bounds | [simulate, prefixBits, reduction, capacity, setup](Lean/Online/WordDriver.lean) |
+
+## Support-two Bitruss maintenance
+
+The [dynamic flag algorithm](docs/BISTREAM.md) assumes at most three births and no losses of closed bicliques at every insertion. The amortized RAM analysis is in the note.
+
+| Finite statement | Entry points |
+|---|---|
+| Endpoint protection and local decision | [BiStream.localTest, change](Lean/Bipartite/BiStream.lean) |
+| Filtering preserves all unsaturated rows, with at most three pivots | [filterStep, threePivots](Lean/Bipartite/BiStreamScan.lean) |
+| Capped intersections from a covering family of segments | [later, combine, capped](Lean/Bipartite/BiStreamIndex.lean) |
+| Chronological replay and exact pair queries | [replayCorrect, validReplay, lookup](Lean/Bipartite/BiStreamReplay.lean) |
+| Arithmetic of the product and reporting bounds | [products, reporting, smaller](Lean/Bipartite/BiStreamCost.lean) |

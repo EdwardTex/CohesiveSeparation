@@ -1,0 +1,18 @@
+# Proof notes · 专题证明
+
+[English matrix](../README.md) · [中文矩阵](../README.zh.md) · [完整总表](../ATLAS.md) · [论文来源](REFERENCES.md) · [Lean](../Lean/README.md) · [复验](../scripts/README.md)
+
+The [manuscript](../paper/main.pdf) establishes a separation between label changes and solution counts. The notes here extend that question to decision, maintenance and enumeration. Start with a row below. The two proof columns separate general mechanisms from their applications.
+
+[原稿](../paper/main.pdf)研究标签变化与解族变化的分离。这里进一步区分从显式输入做一次判定、预处理后连续维护、逐项枚举变化三种任务。每行给出一个问题和对应证明的阅读顺序。
+
+| Question · 问题 | First argument · 起点 | Extensions · 延伸 |
+|---|---|---|
+| Can Core simulate other peeling problems? 核怎样转移到边支撑？ | [Core → triangle / butterfly](MATRIX.md) | [有向与符号提升](../ATLAS.md#directed) |
+| Can a zero-change sequence be hard? 零变序列为什么仍有下界？ | [向量开关、变化位和回滚](ONLINE.md) | [有限字长、读写与超时](WORDRAM.md) |
+| When is a biclique change informative? 闭合二部团变化能限制哪些更新？ | [阈值分类与归约](BIPARTITE.md) | [支撑 2 的在线上界](BISTREAM.md) |
+| What changes with dimension? 部数如何影响判定？ | [固定部数与全正标签](POSITIVE.md) | [可变维数与极大向量](DIMENSION.md) |
+| How does the signed model matter? 正负号如何进入约束？ | [双下限](../ATLAS.md#signed) · [负支撑上限](SIGNED.md) | [单边改号](RESIGN.md) |
+| When does time matter? 怎样保留事件或区间身份？ | [事件 Core 与 Truss](TEMPORAL.md) | [每窗频次区间团](TEMPORAL.md#clique) |
+| What can one hyperedge change? 单条超边能改变多少解？ | [三种剥离](UNIFORM.md) | [三重冻结与极大超团](UNIFORM-SEAL.md) |
+| Can losses be listed separately? 单侧报告与联合报告有什么差别？ | [一次编辑、枚举与计数](ENUMERATION.md) | [混合批次](NET.md) · [四均匀超团](RANK4.md) |

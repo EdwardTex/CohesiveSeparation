@@ -1,0 +1,39 @@
+# Reproducing results · 复验指南
+
+[English](../README.md) · [中文](../README.zh.md) · [Lean guide](../Lean/README.md) · [Proof map](../THEOREMS.md)
+
+Use [elan](https://github.com/leanprover/elan), Bash and Python 3 from the repository root. The [toolchain](../lean-toolchain) pins Lean 4.19.0. The [audit script](check.sh) builds every registered module, checks for unfinished proofs and verifies the axiom dependencies of the declarations in [Audit.lean](../Audit.lean).
+
+在仓库根目录运行。第一组核验构建、声明依赖、双语矩阵链接和机器模拟。第二组执行全部 Python 回归。也可只运行下表对应脚本。回归对小实例重新计算，不能替代一般证明。
+
+```sh
+bash scripts/check.sh
+python3 -B scripts/check_guide.py
+lake env lean --run scripts/check_word.lean
+```
+
+```sh
+for test in scripts/check_*.py; do
+  python3 -B "$test" || exit 1
+done
+```
+
+| Topic · 主题 | Theory · 证明 | Checks · 脚本 |
+|---|---|---|
+| Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
+| Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
+| Multipartite · 多部 | [POSITIVE](../docs/POSITIVE.md) · [DIMENSION](../docs/DIMENSION.md) | [parts](check_parts.py) · [profiles](check_profiles.py) |
+| Enumeration · 枚举 | [ENUMERATION](../docs/ENUMERATION.md) · [NET](../docs/NET.md) · [RANK4](../docs/RANK4.md) | [single](check_delta.py) · [batches](check_net_delta.py) · [padding](check_padding.py) |
+| Signed · 符号 | [SIGNED](../docs/SIGNED.md) · [RESIGN](../docs/RESIGN.md) | [hosts](check_signed.py) · [changes](check_signed_delta.py) · [enumeration](check_signed_enum.py) · [flips](check_sign_edit.py) |
+| Temporal · 时序 | [TEMPORAL](../docs/TEMPORAL.md) | [events](check_time_events.py) · [cliques](check_time_clique.py) · [SAT](check_span_sat.py) |
+| Uniform hypergraphs · 均匀超图 | [UNIFORM](../docs/UNIFORM.md) · [UNIFORM-SEAL](../docs/UNIFORM-SEAL.md) | [gates](check_uniform.py) · [freezing](check_uniform_seal.py) · [dense](check_uniform_dense.py) |
+
+### Build the manuscript · 构建论文
+
+With a full TeX Live installation, build [main.tex](../paper/main.tex) twice to resolve references. The [checked-in PDF](../paper/main.pdf) covers the manuscript results in [THEOREMS](../THEOREMS.md).
+
+```sh
+cd paper
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
+```

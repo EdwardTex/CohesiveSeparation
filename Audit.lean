@@ -1,3 +1,4 @@
+import BiStreamCost
 import WordDriver
 import BiLadder
 import BiCoreBoundary
@@ -461,3 +462,32 @@ import SilentBitruss
 #print axioms WordRAM.setup
 #print axioms WordRAM.prefixBits
 #print axioms WordRAM.reduction
+
+#print axioms BiStream.three
+#print axioms BiStream.localTest
+#print axioms BiStream.sumCross
+#print axioms BiStream.change
+#print axioms BiStream.shortSide
+#print axioms BiStream.transposeFew
+#print axioms BiStream.descend
+#print axioms BiStream.trans
+#print axioms BiStream.distinct
+#print axioms BiStream.threePivots
+#print axioms BiStream.filterStep
+#print axioms BiStream.replayStep
+#print axioms BiStream.exactSmall
+#print axioms BiStream.remember
+#print axioms BiStream.full
+#print axioms BiStream.sound
+#print axioms BiStream.later
+#print axioms BiStream.combine
+#print axioms BiStream.capped
+#print axioms BiStream.advance
+#print axioms BiStream.record
+#print axioms BiStream.replayCorrect
+#print axioms BiStream.validReplay
+#print axioms BiStream.lookup
+#print axioms BiStream.scales
+#print axioms BiStream.products
+#print axioms BiStream.reporting
+#print axioms BiStream.smaller

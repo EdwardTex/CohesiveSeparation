@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 lean --version
 lake build
-if grep -nE '\b(sorry|admit|axiom|native_decide)\b' ./*.lean; then
+if grep -nE '\b(sorry|admit|axiom|native_decide)\b' ./*.lean Lean/*/*.lean scripts/*.lean; then
   exit 1
 fi
 tmp=$(mktemp)

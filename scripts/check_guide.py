@@ -1,0 +1,79 @@
+"""Check local documentation links and the bilingual 7 x 3 x 3 matrices."""
+from functools import lru_cache
+from pathlib import Path
+import re
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
+
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(detail)
+
+
+@lru_cache(None)
+def anchors(path):
+    s = path.read_text(encoding='utf-8')
+    manual = re.findall(r'<a (?:id|name)="([^"]+)"', s)
+    require(len(manual) == len(set(manual)), f'Duplicate anchor in {path}')
+    names = set(manual)
+    for title in re.findall(r'^#{1,6} (.*)$', s, re.M):
+        names.add(re.sub(r'[^\w -]', '', title.lower()).replace(' ', '-'))
+    return names
+
+
+def links(path, line, refs):
+    result = []
+    for _, dest, _, key in LINK.findall(line):
+        if key:
+            require(key in refs, f'{path} missing [{key}]')
+            dest = refs[key]
+        result.append(dest)
+        if dest.startswith(('https://', 'http://')):
+            continue
+        name, _, anchor = unquote(dest).partition('#')
+        target = (path.parent/name).resolve() if name else path
+        require(target.exists(), f'{path} missing {dest}')
+        if anchor and target.suffix == '.md':
+            require(anchor in anchors(target), f'{path} missing anchor {dest}')
+    return tuple(result)
+
+
+def check(path):
+    body = path.read_text(encoding='utf-8')
+    refs = dict(re.findall(r'^\[([\w-]+)\]: (\S+)$', body, re.M))
+    all_links = links(path, body, refs)
+    matrix = []
+    if path.parent == ROOT and path.name in ('README.md', 'README.zh.md'):
+        for family in ('core', 'truss', 'clique'):
+            part = body.split(f'<a name="{family}"></a>', 1)[1].split('<a name=', 1)[0]
+            rows = [r for r in part.splitlines() if r.startswith('|')][2:]
+            require(len(rows) == 7, f'{path} expected seven rows in {family}')
+            for row in rows:
+                cells = row.strip('|').split('|')
+                require(len(cells) == 5, f'{path} invalid matrix row {row}')
+                for cell in cells[1:]:
+                    targets = links(path, cell, refs)
+                    require(targets, f'{path} missing proof or reference in {cell}')
+                    matrix.append(targets)
+        counts = ((ROOT/'Audit.lean').read_text().count('#print axioms '),
+                  (ROOT/'lakefile.toml').read_text().count('[[lean_lib]]'))
+        require(all(str(n) in body for n in counts), f'{path} stale build counts {counts}')
+    return all_links, matrix
+
+
+def main():
+    docs = list(ROOT.glob('*.md')) + list(ROOT.glob('*/*.md'))
+    entries = {path: check(path) for path in docs if not path.parent.name.startswith('.')}
+    en, zh = [entries[ROOT/name] for name in ('README.md', 'README.zh.md')]
+    require(en[1] == zh[1], 'Proof targets differ between English and Chinese matrices')
+    require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
+            'Navigation differs between English and Chinese homepages')
+    print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
+          'link occurrences, 63 complexity cells per language and matching proof links.')
+
+
+if __name__ == '__main__':
+    main()

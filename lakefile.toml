@@ -1,448 +1,526 @@
 name = "CohesiveLean"
 version = "0.1.0"
-defaultTargets = ["Cohesive", "Transfer", "Bridge", "Butterfly", "Amplify", "Layers", "Maximal", "Simulations", "Changes", "CliqueExtremal", "BicliqueBudget", "Pivot", "FivePoint","Flat","SignCover","RankBound","SignedMax","BiFreeze","Crown","MoonBound","EdgeBudget","DirectedFreeze","CrownCycle","ArcLift","Stability","TripleShift","CliqueReadout","Locked","Minima","ComponentBound","CoreTruss","Tight","FullTwo","Mass","RigidMIS","Atoms","FrozenBound","PathBound","Heavy","Cubic","TwinCount","Ports","LastCase","SaturationExact","ExactChannels","Threshold","OneChange","Cascade","CascadeLevels","CascadeCore","Faces","CascadeFaces","CascadeCount","JointThreshold","DoubleBirth","DoubleLevels","DoubleCount","DoubleCore","DoubleFaces","TwoNew","SilentCore","SilentTruss","SilentAnchors","SilentBitruss","TilePeel","TileColors","TileFrontier","TileGeometry","TileCircuit", "Cone", "ButterflyCone", "SilentCones", "Capped", "ProfileAxis", "BlockTools", "TriangleBlock", "TriangleCap", "ButterflyBlock", "ButterflyCap", "OnlineDAG", "OnlineHosts", "HostSize", "Rollback", "OnlineReduction", "TwoBirthHost", "TwoBirthDelta", "TwoBirthOnline", "DeltaFamily", "PrefixEnum", "LossSAT", "FrozenLoss", "LocalRules", "BiLoss", "GuardedRank", "LinkWalk", "PartProfile", "PartCore", "PartBlock", "PartCone", "PartOnline", "PartSize", "PartProbe", "PartCircuit", "ProfileLogic", "ProfileCode", "ProfileSAT", "SelectorPadding", "ProfileFront", "SignedRing", "SignedCNF", "SignedSeal", "SignedQuant", "SignedBranches", "SignedBudget", "TimeWire", "TimePad", "TimeOnline", "TimeTiles", "SpanDelta", "TimeGaps", "SpanSAT", "NetDelta", "BiBatch", "FlipSAT", "SignEdit", "FlipPeel", "DenseSchedule", "UniformChange", "GateFamily", "GateOnline", "RankLift", "HyperTriangle", "UniformSeal", "ZeroLayer", "UniformParts", "BiBoundary", "BiTwo", "BiGap", "BiEndpoint", "BiCoreBoundary", "BiLadder", "WordRAM", "WordBanks", "WordStream", "WordSchedule", "WordAPI", "WordHosts", "WordSpace", "WordDriver"]
+defaultTargets = [
+  # Directed
+  "Cohesive", "Transfer", "Bridge", "Layers", "Maximal", "Simulations", "RankBound",
+  "DirectedFreeze", "ArcLift",
+  # Bipartite
+  "BiFreeze", "Crown", "CrownCycle", "BicliqueBudget", "BiBoundary", "BiTwo", "BiGap",
+  "BiCoreBoundary", "BiEndpoint", "BiLadder", "BiStream", "BiStreamCost", "BiStreamIndex",
+  "BiStreamReplay", "BiStreamScan",
+  # Online
+  "OnlineDAG", "OnlineHosts", "OnlineReduction", "Rollback", "TwoBirthHost", "TwoBirthDelta",
+  "TwoBirthOnline", "HostSize", "WordAPI", "WordBanks", "WordDriver", "WordHosts", "WordRAM",
+  "WordSchedule", "WordSpace", "WordStream",
+  # Peeling
+  "Amplify", "Butterfly", "ButterflyCone", "Cone", "Capped", "ButterflyBlock", "TriangleBlock",
+  "TriangleCap", "ButterflyCap", "SilentAnchors", "SilentBitruss", "SilentCones", "SilentCore",
+  "SilentTruss", "BlockTools", "GateFamily", "GateOnline",
+  # Multipartite
+  "ProfileAxis", "ProfileLogic", "ProfileCode", "ProfileFront", "ProfileSAT", "PartCore",
+  "PartProfile", "PartBlock", "PartCircuit", "PartCone", "PartOnline", "PartProbe", "PartSize",
+  # Temporal
+  "TileCircuit", "TileColors", "TileFrontier", "TileGeometry", "TilePeel", "TimeGaps",
+  "TimeOnline", "TimePad", "TimeTiles", "TimeWire", "SpanDelta", "SpanSAT",
+  # Signed
+  "FlipPeel", "FlipSAT", "SignCover", "SignEdit", "SignedBranches", "SignedBudget", "SignedCNF",
+  "SignedMax", "SignedQuant", "SignedRing", "SignedSeal",
+  # Hypergraph
+  "HyperTriangle", "RankLift", "UniformChange", "UniformParts", "UniformSeal", "ZeroLayer",
+  # Enumeration
+  "BiBatch", "BiLoss", "DeltaFamily", "DenseSchedule", "NetDelta", "PrefixEnum", "LinkWalk",
+  "LocalRules", "FrozenLoss", "LossSAT", "GuardedRank", "SelectorPadding", "CliqueReadout",
+  # Separation
+  "Changes", "Cascade", "CascadeCore", "CascadeCount", "CascadeFaces", "CascadeLevels",
+  "CoreTruss", "DoubleBirth", "DoubleCore", "DoubleCount", "DoubleFaces", "DoubleLevels",
+  "ExactChannels", "JointThreshold", "OneChange", "TwoNew",
+  # Extremal
+  "CliqueExtremal", "Pivot", "FivePoint", "Flat", "MoonBound", "EdgeBudget", "Stability",
+  "TripleShift", "Locked", "Minima", "ComponentBound", "Tight", "FullTwo", "Mass", "RigidMIS",
+  "Atoms", "FrozenBound", "PathBound", "Heavy", "Cubic", "TwinCount", "Ports", "LastCase",
+  "SaturationExact", "Threshold", "Faces",
+]
+
+# Directed
 [[lean_lib]]
 name = "Cohesive"
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "Transfer"
-
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "Bridge"
-
-[[lean_lib]]
-name = "Butterfly"
-
-[[lean_lib]]
-name = "Amplify"
-
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "Layers"
-
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "Maximal"
-
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "Simulations"
-
-[[lean_lib]]
-name = "Changes"
-
-[[lean_lib]]
-name = "CliqueExtremal"
-
-[[lean_lib]]
-name = "BicliqueBudget"
-
-[[lean_lib]]
-name = "Pivot"
-
-[[lean_lib]]
-name = "FivePoint"
-
-[[lean_lib]]
-name = "Flat"
-
-[[lean_lib]]
-name = "SignCover"
-
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "RankBound"
-
-[[lean_lib]]
-name = "SignedMax"
-
-[[lean_lib]]
-name = "BiFreeze"
-
-[[lean_lib]]
-name = "Crown"
-
-[[lean_lib]]
-name = "MoonBound"
-
-[[lean_lib]]
-name = "EdgeBudget"
-
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "DirectedFreeze"
-
-[[lean_lib]]
-name = "CrownCycle"
-
+srcDir = "Lean/Directed"
 [[lean_lib]]
 name = "ArcLift"
+srcDir = "Lean/Directed"
 
+# Bipartite
 [[lean_lib]]
-name = "Stability"
-
-[[lean_lib]]
-name = "TripleShift"
-
-[[lean_lib]]
-name = "CliqueReadout"
-
-[[lean_lib]]
-name = "Locked"
-
-[[lean_lib]]
-name = "Minima"
-
-[[lean_lib]]
-name = "ComponentBound"
-
-[[lean_lib]]
-name = "CoreTruss"
-
-[[lean_lib]]
-name = "Tight"
-
-[[lean_lib]]
-name = "FullTwo"
-
-[[lean_lib]]
-name = "Mass"
-
-[[lean_lib]]
-name = "RigidMIS"
-
-[[lean_lib]]
-name = "Atoms"
-
-[[lean_lib]]
-name = "FrozenBound"
-
-[[lean_lib]]
-name = "PathBound"
-
-[[lean_lib]]
-name = "Heavy"
-
-[[lean_lib]]
-name = "Cubic"
-
-[[lean_lib]]
-name = "TwinCount"
-
-[[lean_lib]]
-name = "Ports"
-
-[[lean_lib]]
-name = "LastCase"
-
-[[lean_lib]]
-name = "SaturationExact"
-
-[[lean_lib]]
-name = "ExactChannels"
-
-[[lean_lib]]
-name = "Threshold"
-
-[[lean_lib]]
-name = "OneChange"
-
-[[lean_lib]]
-name = "Cascade"
-
-[[lean_lib]]
-name = "CascadeLevels"
-
-[[lean_lib]]
-name = "CascadeCore"
-
-[[lean_lib]]
-name = "Faces"
-
-[[lean_lib]]
-name = "CascadeFaces"
-
-[[lean_lib]]
-name = "CascadeCount"
-
-[[lean_lib]]
-name = "JointThreshold"
-
-[[lean_lib]]
-name = "DoubleBirth"
-
-[[lean_lib]]
-name = "DoubleLevels"
-
-[[lean_lib]]
-name = "DoubleCount"
-
-[[lean_lib]]
-name = "DoubleCore"
-
-[[lean_lib]]
-name = "DoubleFaces"
-
-[[lean_lib]]
-name = "TwoNew"
-
-[[lean_lib]]
-name = "SilentCore"
-
-[[lean_lib]]
-name = "SilentTruss"
-
-[[lean_lib]]
-name = "SilentAnchors"
-
-[[lean_lib]]
-name = "SilentBitruss"
-
-[[lean_lib]]
-name = "TilePeel"
-
-[[lean_lib]]
-name = "TileColors"
-
-[[lean_lib]]
-name = "TileFrontier"
-
-[[lean_lib]]
-name = "TileGeometry"
-
-[[lean_lib]]
-name = "TileCircuit"
-
-[[lean_lib]]
-name = "Cone"
-
-[[lean_lib]]
-name = "ButterflyCone"
-
-[[lean_lib]]
-name = "SilentCones"
-
-[[lean_lib]]
-name = "Capped"
-
-[[lean_lib]]
-name = "ProfileAxis"
-
-[[lean_lib]]
-name = "BlockTools"
-
-[[lean_lib]]
-name = "TriangleBlock"
-
-[[lean_lib]]
-name = "TriangleCap"
-
-[[lean_lib]]
-name = "ButterflyBlock"
-
-[[lean_lib]]
-name = "ButterflyCap"
-
+name = "BiFreeze"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
-name = "OnlineDAG"
-
-[[lean_lib]]
-name = "OnlineHosts"
-
-[[lean_lib]]
-name = "HostSize"
-
-[[lean_lib]]
-name = "Rollback"
-
-[[lean_lib]]
-name = "OnlineReduction"
-
-[[lean_lib]]
-name = "TwoBirthHost"
-
-[[lean_lib]]
-name = "TwoBirthDelta"
-
-[[lean_lib]]
-name = "TwoBirthOnline"
-
-[[lean_lib]]
-name = "DeltaFamily"
-
-[[lean_lib]]
-name = "PrefixEnum"
-
-[[lean_lib]]
-name = "LossSAT"
-
-[[lean_lib]]
-name = "FrozenLoss"
-
-[[lean_lib]]
-name = "LocalRules"
-
-[[lean_lib]]
-name = "BiLoss"
-
-[[lean_lib]]
-name = "GuardedRank"
-
-[[lean_lib]]
-name = "LinkWalk"
-
-[[lean_lib]]
-name = "PartProfile"
-
-[[lean_lib]]
-name = "PartCore"
-
-[[lean_lib]]
-name = "PartBlock"
-
-[[lean_lib]]
-name = "PartCone"
-
-[[lean_lib]]
-name = "PartOnline"
-
-[[lean_lib]]
-name = "PartSize"
-
-[[lean_lib]]
-name = "PartProbe"
-
-[[lean_lib]]
-name = "PartCircuit"
-
-[[lean_lib]]
-name = "ProfileLogic"
-
-[[lean_lib]]
-name = "ProfileCode"
-
-[[lean_lib]]
-name = "ProfileSAT"
-
-[[lean_lib]]
-name = "SelectorPadding"
-
-[[lean_lib]]
-name = "ProfileFront"
-
-[[lean_lib]]
-name = "SignedRing"
-
-[[lean_lib]]
-name = "SignedCNF"
-
-[[lean_lib]]
-name = "SignedSeal"
-
-[[lean_lib]]
-name = "SignedQuant"
-
-[[lean_lib]]
-name = "SignedBranches"
-
-[[lean_lib]]
-name = "SignedBudget"
-
-[[lean_lib]]
-name = "TimeWire"
-
-[[lean_lib]]
-name = "TimePad"
-
-[[lean_lib]]
-name = "TimeOnline"
-
-[[lean_lib]]
-name = "TimeTiles"
-
-[[lean_lib]]
-name = "SpanDelta"
-
-[[lean_lib]]
-name = "TimeGaps"
-
+name = "Crown"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
-name = "SpanSAT"
-
-[[lean_lib]]
-name = "NetDelta"
-
-[[lean_lib]]
-name = "BiBatch"
-
-[[lean_lib]]
-name = "FlipSAT"
-
-[[lean_lib]]
-name = "SignEdit"
-
-[[lean_lib]]
-name = "FlipPeel"
-
-[[lean_lib]]
-name = "DenseSchedule"
-
-[[lean_lib]]
-name = "UniformChange"
-
-[[lean_lib]]
-name = "GateFamily"
-
-[[lean_lib]]
-name = "GateOnline"
-
-[[lean_lib]]
-name = "RankLift"
-
+name = "CrownCycle"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
-name = "HyperTriangle"
-
-[[lean_lib]]
-name = "UniformSeal"
-
-[[lean_lib]]
-name = "ZeroLayer"
-
-[[lean_lib]]
-name = "UniformParts"
-
+name = "BicliqueBudget"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
 name = "BiBoundary"
-
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
 name = "BiTwo"
-
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
 name = "BiGap"
-
-[[lean_lib]]
-name = "BiEndpoint"
-
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
 name = "BiCoreBoundary"
-
+srcDir = "Lean/Bipartite"
+[[lean_lib]]
+name = "BiEndpoint"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
 name = "BiLadder"
-
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
-name = "WordRAM"
-
+name = "BiStream"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
-name = "WordBanks"
-
+name = "BiStreamCost"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
-name = "WordStream"
-
+name = "BiStreamIndex"
+srcDir = "Lean/Bipartite"
 [[lean_lib]]
-name = "WordSchedule"
+name = "BiStreamReplay"
+srcDir = "Lean/Bipartite"
+[[lean_lib]]
+name = "BiStreamScan"
+srcDir = "Lean/Bipartite"
 
+# Online
+[[lean_lib]]
+name = "OnlineDAG"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "OnlineHosts"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "OnlineReduction"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "Rollback"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "TwoBirthHost"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "TwoBirthDelta"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "TwoBirthOnline"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "HostSize"
+srcDir = "Lean/Online"
 [[lean_lib]]
 name = "WordAPI"
-
+srcDir = "Lean/Online"
 [[lean_lib]]
-name = "WordHosts"
-
-[[lean_lib]]
-name = "WordSpace"
-
+name = "WordBanks"
+srcDir = "Lean/Online"
 [[lean_lib]]
 name = "WordDriver"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "WordHosts"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "WordRAM"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "WordSchedule"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "WordSpace"
+srcDir = "Lean/Online"
+[[lean_lib]]
+name = "WordStream"
+srcDir = "Lean/Online"
+
+# Peeling
+[[lean_lib]]
+name = "Amplify"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "Butterfly"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "ButterflyCone"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "Cone"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "Capped"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "ButterflyBlock"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "TriangleBlock"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "TriangleCap"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "ButterflyCap"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "SilentAnchors"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "SilentBitruss"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "SilentCones"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "SilentCore"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "SilentTruss"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "BlockTools"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "GateFamily"
+srcDir = "Lean/Peeling"
+[[lean_lib]]
+name = "GateOnline"
+srcDir = "Lean/Peeling"
+
+# Multipartite
+[[lean_lib]]
+name = "ProfileAxis"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "ProfileLogic"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "ProfileCode"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "ProfileFront"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "ProfileSAT"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartCore"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartProfile"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartBlock"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartCircuit"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartCone"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartOnline"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartProbe"
+srcDir = "Lean/Multipartite"
+[[lean_lib]]
+name = "PartSize"
+srcDir = "Lean/Multipartite"
+
+# Temporal
+[[lean_lib]]
+name = "TileCircuit"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TileColors"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TileFrontier"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TileGeometry"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TilePeel"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TimeGaps"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TimeOnline"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TimePad"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TimeTiles"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "TimeWire"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "SpanDelta"
+srcDir = "Lean/Temporal"
+[[lean_lib]]
+name = "SpanSAT"
+srcDir = "Lean/Temporal"
+
+# Signed
+[[lean_lib]]
+name = "FlipPeel"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "FlipSAT"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignCover"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignEdit"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignedBranches"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignedBudget"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignedCNF"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignedMax"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignedQuant"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignedRing"
+srcDir = "Lean/Signed"
+[[lean_lib]]
+name = "SignedSeal"
+srcDir = "Lean/Signed"
+
+# Hypergraph
+[[lean_lib]]
+name = "HyperTriangle"
+srcDir = "Lean/Hypergraph"
+[[lean_lib]]
+name = "RankLift"
+srcDir = "Lean/Hypergraph"
+[[lean_lib]]
+name = "UniformChange"
+srcDir = "Lean/Hypergraph"
+[[lean_lib]]
+name = "UniformParts"
+srcDir = "Lean/Hypergraph"
+[[lean_lib]]
+name = "UniformSeal"
+srcDir = "Lean/Hypergraph"
+[[lean_lib]]
+name = "ZeroLayer"
+srcDir = "Lean/Hypergraph"
+
+# Enumeration
+[[lean_lib]]
+name = "BiBatch"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "BiLoss"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "DeltaFamily"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "DenseSchedule"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "NetDelta"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "PrefixEnum"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "LinkWalk"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "LocalRules"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "FrozenLoss"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "LossSAT"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "GuardedRank"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "SelectorPadding"
+srcDir = "Lean/Enumeration"
+[[lean_lib]]
+name = "CliqueReadout"
+srcDir = "Lean/Enumeration"
+
+# Separation
+[[lean_lib]]
+name = "Changes"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "Cascade"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "CascadeCore"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "CascadeCount"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "CascadeFaces"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "CascadeLevels"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "CoreTruss"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "DoubleBirth"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "DoubleCore"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "DoubleCount"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "DoubleFaces"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "DoubleLevels"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "ExactChannels"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "JointThreshold"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "OneChange"
+srcDir = "Lean/Separation"
+[[lean_lib]]
+name = "TwoNew"
+srcDir = "Lean/Separation"
+
+# Extremal
+[[lean_lib]]
+name = "CliqueExtremal"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Pivot"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "FivePoint"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Flat"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "MoonBound"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "EdgeBudget"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Stability"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "TripleShift"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Locked"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Minima"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "ComponentBound"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Tight"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "FullTwo"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Mass"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "RigidMIS"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Atoms"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "FrozenBound"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "PathBound"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Heavy"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Cubic"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "TwinCount"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Ports"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "LastCase"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "SaturationExact"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Threshold"
+srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Faces"
+srcDir = "Lean/Extremal"
