@@ -1,3 +1,4 @@
+import SilentCones
 import Cone
 import Threshold
 import ExactChannels
@@ -47,3 +48,8 @@ import SilentBitruss
 #print axioms Cone.edit
 #print axioms Cone.membership
 #print axioms Cone.coreThree
+#print axioms ButterflyCone.exact
+#print axioms ButterflyCone.edit
+#print axioms ButterflyCone.membership
+#print axioms SilentCones.query
+#print axioms SilentCore.cutoff
