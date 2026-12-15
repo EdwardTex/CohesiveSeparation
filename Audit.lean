@@ -1,3 +1,8 @@
+import BiBatch
+import SignEdit
+import FlipSAT
+import FlipPeel
+import DenseSchedule
 import TimeTiles
 import SpanSAT
 import TimeGaps
@@ -254,3 +259,44 @@ import SilentBitruss
 #print axioms SpanSAT.births
 #print axioms SpanSAT.timeFace
 #print axioms SpanSAT.losses
+#print axioms NetDelta.complete
+#print axioms NetDelta.generate
+#print axioms NetDelta.decode
+#print axioms NetDelta.classify
+#print axioms NetDelta.unique
+#print axioms NetDelta.sound
+#print axioms NetDelta.cover
+#print axioms NetDelta.recover
+#print axioms NetDelta.size
+#print axioms NetDelta.pair
+#print axioms NetDelta.triple
+#print axioms BiBatch.upward
+#print axioms BiBatch.root
+#print axioms BiBatch.extensionSound
+#print axioms BiBatch.direct
+#print axioms BiBatch.newColumn
+#print axioms BiBatch.classify
+#print axioms BiBatch.lift
+#print axioms BiBatch.existsLoss
+#print axioms SignEdit.read
+#print axioms SignEdit.write
+#print axioms SignEdit.maximalIff
+#print axioms SignEdit.partition
+#print axioms SignEdit.incompatible
+#print axioms SignEdit.same
+#print axioms SignEdit.sumBound
+#print axioms FlipSAT.interior
+#print axioms FlipSAT.outside
+#print axioms FlipSAT.fullMax
+#print axioms FlipSAT.losses
+#print axioms FlipPeel.key
+#print axioms FlipPeel.strip
+#print axioms FlipPeel.stable
+#print axioms FlipPeel.restrict
+#print axioms FlipPeel.transfer
+#print axioms FlipPeel.negative
+#print axioms FlipPeel.answer
+#print axioms DenseSchedule.advance
+#print axioms DenseSchedule.budget
+#print axioms DenseSchedule.accounted
+#print axioms DenseSchedule.finish

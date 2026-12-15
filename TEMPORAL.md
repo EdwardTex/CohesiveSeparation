@@ -181,7 +181,7 @@ B = (10)^(h−1) 1^(γ−h) 0^(W−γ−h+1)
 |---|---|---|
 | [TimeWire](TimeWire.lean)、[TimePad](TimePad.lean)、[TimeOnline](TimeOnline.lean) | 局部端口等价、路径投影和展开、四环全尺度标签、在线单次编辑与变化位 | 一般可达性分层、NL 上界、第三层环电路 |
 | [TimeTiles](TimeTiles.lean) | 给定旗标关联、时钟、连通和开关条件时的电路求值、在线投影与标签 | 周期网格商图满足这些条件、物理规模、挂件与高阈值扩展 |
-| [SpanDelta](SpanDelta.lean)、[TimeGaps](TimeGaps.lean) | 区间伸长、两类失效与唯一性、插入窗口计数、有序时间失效段推出交替序列及每个新生解的候选数上界 | 选取各段代表、对新生解求和、取等例、枚举调度 |
+| [SpanDelta](SpanDelta.lean)、[TimeGaps](TimeGaps.lean) | 区间伸长、两类失效与唯一性、插入窗口计数、有序时间失效段推出交替序列及每个新生解的候选数上界 | 选取各段代表、对新生解求和、取等例、具体代码与[调度不变量](DenseSchedule.lean)的对应 |
 | [SpanSAT](SpanSAT.lean) | 两层赋值与新生、时间失效的等价 | 私有块冻结、复杂度类与渐近代价 |
 
 Lean 中区间是自然数的凸子集。遗传性使用包含空集和单点的可行族，最后只报告至少两点的解，较小集合不影响这些解的极大性。Lean 审计不认证 Python 代码、word RAM 实现和外部复杂度假设。

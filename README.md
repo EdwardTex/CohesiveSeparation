@@ -43,6 +43,12 @@ When the number of parts is itself an input, [profile change detection (中文)]
 
 For cliques requiring γ contacts per pair in every window of width W, one insertion causes at most **3 + min(γ, W−γ+1)** losses per birth. This is sharp even with both event profiles frozen. [Joint enumeration](scripts/time_clique.py) has polynomial delay and space. Deciding whether any old clique disappears is NP-complete even if all losses come from extending the duration. These results are separate from the PDF.
 
+## Mixed batches and sign changes
+
+[Endpoint comparisons (中文)](NET.md) give polynomial delay and space for reporting either side of the change in closed bicliques under arbitrary mixed updates, allowing empty shores. For ordinary cliques, balanced cliques and transitive tournaments, the joint delay bound depends on the number of edited pairs. See the [reference algorithms](scripts/net_delta.py).
+
+[Flipping one sign (中文)](RESIGN.md) gives a sharp threshold for balanced Truss maintenance. When exactly two maximal balanced cliques change, only the edited edge can change level. With one loss and two births, detecting a level change is P-complete, even with frozen positive and negative Core profiles. The online lower bound assumes OMv. These results are separate from the PDF.
+
 ## Check the proofs
 
 Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file pins Lean 4.19.0. The proofs use Lean's standard library. The audit uses Bash and Python 3.
@@ -61,9 +67,11 @@ python3 -B scripts/check_signed_enum.py
 python3 -B scripts/check_time_events.py
 python3 -B scripts/check_time_clique.py
 python3 -B scripts/check_span_sat.py
+python3 -B scripts/check_net_delta.py
+python3 -B scripts/check_sign_edit.py
 ```
 
-The script builds 121 library modules and prints the transitive axiom dependencies of 221 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+The script builds 127 library modules and prints the transitive axiom dependencies of 262 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
 
 ## Build the paper
 
