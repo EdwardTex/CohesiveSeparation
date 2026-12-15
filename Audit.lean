@@ -1,3 +1,6 @@
+import SlideClock
+import BandPeel
+import BatchCap
 import LiteralSwitch
 import Exchange
 import QuotaBlock
@@ -914,3 +917,31 @@ import SilentBitruss
 #print axioms LiteralSwitch.expand
 #print axioms LiteralSwitch.project
 #print axioms LiteralSwitch.freeze
+
+#print axioms BatchCap.gain
+#print axioms BatchCap.feasible
+#print axioms BatchCap.batch
+#print axioms BatchCap.level
+#print axioms BatchCap.effective
+#print axioms BatchCap.truncate
+
+#print axioms BandPeel.combine
+#print axioms BandPeel.concat
+#print axioms BandPeel.constant
+#print axioms BandPeel.greatestOut
+#print axioms BandPeel.split
+#print axioms BandPeel.decode
+#print axioms BandPeel.same
+#print axioms BandPeel.unionTest
+
+#print axioms SlideClock.step
+#print axioms SlideClock.stay
+#print axioms SlideClock.equalSpans
+#print axioms SlideClock.standby
+#print axioms SlideClock.guard
+#print axioms SlideClock.blocked
+#print axioms SlideClock.select
+#print axioms SlideClock.gateGap
+#print axioms SlideClock.clockGuard
+#print axioms SlideClock.lastContact
+#print axioms SlideClock.ringCount

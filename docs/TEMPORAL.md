@@ -2,6 +2,8 @@
 
 [复杂度总表](../ATLAS.md) · [在线计算模型](ONLINE.md) · [极大解枚举](ENUMERATION.md) · [Lean 审计](../Audit.lean)
 
+[每时刻一条事件的连续定长滑窗](SLIDE.md#result)给出两族共同的常数时间算法，以及增长半径下的[Core](SLIDE-CORE.md#cost)和[Truss](SLIDE.md#cost)独立冻结分离。
+
 [一次改时和滑窗过期](EXCHANGE.md#time)允许见证同时失效和生效，另有[按记录条数的 FIFO 在线下界](EXCHANGE.md#cost)。
 
 在给定时间窗取交图会丢掉交错出现的支撑。本页保留事件身份。两个剥离问题都在三个时间戳上编码计算，阈值 2 却有不同的并行上界。极大团同时记录顶点和持续区间。仅仅延长区间，就足以让失效判定编码 SAT。

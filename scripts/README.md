@@ -20,6 +20,8 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Unit-rate windows · 单位速率滑窗 | [SLIDE](../docs/SLIDE.md) · [Core](../docs/SLIDE-CORE.md) | [Boundary tables](check_band_peel.py) · [Truss](check_slide.py) · [Core](check_slide_core.py) |
+| Sign batches · 批量改号 | [BATCH-CAP](../docs/BATCH-CAP.md) | [Incidence and sign batches](check_batch_cap.py) |
 | Mixed edits · 等计数交换 | [EXCHANGE](../docs/EXCHANGE.md) | [Physical switches and saturated layers](check_exchange.py) |
 | Face incidence · 面关联图 | [INCIDENCE](../docs/INCIDENCE.md) · [PORTS](../docs/PORTS.md) | [All families on five vertices](check_faces.py) · [Port checks](check_incidence.py) · 加 `--full` 覆盖至 r=5 的双端开关与至 r=3 的单点开关 |
 | Typed faces · 带类型的面 | [COLOR](../docs/COLOR.md) · [COLOR-HARD](../docs/COLOR-HARD.md) | [Multi-demand peeling](check_color_layer.py) · [Uniform edges and switches](check_colored.py) |

@@ -2,6 +2,36 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="slide"></a>
+
+## One event per tick, two independent peeling problems
+
+Every integer time, including the initial window, carries one undirected event. Advance the same width $W$ by one tick each step. Compare only events present in both snapshots. The time stamp identifies an event, so two records on the same pair are distinct. [Definitions](docs/SLIDE.md#result)
+
+**Fixed radius.** At radius $d$, encode a candidate solution by its membership bits. Checking one bit uses at most $2d+1$ consecutive positions. Every segment records feasible pairs of $2d$-bit boundary states. For each pair there is a greatest feasible output string, since feasible traces are closed under union. When joining two segments, take the bitwise union of all feasible middle states. The two child strings at this state concatenate to the greatest parent string. A pair of child equivalence classes identifies the parent string exactly. [Proof](docs/SLIDE.md#band) · [Lean](Lean/Incidence/BandPeel.lean)
+
+Two adjacent windows share a long interval with identical tests. Compare their greatest strings by using the **same** interval table in both contexts, then check the explicit boundary bits. Incrementally building suffixes of the last completed block gives worst-case $2^{O(d)}$ time per slide and $W2^{O(d)}$ space and preprocessing. For fixed $d$ all levels at this radius admit NC¹ circuits and worst-case constant time for the change flag. A tree supports reporting $h$ changes in $2^{O(d)}(1+h)\log(2W)$ time. [Algorithm](docs/SLIDE.md#queue) · [Tests](scripts/check_band_peel.py)
+
+**Growing radius.** Set $D=W/6$ and hold the aggregate graph and hence its maximal cliques fixed. Only one threshold at radius $D$ can change on survivors. For every fixed target below, the indicated completeness applies to static membership and the one-step target change flag.
+
+| Target | Complexity | Independent observable |
+|---|---|---|
+| [Event Core 2](docs/SLIDE-CORE.md#two) | NL-complete | Every Truss label is zero |
+| [Event Core $k\ge3$](docs/SLIDE-CORE.md#gate) | P-complete | Every Truss label is zero |
+| [Event Truss $k\ge2$](docs/SLIDE.md#clock) | P-complete | [Every surviving Core label is fixed](docs/SLIDE.md#core) |
+
+For Truss, the expiring event and either possible arrival have identical multisets of triangle spans. For Core, a private block switches on exactly one radius above the target. Under OMv even amortized $O(N^{1/2-\varepsilon})$ updates on completely frozen histories are excluded for a deterministic exact word RAM with polynomial preprocessing. [Truss reduction](docs/SLIDE.md#cost) · [Core reduction](docs/SLIDE-CORE.md#cost) · [Lean clock and local tests](Lean/Temporal/SlideClock.lean) · [Core tests](scripts/check_slide_core.py) · [Truss tests](scripts/check_slide.py)
+
+<a name="batch-cap"></a>
+
+## A batch of sign flips can use unchanged witnesses
+
+**Incidence theorem.** For mixed insertions and deletions of witnesses on fixed objects, checking feasibility of all old layers only requires retesting the minimum-level members of lost witnesses at their own old levels. To exclude all gains, it suffices that each fresh witness has a member whose old level reaches its new raw support. This test is also necessary if each fresh witness has some member meeting its new raw bound on at least one side. The certifying object and level can vary by witness. Linear work on explicit incidence tables, uniform TC⁰ in parallel. [Proof](docs/BATCH-CAP.md#test) · [Lean](Lean/Incidence/BatchCap.lean)
+
+**Signed application.** Preserve the raw balanced triangle count of each of $t$ simultaneously flipped edges. Exactly one maximal balanced clique disappears and one appears. Supply the correct old decomposition. For fixed $k\ge2$, detecting any change in the $k$-layer is in AC⁰ through $t=k$ and P-complete at $k+1$. If every flipped edge with changed witnesses has raw support at most $k$, the two thresholds move to $k+1$ and $k+2$. For the full decomposition the flag is in TC⁰ through two flips and P-complete at three. [Statements](docs/BATCH-CAP.md#result) · [Upper bound](docs/BATCH-CAP.md#upper) · [Tighter case](docs/BATCH-CAP.md#spare)
+
+All changed triangles on the new side lie in its unique new maximal clique. A flipped edge outside that clique has only unchanged balanced triangles. Each such triangle consumes another flipped edge. At most $t-1$ can help. The lower bounds place these unchanged triangles in a balanced clique whose incident signs change together. [First construction](docs/BATCH-CAP.md#star) · [Raw cap construction](docs/BATCH-CAP.md#tight) · [Online consequence and scope](docs/BATCH-CAP.md#cost) · [Tests](scripts/check_batch_cap.py)
+
 <a name="exchange"></a>
 
 ## One changed object, three different thresholds

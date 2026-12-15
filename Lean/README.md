@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Sliding windows · 滑窗 | [BandPeel](Incidence/BandPeel.lean) · [SlideClock](Temporal/SlideClock.lean) | [边界表](../docs/SLIDE.md#band) · [时钟](../docs/SLIDE-CORE.md#guard) |
+| Sign batches · 批量改号 | [BatchCap](Incidence/BatchCap.lean) | [多对象冻结判据](../docs/BATCH-CAP.md#test) |
 | Mixed edits · 混合编辑 | [Exchange](Incidence/Exchange.lean) · [LiteralSwitch](Incidence/LiteralSwitch.lean) | [单层证全表与双向编辑](../docs/EXCHANGE.md#audit) |
 | 共享替身与任意阶差 | [FaceCopies](Incidence/FaceCopies.lean) · [FaceReplica](Incidence/FaceReplica.lean) | [极小实例降阶](../docs/FACE-COPIES.md#drop) · [压缩与展开](../docs/FACE-COPIES.md#compression) · [接口保护](../docs/FACE-COPIES.md#port) |
 | 局部极小性与跨阶冻结 | [FaceShadow](Incidence/FaceShadow.lean) · [FaceProduct](Incidence/FaceProduct.lean) · [FaceGuard](Incidence/FaceGuard.lean) | [记录过滤](../docs/RANK-ISOLATION.md#shadow) · [乘积下界](../docs/RANK-ISOLATION.md#profile) · [见证删除次序](../docs/RANK-ISOLATION.md#freeze) |

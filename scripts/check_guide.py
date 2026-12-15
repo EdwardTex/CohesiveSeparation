@@ -63,6 +63,14 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'THEOREMS.md#slide', 'THEOREMS.md#batch-cap', 'docs/SLIDE.md#result',
+                 'docs/BATCH-CAP.md#upper', 'docs/BATCH-CAP.md#star', 'docs/BATCH-CAP.md#tight',
+                 'Lean/Incidence/BandPeel.lean', 'Lean/Incidence/BatchCap.lean',
+                 'Lean/Temporal/SlideClock.lean', 'scripts/check_batch_cap.py', 'scripts/check_slide.py',
+                 'scripts/check_slide_core.py', 'scripts/check_band_peel.py'} <= set(all_links)
+                and {'docs/SLIDE.md#band', 'docs/SLIDE.md#queue', 'docs/SLIDE.md#proof',
+                     'docs/SLIDE-CORE.md#two', 'docs/SLIDE-CORE.md#gate'} <=
+                {url for row in matrix for url in row}, f'{path} missing sliding windows or sign batches')
         require({'THEOREMS.md#exchange', 'docs/EXCHANGE.md#result', 'docs/EXCHANGE.md#host',
                  'docs/EXCHANGE.md#cost', 'docs/EXCHANGE.md#audit', 'scripts/check_exchange.py',
                  'Lean/Incidence/Exchange.lean', 'Lean/Incidence/LiteralSwitch.lean'} <= set(all_links)

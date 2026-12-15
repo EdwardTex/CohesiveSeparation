@@ -19,6 +19,23 @@
 
 ## Our results and proofs
 
+### Can the same window hide two different computations?
+
+**Our result for one event per tick.** Slide a fixed-width window one tick at a time. Its aggregate graph and every maximal clique can stay identical. Only one radius and one threshold can change on surviving events. We can choose whether Core or Truss carries the computation. [English theorem](THEOREMS.md#slide) · [中文证明](docs/SLIDE.md#result)
+
+| Radius and target | Static membership and one-step change | Online maintenance |
+|---|---|---|
+| Fixed radius, Core and Truss | [NC¹ via boundary tables](docs/SLIDE.md#band) | [Worst-case O(1) change flag](docs/SLIDE.md#queue) |
+| One sixth of window width, Core level 2 | [NL-complete](docs/SLIDE-CORE.md#two) | [All Truss labels frozen](docs/SLIDE-CORE.md#cost) |
+| Same radius, Core level ≥3 | [P-complete](docs/SLIDE-CORE.md#gate) | [All Truss labels frozen](docs/SLIDE-CORE.md#result) |
+| Same radius, Truss support ≥2 | [P-complete](docs/SLIDE.md#proof) | [All Core labels frozen](docs/SLIDE.md#core) |
+
+For the last three rows, [OMv rules out truly sub-square-root updates](docs/SLIDE.md#cost) even charging only histories with every surviving label frozen. The width grows with input size. [Lean composition](Lean/Incidence/BandPeel.lean) · [Lean timing](Lean/Temporal/SlideClock.lean) · [Boundary tests](scripts/check_band_peel.py) · [Core tests](scripts/check_slide_core.py) · [Truss tests](scripts/check_slide.py)
+
+### How many sign flips suffice with one lost and one new balanced clique?
+
+Flip $t$ signs together, preserving each flipped edge's raw support. With old labels, detecting any change at a fixed Truss level $k\ge2$ is [in AC⁰ for $t\le k$](docs/BATCH-CAP.md#upper) and [P-complete at $k+1$](docs/BATCH-CAP.md#star). If every flipped edge that actually changes triangle witnesses has raw support at most $k$, the boundary moves to [$k+2$](docs/BATCH-CAP.md#tight). [General test](docs/BATCH-CAP.md#test) · [English theorem](THEOREMS.md#batch-cap) · [Lean](Lean/Incidence/BatchCap.lean) · [Tests](scripts/check_batch_cap.py)
+
 ### Can an edit hide a computation without changing support counts?
 
 **Our witness exchange theorem.** Use the same incidence graph for a sign flip and an event retiming. Hold the edited object's triangle count fixed. The answer depends on which old labels the algorithm receives and which labels it must compare. [Theorem in English](THEOREMS.md#exchange) · [中文证明](docs/EXCHANGE.md#result)
@@ -163,7 +180,7 @@ The matrices below track **seven graph types, three families and three complexit
 ### Reading the matrices
 
 - **Static and parallel** refer to the same decision problem. For peeling, query one object at the indicated fixed threshold. Full decomposition gives these answers. [P barrier](ATLAS.md#models) means a uniform NC algorithm would imply P = NC. See [general work and depth bounds](ATLAS.md#peeling-cost).
-- **Dynamic** refers to exact online insertions after polynomial preprocessing. **Frozen LB** rules out simultaneously achieving update $O(N^{1/2-\varepsilon})$ and final query $O(N^{1-\varepsilon})$ for any fixed ε > 0, even when the time guarantee applies only to histories with no old label changes. **Existence LB** uses the same exponents for pattern detection without that promise. Both are conditional on [OMv, via OuMv Theorem 2.7](https://arxiv.org/pdf/1511.06773#page=14). N bounds vertices plus relation records. A **flag** asks whether any old membership or label changed.
+- **Dynamic** defaults to exact online insertions after polynomial preprocessing. A sign batch is atomic. A window slide compares only surviving events. **Frozen LB** rules out simultaneously achieving update $O(N^{1/2-\varepsilon})$ and final query $O(N^{1-\varepsilon})$ for any fixed ε > 0, even when the time guarantee applies only to histories with no old label changes. **Existence LB** uses the same exponents for pattern detection without that promise. Both are conditional on [OMv, via OuMv Theorem 2.7](https://arxiv.org/pdf/1511.06773#page=14). N bounds vertices plus relation records. A **flag** asks whether any old membership or label changed.
 - A result link gives a proof or reduction. The last column links selected Lean lemmas and relevant papers. External papers may supply a definition or a starting problem. The [full atlas](ATLAS.md) specifies reductions, parameter domains and [open questions](ATLAS.md#open).
 
 <a name="core"></a>
@@ -178,7 +195,7 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 | Directed | [(1,1) NL-complete](docs/GAP.md#three) · [In/out (3,3) P-complete](ATLAS.md#directed) | [Unit target LB](docs/GAP.md#cost) · [Frozen LB](ATLAS.md#directed) | [NL case in NC²](docs/GAP.md#three) · [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] |
 | Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] |
 | Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Any nonunit positive profile in ≥3 parts P-complete](docs/QUOTA.md#vertex) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] |
-| Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) | [All radii frozen LB](docs/TEMPORAL.md#time) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
+| Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) · [unit-rate windows](docs/SLIDE-CORE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE-CORE.md#cost) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
 | Signed | [Positive/negative minima (3,1) P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
 | Uniform hypergraph | [Induced degree ≥2 P-complete](docs/UNIFORM.md#core) · [rank isolation](docs/RANK-ISOLATION.md#host) | [Frozen LB with one birth](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [P barrier](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [circuit problem][cvp] |
 
@@ -194,8 +211,8 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 | Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Any gap and positive quotas](docs/QUOTA.md#result) · [Any gap at unit demands](docs/GAP.md#result) · [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Quota LB](docs/QUOTA.md#cost) · [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
-| Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
-| Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) · [equal counts](docs/EXCHANGE.md#signed) | [P barrier](docs/HUB-TRANSFER.md#other) · [old table](docs/EXCHANGE.md#test) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
+| Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) · [unit-rate windows](docs/SLIDE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE.md#cost) | [P barrier](docs/TEMPORAL.md#truss) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
+| Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) · [equal counts](docs/EXCHANGE.md#signed) · [batches](docs/BATCH-CAP.md#result) | [P barrier](docs/HUB-TRANSFER.md#other) · [old table](docs/EXCHANGE.md#test) · [batch AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
 | Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
@@ -251,6 +268,10 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_batch_cap.py
+python3 -B scripts/check_band_peel.py
+python3 -B scripts/check_slide.py
+python3 -B scripts/check_slide_core.py
 python3 -B scripts/check_face_shadow.py
 python3 -B scripts/check_face_copies.py
 python3 -B scripts/check_face_branch.py
@@ -274,7 +295,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [202 modules](lakefile.toml) · [814 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [205 modules](lakefile.toml) · [839 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

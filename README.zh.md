@@ -19,6 +19,23 @@
 
 ## 原创研究与证明
 
+### 聚合图不变，滑窗里能藏下哪两种计算？
+
+**我们的单位速率滑窗定理。** 每个时刻恰有一条事件，定长窗口逐格移动。聚合图和全部极大团可以始终相同。幸存事件只有一个半径的一个阈值可能改变，而且可以选择由 Core 或 Truss 承载计算。[英文定理](THEOREMS.md#slide) · [中文证明](docs/SLIDE.md#result)
+
+| 半径与目标 | 静态成员及单步变化 | 在线维护 |
+|---|---|---|
+| 固定半径，Core 与 Truss | [边界表算法，NC¹](docs/SLIDE.md#band) | [变化位最坏 O(1)](docs/SLIDE.md#queue) |
+| 半径为窗宽的六分之一，Core 第 2 层 | [NL 完全](docs/SLIDE-CORE.md#two) | [全部 Truss 层号冻结](docs/SLIDE-CORE.md#cost) |
+| 同一半径，Core 第 3 层起 | [P 完全](docs/SLIDE-CORE.md#gate) | [全部 Truss 层号冻结](docs/SLIDE-CORE.md#result) |
+| 同一半径，Truss 支撑 2 起 | [P 完全](docs/SLIDE.md#proof) | [全部 Core 层号冻结](docs/SLIDE.md#core) |
+
+后三行窗宽随输入规模增长。即使只在所有幸存标签全程冻结时计时，也有 [OMv 条件下的平方根更新障碍](docs/SLIDE.md#cost)。[Lean 拼接](Lean/Incidence/BandPeel.lean) · [Lean 时钟](Lean/Temporal/SlideClock.lean) · [边界表测试](scripts/check_band_peel.py) · [Core 测试](scripts/check_slide_core.py) · [Truss 测试](scripts/check_slide.py)
+
+### 极大平衡团只失一生一，改几条边能承载计算？
+
+同时翻转 $t$ 条边的符号，逐条保持原始支撑数。给定旧表，判断第 $k\ge2$ 层是否改变，在 [$t\le k$ 时属于 AC⁰](docs/BATCH-CAP.md#upper)，在 [$t=k+1$ 时已 P 完全](docs/BATCH-CAP.md#star)。如果真正更换三角形见证的改号边原始支撑均至多为 $k$，分界移到 [$k+2$](docs/BATCH-CAP.md#tight)。[一般判据](docs/BATCH-CAP.md#test) · [英文定理](THEOREMS.md#batch-cap) · [Lean](Lean/Incidence/BatchCap.lean) · [测试](scripts/check_batch_cap.py)
+
 ### 支撑总数不变，一次编辑还能藏下多少计算？
 
 **我们的见证交换定理。** 用同一张关联图处理改号和改时。固定被编辑对象的三角形总数后，判定难度还取决于给算法哪些旧标签、要求它比较哪些层。[英文定理](THEOREMS.md#exchange) · [中文证明](docs/EXCHANGE.md#result)
@@ -163,7 +180,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 ### 如何读表
 
 - **静态与并行**针对同一判定问题。剥离类给定阈值，问指定对象是否存活。完整分解至少能回答这个问题。[P 障碍](ATLAS.md#models)表示若有一致 NC 算法则 P = NC。另见[剥离的通用工作量与深度上界](ATLAS.md#peeling-cost)。
-- **动态**采用多项式预处理后的确定性精确在线插入模型。**零变下界**表示对任意固定 ε > 0，即使只在旧标签全程冻结的序列上要求速度，也不能同时达到更新 $O(N^{1/2-\varepsilon})$ 和末次查询 $O(N^{1-\varepsilon})$。**存在下界**用同一对指数排除小结构存在性查询，不加冻结条件。两者都以 [OMv 猜想及 OuMv 定理 2.7](https://arxiv.org/pdf/1511.06773#page=14) 为前提。N 计顶点与关系记录总数上界。**变化位**只问任一旧对象的成员位或标签有无变化。
+- **动态**默认采用多项式预处理后的确定性精确在线插入模型。批量改号只比较两端，滑窗只比较幸存事件。**零变下界**表示对任意固定 ε > 0，即使只在旧标签全程冻结的序列上要求速度，也不能同时达到更新 $O(N^{1/2-\varepsilon})$ 和末次查询 $O(N^{1-\varepsilon})$。**存在下界**用同一对指数排除小结构存在性查询，不加冻结条件。两者都以 [OMv 猜想及 OuMv 定理 2.7](https://arxiv.org/pdf/1511.06773#page=14) 为前提。N 计顶点与关系记录总数上界。**变化位**只问任一旧对象的成员位或标签有无变化。
 - 每格链接给出证明或归约。最右列列出部分 Lean 引理及相关论文，文献有时只提供模型或出发问题。[详细总表](ATLAS.md)给出各项参数域、归约与[开放问题](ATLAS.md#open)。
 
 <a name="core"></a>
@@ -178,7 +195,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 有向 | [(1,1) NL 完全](docs/GAP.md#three) · [入出 (3,3) 为 P 完全](ATLAS.md#directed) | [全 1 目标下界](docs/GAP.md#cost) · [零变下界](ATLAS.md#directed) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [出发问题][cf] |
 | 二部 | [一岸为 1 在 AC⁰，(2,2) 为 L 完全](docs/BIPARTITE.md#low) · [其余正阈值对 P 完全](docs/BIPARTITE.md#core) | [(2,2) 多对数](docs/BIPARTITE.md#low) · [高阈值对零变下界](docs/BIPARTITE.md#core) | [低阈值在 NC²](docs/BIPARTITE.md#low) · [高阈值有 P 障碍](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [命题 6][cf] |
 | 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] |
-| 时序 | [半径 ≥1 时第 2 层 NL 完全](docs/TEMPORAL.md#reachability) · [≥3 为 P 完全](docs/TEMPORAL.md#core) | [全半径零变下界](docs/TEMPORAL.md#time) | [2 在 NC²](docs/TEMPORAL.md#reachability) · [≥3 有 P 障碍](docs/TEMPORAL.md#core) | [Lean](Lean/Temporal/TimeWire.lean) · [事件模型][events] |
+| 时序 | [半径 ≥1 时第 2 层 NL 完全](docs/TEMPORAL.md#reachability) · [≥3 为 P 完全](docs/TEMPORAL.md#core) · [单位速率滑窗](docs/SLIDE-CORE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE-CORE.md#cost) | [2 在 NC²](docs/TEMPORAL.md#reachability) · [≥3 有 P 障碍](docs/TEMPORAL.md#core) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeWire.lean) · [事件模型][events] |
 | 符号 | [正负度双下限 (3,1) 为 P 完全](ATLAS.md#signed) | [零变下界](ATLAS.md#signed) | [P 障碍](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [另见负度上限][caps] |
 | 均匀超图 | [诱导超边度 ≥2 为 P 完全](docs/UNIFORM.md#core) · [跨阶隔离](docs/RANK-ISOLATION.md#host) | [仅新生一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [电路问题][cvp] |
 
@@ -194,8 +211,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
 | 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | 多部 | [任意阶差与正配额](docs/QUOTA.md#result) · [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [配额下界](docs/QUOTA.md#cost) · [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
-| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
-| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
+| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) · [单位速率滑窗](docs/SLIDE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE.md#cost) | [P 障碍](docs/TEMPORAL.md#truss) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
+| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) · [批量改号](docs/BATCH-CAP.md#result) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) · [批量 AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
 | 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [均有 P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] |
 
 **同一结构，任务不同，分界也不同。** 每步至多新生三个闭合二部团且无失效时，[支撑 2 的全部成员位](docs/BISTREAM.md)可在 O(1) 时间查询，在所有合法序列上可用摊还 $O(N^{35/72}\log N)$ 时间维护。[四次新生](docs/BIPARTITE.md#switch)已足以触发条件平方根下界。如果问的是**任意层号**有无变化，两次新生就够了。见[参考实现](scripts/bitruss_stream.py)。
@@ -251,6 +268,10 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_batch_cap.py
+python3 -B scripts/check_band_peel.py
+python3 -B scripts/check_slide.py
+python3 -B scripts/check_slide_core.py
 python3 -B scripts/check_face_shadow.py
 python3 -B scripts/check_face_copies.py
 python3 -B scripts/check_face_branch.py
@@ -274,7 +295,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [202 个模块](lakefile.toml) · [814 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [205 个模块](lakefile.toml) · [839 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -2,6 +2,8 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "BandPeel",
+  "BatchCap",
   "LiteralSwitch",
   "Exchange",
   "FaceShadow", "FaceProduct", "FaceGuard", "FaceCopies", "FaceReplica",
@@ -30,6 +32,7 @@ defaultTargets = [
   "ProfileAxis", "ProfileLogic", "ProfileCode", "ProfileFront", "ProfileSAT", "PartCore",
   "PartProfile", "PartBlock", "PartCircuit", "PartCone", "PartOnline", "PartProbe", "PartSize",
   # Temporal
+  "SlideClock",
   "TileCircuit", "TileColors", "TileFrontier", "TileGeometry", "TilePeel", "TimeGaps",
   "TimeOnline", "TimePad", "TimeTiles", "TimeWire", "SpanDelta", "SpanSAT",
   # Signed
@@ -682,3 +685,15 @@ srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "LiteralSwitch"
 srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchCap"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BandPeel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SlideClock"
+srcDir = "Lean/Temporal"
