@@ -2,6 +2,7 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "Keyed", "PartFaces",
   "Incidence", "FaceCount", "FaceBarrier", "PortTransfer",
   "ColorCount", "ColorLayer", "ColorEdit", "ColorSelect", "ColorLocal",
   "ColorGraph", "ColorSwap", "ColorCharge", "ColorSharp",
@@ -585,3 +586,9 @@ srcDir = "Lean/Extremal"
 [[lean_lib]]
 name = "Faces"
 srcDir = "Lean/Extremal"
+[[lean_lib]]
+name = "Keyed"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "PartFaces"
+srcDir = "Lean/Multipartite"

@@ -35,7 +35,7 @@
 | 二部 Bi-Core | 一岸 1 在 AC⁰，(2,2) 为 L 完全，其余固定正阈值对 P 完全 | (2,2) 多对数，其余双坐标≥2 有零变下界，D=2 | (2,2) 在 NC²，高阈值 P 障碍 | [归约](docs/BIPARTITE.md)，L BiCoreBoundary、BiLadder |
 | 二部 Bitruss | 蝴蝶 1 在 AC⁰，固定 k≥2 为 P 完全 | k≥2 有零变下界。k=1 有第 1 层变化位下界 | k≥2 有 P 障碍 | [归约](docs/BIPARTITE.md)，L BiEndpoint、BiGap、BiTwo |
 | 多部 Multi-Core | 各异部 3 或三部 (1,1,2)，P 完全 | 全正向量零变下界 | P 障碍 | P C，L [PartCircuit](Lean/Multipartite/PartCircuit.lean)、[PartOnline](Lean/Multipartite/PartOnline.lean) |
-| 多部 Motif-Truss | 各第三部 3 或四部 (1,1,2,1)，P 完全 | 全正向量零变下界 | P 障碍 | P C，L [PartCone](Lean/Multipartite/PartCone.lean)、[PartProbe](Lean/Multipartite/PartProbe.lean) |
+| 多部 Motif-Truss | [四部 (3,1,1,1) 单团新生 P 完全](docs/ONE-BIRTH.md#static) | [全正向量零变下界](docs/ONE-BIRTH.md#online) | [变化位随阈值从 AC⁰ 至 P 完全](docs/ONE-BIRTH.md#classification) | P C，L [PartFaces](Lean/Multipartite/PartFaces.lean)、[PartCone](Lean/Multipartite/PartCone.lean)、[PartProbe](Lean/Multipartite/PartProbe.lean) |
 | 时序 Core | 交图 3 为 P 完全。事件半径 1 下 2 为 NL 完全，3 为 P 完全 | 交图与事件全尺度零变下界 | 事件 2 在 NC²，3 有 P 障碍 | P D，L [TimeOnline](Lean/Temporal/TimeOnline.lean) |
 | 时序 Truss | 交图支撑 3、事件半径 2 支撑 2 均 P 完全 | 交图与事件全尺度零变下界 | P 障碍 | P D，L [TimeTiles](Lean/Temporal/TimeTiles.lean) |
 | 符号 Core | 正负度 (3,1)，P 完全 | 零变下界 | P 障碍 | L SignedPair，P E |
@@ -97,6 +97,8 @@
 
 B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIPARTITE.md)还覆盖任意固定的内部阈值域，只要两坐标都至少为 2 且域中含有 (2,2) 以外的一对。多部 Truss 的对角归约中，开关块的新边副本在每个第三部都有 K 个已接好的共同邻居，其他所需边由永久块支撑，故新副本一出现就有最终对角层号。
 
+**统一归约。** [带去重的支撑系统](docs/KEYED.md)可归约到[四部宿主](docs/ONE-BIRTH.md#host)，每个正输入位只需插一条边。支撑表展开的成本须单独核算。对任意固定 $r\ge 2$ 和 $p\ge r+2$，同一结论适用于所有 $r$ 点团按缺部计数的模型。
+
 **全正域加强。** [多部图中的标签冻结与变化判定](docs/POSITIVE.md)给出了独立的非对角归约。三部核查询 (1,1,2)，三部 Truss 查询 (2,2,2)，四部 Truss 查询 (1,1,2,1)。负例每步所有旧对象的完整正向量都冻结。每个固定的更大部数可用单点部推广。只要求判断有无旧标签变化也有同一更新下界，省去指定查询。
 
 **完整向量定理。** 在同一顶点集上，若每步插入后所有旧对象的完整向量不变，则有以下限制。
@@ -108,7 +110,7 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 | 多部核，p≥3，全正 | 即使新边恰为唯一新生团也可能冻结或解冻 | 变化位 P 完全，见 [PartCircuit.flag](Lean/Multipartite/PartCircuit.lean) |
 | 多部核，允许零坐标 | 无 | 只打开部 j 的阈值，部 j 的点自身无条件保留，能从异部点直接读出到 j 的邻居数 |
 | 三部三角形支撑，全正 | 恰好是不形成三角形的插入 | 侧边只需一个见证，见 [Part.rigid](Lean/Multipartite/PartProfile.lean) |
-| 多部三角形支撑，p≥4，全正 | 即使形成三角形也可能冻结 | 变化位 P 完全，见 [PartCircuit.edgeFlag](Lean/Multipartite/PartCircuit.lean) |
+| 多部三角形支撑，p≥4，全正 | 即使只生一个极大团也可能冻结或解冻 | [单团新生变化位 P 完全](docs/ONE-BIRTH.md#static)，早期归约见 [PartCircuit.edgeFlag](Lean/Multipartite/PartCircuit.lean) |
 | 多部三角形支撑，允许零坐标 | 恰好是不形成三角形的插入 | 只打开第三部 j 的阈值，见证的另两条边都接触 j，免于该要求，故可读出原始分部支撑 |
 
 证明最后一行的必要性时，若插入 xy 形成 xyz，则旧边 xz 对 y 所在部的支撑增加，完整向量必须变化。反过来，没有新增三角形时，任何旧边的见证表都完全不变，新边也无法参与旧见证，因此每种阈值下的旧解都相同。其一般原理是，若某坐标上的每个见证仅依赖免于此坐标约束的对象，就可单独开启该坐标测得原始支撑。对固定候选见证清单，在单调插入下连见证集合本身也被冻结，见 [ProfileAxis.slice 和 rigid](Lean/Multipartite/ProfileAxis.lean)。三部全正和任意部数非负的 Truss 变化位均在 AC⁰，可在线 O(√N) 摊还维护，OMv 下指数匹配。

@@ -2,7 +2,7 @@
 
 [English](README.md) · **中文版**　|　[原创研究](#contributions) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [论文](#papers) · [复验](#verify)
 
-**一次编辑至少要新生多少个极大解，才可能改变一个旧对象的剥离层号？** 我们在同一张[面关联图](docs/INCIDENCE.md#model)上研究这个问题。每个节点是一个可行顶点集，向上走一步就多选一个顶点。选两层读支撑，走到不能再扩张的节点读极大解。
+**同一张图里，极大团的变化能告诉我们多少剥离信息？** 从[面关联图](docs/INCIDENCE.md#model)出发。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
 | 读数 | 对象 | 数什么 |
 |---|---|---|
@@ -14,6 +14,14 @@
 <a name="contributions"></a>
 
 ## 原创研究与证明
+
+### 一次插边能表达什么计算？
+
+**本项目的统一归约。** 给定显式的单调支撑系统，问一个指定对象能否留下。即使有循环依赖、多个阈值和按键去重，我们也能把这个问题变成四部图插一条边后，是否有旧边的逐部 Truss 标签变化。**只新生一个极大团，零失效**。固定有界阈值时，构造规模对显式支撑表线性。每个共享输入位的开启只需插一条边。[定理与范围](THEOREMS.md#universal) · [七图型如何编码](docs/KEYED.md#model) · [证明路线](docs/INCIDENCE.md#plan)
+
+**同图、同编辑，两种答案。** 只数三角形总数，所有旧边层号冻结。按第三点所在部计数，设前两部是插边两端。给出对应阈值的旧成员表后，$(2,1,1,1)$ 的全局变化位在 AC⁰，指定旧边晋升却是 P 完全。改成 $(3,1,1,1)$，连全局变化位也是 P 完全。[完整分界](docs/ONE-BIRTH.md#classification)
+
+### 从冻结到统一归约
 
 **标量精确分界。** 在均匀超图中补一条缺失的 $p$ 元边，$p=2$ 就是普通图。固定 $2\le p\le s,\;1\le r<s$。若没有极大团失效，能使**至少一个旧对象的 $(r,s)$ 层号改变**的最小新生极大团数为
 
@@ -31,6 +39,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 本项目证明的结论 | 证明入口与范围 |
 |---|---|
+| **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **多种对象型。** 从边推广到任意固定 $r$ 点团、至少 $r+2$ 部。低阈值下给新生团或只给插边，零变化流上分别可达 O(1) 与摊还 O(√N)，后者在 OMv 下指数匹配。 | [局部定理](docs/ONE-BIRTH.md#local) · [Lean](Lean/Multipartite/PartFaces.lean) · [实体构造](docs/ONE-BIRTH.md#host) · [在线证明](docs/ONE-BIRTH.md#online) · [图测试](scripts/check_one_birth.py) · [在线测试](scripts/check_one_stream.py) |
 | **标量分界以下**，无失效时所有旧层号冻结。即使允许失效，新对象的层号也恰好是单个包含它的团能给出的最大支撑。 | [证明与 AC⁰ 推论](docs/INCIDENCE.md#theorem) · [Lean 主定理](Lean/Incidence/FaceBarrier.lean) · [计数引理](Lean/Incidence/FaceCount.lean) · [穷举](scripts/check_faces.py) |
 | 每个固定层 $k\ge b+3$ 的静态成员判定 P 完全。**恰到标量分界**且无失效时，单步变化判定也 P 完全，在线变化位在 OMv 下有条件平方根下界。 | [实体构造](docs/PORTS.md) · [单步判定](docs/PORTS.md#static) · [在线归约](docs/PORTS.md#online) · [Lean 端口条件下的等价](Lean/Incidence/PortTransfer.lean) · [回归](scripts/check_incidence.py) · [低层反馈归约](docs/COLOR-HARD.md#switch) |
 | **低于 U**，新对象存活当且仅当有一个包含它的新生极大面同时满足全部需求。**达到 T**，即使有同色替补也能改变旧标签。 | [计数证明](docs/SHARP.md#count) · [Lean](Lean/Incidence/ColorSharp.lean) · [匹配构造](docs/ATTAIN.md#one) · [旧标签](docs/ATTAIN.md#two) |
@@ -78,7 +88,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 无向 | [三角形支撑 3 为 P 完全](docs/MATRIX.md#triangle) | [每步只生两个团，变化位仍有零变下界](docs/ONLINE.md#two) | [P 障碍](docs/MATRIX.md#triangle) | [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] |
 | 有向 | [环流 (3,3) 为 P 完全](ATLAS.md#directed) | [零变下界](ATLAS.md#directed) · [无反向弧版本](ATLAS.md#oriented) | [P 障碍](ATLAS.md#directed) | [Lean](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
 | 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
-| 多部 | [四部 (1,1,2,1) 为 P 完全](docs/POSITIVE.md#truss) | [零变下界](docs/POSITIVE.md#time) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [成员判定有 P 障碍](docs/POSITIVE.md#truss) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
+| 多部 | [四部及以上，单团新生即可 P 完全](docs/ONE-BIRTH.md#static) | [全正标签零变下界与低阈值算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [给旧表，变化位从 AC⁰ 到 P 完全](docs/ONE-BIRTH.md#classification) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
 | 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) | [全半径零变下界](docs/TEMPORAL.md#time) | [P 障碍](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
 | 符号 | [平衡三角形支撑 3 为 P 完全](ATLAS.md#signed) | [零变下界](ATLAS.md#signed) · [单边改号](docs/RESIGN.md#three) | [P 障碍](ATLAS.md#signed) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
 | 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) | [均有 P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] |
@@ -136,6 +146,9 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_keyed.py
+python3 -B scripts/check_one_birth.py
+python3 -B scripts/check_one_stream.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
 python3 -B scripts/check_color_layer.py
@@ -144,7 +157,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [172 个模块](lakefile.toml) · [569 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [174 个模块](lakefile.toml) · [587 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

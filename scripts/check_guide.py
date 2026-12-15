@@ -58,7 +58,10 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
-        require(len(matrix) >= 9, f'{path} missing contribution rows')
+        require({'docs/KEYED.md#compiler', 'docs/ONE-BIRTH.md#host', 'docs/ONE-BIRTH.md#online',
+                 'Lean/Incidence/Keyed.lean', 'Lean/Multipartite/PartFaces.lean'}
+                <= {url for row in matrix for url in row}, f'{path} missing one-birth proof links')
+        require(len(matrix) >= 11, f'{path} missing contribution rows')
         for family in ('core', 'truss', 'clique'):
             part = body.split(f'<a name="{family}"></a>', 1)[1].split('<a name=', 1)[0]
             rows = [r for r in part.splitlines() if r.startswith('|')][2:]

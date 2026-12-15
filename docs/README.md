@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Can one edit encode an entire support system? 一条插边能表达哪些支撑系统？ | [多需求、去重与接口](KEYED.md) | [一团新生的精确分界](ONE-BIRTH.md) · [English](../THEOREMS.md#universal) |
 | What links peeling and maximal solutions? 几个新生极大面才可能打破冻结？ | [面关联图与分界定理](INCIDENCE.md) | [端口归约](PORTS.md) · [证明路线](INCIDENCE.md#plan) |
 | How do types change the boundary? 同色替补为什么重要？ | [多项需求与整层重算](COLOR.md#pins) | [图与超图区别](COLOR.md#graph) · [匹配构造与归约](COLOR-HARD.md) |
 | Which births matter? 首次解冻与局部判据失效有何区别？ | [三条分界与闭星](SHARP.md) | [匹配构造](ATTAIN.md) · [并行判据](SHARP.md#parallel) |

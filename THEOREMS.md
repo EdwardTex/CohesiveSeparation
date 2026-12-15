@@ -2,6 +2,26 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="universal"></a>
+
+## One insertion for a general support system
+
+**The reduction.** An object can require several thresholds. Each threshold counts distinct keys. Each key can have several witnesses, one of which must have all its dependencies alive. Dependencies may be cyclic. On an explicitly listed system, membership of an object in the greatest feasible set reduces to one old-label change flag in a four-part graph at $(3,1,1,1)$. The insertion creates exactly one maximal clique and loses none. Only this profile can change, so the flag for all positive profiles is equivalent. The construction has linear size for bounded thresholds and polynomial size in general. It is computable in logspace. [Model and seven encodings](docs/KEYED.md#model) · [Compiler](docs/KEYED.md#compiler) · [Physical realization](docs/ONE-BIRTH.md#host)
+
+**Why cycles work.** Write $F$ for the support operator, $q$ for the query and $b$ for the final switch. Use $z=b\land X_q$ and $X_x=z\land F(X)_x$. If any object survives, the surviving set satisfies the original constraints and contains $q$. Conversely, when enabled and $q$ survives, the original greatest set with the root on certifies every true output. Distinct keys are ORs of complete witnesses. A prefix counting circuit tests each threshold. Shared input bits each have a single switch. A negative answer keeps the whole logic inactive, even with cyclic dependencies. The target profile’s old table can be supplied before the final switch. Storage is measured against the explicit lists of keys, witnesses and dependencies. Generating those lists from a graph may be expensive.
+
+**Sharp distinction between queries.** Fix $r\ge2$ and at least $r+2$ parts. Objects are all $r$-cliques. Each missing part has a positive threshold for extending vertices, with all $r$-subfaces required. Assume one birth and zero losses. The following [classification](docs/ONE-BIRTH.md#classification) lists the edited parts first. If the new facet misses a part or a non-endpoint threshold exceeds one, no old membership changes. Otherwise write $k\ge l$ for the endpoint thresholds.
+
+| Endpoint demands | Any old promotion, given the old table for this profile | A designated old promotion, same input |
+|---|---|---|
+| $(1,1)$ | Always false | Always false |
+| $(2,1)$ | Uniform AC⁰ | P-complete |
+| $k\ge3$ or $(2,2)$ | P-complete | P-complete |
+
+Without the old table the $(2,1)$ flag is also P-complete. With preprocessing and no old promotions, the same flag takes O(1) per supplied facet or amortized O(√N) per raw insertion. The raw exponent is optimal under OMv. Higher thresholds in the last row still have the conditional lower bound with the facet supplied. [Static proof](docs/ONE-BIRTH.md#static) · [Online proof and promise handling](docs/ONE-BIRTH.md#online) · [OuMv source](https://arxiv.org/pdf/1511.06773#page=14)
+
+**Proof scope.** [Keyed](Lean/Incidence/Keyed.lean) proves the ordinary projection, recovery from a boundary assignment, comparison under mixed edits, and the root guard. [PartFaces](Lean/Multipartite/PartFaces.lean) proves necessary conditions for promotion, replacement, unit freezing and the low flag formula. The compiler, physical layout and complexity reductions are paper proofs. [Compiler tests](scripts/check_keyed.py) · [Graph tests](scripts/check_one_birth.py) · [Online tests](scripts/check_one_stream.py)
+
 ## Face incidence graph and the first possible label change
 
 For fixed 2≤p≤s and 1≤r<s, insert a p-edge into a uniform hypergraph with no maximal clique losses. The minimum birth count allowing a change in an old (r,s) label is **max(1,r−p+2)**. The lower side works for any finite hereditary family under one relaxed prohibition. For p>r, every real insertion has a birth. See the [argument](docs/INCIDENCE.md#theorem) and [roadmap](docs/INCIDENCE.md#plan).

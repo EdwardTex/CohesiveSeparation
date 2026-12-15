@@ -1,3 +1,4 @@
+import PartFaces
 import ColorSharp
 import ColorLocal
 import FaceBarrier
@@ -642,3 +643,21 @@ import SilentBitruss
 #print axioms ColorLayer.starReduce
 #print axioms ColorLayer.starFlag
 #print axioms ColorLayer.selectRed
+#print axioms Keyed.fixed
+#print axioms Keyed.realize
+#print axioms Keyed.pins
+#print axioms Keyed.recover
+#print axioms Keyed.comparison
+#print axioms Keyed.boundary
+#print axioms Keyed.project
+#print axioms PartFaces.supports
+#print axioms PartFaces.lift
+#print axioms PartFaces.cover
+#print axioms PartFaces.cause
+#print axioms PartFaces.uniqueKey
+#print axioms PartFaces.necessary
+#print axioms PartFaces.product
+#print axioms PartFaces.backup
+#print axioms PartFaces.unitFrozen
+#print axioms PartFaces.lowFlag
+#print axioms Keyed.guardExact

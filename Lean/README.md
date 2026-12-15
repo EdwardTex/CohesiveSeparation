@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| 规则与多部支撑 | [Keyed](Incidence/Keyed.lean) · [PartFaces](Multipartite/PartFaces.lean) | [接口与根控制](../docs/KEYED.md) · [单团新生与低阈值](../docs/ONE-BIRTH.md#local) |
 | [Incidence](Incidence/) · 统一理论 | [Incidence](Incidence/Incidence.lean) · [FaceCount](Incidence/FaceCount.lean) · [FaceBarrier](Incidence/FaceBarrier.lean) · [PortTransfer](Incidence/PortTransfer.lean) | [冻结侧](../docs/INCIDENCE.md) · [困难侧](../docs/PORTS.md) |
 | [Incidence](Incidence/) · 带类型的面 | [ColorCount](Incidence/ColorCount.lean) · [ColorLayer](Incidence/ColorLayer.lean) · [ColorEdit](Incidence/ColorEdit.lean) · [ColorGraph](Incidence/ColorGraph.lean) | [多需求与图分界](../docs/COLOR.md) · [纸笔归约](../docs/COLOR-HARD.md) |
 | [Incidence](Incidence/) · 最优预算 | [ColorSwap](Incidence/ColorSwap.lean) · [ColorCharge](Incidence/ColorCharge.lean) · [ColorSharp](Incidence/ColorSharp.lean) | [换点计数](../docs/SHARP.md#count) |

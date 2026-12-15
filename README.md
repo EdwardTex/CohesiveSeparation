@@ -2,7 +2,7 @@
 
 **English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Papers](#papers) · [Verification](#verify)
 
-**How many maximal solutions must appear before a single edit can change an old peeling label?** We study this question on one [face incidence graph](docs/INCIDENCE.md#model). Its nodes are feasible vertex sets. An upward arc adds one vertex. Read two ranks for support, or follow the arcs to the maximal sets.
+**What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
 | Readout | Objects | What counts |
 |---|---|---|
@@ -14,6 +14,14 @@
 <a name="contributions"></a>
 
 ## Our results and proofs
+
+### What can one insertion compute?
+
+**Our reduction.** Take an explicit monotone support system and ask whether a designated object survives. Even with cyclic dependencies, several demands and duplicate witnesses per key, we reduce this question to a change in multipartite Truss labels on a four-part graph. One edge insertion creates **one maximal clique and loses none**. For bounded thresholds the construction is linear in the explicit support table. Each shared input bit can be enabled by one insertion. [Theorem and scope](THEOREMS.md#universal) · [Seven encodings](docs/KEYED.md#model) · [Proof plan](docs/INCIDENCE.md#plan)
+
+**Same graph, same edit, different answers.** Total triangle support leaves every old edge label frozen. Count by the third vertex’s part instead, listing the edited parts first. Given the old membership table at $(2,1,1,1)$, detecting any promotion is in AC⁰ while testing a designated edge is P-complete. At $(3,1,1,1)$ even the global flag is P-complete. [Full classification](docs/ONE-BIRTH.md#classification)
+
+### From freezing to the general reduction
 
 **Sharp boundary for uniform ranks.** Insert one missing $p$-edge in a uniform hypergraph, including ordinary graphs when $p=2$. Fix $2\le p\le s,\;1\le r<s$. If no maximal clique is lost, the first birth count that permits **any old $(r,s)$ label to change** is
 
@@ -31,6 +39,8 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 
 | What we prove | Evidence and scope |
 |---|---|
+| **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Multiple object types.** The result extends to fixed $r$-cliques in at least $r+2$ parts. At the low threshold, frozen streams take O(1) per supplied facet or O(√N) amortized per raw edge, with a matching conditional exponent under OMv. | [Local theorem](docs/ONE-BIRTH.md#local) · [Lean](Lean/Multipartite/PartFaces.lean) · [Physical construction](docs/ONE-BIRTH.md#host) · [Online proof](docs/ONE-BIRTH.md#online) · [Graph tests](scripts/check_one_birth.py) · [Stream tests](scripts/check_one_stream.py) |
 | **Uniform ranks below the boundary.** With no losses, all old labels freeze. Even with losses, each new object's label is the largest support it gets from a single containing clique. | [Proof and AC⁰ consequence](docs/INCIDENCE.md#theorem) · [Lean theorem](Lean/Incidence/FaceBarrier.lean) · [Counting](Lean/Incidence/FaceCount.lean) · [Finite tests](scripts/check_faces.py) |
 | Static membership is P-complete at every fixed level $k\ge b+3$. **At the uniform-rank boundary** with no losses, one-edit change is P-complete too. The online flag has a conditional square-root barrier under OMv. | [Physical construction](docs/PORTS.md) · [Single edit](docs/PORTS.md#static) · [Online reduction](docs/PORTS.md#online) · [Lean under port hypotheses](Lean/Incidence/PortTransfer.lean) · [Tests](scripts/check_incidence.py) · [Feedback](docs/COLOR-HARD.md#switch) |
 | **Below U**, a new object survives exactly when one new maximal clique containing it meets every demand. **At T**, a change becomes possible under same-color replacement. | [Proof](docs/SHARP.md#count) · [Lean](Lean/Incidence/ColorSharp.lean) · [Matching examples](docs/ATTAIN.md#one) · [Old labels](docs/ATTAIN.md#two) |
@@ -78,7 +88,7 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 | Undirected | [Triangle support 3 P-complete](docs/MATRIX.md#triangle) | [Frozen LB even for the flag, two births](docs/ONLINE.md#two) | [P barrier](docs/MATRIX.md#triangle) | [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
 | Directed | [Cycle/flow (3,3) P-complete](ATLAS.md#directed) | [Frozen LB](ATLAS.md#directed) · [without reverse arcs](ATLAS.md#oriented) | [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
-| Multipartite | [Four parts (1,1,2,1) P-complete](docs/POSITIVE.md#truss) | [Frozen LB](docs/POSITIVE.md#time) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Membership P barrier](docs/POSITIVE.md#truss) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
+| Multipartite | [Four or more parts, P-complete with one birth](docs/ONE-BIRTH.md#static) | [Frozen LB and low-threshold algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Old table, flag in AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) | [All radii frozen LB](docs/TEMPORAL.md#time) | [P barrier](docs/TEMPORAL.md#truss) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support 3 P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) · [sign flips](docs/RESIGN.md#three) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
 | Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
@@ -136,6 +146,9 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_keyed.py
+python3 -B scripts/check_one_birth.py
+python3 -B scripts/check_one_stream.py
 python3 -B scripts/check_faces.py
 python3 -B scripts/check_incidence.py
 python3 -B scripts/check_color_layer.py
@@ -144,7 +157,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [172 modules](lakefile.toml) · [569 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [174 modules](lakefile.toml) · [587 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584
