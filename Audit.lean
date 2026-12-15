@@ -1,3 +1,7 @@
+import FaceAnchor
+import FaceLocal
+import FaceHistory
+import FaceTriple
 import FaceCube
 import FaceDyadic
 import FaceKernel
@@ -94,6 +98,36 @@ import Transfer
 import TileCircuit
 import SilentAnchors
 import SilentBitruss
+
+#print axioms FaceAnchor.restrict
+#print axioms FaceAnchor.reduce
+#print axioms FaceAnchor.maximalIff
+#print axioms FaceAnchor.births
+#print axioms FaceAnchor.preserve
+#print axioms FaceAnchor.flag
+#print axioms FaceAnchor.interface
+#print axioms FaceAnchor.down
+#print axioms FaceAnchor.physical
+#print axioms FaceLocal.binaryRows
+#print axioms FaceLocal.dyadic
+#print axioms FaceLocal.anchored
+#print axioms FaceHistory.pin
+#print axioms FaceHistory.sectionOfPromotion
+#print axioms FaceHistory.atWidth
+#print axioms FaceHistory.lower
+#print axioms FaceHistory.masking
+#print axioms FaceTriple.width
+#print axioms FaceTriple.directed
+#print axioms FaceTriple.five
+#print axioms FaceTriple.values
+#print axioms FaceTriple.binaryCost
+#print axioms FaceTriple.pos
+#print axioms FaceTriple.tree
+#print axioms FaceTriple.three
+#print axioms FaceDyadic.fromRows
+#print axioms FaceProduct.boundedOfUniform
+#print axioms FaceProduct.smallObstruction
+#print axioms FaceProduct.growBounded
 
 #print axioms FaceCube.flip
 #print axioms FaceCube.join

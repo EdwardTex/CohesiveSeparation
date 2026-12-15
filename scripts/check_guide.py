@@ -63,6 +63,14 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'Lean/Incidence/FaceAnchor.lean', 'Lean/Incidence/FaceLocal.lean',
+                 'Lean/Incidence/FaceTriple.lean', 'Lean/Incidence/FaceHistory.lean',
+                 'scripts/check_face_anchor.py', 'scripts/check_face_history.py',
+                 'scripts/check_face_thresholds.py',
+                 'docs/FACE-HISTORY.md#host', 'docs/FACE-HISTORY.md#mask'} <= set(all_links)
+                and {'THEOREMS.md#anchor', 'THEOREMS.md#history', 'docs/FACE-ANCHOR.md#cut',
+                     'docs/FACE-ANCHOR.md#three', 'docs/FACE-HISTORY.md#lower'}
+                <= {url for row in matrix for url in row}, f'{path} missing anchored models')
         require({'Lean/Incidence/FaceCube.lean', 'Lean/Incidence/FaceDyadic.lean',
                  'Lean/Incidence/FaceKernel.lean', 'scripts/check_face_cube.py',
                  'scripts/check_face_kernel.py', 'docs/FACE-CUBE.md#cost'} <= set(all_links)

@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Anchored faces · 固定点集 | [FaceAnchor](Incidence/FaceAnchor.lean) · [FaceLocal](Incidence/FaceLocal.lean) · [FaceTriple](Incidence/FaceTriple.lean) · [FaceHistory](Incidence/FaceHistory.lean) | [定向恢复](../docs/FACE-ANCHOR.md#cut) · [三点冲突](../docs/FACE-ANCHOR.md#three) · [历史截取](../docs/FACE-HISTORY.md#lower) · [去重](../docs/FACE-HISTORY.md#mask) |
 | Birth thresholds · 新生门槛 | [FaceCube](Incidence/FaceCube.lean) · [FaceDyadic](Incidence/FaceDyadic.lean) · [FaceKernel](Incidence/FaceKernel.lean) | [冲突对取整](../docs/FACE-CUBE.md#proof) · [截面计数](../docs/FACE-KERNEL.md#pins) · [删行](../docs/FACE-KERNEL.md#formula) |
 | Projections · 投影与编辑度 | [RankJoin](Enumeration/RankJoin.lean) · [RankCharge](Enumeration/RankCharge.lean) · [StarBatch](Enumeration/StarBatch.lean) | [降秩合并](../docs/RANK-CAP.md#split) · [分类计数](../docs/EDIT-DEGREE.md#charge) · [单中心归约](../docs/EDIT-DEGREE.md#star) |
 | Missing answers · 已知表与缺陷 | [KnownGap](Enumeration/KnownGap.lean) · [DefectRegion](Enumeration/DefectRegion.lean) | [缺项](../docs/KNOWN-GAP.md#gap) · [扩张域](../docs/KNOWN-GAP.md#defect) |

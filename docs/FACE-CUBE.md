@@ -2,6 +2,8 @@
 
 [English](../THEOREMS.md#cube) · [局部问题](FACE-BRANCH.md#local) · [多部推广](FACE-KERNEL.md#result) · [复算](../scripts/check_face_cube.py)
 
+[局部递推的 Lean 证明](../Lean/Incidence/FaceLocal.lean)也已覆盖[任意符号与新时刻的归约](FACE-ANCHOR.md#cut)。
+
 <a name="result"></a>
 
 ## 1. 普通图的二进取整定理
@@ -66,4 +68,4 @@ $q\ge2$ 时 $A_1=7,A_2=16$。$d=1$ 的普通图取七圈的补图，另接 $q-2$
 
 将精确值代入[跨阶隔离](RANK-ISOLATION.md#theorem)。少于该数目时旧对象不可能进入第 $k$ 层，允许任意失效。恰好达到且零失效时，指定成员静态判定、一步指定及全局旧对象晋升均 P 完全，一致 NC 全分解将推出 P = NC。按[在线模型](FACE-BRANCH.md#cost)每步报告晋升位，在 OMv 下排除摊还 $O(N^{1/2-\varepsilon})$。其他标量阶对可以[同时冻结](FACE-COPIES.md#compression)。[固定全序定向、固定点符号与单时刻输入](FACE-COPIES.md#transfer)保持同一面偏序，故在所列限制内继承结论。
 
-[FaceCube.cube](../Lean/Incidence/FaceCube.lean) 以二分递归证明取整。选冲突对后，行数较多的一边仍有超过半个阈值。该边中任何有变化的点都能和原两端分别共存，因此同一子族可用于两次递归，输出由原冲突对分开。[FaceDyadic.growth、births、saturate](../Lean/Incidence/FaceDyadic.lean) 从全图晋升证明始终保留两项的递推下界和第五步饱和。仅有局部支撑的版本、$h>q$ 时删去左项、刚性、构造和复杂度归约为纸笔证明。[小图检验](../scripts/check_face_cube.py)独立计算全部极大团和存活行。
+[FaceCube.cube](../Lean/Incidence/FaceCube.lean) 以二分递归证明取整。选冲突对后，行数较多的一边仍有超过半个阈值。该边中任何有变化的点都能和原两端分别共存，因此同一子族可用于两次递归，输出由原冲突对分开。[FaceDyadic.growth、births、saturate](../Lean/Incidence/FaceDyadic.lean) 从全图晋升证明始终保留两项的递推下界和第五步饱和。[FaceLocal](../Lean/Incidence/FaceLocal.lean) 已补上仅有局部支撑的递推。$h>q$ 时删去左项、刚性、构造和复杂度归约为纸笔证明。[小图检验](../scripts/check_face_cube.py)独立计算全部极大团和存活行。

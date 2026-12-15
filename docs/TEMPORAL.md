@@ -2,6 +2,8 @@
 
 [复杂度总表](../ATLAS.md) · [在线计算模型](ONLINE.md) · [极大解枚举](ENUMERATION.md) · [Lean 审计](../Audit.lean)
 
+[同步团按点集去重](FACE-HISTORY.md#result)另有关于历史重复次数的精确门槛。下文保留事件身份或时间区间，采用不同的解定义。
+
 [每时刻一条事件的连续定长滑窗](SLIDE.md#result)给出两族共同的常数时间算法，以及增长半径下的[Core](SLIDE-CORE.md#cost)和[Truss](SLIDE.md#cost)独立冻结分离。
 
 [一次改时和滑窗过期](EXCHANGE.md#time)允许见证同时失效和生效，另有[按记录条数的 FIFO 在线下界](EXCHANGE.md#cost)。

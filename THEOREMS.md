@@ -2,6 +2,54 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="anchor"></a>
+
+## A pair edit can have a three-vertex obstruction
+
+Fix $2\le r<s,\ k\ge2$ and a cap of $s$ vertices on feasible faces. Support counts distinct $s$-vertex witnesses whose $r$-subsets all survive. Maximal births count short faces too. Use $d=r-2,\ q=s-r$. Write $b_G(d,q,k)$ for the [ordinary graph minimum](#cube) and $b_D$ for the same optimization with cliques replaced by transitive subtournaments of an oriented graph.
+
+**Anchor theorem.** For one missing pair, the minimum birth budget for an old promotion is $b_G$ for arbitrary signed graphs with balanced cliques allowing one camp, and for simultaneous cliques when the edited pair has never appeared. It is $b_D$ for induced transitive tournaments. Each minimum has the [static, dynamic and parallel consequences](#isolation) with zero losses and simultaneous freezing at the other scalar rank pairs. The results concern vertex-set support. Cycle and flow quotas and event-based peeling have different keys.
+
+For a hereditary family $P$, pin $A$ and test $P_A(X)=P(A\cup X)$. Its maximal faces are exactly the original maximal faces containing $A$. For signs, fixing an endpoint determines every candidate's camp, so keep edges consistent with the resulting signs. A first occurrence of a temporal pair fixes the common time, so use its common neighborhood at that time. For directed inputs retain vertices and arcs that separately form transitive tournaments with $A$. Any directed triangle touching $A$ has already been excluded. It remains to test transitivity among the retained vertices. Conversely, prepend a totally ordered anchor to any external oriented graph. This also works when pinning an extra vertex. [Two-way constructions](docs/FACE-ANCHOR.md#cut)
+
+**An exponential separation.** At support two,
+
+$$
+ b_G(d,q,2)=2^{d+1},\qquad b_D(d,q,2)=3^{\lfloor(d+1)/2\rfloor}2^{(d+1)\bmod 2}.
+$$
+
+A nonface in the directed model contains a missing pair or a directed triangle. Hence the [bounded obstruction recurrence](docs/RANK-ISOLATION.md#profile) applies with width three even though the edited record has size two. Two binary branches cost four choices over two positions, while a triangle costs three. Order disjoint directed triangles, an optional nonadjacent pair and $q-1$ singletons, directing all arcs forward between blocks. Full rows omit one point in each nonsingleton block. Any occurring $d$-point restriction leaves a choice. This attains the bound and the simultaneous rank profile. [Proof](docs/FACE-ANCHOR.md#width)
+
+At support three and $q\ge2$ the directed model and unrestricted three-uniform hypergraphs both have minimum $3^{u+1}$ for $d=2u$ and five for $d=1$, now using $d=r-|E|$. At odd $d=2u+1$ the bounds are $5\cdot3^u$ and $6\cdot3^u$. At depth one each point occurs at least three times. With at most four rows, each point misses at most one row, yet a conflict of at most three points must miss every row collectively. Three rows would force all points into every row. The five-cycle tournament directing each point to its next two successors attains five. At even depth use one extra triangle block and $q-2$ singletons. Two free positions give three choices in one block or four across two blocks. [Proof and constructions](docs/FACE-ANCHOR.md#three)
+
+At a minimum, the rows containing a varying vertex cannot meet all local demands, since pinning it would cut down the physical birth family. Exchange an endpoint for that vertex at a deficient object to obtain an old interface of positive support below $k$. Extend its order into the connecting witness and orient permanent blocks consistently with their interfaces. Copying endpoint arcs preserves transitivity on each replacement. Thus the [isolation construction](docs/FACE-ANCHOR.md#host) retains its fixed-parameter costs.
+
+[FaceAnchor](Lean/Incidence/FaceAnchor.lean) checks filtering, directed realization and exchange. [FaceLocal](Lean/Incidence/FaceLocal.lean) proves the local graph recurrence. [FaceProduct](Lean/Incidence/FaceProduct.lean) and [FaceTriple](Lean/Incidence/FaceTriple.lean) prove the width and leading-count bounds. The constructions, coefficient bounds and complexity reductions are written proofs. [Physical tests](scripts/check_face_anchor.py)
+
+<a name="history"></a>
+
+## A sharp threshold for repeated temporal pairs
+
+A vertex set is feasible if all its pairs occur at some common time. Count a set once even if it occurs at several times. In the previous notation, let $t$ bound the number of previous times for the pair being inserted. No such bound is needed for other pairs. For fixed $t$, the minimum birth budget is
+
+$$
+ \beta_t =
+ \begin{cases}
+ b_G(r-2-2t,q,k) & 2+2t\le r,\\
+ 1 & 2+2t>r .
+ \end{cases}
+$$
+
+At support two this is $2^{\max(0,r-1-2t)}$. With adjacent ranks it is $k^{\max(0,r-1-2t)}$. Below the threshold no old promotion is possible, even with losses. At equality with zero losses, the same P-completeness, uniform NC barrier, conditional OMv bounds and isolation apply as [above](#anchor). Only $t+1$ times are needed, and every edited pair can occur at exactly $t$ earlier times. [Statement and model](docs/FACE-HISTORY.md#result)
+
+**Lower bound.** A promotion needs a new active witness. Inside it, take the edited pair and a missing pair from each earlier time containing the edited pair. At most $2+2t$ vertices now certify that every face containing them is new and occurs only at the edited time. Pad to that size within the witness when $2+2t\le r$. The common neighborhood of the pinned vertices is an ordinary graph. Every occurring object containing the pins must obtain all its support there, and every maximal extension there counts as a physical birth. [Proof](docs/FACE-HISTORY.md#lower)
+
+**Attainment.** Let $p=\min(r+1,2+2t)$. Use controls of $p$ vertices joined to optimal ordinary external graphs, or a single $s$-clique when $p=r+1$. Cover each control by $t+1$ internal pairs, with its edited pair used just once. At each earlier time omit the corresponding pair of every control. At the final time omit only the edited pairs of closed controls. No aggregate clique contains chosen pairs from two different controls. Consequently a set is a simultaneous clique exactly when it is an aggregate clique avoiding all closed controls in full. A single insertion activates an entire control. [Projection](docs/FACE-HISTORY.md#mask)
+
+For separation between controls, replace each connecting witness by a chain of $r$ witnesses. At each step exchange one old point for a fresh one. Give each intermediate object $k-2$ permanent supports and protect it to level $k-1$. At level $k$ the two adjacent witnesses are required together. This gives the original feedback condition with entirely private terminal points. At $(r,s,k)=(2,3,2)$ use two different missing pairs incident to the same controlled row in a tripartite host. The rows of different controls are nonadjacent. [Construction and costs](docs/FACE-HISTORY.md#host)
+
+[FaceHistory](Lean/Incidence/FaceHistory.lean) checks pinning, extraction from a promotion, padding to exact width, the graph recurrence transfer and the simultaneous projection of multiple controls. The physical wiring and cost analysis are written proofs. [Event checks](scripts/check_face_history.py)
+
 <a name="cube"></a>
 
 ## From surviving witnesses to maximal births

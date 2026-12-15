@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -26,6 +26,22 @@
 ### How many maximal cliques must appear before an old object can survive?
 
 **Our threshold theorem.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+
+<a name="anchor"></a>
+
+**One example across models.** Fix $r=4,s=6,k=3$ and insert one pair record. Count each vertex set once. How many maximal faces must appear before an old four-vertex face can enter level three?
+
+| Feasible faces | Minimum births | Why the answer changes |
+|---|---|---|
+| Ordinary cliques, balanced cliques with arbitrary signs, simultaneous cliques on the first occurrence of a pair | **16** | [Pairwise compatibility after fixing the endpoints](docs/FACE-ANCHOR.md#cut) · [Proof](docs/FACE-CUBE.md#three) |
+| Transitive tournaments in an oriented graph | **9** | [Directed triangles reduce the budget](docs/FACE-ANCHOR.md#three) · [English](THEOREMS.md#anchor) |
+| Simultaneous cliques when the pair occurred at one or at least two earlier times | **3** or **1** | [Each earlier time pins at most two more points](docs/FACE-HISTORY.md#lower) · [English](THEOREMS.md#history) |
+
+[Reproduce the four examples from records](scripts/check_face_thresholds.py) to check the designated promotion and zero losses. These temporal results count simultaneous vertex sets. [Event and interval models](docs/TEMPORAL.md) use different identities.
+
+**General separation.** At support two the ratio of the ordinary to the transitive threshold is $(4/3)^{\lfloor(r-1)/2\rfloor}$. With $t$ earlier occurrences of the edited pair the simultaneous threshold is $2^{\max(0,r-1-2t)}$. [Directed construction](docs/FACE-ANCHOR.md#width) · [Single event](docs/FACE-HISTORY.md#mask) · [Reduction and freezing](docs/FACE-HISTORY.md#host)
+
+**More parameter ranges**
 
 | Model and range | Minimum births $\beta$ | Our proof |
 |---|---|---|
@@ -216,6 +232,7 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Scalar thresholds across models.** Lean checks directed filtering, the local recurrence, three-point obstruction bounds, temporal pinning and deduplication. Physical wiring and complexity are written proofs. | [Interface](docs/FACE-ANCHOR.md#host) · [FaceAnchor](Lean/Incidence/FaceAnchor.lean) · [FaceLocal](Lean/Incidence/FaceLocal.lean) · [FaceTriple](Lean/Incidence/FaceTriple.lean) · [FaceHistory](Lean/Incidence/FaceHistory.lean) · [Oriented and uniform hosts](scripts/check_face_anchor.py) · [Events](scripts/check_face_history.py) |
 | **Recovering new witnesses.** Lean covers arbitrary signs and simultaneous cliques. The three ordered intervals for directed inputs are a paper proof. | [Transfer](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [Tests](scripts/check_local_flag.py) |
 | **Old tables and higher ranks.** Lean proves the general test, its face specialization, product rigidity and the full-cover lemma. Deficits, physical wiring and costs have paper proofs. | [Test](docs/PART-LINK.md#test) · [Lean](Lean/Multipartite/PartLink.lean) · [Equality](docs/PART-LINK.md#rigid) · [Lean](Lean/Multipartite/PartRigid.lean) · [Circuit](docs/PART-LINK.md#host) · [Profile isolation](docs/PART-LINK.md#isolate) · [Costs](docs/PART-LINK.md#cost) · [Solver and tests](scripts/check_part_link.py) |
 | **Multipartite profile isolation.** Lean covers the product bound, exact counts, protection conditions and the logical circuit correspondence. Physical wiring, full tables and complexity are paper proofs. | [Counting](docs/PART-BUDGET.md#count) · [Lean](Lean/Multipartite/PartProduct.lean) · [Switch](docs/PART-BUDGET.md#switch) · [Lean](Lean/Multipartite/PartBudget.lean) · [Freezing](docs/PART-BUDGET.md#freeze) · [Lean](Lean/Multipartite/PartShield.lean) · [Logic](Lean/Multipartite/PartStrip.lean) · [Tests](scripts/check_part_budget.py) |
@@ -359,7 +376,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [218 modules](lakefile.toml) · [917 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [222 modules](lakefile.toml) · [946 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

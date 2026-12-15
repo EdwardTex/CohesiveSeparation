@@ -1,6 +1,6 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
@@ -26,6 +26,22 @@
 ### 多少个极大团新生，才能改变一个旧对象的存活状态？
 
 **我们的门槛定理。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+
+<a name="anchor"></a>
+
+**一个例子看清图型的作用。** 固定 $r=4,s=6,k=3$，每一步都只插入一个二元记录。按点集去重，问至少新生几个极大面，才可能有一个旧四点面进入第三层。
+
+| 可行面 | 最少新生数 | 决定答案的条件 |
+|---|---|---|
+| 普通团、任意边号的平衡团、首次插入该点对的同步团 | **16** | [固定两端后只需检查点对](docs/FACE-ANCHOR.md#cut) · [证明](docs/FACE-CUBE.md#three) |
+| 定向图中的传递锦标赛 | **9** | [三点环允许更少的极大面](docs/FACE-ANCHOR.md#three) · [English](THEOREMS.md#anchor) |
+| 同步团，该点对已有一个或至少两个历史时刻 | **3** 或 **1** | [每个历史时刻至多固定两个额外点](docs/FACE-HISTORY.md#lower) · [English](THEOREMS.md#history) |
+
+[从实际记录复算四个例子](scripts/check_face_thresholds.py)可检查指定旧对象晋升和极大面零失效。这里按同步点集计数。逐事件和区间模型见[时序证明](docs/TEMPORAL.md)。
+
+**一般分离。** 支撑二时，普通图与传递锦标赛的门槛比为 $(4/3)^{\lfloor(r-1)/2\rfloor}$。若同步团的编辑点对已有 $t$ 个历史时刻，门槛为 $2^{\max(0,r-1-2t)}$。[定向构造](docs/FACE-ANCHOR.md#width) · [单事件实现](docs/FACE-HISTORY.md#mask) · [归约与冻结](docs/FACE-HISTORY.md#host)
+
+**更一般的参数范围**
 
 | 图型与条件 | 最小新生量 $\beta$ | 本仓库的证明 |
 |---|---|---|
@@ -216,6 +232,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **跨图型的标量门槛。** Lean 核验定向恢复、局部递推、三点冲突下界、历史时刻的固定点及去重。实体接线和复杂度为纸笔证明。 | [换点接口](docs/FACE-ANCHOR.md#host) · [FaceAnchor](Lean/Incidence/FaceAnchor.lean) · [FaceLocal](Lean/Incidence/FaceLocal.lean) · [FaceTriple](Lean/Incidence/FaceTriple.lean) · [FaceHistory](Lean/Incidence/FaceHistory.lean) · [定向与超图](scripts/check_face_anchor.py) · [时序](scripts/check_face_history.py) |
 | **还原新见证。** Lean 覆盖任意边号与同步团。有向图的三段拼接为纸笔证明。 | [跨图型](docs/PART-LINK.md#transfer) · [Lean](Lean/Incidence/LocalFlag.lean) · [测试](scripts/check_local_flag.py) |
 | **旧表与高阶门槛。** Lean 证明一般判据、多部面实例、乘积等号与全色覆盖。缺额、接线和代价为纸笔证明。 | [判据](docs/PART-LINK.md#test) · [Lean](Lean/Multipartite/PartLink.lean) · [等号](docs/PART-LINK.md#rigid) · [Lean](Lean/Multipartite/PartRigid.lean) · [接线](docs/PART-LINK.md#host) · [向量隔离](docs/PART-LINK.md#isolate) · [代价](docs/PART-LINK.md#cost) · [求解与测试](scripts/check_part_link.py) |
 | **逐部向量隔离。** Lean 覆盖乘积下界、精确计数、保护条件和逻辑线路等价。实体接线、完整旧表和复杂度为纸笔证明。 | [计数](docs/PART-BUDGET.md#count) · [Lean](Lean/Multipartite/PartProduct.lean) · [开关](docs/PART-BUDGET.md#switch) · [Lean](Lean/Multipartite/PartBudget.lean) · [冻结](docs/PART-BUDGET.md#freeze) · [Lean](Lean/Multipartite/PartShield.lean) · [逻辑](Lean/Multipartite/PartStrip.lean) · [复算](scripts/check_part_budget.py) |
@@ -359,7 +376,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [218 个模块](lakefile.toml) · [917 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [222 个模块](lakefile.toml) · [946 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

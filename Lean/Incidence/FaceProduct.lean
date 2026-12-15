@@ -81,7 +81,18 @@ decreasing_by
   have i : num D (drop Y x) + 1 = num D Y := FrozenBound.minus d.nd _ _ (d.all _) u
   omega
 
-theorem obstruction (d : Ground D) (h : uniform D p P) (cap : top P D s)
+/-- The local obstruction width can exceed the physical record size. -/
+def bounded (D : List V) (p : Nat) (P : Family V) :=
+  ∀ X, ¬P X → ∃ Y, num D Y ≤ p ∧ sub Y X ∧ ¬P Y
+
+theorem boundedOfUniform (h : uniform D p P) : bounded D p P := by
+  intro X n
+  obtain ⟨Y,z⟩ := Classical.not_forall.mp (mt (h X).mpr n)
+  obtain ⟨l,z⟩ := Classical.not_imp.mp z
+  obtain ⟨w,z⟩ := Classical.not_imp.mp z
+  exact ⟨Y,Nat.le_of_eq l,w,z⟩
+
+theorem smallObstruction (d : Ground D) (herP : hereditary P) (h : bounded D p P) (cap : top P D s)
     (good : ∀ W, C W → P W ∧ num D W = s)
     (two : Many 2 (fun W => C W ∧ sub X W)) :
     ∃ Z, 2 ≤ num D Z ∧ num D Z ≤ p ∧ ¬occurs C (union X Z) ∧
@@ -93,12 +104,10 @@ theorem obstruction (d : Ground D) (h : uniform D p P) (cap : top P D s)
     have a := (cap A (good _ u).1 (good _ u).2).2 _ g (fun _ t => .inl t)
     have c := (cap B (good _ v).1 (good _ v).2).2 _ g (fun _ t => .inr t)
     exact ne (antisym (fun _ t => c _ (.inl t)) (fun _ t => a _ (.inr t)))
-  obtain ⟨Y,z⟩ := Classical.not_forall.mp (mt (h (union A B)).mpr b)
-  obtain ⟨l,z⟩ := Classical.not_imp.mp z
-  obtain ⟨w,z⟩ := Classical.not_imp.mp z
+  obtain ⟨Y,l,w,z⟩ := h _ b
   have bad : ¬occurs C (union X Y) := by
     rintro ⟨T,g,m⟩
-    exact z (her h Y T (fun _ y => m _ (.inr y)) (good _ g).1)
+    exact z (herP Y T (fun _ y => m _ (.inr y)) (good _ g).1)
   obtain ⟨Z,y,f,g⟩ := shrink d bad
   have miss (T) (t : C T) (e : sub X T) : ∃ x, Z x ∧ ¬T x := by
     apply Classical.byContradiction
@@ -120,7 +129,7 @@ theorem obstruction (d : Ground D) (h : uniform D p P) (cap : top P D s)
   have ct (q) (e : Z q) : num D (drop Z q)+1 = num D Z :=
     FrozenBound.minus d.nd _ _ (d.all _) e
   have lower := Mass.one (d.all z) (show drop Z x z from ⟨t,diff⟩)
-  refine ⟨Z,by have := ct x a; omega,l ▸ Mass.mono D (fun _ _ => y _),f,?_⟩
+  refine ⟨Z,by have := ct x a; omega,Nat.le_trans (Mass.mono D (fun _ _ => y _)) l,f,?_⟩
   intro q e
   have eq : rest (union X (drop Z q)) X = drop Z q :=
     antisym (fun _ t => t.1.resolve_left t.2)
@@ -130,10 +139,18 @@ theorem obstruction (d : Ground D) (h : uniform D p P) (cap : top P D s)
   have := ct q e
   omega
 
+theorem obstruction (d : Ground D) (h : uniform D p P) (cap : top P D s)
+    (good : ∀ W, C W → P W ∧ num D W = s)
+    (two : Many 2 (fun W => C W ∧ sub X W)) :
+    ∃ Z, 2 ≤ num D Z ∧ num D Z ≤ p ∧ ¬occurs C (union X Z) ∧
+      ∀ x, Z x → occurs C (union X (drop Z x)) ∧
+        num D (union X (drop Z x)) = num D X + (num D Z - 1) :=
+  smallObstruction d (her h) (boundedOfUniform h) cap good two
+
 theorem positive (b n : Nat) : 0 < rate b n :=
   Nat.mul_pos (Nat.pow_pos (Nat.succ_pos _)) (Nat.succ_pos _)
 
-theorem grow {X : SetOf V} (d : Ground D) (h : uniform D p P) (cap : top P D s)
+theorem growBounded {X : SetOf V} (d : Ground D) (herP : hereditary P) (h : bounded D p P) (cap : top P D s)
     (p2 : 2 ≤ p) (rs : r ≤ s) (k2 : 2 ≤ k)
     (good : ∀ W, C W → P W ∧ num D W = s) (rel : relative D E r k C)
     (e : sub E X) (occ : occurs C X) :
@@ -149,7 +166,7 @@ theorem grow {X : SetOf V} (d : Ground D) (h : uniform D p P) (cap : top P D s)
       (Nat.le_trans rs (Nat.le_of_eq (good _ c).2.symm))
     exact BlockTools.mono (fun _ g => ⟨g.1,comp l g.2⟩)
       (BlockTools.weaken k2 (rel _ c _ (comp e l) m n))
-  obtain ⟨Z,l,m,b,t⟩ := obstruction d h cap good many
+  obtain ⟨Z,l,m,b,t⟩ := smallObstruction d herP h cap good many
   obtain ⟨f,u,v⟩ := enumerate d Z
   let A := fun i => union X (drop Z (f i))
   let Q := fun i W => C W ∧ sub (A i) W
@@ -157,7 +174,7 @@ theorem grow {X : SetOf V} (d : Ground D) (h : uniform D p P) (cap : top P D s)
   let n := r+1-num D X
   have size (i) : num D (A i) = num D X + a := (t _ (u i)).2
   have next (i) : Many (rate (p-1) (n-a)) (Q i) := by
-    have g := grow d h cap p2 rs k2 good rel
+    have g := growBounded d herP h cap p2 rs k2 good rel
       (X:=A i) (fun _ q => .inl (e _ q)) (t _ (u i)).1
     rw [size,←Nat.sub_sub] at g
     exact g
@@ -184,6 +201,13 @@ decreasing_by
   have a1 : 1 ≤ a := by dsimp [a]; omega
   rw [size]
   omega
+
+theorem grow {X : SetOf V} (d : Ground D) (h : uniform D p P) (cap : top P D s)
+    (p2 : 2 ≤ p) (rs : r ≤ s) (k2 : 2 ≤ k)
+    (good : ∀ W, C W → P W ∧ num D W = s) (rel : relative D E r k C)
+    (e : sub E X) (occ : occurs C X) :
+    Many (rate (p-1) (r+1-num D X)) (fun W => C W ∧ sub X W) :=
+  growBounded d (her h) (boundedOfUniform h) cap p2 rs k2 good rel e occ
 
 theorem localBound (d : Ground D) (h : uniform D p P) (cap : top P D s)
     (p2 : 2 ≤ p) (rs : r ≤ s) (k2 : 2 ≤ k) (edit : num D E = p)

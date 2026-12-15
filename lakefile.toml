@@ -2,6 +2,7 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "FaceAnchor", "FaceLocal", "FaceHistory", "FaceTriple",
   "FaceCube", "FaceDyadic", "FaceKernel",
   "BandPeel",
   "BatchCap",
@@ -58,6 +59,18 @@ defaultTargets = [
 ]
 
 # Incidence
+[[lean_lib]]
+name = "FaceAnchor"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceLocal"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceHistory"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceTriple"
+srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceCube"
 srcDir = "Lean/Incidence"
