@@ -20,6 +20,8 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Net changes · 联合净差 | [Regions](../docs/NET-ROUTE.md) · [Budget](../docs/NET-CAP.md) | [Snapshot and prefix checks](check_net_route.py) · [Sequential budget simulation](net_cap.py) |
+| Uniform batches · 均匀超图批次 | [Sunflowers](../docs/SUN-BATCH.md) | [Physical records and SAT](check_sun_batch.py) |
 | Unit-rate windows · 单位速率滑窗 | [SLIDE](../docs/SLIDE.md) · [Core](../docs/SLIDE-CORE.md) | [Boundary tables](check_band_peel.py) · [Truss](check_slide.py) · [Core](check_slide_core.py) |
 | Sign batches · 批量改号 | [BATCH-CAP](../docs/BATCH-CAP.md) | [Incidence and sign batches](check_batch_cap.py) |
 | Mixed edits · 等计数交换 | [EXCHANGE](../docs/EXCHANGE.md) | [Physical switches and saturated layers](check_exchange.py) |

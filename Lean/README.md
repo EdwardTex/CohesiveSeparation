@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Net changes · 联合净差 | [NetRegion](Enumeration/NetRegion.lean) · [NetRoute](Enumeration/NetRoute.lean) · [NetSpan](Enumeration/NetSpan.lean) | [路径计数](../docs/NET-ROUTE.md#walk) · [区间](../docs/NET-ROUTE.md#time) |
+| Merging and hardness · 合并与下界 | [NetMerge](Enumeration/NetMerge.lean) · [SunBatch](Enumeration/SunBatch.lean) | [切口](../docs/NET-CAP.md#pivot) · [赋值对应](../docs/SUN-BATCH.md#sat) |
 | Sliding windows · 滑窗 | [BandPeel](Incidence/BandPeel.lean) · [SlideClock](Temporal/SlideClock.lean) | [边界表](../docs/SLIDE.md#band) · [时钟](../docs/SLIDE-CORE.md#guard) |
 | Sign batches · 批量改号 | [BatchCap](Incidence/BatchCap.lean) | [多对象冻结判据](../docs/BATCH-CAP.md#test) |
 | Mixed edits · 混合编辑 | [Exchange](Incidence/Exchange.lean) · [LiteralSwitch](Incidence/LiteralSwitch.lean) | [单层证全表与双向编辑](../docs/EXCHANGE.md#audit) |

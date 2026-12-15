@@ -2,6 +2,36 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="net-route"></a>
+
+## From extension arcs to joint enumeration and parallel output budgets
+
+**Theorem.** Compare explicit snapshots on a common ground set. List the symmetric difference of the two families of inclusion-maximal faces, with direction and without repetitions. Allow arbitrary output order. No previous solution list is supplied. The following bounds include reading the input, reporting the first item and detecting exhaustion. The parallel task returns all $D$ changes if $D\le K$, otherwise an overflow flag. The budget $K$ is unary or bounded by a fixed polynomial. No promise is made about $D$.
+
+| Face family | Sequential delay and space | Logspace-uniform circuits |
+|---|---|---|
+| Ordinary cliques including mutual-arc and cross-part projections | Polynomial, joint | NC³ |
+| Balanced signed cliques | Polynomial, joint | NC³ |
+| Induced transitive tournaments | Polynomial, joint | NC⁴ |
+| Vertex-and-time maximal cliques with a frequency quota in every window | Polynomial, joint | NC³ |
+| Closed bicliques including empty shores | Polynomial even on either side separately | NC² |
+
+**Extension criterion.** Assume hereditary feasibility, polynomial tests and polynomially enumerable minimal obstructions. Require that both families support the following operations. First, generate the at most $h(n)$ inclusion-maximal subsets of a feasible set plus one point in polynomial time. Second, for every minimal $P$-obstruction $F$ feasible in $Q$ and $x\in F$, cover the $Q$-faces containing $F-\{x\}$ that can add $x$ by polynomially many regions $E\subseteq C\subseteq Y\subseteq V\setminus\{x\}$, with $F-\{x\}\subseteq E$ and $x\notin Y$. Every feasible $Q$-face in the region must admit $x$. Compute this cover in polynomial time. For the first three rows $h(n)=n+2$ suffices. A neighborhood, a mandatory vertex fixing relative signs, or a guessed predecessor of $x$ supplies the region. [Proof](docs/NET-ROUTE.md#criterion) · [Lean](Lean/Enumeration/NetRegion.lean)
+
+**The accounting argument.** First search both sides for direct changes, maximal on one side and infeasible on the other. Use each opposite obstruction as a mandatory seed. Next, in each region, enumerate locally maximal $P$-faces $C$ containing $E$. Complete each to a globally maximal $P$-face $U$ by a fixed greedy order. Every indirect change occurs as its own candidate. Deduplicate by replaying earlier tasks on $U\cap Y$, the only possible preimage.
+
+If $U$ is also maximal in $Q$, extend $C+x$ to a direct $Q$ change. Walk toward $U$ by adding a missing vertex, keeping the current intersection with $U$, taking a locally maximal face and completing globally in $Q$. The intersection strictly grows. At the first $P$-feasible completion, the predecessor is still a direct change and the intermediate locally maximal face intersects $Y$ in exactly $C$. Hence each previously reported opposite direct change accounts for at most $nh(n)$ such candidates per region. With $d$ direct and $e$ region tasks, the first $t$ candidate steps have already produced at least $t/(d+(1+nh(n))e)$ distinct answers whenever there is a task. [Geometric amortization](docs/NET.md#scheduler) converts this to polynomial delay and space. [Proof](docs/NET-ROUTE.md#walk) · [Lean](Lean/Enumeration/NetRoute.lean)
+
+**Intervals.** Compress both histories together at window boundary events. Require pairs blocking extension at either available endpoint. A direct change on an intersection graph stretches uniquely to a genuine opposite output, preserving the accounting bound. A solution that loses only its exact time span belongs to its unique longer direct counterpart. [Proof](docs/NET-ROUTE.md#time) · [Lean](Lean/Enumeration/NetSpan.lean)
+
+**Parallelization.** Cap each direct task at $K$ and each region at $(1+nh(n))K$. Filter the region candidates themselves for global maximality and indirect change. The circuit never needs a greedy completion. A restricted domain has at most as many maximal solutions as the full task, by intersection with a completion. Thus static subproblems can use the same cap. Doubling intersections of rows gives a closed-biclique table in NC². Merging pairs of child cliques with these tables over a balanced tree gives NC³. Two transitive chains require an additional logarithmic number of rectangle rounds. Guessing a selected pivot forces all cross arcs from the earlier side to the later side. This reduces each merge at that pivot to a closed-biclique table. [Circuit construction](docs/NET-CAP.md) · [Lean pivot](Lean/Enumeration/NetMerge.lean) · [Sequential simulation](scripts/net_cap.py)
+
+**Hypergraph separation.** For every fixed uniform rank $r\ge3$, deciding $D>1$ is NP-complete. Hardness holds with only insertions sharing $r-2$ points and otherwise disjoint, one birth and all old Core, simplex and intersection-triangle labels frozen. Take the common points and a complementary literal pair per variable. Insert the common points together with each pair. A shield excludes its matching common point. A clause vertex excludes every satisfying literal and every complete complementary pair. Materialize all final $r$-sets avoiding these conflicts. The common points and all literals form the only birth. Each lost face must lie inside it, contain every common point to block the shields, and select exactly one literal per variable. Blocking all clause vertices is exactly satisfaction. Loss counting is parsimoniously #P-complete. Even joint output-polynomial total time would imply P=NP by truncating at the one-output time bound. [Construction](docs/SUN-BATCH.md#sat) · [Freezing](docs/SUN-BATCH.md#freeze) · [Lean correspondence](Lean/Enumeration/SunBatch.lean)
+
+When the edits are covered by logarithmically many $(r-1)$-faces the joint polynomial-delay question is equivalent to static transversal enumeration at rank at most $r$. The rank-three single-record question stays open. [Proof](docs/SUN-BATCH.md#cover)
+
+The Lean links certify the indicated structural lemmas. The physical encodings, resource bounds and circuit uniformity use mathematical proofs. [Enumeration checks](scripts/check_net_route.py) · [Uniform instances](scripts/check_sun_batch.py) · [Related enumeration work](docs/ENUMERATION.md#delay)
+
 <a name="slide"></a>
 
 ## One event per tick, two independent peeling problems

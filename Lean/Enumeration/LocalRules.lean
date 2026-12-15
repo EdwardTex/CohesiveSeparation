@@ -131,30 +131,9 @@ theorem last (D : List V) (p : tournament A T) (R : SetOf V) (s : sub R T) :
       · exact .inr ⟨w,u,fun z m t => r _ ((List.mem_cons.mp m).resolve_left
           (fun eq => h (eq ▸ t))) t⟩
 
-theorem ordered (asym : ∀ i j, A i j → ¬A j i) (D : List V) (all : ∀ i, i ∈ D)
-    (s : tournament A S) (m : localNode (tournament A) S x T) :
-    T = S ∨ ∃ w, (∀ i, w = some i → S i) ∧ T = slot A S x w := by
-  by_cases h : T x
-  case neg => exact .inl (skip s m h)
-  right
-  have p := m.1.1
-  obtain ⟨w,u,d⟩ : ∃ w, (∀ i, w = some i → S i) ∧ ∀ z, T z → (initial A w z ↔ A z x) := by
-    rcases last D p (fun i => T i ∧ A i x) (fun _ q => q.1) with n|⟨a,⟨t,b⟩,q⟩
-    · exact ⟨none,by simp,fun z l => ⟨False.elim,fun g => n z (all z) ⟨l,g⟩⟩⟩
-    · have ne : a ≠ x := by rintro rfl; exact asym _ _ b b
-      refine ⟨some a,by simp [(m.1.2 a t).resolve_right ne],fun z l => ⟨?_,?_⟩⟩
-      · rintro (rfl|v)
-        · exact b
-        · exact p.2 z l _ t _ h v b
-      · exact fun v => q _ (all z) ⟨l,v⟩
-  have inside : sub T (slot A S x w) := by
-    intro z t
-    by_cases e : z = x
-    · exact .inl e
-    refine .inr ⟨(m.1.2 z t).resolve_right e,?_⟩
-    rcases p.1 z t x h e with a|a
-    · exact .inl ⟨(d z t).mpr a,a⟩
-    · exact .inr ⟨fun g => asym _ _ a ((d z t).mp g),a⟩
+theorem slotFeasible (asym : ∀ i j, A i j → ¬A j i)
+    (s : tournament A S) {w : Option V} (u : ∀ i, w = some i → S i) :
+    tournament A (slot A S x w) := by
   have down : ∀ a, S a → ∀ b, S b → A a b → initial A w b → initial A w a := by
     intro a f b g t
     cases w with
@@ -163,7 +142,7 @@ theorem ordered (asym : ∀ i j, A i j → ¬A j i) (D : List V) (all : ∀ i, i
       rintro (rfl|l)
       · exact .inr t
       · exact .inr (s.2 _ f _ g _ (u i rfl) t l)
-  refine ⟨w,u,antisym inside (m.2 _ ⟨⟨?_,?_⟩,?_⟩ inside)⟩
+  constructor
   · rintro a (rfl|⟨b,c⟩) z (rfl|⟨f,g⟩) n
     · exact (n rfl).elim
     · exact g.symm.imp And.right And.right
@@ -194,6 +173,32 @@ theorem ordered (asym : ∀ i j, A i j → ¬A j i) (D : List V) (all : ∀ i, i
       exact (g.resolve_right (fun t => t.1
         (down _ f _ l ab (r.resolve_right (fun y => asym _ _ bc y.2)).1))).2
     exact s.2 _ (ha.resolve_left i).1 _ (hb.resolve_left j).1 _ (hc.resolve_left k).1 ab bc
-  · exact fun z l => l.symm.imp_left And.left
+
+theorem ordered (asym : ∀ i j, A i j → ¬A j i) (D : List V) (all : ∀ i, i ∈ D)
+    (s : tournament A S) (m : localNode (tournament A) S x T) :
+    T = S ∨ ∃ w, (∀ i, w = some i → S i) ∧ T = slot A S x w := by
+  by_cases h : T x
+  case neg => exact .inl (skip s m h)
+  right
+  have p := m.1.1
+  obtain ⟨w,u,d⟩ : ∃ w, (∀ i, w = some i → S i) ∧ ∀ z, T z → (initial A w z ↔ A z x) := by
+    rcases last D p (fun i => T i ∧ A i x) (fun _ q => q.1) with n|⟨a,⟨t,b⟩,q⟩
+    · exact ⟨none,by simp,fun z l => ⟨False.elim,fun g => n z (all z) ⟨l,g⟩⟩⟩
+    · have ne : a ≠ x := by rintro rfl; exact asym _ _ b b
+      refine ⟨some a,by simp [(m.1.2 a t).resolve_right ne],fun z l => ⟨?_,?_⟩⟩
+      · rintro (rfl|v)
+        · exact b
+        · exact p.2 z l _ t _ h v b
+      · exact fun v => q _ (all z) ⟨l,v⟩
+  have inside : sub T (slot A S x w) := by
+    intro z t
+    by_cases e : z = x
+    · exact .inl e
+    refine .inr ⟨(m.1.2 z t).resolve_right e,?_⟩
+    rcases p.1 z t x h e with a|a
+    · exact .inl ⟨(d z t).mpr a,a⟩
+    · exact .inr ⟨fun g => asym _ _ a ((d z t).mp g),a⟩
+  refine ⟨w,u,antisym inside (m.2 _
+    ⟨slotFeasible asym s u,fun z l => l.symm.imp_left And.left⟩ inside)⟩
 end Ordered
 end LocalRules

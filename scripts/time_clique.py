@@ -103,3 +103,77 @@ def delta(n, H, w, g, contacts, insert, joint=True):
         if joint:
             for loss in graph.losses(*birth):
                 yield '-', graph.unpack(*loss)
+
+
+def time_searches(n, H, w, g, old, new):
+    """Build both layer tables on the *same* compressed time axis."""
+    from bisect import bisect_right
+    from net_delta import Search
+
+    V = frozenset(range(n))
+    a, b = (Timeline(n, H, w, g, records) for records in (old, new))
+    cuts = sorted(set(a.breaks) | set(b.breaks))
+    N = len(cuts)-1
+
+    def layers(t):
+        return [t.layers[bisect_right(t.breaks, i)-1] for i in cuts[:-1]]
+
+    def guards(P, E, i, j):
+        left = [()] if i == 0 else P-E[i-1]
+        right = [()] if j+1 == N else P-E[j+1]
+        for x in left:
+            for y in right:
+                yield frozenset(x+y)
+
+    A, B = layers(a), layers(b)
+    tasks = {}
+    for i in range(N):
+        P, Q = A[i].copy(), B[i].copy()
+        for j in range(i, N):
+            P, Q = P & A[j], Q & B[j]
+            for sign, G, F, E in (('-', P, Q, A), ('+', Q, P, B)):
+                if G == F:
+                    continue
+                active = Search(V, 'pairs', sign, G, F, list(guards(G, E, i, j)), (i, j))
+                if any(active.jobs):
+                    tasks[sign, i, j] = active
+    return V, cuts, tasks, A, B
+
+
+def joint(n, H, w, g, old, new):
+    """Net interval changes for arbitrary contact edits on a common horizon.
+
+    Inputs may be generators. Time and vertices are both part of the identity.
+    """
+    from net_delta import compare
+    V, cuts, tasks, A, B = time_searches(n, H, w, g, old, new)
+    yield from expand_times(V, cuts, A, B, w, compare(V, list(tasks.values())))
+
+
+def expand_times(V, cuts, A, B, w, items):
+    from enumerate_delta import maximal
+
+    def top(S, F, i, j):
+        edges = set(combinations(sorted(S), 2))
+        if (i and edges <= F[i-1]) or (j+1 < len(F) and edges <= F[j+1]):
+            return False
+        ok = pairs(lambda a, b: all(edge(a, b) in F[t] for t in range(i, j+1)))[0]
+        return maximal(ok, V, S)
+
+    def unpack(S, i, j):
+        return S, cuts[i], cuts[j+1]+w-2
+
+    for sign, S, (i, j), phase in items:
+        yield sign, unpack(S, i, j)
+        if phase:
+            continue
+        # Only the opposite time-only losses are still missing. They retain
+        # vertex maximality at their shorter span in this snapshot.
+        P, Q, other = (A, B, '-') if sign == '+' else (B, A, '+')
+        for l in range(i, j+1):
+            for r in range(l, j+1):
+                if (l, r) == (i, j) or not top(S, P, l, r):
+                    continue
+                ok = pairs(lambda a, b: all(edge(a, b) in Q[t] for t in range(l, r+1)))[0]
+                if maximal(ok, V, S):
+                    yield other, unpack(S, l, r)

@@ -1,8 +1,8 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
-**What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
+**What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
 | Readout | Objects | What counts |
 |---|---|---|
@@ -11,13 +11,31 @@
 | Higher ranks $(r,s)$ | Feasible sets of size $r$ | Size-$s$ supersets whose every size-$r$ subset survives |
 | Clique family | Feasible sets | Maximal sets, births and losses |
 
-**Proof roadmap**　[Encode seven input models](docs/KEYED.md#model) → [identify the witnesses touched by one edit](docs/KEYED.md#boundary) → [test which dependencies can encode computation](docs/INCIDENCE.md#plan). Static membership asks who survives. Dynamic maintenance asks whether one input edit changes an old answer. Parallel complexity asks whether the same dependencies can simulate circuit evaluation. Extension arcs let us compare maximal solutions with all three.
+**Three proof questions.** Which support changes can reach an old object? [The boundary theorem](docs/KEYED.md#boundary) limits where to look. With no losses, how many births can first change an old membership bit? [The rank-gap theorem](docs/GAP.md#result) gives the sharp threshold for unit demands and the decision complexity there. How much work is needed to list the changes themselves? [The extension theorem](#net-route) traces them through the same graph.
 
 [Our frozen Core and Truss manuscript](paper/main.pdf) asks how much the maximal clique family can change while old labels stay fixed. We also ask the converse. If few maximal cliques change, how hard is it to detect a change in peeling?
 
 <a name="contributions"></a>
 
 ## Our results and proofs
+
+<a name="net-route"></a>
+
+### When can we list the changes without listing all old solutions?
+
+**Our extension theorem.** Compare two explicit snapshots on the same vertices. Report every lost and new maximal solution exactly once, in any order. Write $D$ for their total number. A budget query lists all $D$ answers if $D\le K$ and reports overflow otherwise, for polynomially bounded $K$. [English proof outline](THEOREMS.md#net-route) · [中文证明](docs/NET-ROUTE.md#result)
+
+| Arbitrary batches | Sequential enumeration | Parallel budget query |
+|---|---|---|
+| Ordinary, bidirected, multipartite and balanced cliques | [Joint polynomial delay and space](docs/NET-ROUTE.md#criterion) | [NC³](docs/NET-CAP.md#split) |
+| Induced transitive tournaments | [Same guarantee via a cut in the order](docs/NET-ROUTE.md#walk) | [NC⁴](docs/NET-CAP.md#pivot) |
+| Interval cliques with a frequency threshold | [Same guarantee including both endpoints](docs/NET-ROUTE.md#time) | [NC³](docs/NET-CAP.md#apply) |
+| Closed bicliques allowing empty shores | [Polynomial delay and space on either side](docs/NET.md#biclique) | [NC²](docs/NET-CAP.md#rows) |
+| Uniform hypercliques, fixed $r\ge3$ | [One birth and exactly one loss per satisfying assignment](docs/SUN-BATCH.md#sat) | [Deciding $D>1$ is NP-complete](docs/SUN-BATCH.md#result) |
+
+**Why the last row differs.** Insert records sharing $r-2$ vertices with disjoint remaining pairs. The hardness survives [three frozen peeling labels](docs/SUN-BATCH.md#freeze). Sharing $r-1$ vertices [reduces the delay question to static transversal enumeration](docs/SUN-BATCH.md#cover). Rank three with one insertion remains open.
+
+[Lean path argument](Lean/Enumeration/NetRoute.lean) · [Regions](Lean/Enumeration/NetRegion.lean) · [Intervals](Lean/Enumeration/NetSpan.lean) · [Merge](Lean/Enumeration/NetMerge.lean) · [SAT correspondence](Lean/Enumeration/SunBatch.lean) · [Enumeration tests](scripts/check_net_route.py) · [Hypergraph tests](scripts/check_sun_batch.py)
 
 ### Can the same window hide two different computations?
 
@@ -241,9 +259,9 @@ A **maximal** solution admits no extension. A **maximum** solution has largest s
 
 | Question | Result and proof | Code or paper |
 |---|---|---|
-| Report both births and losses | [Polynomial delay](docs/ENUMERATION.md#delay) for the graph families above. [Rank three](docs/ENUMERATION.md#rank-three) has a cumulative bound. Polynomial delay remains open there. | [Code](scripts/enumerate_delta.py) · [Cohen–Sagiv][enum] |
+| One insertion, report births and losses | [Polynomial delay](docs/ENUMERATION.md#delay) for the graph families above. [Rank three](docs/ENUMERATION.md#rank-three) has a cumulative bound. Polynomial delay remains open there. | [Code](scripts/enumerate_delta.py) · [Cohen–Sagiv][enum] |
 | Report only losses | [Existence is NP-complete](docs/ENUMERATION.md#loss) even under both undirected freezes. [Closed bicliques](docs/ENUMERATION.md#biclique) allowing empty shores admit AC⁰ detection and polynomial delay. | [Lean](Lean/Enumeration/FrozenLoss.lean) · [bicliques][mb] |
-| Compare mixed updates or time spans | [Bicliques admit polynomial delay on either side](docs/NET.md#biclique). [Interval cliques](docs/TEMPORAL.md#delay) admit polynomial joint delay. | [Batch code](scripts/net_delta.py) · [interval code](scripts/time_clique.py) |
+| Arbitrary batches | [Joint enumeration](docs/NET-ROUTE.md#result) · [intervals](docs/NET-ROUTE.md#time) · [one-sided bicliques](docs/NET.md#biclique) | [Graphs](scripts/net_delta.py) · [intervals](scripts/time_clique.py) · [budget simulation](scripts/net_cap.py) |
 | Count changes | [#P-completeness under polynomial-time Turing reductions](docs/ENUMERATION.md#count) · [hypergraph delay implications](docs/RANK4.md) | [Lean](Lean/Enumeration/SelectorPadding.lean) |
 | Vary the model | [Variable part count](docs/DIMENSION.md) · [negative support caps](docs/SIGNED.md) · [single sign flip](docs/RESIGN.md) | [Lean](Lean/Multipartite/ProfileSAT.lean) · [signed model][caps] |
 
@@ -268,6 +286,8 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_net_route.py
+python3 -B scripts/check_sun_batch.py
 python3 -B scripts/check_batch_cap.py
 python3 -B scripts/check_band_peel.py
 python3 -B scripts/check_slide.py
@@ -295,7 +315,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [205 modules](lakefile.toml) · [839 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [210 modules](lakefile.toml) · [869 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

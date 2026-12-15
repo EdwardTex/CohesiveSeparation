@@ -4,7 +4,7 @@ from math import prod
 from random import Random
 
 from check_delta import oracle, subsets, check
-from net_delta import joint, biclique_losses, masks, anchors, model
+from net_delta import joint, grouped_joint, biclique_losses, masks, anchors, model
 
 
 def maxima(V, k, data):
@@ -22,6 +22,7 @@ def maxima(V, k, data):
 def verify(k, V, a, b, old, new):
     expected = {('-', S) for S in old-new} | {('+', S) for S in new-old}
     check(joint(V, k, a, b), expected)
+    check(grouped_joint(V, k, a, b), expected)
     modified = {frozenset(e) for e in set(a) ^ set(b)}
     if k == 'signed':
         modified |= {frozenset(e) for e in a.keys() & b.keys() if a[e] != b[e]}

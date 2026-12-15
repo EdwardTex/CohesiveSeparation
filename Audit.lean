@@ -1,3 +1,8 @@
+import NetMerge
+import NetRoute
+import NetRegion
+import NetSpan
+import SunBatch
 import SlideClock
 import BandPeel
 import BatchCap
@@ -945,3 +950,34 @@ import SilentBitruss
 #print axioms SlideClock.clockGuard
 #print axioms SlideClock.lastContact
 #print axioms SlideClock.ringCount
+
+#print axioms LocalRules.slotFeasible
+#print axioms NetMerge.concat
+#print axioms NetMerge.pivot
+#print axioms NetRoute.covers
+#print axioms NetRoute.indirect
+#print axioms NetRoute.recover
+#print axioms NetRoute.one
+#print axioms NetRoute.cross
+#print axioms NetRoute.charge
+#print axioms NetRoute.fit
+#print axioms NetRoute.flat
+#print axioms NetRoute.budget
+#print axioms NetRegion.ordinary
+#print axioms NetRegion.signed
+#print axioms NetRegion.directed
+#print axioms NetSpan.extend
+#print axioms NetSpan.account
+#print axioms NetSpan.guard
+#print axioms NetSpan.longer
+#print axioms NetSpan.decode
+#print axioms NetSpan.exhaustive
+#print axioms SunBatch.pure
+#print axioms SunBatch.internal
+#print axioms SunBatch.baseTop
+#print axioms SunBatch.births
+#print axioms SunBatch.kept
+#print axioms SunBatch.complete
+#print axioms SunBatch.assignment
+#print axioms SunBatch.losses
+#print axioms SunBatch.injective

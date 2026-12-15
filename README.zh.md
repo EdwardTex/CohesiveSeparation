@@ -1,8 +1,8 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
-**同一张图里，极大团的变化能告诉我们多少剥离信息？** 从[面关联图](docs/INCIDENCE.md#model)出发。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
+**同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
 | 读数 | 对象 | 数什么 |
 |---|---|---|
@@ -11,13 +11,31 @@
 | 高阶支撑 $(r,s)$ | 大小为 $r$ 的可行集 | 包含它的 $s$ 元可行集，且其中所有 $r$ 元子集都存活 |
 | Clique 解族 | 可行集 | 极大解及其新生与失效 |
 
-**统一证明路线**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑能改变哪些见证](docs/KEYED.md#boundary) → [何时能承载计算](docs/INCIDENCE.md#plan)。静态问谁能存活，动态问一次真实编辑能否改变旧答案，并行问同一组依赖能否模拟电路求值。极大解沿扩张关系单独读取，可以和三条复杂度轴逐一比较。
+**三条证明主线。** 支撑变化能传到哪些旧对象？[边界定理](docs/KEYED.md#boundary)缩小需要检查的范围。不失去任何极大面时，至少要新生几个才能改变旧成员位？[阶差定理](docs/GAP.md#result)给出单位需求下的精确分界和达到分界时的判定复杂度。列出这些变化本身要花多少代价？[扩张弧定理](#net-route)沿同一张图追踪极大解。
 
 [原稿的 Core、Truss 冻结分离](paper/main.pdf)从旧标签不变出发，问极大团可以改变多少。我们也反向提问，已知极大团只发生少量变化，判断剥离层号是否改变有多难？
 
 <a name="contributions"></a>
 
 ## 原创研究与证明
+
+<a name="net-route"></a>
+
+### 怎样跳过未改变的极大解？
+
+**我们的扩张弧定理。** 输入同一顶点域上的两份显式快照，按任意顺序联合报告全部新生与失效解，每项恰好一次。记变化总数为 $D$。给定多项式大小的预算 $K$，并行算法在 $D\le K$ 时列全答案，否则报告超限。[英文定理与证明思路](THEOREMS.md#net-route) · [中文证明](docs/NET-ROUTE.md#result)
+
+| 允许无界批次 | 串行枚举 | 并行预算查询 |
+|---|---|---|
+| 普通团、双向团、多部团、平衡团 | [联合多项式延迟和空间](docs/NET-ROUTE.md#criterion) | [NC³](docs/NET-CAP.md#split) |
+| 诱导传递锦标赛 | [从序列切口得到相同保证](docs/NET-ROUTE.md#walk) | [NC⁴](docs/NET-CAP.md#pivot) |
+| 每窗有频次要求的区间团 | [计入两个端点后仍有相同保证](docs/NET-ROUTE.md#time) | [NC³](docs/NET-CAP.md#apply) |
+| 允许空岸的闭合二部团 | [任一侧都有多项式延迟和空间](docs/NET.md#biclique) | [NC²](docs/NET-CAP.md#rows) |
+| 固定 $r\ge3$ 的均匀超团 | [新生恰一个，失效与满足赋值一一对应](docs/SUN-BATCH.md#sat) | [判断 $D>1$ 已 NP 完全](docs/SUN-BATCH.md#result) |
+
+**最后一行的分界。** 插入记录共享 $r-2$ 个点，其余点两两不交时，即使[三类剥离标签同时冻结](docs/SUN-BATCH.md#freeze)也能编码 SAT。共享 $r-1$ 个点时，[延迟问题等价于静态横截集枚举](docs/SUN-BATCH.md#cover)。秩三单次插入的多项式延迟仍开放。
+
+[Lean 路径证明](Lean/Enumeration/NetRoute.lean) · [扩张区域](Lean/Enumeration/NetRegion.lean) · [区间](Lean/Enumeration/NetSpan.lean) · [序列合并](Lean/Enumeration/NetMerge.lean) · [赋值对应](Lean/Enumeration/SunBatch.lean) · [枚举对照](scripts/check_net_route.py) · [超图对照](scripts/check_sun_batch.py)
 
 ### 聚合图不变，滑窗里能藏下哪两种计算？
 
@@ -241,9 +259,9 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 问题 | 结论与证明 | 代码或论文 |
 |---|---|---|
-| 同时报新生与失效 | 上述普通图类有[多项式延迟](docs/ENUMERATION.md#delay)。[三均匀超团](docs/ENUMERATION.md#rank-three)已有累计时间界，多项式延迟仍开放。 | [代码](scripts/enumerate_delta.py) · [Cohen–Sagiv][enum] |
+| 单次插入，同时报新生与失效 | 上述普通图类有[多项式延迟](docs/ENUMERATION.md#delay)。[三均匀超团](docs/ENUMERATION.md#rank-three)已有累计时间界，多项式延迟仍开放。 | [代码](scripts/enumerate_delta.py) · [Cohen–Sagiv][enum] |
 | 只报失效 | 无向图双重冻结下，[失效存在仍为 NP 完全](docs/ENUMERATION.md#loss)。[允许空岸的闭合二部团](docs/ENUMERATION.md#biclique)可用 AC⁰ 判定、多项式延迟枚举。 | [Lean](Lean/Enumeration/FrozenLoss.lean) · [二部团][mb] |
-| 比较混合批次或时间区间 | [闭合二部团任一侧都有多项式延迟](docs/NET.md#biclique)。[区间团](docs/TEMPORAL.md#delay)有联合多项式延迟。 | [批次代码](scripts/net_delta.py) · [区间代码](scripts/time_clique.py) |
+| 任意混合批次 | [联合报告](docs/NET-ROUTE.md#result) · [时间区间](docs/NET-ROUTE.md#time) · [闭合二部团单侧报告](docs/NET.md#biclique) | [图](scripts/net_delta.py) · [区间](scripts/time_clique.py) · [预算模拟](scripts/net_cap.py) |
 | 统计变化数 | [多项式时间图灵归约下的 #P 完全性](docs/ENUMERATION.md#count) · [高秩超团的延迟推论](docs/RANK4.md) | [Lean](Lean/Enumeration/SelectorPadding.lean) |
 | 改变模型 | [可变部数](docs/DIMENSION.md) · [负支撑上限](docs/SIGNED.md) · [单边改号](docs/RESIGN.md) | [Lean](Lean/Multipartite/ProfileSAT.lean) · [符号模型][caps] |
 
@@ -268,6 +286,8 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_net_route.py
+python3 -B scripts/check_sun_batch.py
 python3 -B scripts/check_batch_cap.py
 python3 -B scripts/check_band_peel.py
 python3 -B scripts/check_slide.py
@@ -295,7 +315,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [205 个模块](lakefile.toml) · [839 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [210 个模块](lakefile.toml) · [869 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

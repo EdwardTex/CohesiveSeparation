@@ -63,6 +63,15 @@ def check(path):
             targets = links(path, row, refs)
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
+        require({'THEOREMS.md#net-route', 'Lean/Enumeration/NetRoute.lean',
+                 'Lean/Enumeration/NetRegion.lean', 'Lean/Enumeration/NetSpan.lean',
+                 'Lean/Enumeration/NetMerge.lean', 'Lean/Enumeration/SunBatch.lean',
+                 'scripts/net_cap.py', 'scripts/check_net_route.py', 'scripts/check_sun_batch.py',
+                 'docs/SUN-BATCH.md#freeze', 'docs/SUN-BATCH.md#cover'} <= set(all_links)
+                and {'docs/NET-ROUTE.md#criterion', 'docs/NET-ROUTE.md#walk',
+                     'docs/NET-ROUTE.md#time', 'docs/NET-CAP.md#rows', 'docs/NET-CAP.md#split',
+                     'docs/NET-CAP.md#pivot', 'docs/NET-CAP.md#apply', 'docs/SUN-BATCH.md#sat'}
+                <= {url for row in matrix for url in row}, f'{path} missing net enumeration evidence')
         require({'THEOREMS.md#slide', 'THEOREMS.md#batch-cap', 'docs/SLIDE.md#result',
                  'docs/BATCH-CAP.md#upper', 'docs/BATCH-CAP.md#star', 'docs/BATCH-CAP.md#tight',
                  'Lean/Incidence/BandPeel.lean', 'Lean/Incidence/BatchCap.lean',
