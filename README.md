@@ -27,6 +27,10 @@ All counts compare the two snapshots. The paper also gives a mixed-edit result f
 
 [Enumeration matrix and proofs (中文)](ENUMERATION.md) separate joint reporting from reporting only losses. After one edge insertion, all maximal-clique changes can be listed with polynomial delay. Deciding whether any old maximal clique disappears is NP-complete even with frozen core and old truss labels. For closed bicliques allowing empty shores, the same decision is in AC⁰. The [reference algorithms](scripts/enumerate_delta.py) include balanced cliques, induced transitive tournaments and 3-uniform hypercliques.
 
+## Multipartite profiles
+
+[Positive thresholds and change detection (中文)](POSITIVE.md) classify the decision problem given a graph and one edge insertion. With strictly positive thresholds, detecting a change to any old truss profile is in AC⁰ for three parts and P-complete for every fixed number of parts from four onward. The corresponding core problem is P-complete from three parts. The online bounds distinguish reporting changes from querying a fixed object.
+
 ## Check the proofs
 
 Install Lean via [elan](https://github.com/leanprover/elan). The toolchain file pins Lean 4.19.0. The proofs use Lean's standard library. The audit uses Bash and Python 3.
@@ -36,9 +40,10 @@ git clone https://github.com/EdwardTex/CohesiveSeparation.git
 cd CohesiveSeparation
 bash scripts/check.sh
 python3 -B scripts/check_delta.py
+python3 -B scripts/check_parts.py
 ```
 
-The script builds 95 library modules and prints the transitive axiom dependencies of 103 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
+The script builds 103 library modules and prints the transitive axiom dependencies of 131 declarations in [Audit.lean](Audit.lean). It rejects unexpected axioms and incomplete proof markers. To inspect individual statements after building, use `lake env lean Audit.lean` or open [SaturationExact.lean](SaturationExact.lean) and [JointThreshold.lean](JointThreshold.lean).
 
 ## Build the paper
 

@@ -15,6 +15,8 @@ Anxin Tian、Huiwen Yang
 
 **极大解枚举与计数**　[七类图的枚举矩阵与证明](ENUMERATION.md)区分联合报告和单侧报告。普通图补一条边后能用多项式延迟报告所有变化。即使核数和旧边层号都冻结，判断有无失效极大团仍是 NP 完全的。允许空岸的闭合二部团可以在 AC⁰ 中完成同一判定。运行 `python3 -B scripts/check_delta.py` 可复核[参考算法](scripts/enumerate_delta.py)。
 
-装好 elan、Bash 和 Python 3 后，在仓库根目录运行 `bash scripts/check.sh`。脚本构建 95 个 Lean 4.19.0 模块并检查 103 个入口的公理依赖。正文包含数学证明和部分长证明的阅读指引。附加模块中带具体图实现前提的定理不能单独推出复杂度分类。本稿使用 AI 辅助研究和写作，尚未经同行评议。
+**多部图的阈值分界**　给定图和一条插边，判断是否有旧对象的完整正阈值标签变化。三部 Truss 在 AC⁰，固定四部及以上的 Truss 为 P 完全，固定三部及以上的核也为 P 完全。详见[归约、在线界与核验范围](POSITIVE.md)。可运行 `python3 -B scripts/check_parts.py` 复核实体图。
+
+装好 elan、Bash 和 Python 3 后，在仓库根目录运行 `bash scripts/check.sh`。脚本构建 103 个 Lean 4.19.0 模块并检查 131 个入口的公理依赖。正文包含数学证明和部分长证明的阅读指引。附加模块中带具体图实现前提的定理不能单独推出复杂度分类。本稿使用 AI 辅助研究和写作，尚未经同行评议。
 
 [7 × 3 × 3 复杂度总表](ATLAS.md) · [归约与分离证明](MATRIX.md)

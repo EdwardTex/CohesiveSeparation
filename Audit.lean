@@ -1,3 +1,6 @@
+import PartCircuit
+import PartSize
+import PartProbe
 import LocalRules
 import LinkWalk
 import FrozenLoss
@@ -125,3 +128,31 @@ import SilentBitruss
 #print axioms GuardedRank.noLoss
 #print axioms LinkWalk.injective
 #print axioms LinkWalk.reach
+#print axioms Part.asCore
+#print axioms Part.fan
+#print axioms Part.rigid
+#print axioms PartCore.free
+#print axioms PartCore.limits
+#print axioms PartCore.query
+#print axioms PartCore.quiet
+#print axioms PartBlock.strip
+#print axioms PartCone.labels
+#print axioms PartCone.edit
+#print axioms PartOnline.step
+#print axioms PartOnline.answer
+#print axioms PartOnline.silence
+#print axioms PartOnline.flag
+#print axioms PartOnline.diagonal
+#print axioms PartOnline.diagEdges
+#print axioms PartOnline.transfer
+#print axioms PartSize.quadratic
+#print axioms PartProbe.readout
+#print axioms PartProbe.silent
+#print axioms PartProbe.change
+#print axioms PartCircuit.cycle
+#print axioms PartCircuit.free
+#print axioms PartCircuit.edit
+#print axioms PartCircuit.signal
+#print axioms PartCircuit.flag
+#print axioms PartCircuit.edgeSignal
+#print axioms PartCircuit.edgeFlag
