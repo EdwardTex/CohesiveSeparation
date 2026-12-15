@@ -39,3 +39,5 @@ The supplemental implications rely on their layout, realization, or wiring premi
 [Profile coordinates, signed matching and intermediate snapshots](ProfileAxis.lean) · [Matrix and scope](ATLAS.md)
 
 [Physical triangle blocks](TriangleBlock.lean) · [TriangleCap.labels, edit, frozen, backQuery](TriangleCap.lean)
+
+[Physical butterfly blocks](ButterflyBlock.lean) · [ButterflyCap.labels, edit, frozen, backQuery](ButterflyCap.lean)

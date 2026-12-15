@@ -1,3 +1,4 @@
+import ButterflyCap
 import TriangleCap
 import ProfileAxis
 import Capped
@@ -67,3 +68,9 @@ import SilentBitruss
 #print axioms TriangleCap.edit
 #print axioms TriangleCap.frozen
 #print axioms TriangleCap.backQuery
+#print axioms ButterflyBlock.extend
+#print axioms ButterflyBlock.strip
+#print axioms ButterflyCap.labels
+#print axioms ButterflyCap.edit
+#print axioms ButterflyCap.frozen
+#print axioms ButterflyCap.backQuery

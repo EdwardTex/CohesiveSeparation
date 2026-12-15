@@ -19,7 +19,7 @@
 | 有向 D-Core | 入出 (3,3)，P 完全 | 零变下界 | P 障碍 | L DirectedFreeze，P A |
 | 有向 D-Truss | 环流 (3,3)，P 完全 | 零变下界 | P 障碍 | L DirectedFreeze，P A |
 | 二部 Bi-Core | 两岸 (3,3)，P 完全 | 零变下界 | P 障碍 | P B，L SilentCore |
-| 二部 Bitruss | 蝴蝶 3，P 完全 | 零变下界 | P 障碍 | L ButterflyCone、Capped，P 私有块 |
+| 二部 Bitruss | 蝴蝶 3，P 完全 | 零变下界 | P 障碍 | L ButterflyCone、[ButterflyCap](ButterflyCap.lean) |
 | 多部 Multi-Core | 各异部 3，P 完全 | 零变下界 | P 障碍 | P C |
 | 多部 Motif-Truss | 各第三部 3，P 完全 | 零变下界 | P 障碍 | P C |
 | 时序 Core | 窗口交图 3，P 完全 | 零变下界 | P 障碍 | P D |
@@ -89,6 +89,6 @@
 
 ## 仍需闭合的缺口
 
-1. 完成蝴蝶私有块的物理图证明，以及 OuMv 模拟器和规模证明的形式化。表格中的 P、NP 与条件下界均是纸笔结论。
+1. 完成 OuMv 向量输入到有界度 DAG 的归约、模拟器和规模计数的形式化。表格中的 P、NP 与条件下界均是纸笔结论。
 2. 分析多部全正参数域、带负反馈约束的符号结构以及非交图时序模型。
 3. 缩小更新与查询上界和条件排除区域的间隙。区分报告增量的延迟、静态枚举总时和动态存在性。补全传递锦标赛、超团等的枚举复杂度。

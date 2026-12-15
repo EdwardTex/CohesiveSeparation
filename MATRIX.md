@@ -54,7 +54,7 @@ Lean 用全部 n(n+1) 个普通行名。知道允许更新的边集 H 时，只�
 
 **推论。** 分离三使用的候选图为二部图，取 K=3，所有负例前缀的全部旧边层号均冻结。于是同一 OMv 联合排除区域对精确层号的维护也成立，即使速度保证仅覆盖全程零旧层号变化的序列。该推论仍需支持指定边读出。与原论文的极值结论合看，输出变化量既能在别的结构冻结时剧增，也可能在自身为零时仍不足以支付判定代价。
 
-**证据。** [Capped.labels](Capped.lean) 在显式单调性、查询读出、普通边支撑和删除秩条件下证明所有阈值的公式。三角形版另有直接从邻接关系出发的完整证明，蝴蝶版的实体图论证目前见上文。运行 `python3 scripts/check_caps.py` 可对 K=3、H=K₃,₃ 的全部 512 个子图分别枚举物理三角形和蝴蝶，独立重算全部边层号。穷举仅用于回归测试。
+**证据。** [Capped.labels](Capped.lean) 在显式单调性、查询读出、普通边支撑和删除秩条件下证明所有阈值的公式。两版另有直接从邻接关系出发的完整证明，见下文。运行 `python3 scripts/check_caps.py` 可对 K=3、H=K₃,₃ 的全部 512 个子图分别枚举物理三角形和蝴蝶，独立重算全部边层号。穷举仅用于回归测试。
 
 
 ### 三角形版的实体图证明
@@ -70,3 +70,26 @@ edgeAt (host H K G) k a b ↔ k ≤ K ∧ net H K G (coreAt G k) a b
 - [TriangleBlock.extend 和 strip](TriangleBlock.lean) 验证完整块内的下界，以及超过 K 时可行子关系一定能剥去最外层私有点。对上界连续用两次 strip，再证底图普通边至多一个支撑。证明允许可行子关系不对称，反向构造本身对称。
 - [TriangleCap.edit、frozen、backQuery](TriangleCap.lean) 分别核验编辑位置、所有核数均为 2 的任意两快照间每条共同边的全部阈值，以及加回边后指定查询与可达性等价、负例全部旧边冻结。回边位置由 [SilentCore.oneEdge](SilentCore.lean) 给出。
 - 这些定理不依赖抽象证书或物理布局假设。固定 K 时的规模计数、将向量编码为有界度 DAG 和 RAM 上的复杂度推论仍是纸笔证明。
+
+### 蝴蝶版的实体图证明
+
+[ButterflyCap.labels](ButterflyCap.lean) 直接使用稀疏候选集。将候选边任意定向且每对至多保留一个方向，记为 H。A⊆H 是当前打开的边，base A 忽略方向。对 K≥1、任何行 r、列 c 和阈值 k，有
+
+```
+atLevel (host H K A) k r c ↔ k ≤ K ∧ net H K A (coreAt (base A) k) r c
+```
+
+- [ButterflyBlock.privateRow、privateCol、strip](ButterflyBlock.lean) 证明一个触及私有点的蝴蝶，其另一行由当前块确定，另一列只能从块内其余 K 列选取。该上界对任意可行子图成立。
+- [ButterflyCap.twoCols、unique](ButterflyCap.lean) 证明查询行只会借用原始候选行，两个不同的原列共同确定至多一个候选行。因此统计的是不同原邻居。两个私有层都剥去后，普通行列边至多有一个蝴蝶。
+- [ButterflyCap.edit、frozen、backQuery](ButterflyCap.lean) 分别给出唯一开关位置、全层号冻结以及负例冻结的可达性读出。应用于二部核时，把候选边从左向右定向即可。与归约二不同，这里不需要事后删除无用行。
+
+### 实体规模计数
+
+以下均为纸笔计数，n 为底图顶点数，g 为当前无向边数。每次粘块都复用两个端点，不加入共享边本身，故每块的新边都可以独立计算。
+
+| Lean 构造 | 候选数 h | 每块新边 L | 总块数 B | 顶点数 | 边数 |
+|---|---|---|---|---|---|
+| TriangleCap | H 中非自环有序对数 | K(K−1)/2 + 2K | h(1+2L) | n+1+KB | n+g+LB |
+| ButterflyCap | H 的定向边数 | 2K+1 | h(L+2) | n+1+h+(K+1)B | n+h+g+LB |
+
+三角形版第二层对每条第一层新边的两个方向各粘一次。蝴蝶版第二层还包含 h 个固定行列位置。两者固定 K 时都只需 O(n+h) 空间。计数以预先给定候选域为前提，不能把 h 直接替换为 g。
