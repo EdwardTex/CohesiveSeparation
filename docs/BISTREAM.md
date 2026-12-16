@@ -2,12 +2,14 @@
 
 [中文首页](../README.zh.md#truss) · [English matrix](../README.md#truss) · [单步判据与下界构造](BIPARTITE.md) · [算法](../scripts/bitruss_stream.py) · [核验范围](#verification)
 
+**后续结论。** [最坏单步分界](BITRUSS-PEAK.md#result)把这里的成对查询改为最坏界。三新生时整层的历史扫描有 OMv 条件障碍，两新生时可省去该扫描。
+
 **问题。** 简单二部图只插入缺失单元。每步须立即报告新进入第 2 层 Bitruss 的旧单元，并能查询任意单元当前是否在层内。该层是每个单元至少属于两个内部蝴蝶的最大单元集。闭合二部团允许空岸，每次新生 B 个，失效 L 个。输入只有插入位置，B 和 L 的限制是承诺，无需提供闭合解表。N 是两岸顶点数加全程单元数的已知上界。
 
 | 每步承诺 | 旧单元第 2 层变化位 | 任意旧层号变化位 |
 |---|---|---|
 | B=1 | [全负流每步 O(1)](BIPARTITE.md#results) | 同左 |
-| B≤3 且 L=0 | **所有合法流摊还 O(N^(35/72) log N)** | [B=2 即有 OMv 下界](BIPARTITE.md#switch) |
+| B≤3 且 L=0 | [所有合法流最坏 O(N^(35/72) log N)](BITRUSS-PEAK.md#clock) | [B=2 即有 OMv 下界](BIPARTITE.md#switch) |
 | B=4 且 L=0 | [OMv 下排除 O(N^(1/2−ε))](BIPARTITE.md#switch) | 同左 |
 
 因此无失效时，**允许至多三个新生解**和**允许四个新生解**在能否突破平方根指数上有条件分界。上界为确定性精确算法，不用猜想。下界只要求在全负流上满足速度保证，见[模型](ONLINE.md#time)。两者都允许多项式预处理。最优指数未知。**上界还支持 O(1) 任意成员查询，每次至多一个旧单元改变成员位。** 变化位只需常数次成对查询，完整维护要另证[历史扫描的摊还界](#membership)。
@@ -110,7 +112,7 @@
 
 **为什么不会漏掉历史新增的中间单元。** 若 |P|≥2，链性给出共行或共列的一对。任何参与 P 的新增臂都会由步骤 3 找到一对。若所有参与的臂均在 I 中，倒退一步，当前一对的臂不会被撤去。若撤去的恰是同行一对 (i,j)、(i,k) 中的 (i,j)，在补它之前，L=0 保证已有替补行 z≠i 覆盖 i 当时的 y,k。因此 (i,k)、(z,k) 构成更早的一对。共列情形对称。更早的 P 始终是当前 P 的子集，故可一直倒退到 I，与步骤 1 未接受矛盾。[rewind、bornLookup](../Lean/Bipartite/BiHistory.lean)
 
-所以总成对查询数 O(q)，插入摊还时间仍为 O(N^(35/72) log N)。直接寻址存层表，任意成员读取 O(1)。[maintain、disjointScans](../Lean/Bipartite/BiTerminal.lean) 给出逐单元公式和扫描端点不重用。参考程序中 `insert` 返回旧单元变化位，`changes` 是实际变化的旧单元集合，`contains` 查询当前成员位。Python 哈希容器仅用于复现逻辑，确定性 RAM 论证使用多项式地址数组。
+所以总成对查询数 O(q)，插入摊还时间仍为 O(N^(35/72) log N)。直接寻址存层表，任意成员读取 O(1)。[maintain、disjointScans](../Lean/Bipartite/BiTerminal.lean) 给出逐单元公式和扫描端点不重用。参考程序中 `insert` 返回旧单元变化位，`changes` 是实际变化的旧单元集合，`contains` 查询当前成员位。若整条流承诺每次至多两新生，可在构造时传入 `birth_limit=2`，由[覆盖线判据](BITRUSS-PEAK.md#upper)跳过终止扫描。默认值为 3。调用者负责保证上限。参考实现仍同步合并段，[延迟发布回归](../scripts/check_bitruss_peak.py)独立检查最坏时间证明中的可见性。Python 哈希容器仅用于复现逻辑，确定性 RAM 论证使用多项式地址数组。
 
 <a name="verification"></a>
 

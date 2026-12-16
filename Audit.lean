@@ -166,6 +166,11 @@ import CubeChoice
 import CubeGame
 import CubeFormula
 import CubeRank
+import PeakBox
+import PeakProbe
+import PeakFreeze
+import PeakQuota
+import PeakClock
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3498,6 +3503,34 @@ import SilentBitruss
 #print axioms CubeDepth.counts
 #print axioms CubeDepth.strictMass
 #print axioms CubeDepth.projection
+
+#print axioms PeakBox.classify
+#print axioms PeakBox.budget
+#print axioms PeakBox.twoEnds
+#print axioms PeakBox.line
+#print axioms PeakBox.profiles
+
+#print axioms PeakProbe.probeCross
+#print axioms PeakProbe.probeBudget
+#print axioms PeakProbe.readBit
+#print axioms PeakProbe.writeBudget
+#print axioms PeakProbe.writeEnds
+#print axioms PeakProbe.backup
+#print axioms PeakProbe.safeWrite
+#print axioms PeakProbe.safeProbe
+
+#print axioms PeakFreeze.stable
+#print axioms PeakFreeze.exactLevel
+#print axioms PeakFreeze.descending
+#print axioms PeakFreeze.margin
+
+#print axioms PeakQuota.band
+#print axioms PeakQuota.intersection
+
+#print axioms PeakClock.cover
+#print axioms PeakClock.past
+#print axioms PeakClock.recent
+#print axioms PeakClock.firstEpoch
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

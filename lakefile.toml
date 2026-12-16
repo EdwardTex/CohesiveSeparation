@@ -129,6 +129,11 @@ defaultTargets = [
   "CubeGame",
   "CubeFormula",
   "CubeRank",
+  "PeakBox",
+  "PeakProbe",
+  "PeakFreeze",
+  "PeakQuota",
+  "PeakClock",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2165,6 +2170,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "CubeRank"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeakBox"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeakProbe"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeakFreeze"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeakQuota"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeakClock"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

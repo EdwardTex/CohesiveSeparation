@@ -222,7 +222,8 @@ class Side:
                         self.stats['late hits'] += 1
         return start, end, raw, tables
 
-    def add(self, x, c):
+    def record(self, x, c):
+        """Append to the log independently of the segment merge schedule."""
         time = len(self.delta)
         self.prefix.add(x, c)
         self.times[x, c] = time
@@ -235,6 +236,10 @@ class Side:
             self.dirty.add(c)
         if len(self.row_edits[x]) >= self.t and x not in self.heavy_set:
             self.promoted.add(x)
+
+    def add(self, x, c):
+        time = len(self.delta)
+        self.record(x, c)
         start = time
         while self.stack and self.stack[-1][1]-self.stack[-1][0] == time+1-start:
             start = self.stack.pop()[0]
@@ -280,7 +285,11 @@ class Side:
 
 
 class TwoLayer:
-    def __init__(self, n, m, cells, limit, threshold=None, block=None):
+    def __init__(self, n, m, cells, limit, threshold=None, block=None, *, birth_limit=3):
+        # The caller promises this bound on every step, just like L=0.
+        if birth_limit not in (1, 2, 3):
+            raise ValueError('birth_limit must be 1, 2, or 3')
+        self.birth_limit = birth_limit
         # limit bounds rows + columns + final cells. k is a power of two.
         k = 1
         while k**72 < limit:
@@ -336,6 +345,10 @@ class TwoLayer:
             return True
         if sum(self.col.count(y, j) for j in t[:2]) >= 2:
             return True
+        # Under the tighter promise, every nonempty cross has a full
+        # row or column. Both two-element samples missed, so it is empty.
+        if self.birth_limit <= 2:
+            return False
         # No other row or column covers the enlarged endpoint. Both
         # endpoints are now finished for the rest of this promised stream.
         self.stats['terminal scans'] += 1

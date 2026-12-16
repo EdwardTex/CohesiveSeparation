@@ -50,8 +50,10 @@ def exhaust():
         before, after = concepts(cells, n), concepts(cells | {key}, n)
         b = len(after-before)
         if b <= 3 and before <= after:
-            ds = TwoLayer(n, n, cells, 24, 2, 2)
+            ds = TwoLayer(n, n, cells, 24, 2, 2, birth_limit=b)
             out[b, step(ds, key)] += 1
+            if b <= 2:
+                assert not ds.stats['terminal scans']
     print('PASS.', sum(out.values()), 'permitted 4x4 edits', sorted(out.items()))
 
 
@@ -127,6 +129,22 @@ def terminal():
     print('PASS. Both terminal scan directions, both outcomes across rebuilds.')
 
 
+def short_promise():
+    # Large endpoints. The second edit would trigger a history scan
+    # in the general algorithm, and has an empty cross.
+    cells = set(product((0, 1), (1, 2, 3))) | set(product((2, 3, 4), (0, 4)))
+    cells |= set(product((6,), (1, 2, 3)))
+    cells |= {(1, 5), (1, 6), (5, 5), (5, 6)}
+    # Backup column 6 for 5 must avoid row 0. Row 1 covers the enlarged T.
+    ds = TwoLayer(7, 7, cells, 70, 2, 2, birth_limit=2)
+    for key in ((0, 5), (0, 0)):
+        assert delta(ds.cells | {key}, key) == (2, 0)
+        step(ds, key)
+    assert not ds.contains(0, 0) and ds.contains(0, 5)
+    assert not ds.stats['terminal scans']
+    print('PASS. Two births, no terminal scan.')
+
+
 def multiply():
     rng = Random(23)
     for n in (1, 2, 4, 8, 16):
@@ -136,6 +154,7 @@ def multiply():
 
 if __name__ == '__main__':
     multiply()
+    short_promise()
     terminal()
     nested()
     streams()
