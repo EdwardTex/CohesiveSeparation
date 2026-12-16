@@ -2,6 +2,10 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "RootBudget",
+  "RootWire",
+  "RootSlice",
+  "RootPeel",
   "KeyChain",
   "EventLink",
   "TagOrbit", "TagCone", "TagWalk", "TagWire", "RoleCone",
@@ -1320,4 +1324,20 @@ srcDir = "Lean/Temporal"
 
 [[lean_lib]]
 name = "KeyChain"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RootPeel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RootSlice"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RootWire"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RootBudget"
 srcDir = "Lean/Incidence"

@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Receiver rules · 选择性支撑 | [Classification](../docs/ROOTED.md#result) · [One birth](../THEOREMS.md#rooted) | [Tables and hosts](rooted.py) · [Fixed points and physical checks](check_rooted.py) |
 | Typed records · 兼容表 | [Classification](../docs/TIME-KEYS.md#result) · [Time and peers](../THEOREMS.md#time-keys) | [Constructions](time_keys.py) · [Physical checks](check_time_keys.py) |
 | Keys and direction · 去重与环流 | [Sample criterion](../docs/TAG-CHANNELS.md#result) · [Role projection](../docs/ROLE-CONE.md#projection) | [Tag models](tag_channels.py) · [Physical tests](check_tag_channels.py) · [D-Truss profiles](check_role_cone.py) |
 | Rank transfer · 升秩与记录冻结 | [Proof](../docs/FROZEN-RANK.md#result) | [Index and lift](frozen_rank.py) · [Histories and recomputed levels](check_frozen_rank.py) |

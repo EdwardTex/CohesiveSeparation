@@ -19,6 +19,8 @@
 
 ### 本项目的主要定理
 
+**[原创跨秩定理 · 同一个见证，谁能得到支撑？](#rooted)**　单位支撑下，同样的二色三角形可以给出 AC⁰ 上界、NL 完全或 P 完全。[一个判据覆盖任意固定记录阶与见证大小](docs/ROOTED.md#result)
+
 **[原创分类定理 · 重复记录何时能表达方向？](#time-keys)**　每条记录要求两个不同第三点，给出一个同邻点和旧表。只看对称兼容规则，就能判断全局晋升是 L 完全还是 NL 完全。[从兼容表读出复杂度](docs/TIME-KEYS.md#result)
 
 **[原创统一定理 · 同邻、去重与方向](#tag-channels)**　同样给一个同邻点和旧表，支撑二的全局晋升判定分别在什么条件下是 L、NL 或 P 完全？[带标签的 Core 与 Truss 共用一个投影](docs/TAG-CHANNELS.md#cone)
@@ -41,7 +43,7 @@
 
 ## 原创研究与证明
 
-**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [用同一矩阵编码路径](#oracle) → [比较七类核](#channels) → [升秩并保留两种读数](#rank-transfer) → [比较同邻点的标签和角色](#tag-channels) → [按兼容表分类](#time-keys) → [冻结高阶对象](#path) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
+**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [用同一矩阵编码路径](#oracle) → [比较七类核](#channels) → [升秩并保留两种读数](#rank-transfer) → [比较同邻点的标签和角色](#tag-channels) → [按兼容表分类](#time-keys) → [分类接收者依赖](#rooted) → [冻结高阶对象](#path) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
 **如何读“原创”。** 这里标出本项目独立推导的定理与证明。双计数、集合填充和影子不等式等已有工具单独说明。学术首创性仍需文献查重。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
 
@@ -51,6 +53,24 @@
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+
+<a name="rooted"></a>
+
+### 同一个三角形，谁能得到支撑？
+
+每个 $p$ 点集至多一条带类型记录。一个完整的 $s$ 点见证要求所有子记录存活，按类型规则给其中一部分记录各贡献一次。每条记录只需一次支撑时，把接收者的类型连到其余位置的类型。**复杂度取决于一个见证在同一强连通分量内还要等待几个位置。** 同类型的两个位置也要数两次。[任意固定阶数的定理](docs/ROOTED.md#result) · [English proof](THEOREMS.md#rooted)
+
+下面比较二色三角形。单步插入一条记录，给旧位，无同邻承诺。末列另限最大团大小为三，只新生一个极大团。
+
+| 哪些位置接收支撑 | 静态成员与单步全局晋升 | 单团时的全局晋升 | 证明与 Lean 覆盖 |
+|---|---|---|---|
+| 每个三角形的全部位置 | AC⁰ | AC⁰ | [消去内部依赖](docs/ROOTED.md#reduce) · [RootPeel](Lean/Incidence/RootPeel.lean) |
+| 仅混色三角形的两条多数色边 | NL 完全 | NL 完全 | [从设真到可达性](docs/ROOTED.md#pin) · [RootSlice](Lean/Incidence/RootSlice.lean) |
+| 仅混色三角形的一条少数色边 | P 完全 | 恒否 | [接线](docs/ROOTED.md#host) · [电路](docs/ROOTED.md#hard) · [RootWire](Lean/Incidence/RootWire.lean) · [RootBudget](Lean/Incidence/RootBudget.lean) |
+
+**再多一个新团会怎样？** 第三行放宽到两个新团、零失效，判定就已 P 完全。配额升到 $b$，若每个见证最多给一条记录支撑，至少要 $b+1$ 个新团才能使旧记录晋升。在允许自支撑的这类规则下，构造达到该界。这里最大团大小至多 $s$。[预算证明](docs/ROOTED.md#budget)
+
+[在线门槛与例外](docs/ROOTED.md#time) · [形式化范围](docs/ROOTED.md#scope) · [类型判定程序](scripts/rooted.py) · [64 张二色规则表与实体复验](scripts/check_rooted.py)
 
 <a name="time-keys"></a>
 
@@ -712,13 +732,13 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态成员判定 | 动态维护 | 并行 | Lean 与文献 |
 |---|---|---|---|---|
-| 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) · [按键支撑 ≥3](docs/TAGGED.md#hard) · [标签支撑二](docs/TAG-CHANNELS.md#result) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) · [同键替代下的索引](docs/TAGGED.md#online) · [同邻点分界](docs/CLONES.md#cone) · [同邻点在线界](docs/TWIN-STREAM.md#matrix) · [路径下界](docs/PATH-MATRIX.md#peel) · [逐项判据](docs/TAG-CHANNELS.md#copy) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [一个同邻点，支撑二给表全局 L 完全](docs/TWIN-STREAM.md#low) · [指定查询 P 完全](docs/TAG-CHANNELS.md#remote) · [多记录局部核](docs/TIME-KEYS.md#link) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
+| 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) · [按键支撑 ≥3](docs/TAGGED.md#hard) · [标签支撑二](docs/TAG-CHANNELS.md#result) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) · [同键替代下的索引](docs/TAGGED.md#online) · [同邻点分界](docs/CLONES.md#cone) · [同邻点在线界](docs/TWIN-STREAM.md#matrix) · [路径下界](docs/PATH-MATRIX.md#peel) · [逐项判据](docs/TAG-CHANNELS.md#copy) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [一个同邻点，支撑二给表全局 L 完全](docs/TWIN-STREAM.md#low) · [指定查询 P 完全](docs/TAG-CHANNELS.md#remote) · [多记录局部核](docs/TIME-KEYS.md#link) · [带类型接收者](docs/ROOTED.md#reduce) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
 | 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) · [角色门电路](docs/ROLE-CONE.md#gates) · [时序环流](docs/TIME-KEYS.md#roles) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) · [单弧与旧表](docs/CLONES.md#flow) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) · [任意正配额](docs/ROLE-CONE.md#online) · [时序保护块](docs/TIME-KEYS.md#online) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) · [全部阈值对](docs/PINS.md#directed) · [任意正配额与旧表](docs/ROLE-CONE.md#table) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
 | 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) · [蝴蝶替换](docs/CLONES.md#models) · [同邻点在线界](docs/TWIN-STREAM.md#wing) · [路径下界](docs/PATH-MATRIX.md#peel) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) · [两种查询](docs/PINS.md#wing) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | 多部 | [任意阶差与正配额](docs/QUOTA.md#result) · [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [配额下界](docs/QUOTA.md#cost) · [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
-| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) · [单位速率滑窗](docs/SLIDE.md#result) · [一般类型规则](docs/TIME-KEYS.md#matrix) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE.md#cost) · [批量改动](docs/CLONES.md#read) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) · [一次新生的无条件下界](docs/TIME-KEYS.md#online) | [P 障碍](docs/TEMPORAL.md#truss) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) · [旧表与跨度分界](docs/TIME-KEYS.md#clock) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
-| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) · [双奇偶 P 完全](docs/TIME-KEYS.md#roles) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) · [批量改号](docs/BATCH-CAP.md#result) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) · [同邻判据](docs/TIME-KEYS.md#matrix) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) · [批量 AC⁰](docs/BATCH-CAP.md#upper) · [同一对允许双符号](docs/TIME-KEYS.md#clock) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
-| 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 · [按键支撑 ≥3](docs/TAGGED.md#hard) · [任意固定阶差](docs/FROZEN-RANK.md#peel) · [支撑二起点](docs/TAG-CHANNELS.md#higher) | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [同键替代下的索引](docs/TAGGED.md#online) · [副本数](docs/CLONES.md#models) · [同邻点在线界](docs/TWIN-STREAM.md#star) · [路径下界](docs/PATH-MATRIX.md#peel) · [成员门槛](docs/FROZEN-RANK.md#peel) · [去重键下界](docs/TAG-CHANNELS.md#stream) | [均有 P 障碍](docs/UNIFORM.md#results) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [交集分界](docs/PINS.md#intersection) · [给旧表时的分界](docs/FROZEN-RANK.md#peel) · [任意阶差带标签](docs/TAG-CHANNELS.md#anchor) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
+| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) · [单位速率滑窗](docs/SLIDE.md#result) · [一般类型规则](docs/TIME-KEYS.md#matrix) · [每对一个日期，选择性支撑](docs/ROOTED.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE.md#cost) · [批量改动](docs/CLONES.md#read) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) · [一次新生的无条件下界](docs/TIME-KEYS.md#online) | [P 障碍](docs/TEMPORAL.md#truss) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) · [旧表与跨度分界](docs/TIME-KEYS.md#clock) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
+| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) · [双奇偶 P 完全](docs/TIME-KEYS.md#roles) · [二色接收规则](docs/ROOTED.md#result) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) · [批量改号](docs/BATCH-CAP.md#result) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) · [同邻判据](docs/TIME-KEYS.md#matrix) · [单团与旧表](docs/ROOTED.md#pin) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) · [批量 AC⁰](docs/BATCH-CAP.md#upper) · [同一对允许双符号](docs/TIME-KEYS.md#clock) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
+| 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 · [按键支撑 ≥3](docs/TAGGED.md#hard) · [任意固定阶差](docs/FROZEN-RANK.md#peel) · [支撑二起点](docs/TAG-CHANNELS.md#higher) · [单位配额全部接收规则](docs/ROOTED.md#result) | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [同键替代下的索引](docs/TAGGED.md#online) · [副本数](docs/CLONES.md#models) · [同邻点在线界](docs/TWIN-STREAM.md#star) · [路径下界](docs/PATH-MATRIX.md#peel) · [成员门槛](docs/FROZEN-RANK.md#peel) · [去重键下界](docs/TAG-CHANNELS.md#stream) · [带类型记录更新](docs/ROOTED.md#time) | [均有 P 障碍](docs/UNIFORM.md#results) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [交集分界](docs/PINS.md#intersection) · [给旧表时的分界](docs/FROZEN-RANK.md#peel) · [任意阶差带标签](docs/TAG-CHANNELS.md#anchor) · [可达性与电路](docs/ROOTED.md#hard) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
 
 **同一结构，任务不同，分界也不同。** 每步至多新生三个闭合二部团且无失效时，[支撑 2 的全部成员位](docs/BISTREAM.md)可在 O(1) 时间查询，在所有合法序列上可用摊还 $O(N^{35/72}\log N)$ 时间维护。[四次新生](docs/BIPARTITE.md#switch)已足以触发条件平方根下界。如果问的是**任意层号**有无变化，两次新生就够了。见[参考实现](scripts/bitruss_stream.py)。
 
@@ -730,13 +750,13 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态存在性 | 动态存在与计数 | 并行存在性 | 归约起点与相关工作 |
 |---|---|---|---|---|
-| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) · [冻结分界](docs/FROZEN-FLAG.md#result) · [多阶冻结](docs/FROZEN-ORDER.md#result) · [无条件分界](docs/PATH-PEEL.md#result) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] |
+| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) · [冻结分界](docs/FROZEN-FLAG.md#result) · [多阶冻结](docs/FROZEN-ORDER.md#result) · [无条件分界](docs/PATH-PEEL.md#result) · [路径下界](docs/PATH-MATRIX.md#birth) · [选择性支撑与两个新团](docs/ROOTED.md#budget) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] |
 | 有向 | [双向团、诱导传递锦标赛均 NP 完全](ATLAS.md#clique-transfer) | [三点](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [双向投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [枚举](docs/ENUMERATION.md#delay) |
 | 二部 | [(p,q) 二部团 NP 完全](ATLAS.md#biclique) | [四圈](ATLAS.md#biclique) · [新生预算](docs/LINK-INDEX.md#rectangle) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定双岸大小在 AC⁰](ATLAS.md#fixed-size) | [平衡二部团][bi] · [动态维护][mb] |
 | 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) · [冻结下界](docs/FROZEN-FLAG.md#lower) · [部数可变](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
 | 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [窗口投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [一次新生与剥离下界](docs/TIME-KEYS.md#online) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] |
 | 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [平衡团分界](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
-| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) · [路径下界](docs/PATH-MATRIX.md#birth) · [冻结记录阶](docs/FROZEN-RANK.md#result) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [单步新生判定](docs/KNOWN-GAP.md#static) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) |
+| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) · [路径下界](docs/PATH-MATRIX.md#birth) · [冻结记录阶](docs/FROZEN-RANK.md#result) · [带类型晋升的新生下界](docs/ROOTED.md#budget) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [单步新生判定](docs/KNOWN-GAP.md#static) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) |
 
 <a name="enumeration"></a>
 
@@ -831,7 +851,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [374 个模块](lakefile.toml) · [1976 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [378 个模块](lakefile.toml) · [2000 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -1,5 +1,7 @@
 # 把带去重的支撑系统归约到一次插边
 
+[接收者相关的跨秩分类](ROOTED.md#result) · [一个新团时的判定](ROOTED.md#pin) · [单接收者的额外预算](ROOTED.md#budget)
+
 [三元兼容表与局部 Core](TIME-KEYS.md#result) · [时间跨度分界](TIME-KEYS.md#clock) · [双角色](TIME-KEYS.md#roles) · [全半径冻结与区间团](TIME-KEYS.md#online)
 
 [扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)

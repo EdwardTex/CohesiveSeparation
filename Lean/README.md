@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Receiver rules · 选择性支撑 | [RootPeel](Incidence/RootPeel.lean) · [RootSlice](Incidence/RootSlice.lean) · [RootWire](Incidence/RootWire.lean) · [RootBudget](Incidence/RootBudget.lean) | [类型递归、试算、接线与新生下界](../docs/ROOTED.md#scope) |
 | Typed records · 兼容表 | [EventLink](Incidence/EventLink.lean) · [KeyChain](Incidence/KeyChain.lean) · [SlotClock](Temporal/SlotClock.lean) · [PortWalk](Temporal/PortWalk.lean) · [RoleTile](Temporal/RoleTile.lean) | [判据与形式化范围](../docs/TIME-KEYS.md#scope) |
 | Tags and roles · 标签与方向 | [TagOrbit](Incidence/TagOrbit.lean) · [TagCone](Incidence/TagCone.lean) · [TagWalk](Incidence/TagWalk.lean) · [TagWire](Incidence/TagWire.lean) · [RoleCone](Incidence/RoleCone.lean) | [标签与路径](../docs/TAG-CHANNELS.md#scope) · [方向](../docs/ROLE-CONE.md#scope) |
 | Rank transfer · 跨秩投影 | [FrozenSlots](Incidence/FrozenSlots.lean) · [AnchorSpectrum](Incidence/AnchorSpectrum.lean) | [混用引理](../docs/FROZEN-RANK.md#trace) · [联合判定](../docs/FROZEN-RANK.md#lift) · [范围](../docs/FROZEN-RANK.md#scope) |

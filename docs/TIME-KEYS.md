@@ -1,5 +1,7 @@
 # 三元兼容表何时能表达方向
 
+[接收者相关的跨秩分类](ROOTED.md#result) · [一个新团时的判定](ROOTED.md#pin) · [单接收者的额外预算](ROOTED.md#budget)
+
 [中文首页](../README.zh.md#time-keys) · [English proof](../THEOREMS.md#time-keys) · [统一关联图](INCIDENCE.md#plan) · [模型程序](../scripts/time_keys.py) · [复验](../scripts/check_time_keys.py)
 
 <a name="result"></a>

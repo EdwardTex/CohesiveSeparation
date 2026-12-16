@@ -40,6 +40,10 @@ import TagWalk
 import TagWire
 import RoleCone
 import KeyChain
+import RootWire
+import RootBudget
+import RootSlice
+import RootPeel
 import SlotClock
 import RoleTile
 import PortWalk
@@ -2269,3 +2273,31 @@ import SilentBitruss
 #print axioms KeyChain.fork
 #print axioms KeyChain.compress
 #print axioms KeyChain.recover
+
+#print axioms RootPeel.grow
+#print axioms RootPeel.sound
+#print axioms RootPeel.close
+#print axioms RootPeel.row
+#print axioms RootPeel.unit
+#print axioms RootPeel.project
+#print axioms RootPeel.pinGrow
+#print axioms RootPeel.addGrow
+#print axioms RootPeel.pinned
+#print axioms RootPeel.unchanged
+#print axioms RootPeel.silent
+#print axioms RootPeel.first
+
+#print axioms RootSlice.untouched
+#print axioms RootSlice.restrict
+#print axioms RootSlice.linear
+
+#print axioms RootWire.bag
+#print axioms RootWire.fill
+#print axioms RootWire.deficit
+#print axioms RootWire.split
+#print axioms RootWire.copies
+
+#print axioms RootBudget.mono
+#print axioms RootBudget.contact
+#print axioms RootBudget.budget
+#print axioms RootBudget.extra

@@ -64,6 +64,19 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/ROOTED.md#{label}' for label in
+                 ('result', 'reduce', 'pin', 'host', 'hard', 'budget', 'time', 'scope')}
+                <= set(all_links) and {'#rooted', 'THEOREMS.md#rooted',
+                    'scripts/rooted.py', 'scripts/check_rooted.py'} <= set(all_links)
+                and {f'Lean/Incidence/Root{module}.lean' for module in
+                     ('Peel', 'Slice', 'Wire', 'Budget')} <= evidence,
+                f'{path} missing receiver rule proofs')
+        rooted = spotlight.split('<a name="rooted"></a>', 1)[1].split('<a name="time-keys"></a>', 1)[0]
+        cells = [row.split('|')[2:4] for row in rooted.splitlines() if row.startswith('| ')][1:]
+        require([[re.findall(r'NL|AC⁰|P|Always no|恒否', c) for c in r] for r in cells] ==
+                [[['AC⁰'], ['AC⁰']], [['NL'], ['NL']],
+                 [['P'], ['恒否' if path.name == 'README.zh.md' else 'Always no']]],
+                f'{path} invalid receiver table')
         require({f'docs/TIME-KEYS.md#{label}' for label in
                  ('result', 'link', 'chain', 'fork', 'clock', 'matrix', 'roles', 'online', 'scope')}
                 <= set(all_links) and {'#time-keys', 'THEOREMS.md#time-keys',
@@ -436,7 +449,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

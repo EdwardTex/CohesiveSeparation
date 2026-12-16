@@ -1,5 +1,7 @@
 # 一个局部最优解如何同时冻结所有更高阶对象
 
+[接收者相关的跨秩分类](ROOTED.md#result) · [一个新团时的判定](ROOTED.md#pin) · [单接收者的额外预算](ROOTED.md#budget)
+
 [English](../THEOREMS.md#copies) · [主定理](RANK-ISOLATION.md#theorem) · [关联图证明](../Lean/Incidence/FaceCopies.lean) · [真实超图证明](../Lean/Incidence/FaceReplica.lean) · [独立复算](../scripts/check_face_copies.py)
 
 **结论。** 固定 $2\le p\le s$。在最大团大小至多 $s$ 的简单 $p$ 均匀超图中，任选目标 $(r,s)$，$1\le r<s$ 和支撑 $k\ge2$。在最小新生预算 $\beta$ 上，可以让其他所有 $(i,j)$ 的全部旧层号在正例和负例中同时不变，允许 $s$ 部限制。范围为 $p\le j\le s,1\le i<j$。沿用[归约的任务与例外](RANK-ISOLATION.md#theorem)。本页证明先前未覆盖的 $p\le r,\ k>2,\ s-r>p+1$，方法适用于所有 $p\le r$。
