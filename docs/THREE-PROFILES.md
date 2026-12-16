@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#three-profiles) · [English proof](../THEOREMS.md#three-profiles) · [查新与归属](PRIORITY.md#three-profiles) · [构造](../scripts/three_profiles.py) · [复验](../scripts/check_three_profiles.py)
 
+[令配额只编码列号](PROBE-COVER.md#index)可以把一份计数问题扩展为指数列的覆盖问题。
+
 <a name="result"></a>
 
 ## 1. 可变维数让三个查询都能读取证书

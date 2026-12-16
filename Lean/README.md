@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Layer selection · 选层 | [ProbePalette](Incidence/ProbePalette.lean) · [ProbeCover](Incidence/ProbeCover.lean) · [ProbeCost](Incidence/ProbeCost.lean) · [ProbeIndex](Incidence/ProbeIndex.lean) | [超边层数、唯一解、全否路径与下标](../docs/PROBE-COVER.md#scope) |
 | Three counts · 三份计数 | [QuotaBirth](Incidence/QuotaBirth.lean) · [QuotaOrder](Incidence/QuotaOrder.lean) | [赋值和极大元](../docs/THREE-PROFILES.md#scope) |
 | Directed · 弧预算 | [ArcMerge](Incidence/ArcMerge.lean) · [ArcChunk](Incidence/ArcChunk.lean) · [ArcOffset](Incidence/ArcOffset.lean) | [合并、分块和限制函数](../docs/ARC-BUDGET.md#cost) |
 | Overlap · 超边交叠 | [TraceUnion](Incidence/TraceUnion.lean) · [TraceCell](Incidence/TraceCell.lean) · [TraceCount](Incidence/TraceCount.lean) · [TraceTest](Incidence/TraceTest.lean) · [TraceGate](Incidence/TraceGate.lean) | [可行集、测试合并、计数和限制函数](../docs/TRACE-BUDGET.md#scope) |

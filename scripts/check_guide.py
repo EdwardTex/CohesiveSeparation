@@ -9,6 +9,10 @@ LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
 PROFILE_DOCS = {
+    'probe-cover': (('result', 'cover', 'packets', 'family', 'pairs', 'time', 'support',
+                     'fringe', 'index', 'cone', 'alarm', 'scope'),
+                    ('TBD2024.pdf#page=5', 'certif.pdf', 'BU07.pdf', 'cohen.pdf', 'SIGMOD14.pdf'),
+                    ('ProbePalette', 'ProbeCover', 'ProbeCost', 'ProbeIndex')),
     'three-profiles': (('result', 'code', 'choices', 'core', 'support', 'cost', 'scope'),
                        ('CIKM17_MLCores.pdf', 'p505-behrouz.pdf', 'sharpclique.pdf'),
                        ('QuotaBirth', 'QuotaOrder')),
@@ -349,6 +353,8 @@ def check(path):
             needed.update(f'Lean/Incidence/{m}.lean' for m in modules)
             needed.update((f'#{tag}', f'THEOREMS.md#{tag}', f'docs/PRIORITY.md#{tag}',
                            f'scripts/check_{stem}.py'))
+            if tag == 'probe-cover':
+                needed.update(('scripts/probe_program.py', 'scripts/check_probe_channels.py'))
             if tag == 'three-profiles':
                 needed.add('scripts/three_profiles.py')
             require(needed <= set(all_links), f'{path} missing {tag} evidence')
@@ -1309,7 +1315,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

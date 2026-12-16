@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Layer selection · 选层 | [Proof](../docs/PROBE-COVER.md#result) · [Review](../docs/PRIORITY.md#probe-cover) | [Program](probe_program.py) · [python3 -B scripts/check_probe_cover.py](check_probe_cover.py) · [python3 -B scripts/check_probe_channels.py](check_probe_channels.py) |
 | Three counts · 三份计数 | [Proof](../docs/THREE-PROFILES.md#result) · [Review](../docs/PRIORITY.md#three-profiles) | [Construction](three_profiles.py) · [python3 -B scripts/check_three_profiles.py](check_three_profiles.py) |
 | Directed · 弧预算 | [Proof](../docs/ARC-BUDGET.md#result) · [Review](../docs/PRIORITY.md#arc-budget) | [python3 -B scripts/check_arc_budget.py](check_arc_budget.py) |
 | Overlap · 超边交叠 | [Proof](../docs/TRACE-BUDGET.md#result) · [Review](../docs/PRIORITY.md#trace-budget) | [Construction](trace_budget.py) · [python3 -B scripts/check_trace_budget.py](check_trace_budget.py) |

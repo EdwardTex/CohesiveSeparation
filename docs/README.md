@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Layer selection · 选层 | [七图型](PROBE-COVER.md#result) · [核层报警](PROBE-COVER.md#alarm) | [代价](PROBE-COVER.md#cover) · [核查](PRIORITY.md#probe-cover) |
 | Three counts · 三份计数 | [编码](THREE-PROFILES.md#code) · [端点](THREE-PROFILES.md#support) | [结论](THREE-PROFILES.md#result) · [核查](PRIORITY.md#three-profiles) |
 | Directed · 弧预算 | [下界](ARC-BUDGET.md#merge) · [上界](ARC-BUDGET.md#degree) | [结论](ARC-BUDGET.md#result) · [核查](PRIORITY.md#arc-budget) |
 | Record overlap · 超边交叠 | [下界](TRACE-BUDGET.md#cells) · [上界](TRACE-BUDGET.md#layout) | [精确区间](TRACE-BUDGET.md#result) · [核查](PRIORITY.md#trace-budget) |

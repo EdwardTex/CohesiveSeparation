@@ -92,6 +92,10 @@ defaultTargets = [
   "ArcMerge",
   "ArcChunk",
   "ArcOffset",
+  "ProbeCover",
+  "ProbePalette",
+  "ProbeCost",
+  "ProbeIndex",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1980,6 +1984,22 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ArcOffset"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeCover"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbePalette"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeCost"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeIndex"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Layer selection · 选层**　[English proof](../THEOREMS.md#probe-cover) · [中文证明](PROBE-COVER.md#result) · [Hua et al., Lemmas 3–4](https://qiangshenghua.github.io/papers/TBD2024.pdf#page=5) · [Succinct Set Cover](https://users.cms.caltech.edu/~umans/papers/BU07.pdf#page=1) · [查新](PRIORITY.md#probe-cover)
+
 **Three counts · 多部精确计数**　[English proof](../THEOREMS.md#three-profiles) · [中文证明](THREE-PROFILES.md#result) · [Galimberti et al.](https://fgullo.github.io/files/papers/CIKM17_MLCores.pdf#page=3) · [FirmTruss](https://www.vldb.org/pvldb/vol16/p505-behrouz.pdf#page=4) · [核查](PRIORITY.md#three-profiles)
 
 **Directed · 弧预算**　[English proof](../THEOREMS.md#arc-budget) · [中文证明](ARC-BUDGET.md#result) · [D-core](https://doi.org/10.1109/ICDE65448.2025.00058) · [D-truss](https://www.vldb.org/pvldb/vol16/p2199-tian.pdf#page=3) · [核查](PRIORITY.md#arc-budget)

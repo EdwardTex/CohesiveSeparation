@@ -129,6 +129,10 @@ import QuotaOrder
 import ArcMerge
 import ArcChunk
 import ArcOffset
+import ProbeCover
+import ProbePalette
+import ProbeCost
+import ProbeIndex
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3177,6 +3181,29 @@ import SilentBitruss
 #print axioms ArcOffset.shield
 #print axioms ArcOffset.offset
 #print axioms ArcOffset.cofactor
+
+#print axioms ProbeCover.reduce
+#print axioms ProbeCover.uniqueBasis
+#print axioms ProbeCover.transfer
+#print axioms ProbeCover.silent
+#print axioms ProbeCover.adaptive
+
+#print axioms ProbePalette.zero
+#print axioms ProbePalette.bottom
+#print axioms ProbePalette.skipList
+#print axioms ProbePalette.length
+#print axioms ProbePalette.window
+#print axioms ProbePalette.pin
+
+#print axioms ProbeCost.assignment
+#print axioms ProbeCost.twoRows
+#print axioms ProbeCost.obstruction
+#print axioms ProbeCost.census
+
+#print axioms ProbeIndex.exactCode
+#print axioms ProbeIndex.slack
+#print axioms ProbeIndex.change
+#print axioms ProbeIndex.matrix
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev
