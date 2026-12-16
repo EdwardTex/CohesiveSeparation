@@ -49,13 +49,15 @@ def traces(size):
     return [frozenset(c) for k in range(size+1) for c in combinations(X, k)]
 
 
-def state(n):
+def state(n, *, simultaneous=False):
     pool = [A[0], *A[n+1:]]
     lost = [(F[i], [A[0], *A[i:]]) for i in range(1, n+1)]
     # A removed facet had no support even with all external live blocks.
     def allowed(q):
         s = extend(q, 10)
-        return (not E <= q and not (T | {6}) <= q and
+        # During withdrawal all other new simplices remain admissible.
+        eligible = q != B if simultaneous else not E <= q and not (T | {6}) <= q
+        return (eligible and
                 all(not pays(e, s, s) and not any(pays(e, s, r) for r in prior)
                     for e, prior in lost))
 

@@ -97,6 +97,11 @@ import FiveCap
 import FiveBlocks
 import SixBlocks
 import SixRanks
+import FanStrip
+import FanPrune
+import FanRead
+import FanLoss
+import FanGate
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -2952,6 +2957,35 @@ import SilentBitruss
 #print axioms SixRanks.rankThree
 #print axioms SixRanks.rankFour
 #print axioms SixRanks.rankFive
+
+#print axioms FanStrip.unionFeasible
+#print axioms FanStrip.oldValue
+#print axioms FanStrip.casesOf
+#print axioms FanStrip.strip
+
+#print axioms FanPrune.extendPaid
+#print axioms FanPrune.extract
+#print axioms FanPrune.withdraw
+
+#print axioms FanRead.sound
+#print axioms FanRead.cleanup
+#print axioms FanRead.isolate
+#print axioms FanRead.exactTable
+#print axioms FanRead.alternative
+#print axioms FanRead.detection
+#print axioms FanRead.fromTrials
+
+#print axioms FanLoss.swap
+#print axioms FanLoss.loss
+#print axioms FanLoss.distinct
+#print axioms FanLoss.blocked
+#print axioms FanLoss.restore
+#print axioms FanLoss.support
+
+#print axioms FanGate.inventory
+#print axioms FanGate.edit
+#print axioms FanGate.closed
+#print axioms FanGate.live
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

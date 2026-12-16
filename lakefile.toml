@@ -60,6 +60,11 @@ defaultTargets = [
   "FiveBlocks",
   "SixBlocks",
   "SixRanks",
+  "FanStrip",
+  "FanPrune",
+  "FanRead",
+  "FanLoss",
+  "FanGate",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1820,6 +1825,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "SixRanks"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FanStrip"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FanPrune"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FanRead"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FanLoss"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FanGate"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

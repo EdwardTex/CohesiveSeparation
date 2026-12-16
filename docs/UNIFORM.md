@@ -4,6 +4,8 @@
 
 [矩阵](../ATLAS.md) · [三重冻结与枚举](UNIFORM-SEAL.md) · [在线计费](ONLINE.md) · [核验程序](../scripts/check_uniform.py)
 
+[失效数门槛](FAN.md#result)允许完成任意多个单纯形。五阶的全局晋升判定在旧极大面失效预算四与五之间发生变化。
+
 [统一秩分界](SIX.md#result)列出单新生单纯形下的全部固定秩。六阶的[九点构造](SIX.md#site)同时冻结所有单独测试。
 
 [五阶分类](FIVE.md#result)区分给旧表和在线维护，给出旧晋升条数二与三的代价分界。

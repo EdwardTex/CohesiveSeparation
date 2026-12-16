@@ -116,7 +116,7 @@ def feedback(p):
             assert bool((after-before) & old) == (host.sites[x][0] in after) == (len(on) == 3)
 
 
-def keyed(p=7):
+def keyed(p=7, *, compiler=None):
     from check_keyed import greatest
     from quiet import compile_keyed
 
@@ -127,11 +127,14 @@ def keyed(p=7):
         [(1, [[(set(), {0})]])],
         [],
     ]
-    host, objects, echoes = compile_keyed(p, system, 0, 3, copies=8)
+    host, objects, echoes = (compiler or compile_keyed)(p, system, 0, 3, copies=8)
     fixed = host.weights()
     faces, groups, pairs = relations(host.records(host.readers), p, fixed)
     for E, B, *_ in host.sites.values():
-        assert groups[E] == [faces[B]]
+        if p == 5:
+            assert len(groups[E]) == 2 and faces[B] in groups[E]
+        else:
+            assert groups[E] == [faces[B]]
     states = {}
     for bits in product([False, True], repeat=4):
         on = frozenset(i for i, b in enumerate(bits) if b)
@@ -141,6 +144,9 @@ def keyed(p=7):
         states[on] = live
         assert bool(live) == yes
         assert (host.main[0] <= live) == yes
+        if p == 5:
+            for x, (_, _, _, _, data, awake) in host.sites.items():
+                assert live & data == (awake if yes and x in on else set())
         assert {i for i, x in enumerate(objects) if host.main[x] <= live} == (
             truth if yes else set())
         assert all((host.main[x] <= live) == yes for x in echoes)

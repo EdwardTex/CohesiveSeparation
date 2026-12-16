@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Maximal losses · 四与五的分界**　[English proof](../THEOREMS.md#fan) · [中文证明](FAN.md#result) · [Das et al., Sec. 4.3](https://arxiv.org/pdf/1601.06311#page=9) · [极大面失效与联合判定](PRIORITY.md#fan)
+
 **Rank boundary · 联合秩分界**　[English proof](../THEOREMS.md#six) · [完整分类](SIX.md#result) · [STruD](https://gdfm.me/assets/media/2021/02/strud-truss-decomposition-of-simplicial-complexes.pdf#page=2) · [既有定义和反馈工具](PRIORITY.md#six)
 
 **Five-uniform readouts · 五阶判据**　[English proof](../THEOREMS.md#five) · [中文证明](FIVE.md#result) · [Couto and Fernandes, Thm 21](https://arxiv.org/pdf/2509.13584#page=37) · [变化量与反馈先例](PRIORITY.md#five)
