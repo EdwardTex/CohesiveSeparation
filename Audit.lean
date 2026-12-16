@@ -85,6 +85,13 @@ import StarCache
 import StarTrace
 import StarLayers
 import WindowBits
+import BlendUnit
+import BlendCover
+import BlendPairs
+import BlendFlow
+import BlendFeedback
+import BlendScale
+import BlendFreeze
 import BatchBox
 import BatchWeight
 import BatchTriangle
@@ -2863,6 +2870,40 @@ import SilentBitruss
 #print axioms WindowBits.block
 #print axioms WindowBits.pivot
 #print axioms WindowBits.fixed
+
+#print axioms BlendUnit.move
+#print axioms BlendUnit.extend
+#print axioms BlendUnit.stable
+#print axioms BlendUnit.flip
+#print axioms BlendUnit.replace
+#print axioms BlendUnit.freeze
+
+#print axioms BlendCover.short
+#print axioms BlendCover.four
+#print axioms BlendCover.certify
+#print axioms BlendCover.newBit
+
+#print axioms BlendPairs.gate
+#print axioms BlendPairs.wire
+#print axioms BlendPairs.common
+
+#print axioms BlendFlow.endpoints
+#print axioms BlendFlow.project
+#print axioms BlendFlow.extend
+#print axioms BlendFlow.greatest
+
+#print axioms BlendFeedback.feedback
+#print axioms BlendFeedback.global
+
+#print axioms BlendScale.cutoff
+#print axioms BlendScale.detects
+#print axioms BlendScale.oriented
+#print axioms BlendScale.roots
+#print axioms BlendScale.single
+
+#print axioms BlendFreeze.plateau
+#print axioms BlendFreeze.force
+#print axioms BlendFreeze.inert
 
 #print axioms BatchBox.boundary
 #print axioms BatchBox.snapshot

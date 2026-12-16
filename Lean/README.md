@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Joint peeling · 联合剥离 | [BlendUnit](Incidence/BlendUnit.lean) · [BlendCover](Incidence/BlendCover.lean) · [BlendPairs](Incidence/BlendPairs.lean) · [BlendFlow](Incidence/BlendFlow.lean) · [BlendFeedback](Incidence/BlendFeedback.lean) · [BlendScale](Incidence/BlendScale.lean) · [BlendFreeze](Incidence/BlendFreeze.lean) | [旧单纯形替换、接线与冻结](../docs/BLEND.md#scope) |
 | Batched updates · 分批更新 | [BatchBox](Incidence/BatchBox.lean) · [BatchWeight](Incidence/BatchWeight.lean) · [BatchTriangle](Incidence/BatchTriangle.lean) · [BatchProduct](Incidence/BatchProduct.lean) · [BatchCost](Incidence/BatchCost.lean) | [行分解、解码、等差投影、转置与预算](../docs/TENSOR-BATCH.md#scope) |
 | Induced subgraphs · 诱导子图 | [WindowTrace](Incidence/WindowTrace.lean) · [WindowDecode](Incidence/WindowDecode.lean) · [WindowParity](Incidence/WindowParity.lean) · [WindowCone](Incidence/WindowCone.lean) · [WindowBits](Incidence/WindowBits.lean) | [投影、解码、加点和奇偶](../docs/WINDOWS.md#scope) |
 | Vertex activation · 固定图激活 | [CoupleGraph](Incidence/CoupleGraph.lean) · [CoupleDecode](Incidence/CoupleDecode.lean) · [CoupleRepair](Incidence/CoupleRepair.lean) · [CoupleTrace](Incidence/CoupleTrace.lean) · [CoupleBatch](Incidence/CoupleBatch.lean) · [CoupleHost](Incidence/CoupleHost.lean) · [CoupleIce](Incidence/CoupleIce.lean) · [CoupleLoad](Incidence/CoupleLoad.lean) | [修补、度数、筛选和冻结](../docs/COUPLES.md#scope) |

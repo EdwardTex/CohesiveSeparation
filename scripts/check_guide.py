@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+BLEND_SECTIONS = ('result', 'unit', 'ports', 'geometry', 'compiler', 'backup', 'freeze', 'cost', 'scope')
 BATCH_SECTIONS = ('result', 'boxes', 'decode', 'schedule', 'product', 'triple', 'higher', 'scope')
 WINDOW_SECTIONS = ('result', 'trace', 'count', 'parity', 'single', 'cone', 'parallel', 'scope')
 COUPLE_SECTIONS = ('result', 'graph', 'repair', 'degree', 'filter', 'host', 'ice', 'load', 'random', 'scope')
@@ -63,6 +64,14 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'blend':
+                require({'https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2',
+                         'https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4',
+                         'https://arxiv.org/pdf/2509.13584#page=15',
+                         *(f'BLEND.md#{k}' for k in BLEND_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '双支撑')),
+                        f'{path} missing joint support comparisons')
             if match[1] == 'tensor-batch':
                 require({'https://arxiv.org/pdf/2611.06813#page=5',
                          'https://arxiv.org/pdf/2610.10494#page=2',
@@ -230,6 +239,15 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/BLEND.md#{k}' for k in BLEND_SECTIONS} <= set(all_links)
+                and {'#blend', 'THEOREMS.md#blend', 'docs/PRIORITY.md#blend',
+                     'scripts/blend.py', 'scripts/check_blend.py'} <= set(all_links)
+                and {f'Lean/Incidence/Blend{mod}.lean' for mod in
+                     ('Unit', 'Cover', 'Pairs', 'Flow', 'Feedback', 'Scale', 'Freeze')} <= set(all_links)
+                and all('docs/PRIORITY.md#blend' in r[5] and 'docs/BLEND.md#' in r[3] for r in uniform)
+                and 'docs/BLEND.md#unit' in uniform[1][3]
+                and all('docs/BLEND.md#' in uniform[1][i] for i in (2, 4)),
+                f'{path} missing joint support proof or restrictions')
         require({f'docs/TENSOR-BATCH.md#{k}' for k in BATCH_SECTIONS} <= set(all_links)
                 and {'#tensor-batch', 'THEOREMS.md#tensor-batch', 'docs/PRIORITY.md#tensor-batch',
                      'scripts/tensor_batch.py', 'scripts/check_tensor_batch.py'} <= set(all_links)
@@ -769,6 +787,12 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/BLEND.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="blend"></a>', 1)[1].split('<a name="tensor-batch"></a>', 1)[0]
+        require(all(k in body for k in ('J_T', 'AC⁰', 'OMv', r'1/2-\epsilon', 'p=3', 'T=1')),
+                f'{name} missing joint support assumptions')
     for name in ('README.md', 'README.zh.md', 'docs/TENSOR-BATCH.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -1031,7 +1055,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

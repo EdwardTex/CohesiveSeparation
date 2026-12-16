@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#contact-filters) · [English proof](../THEOREMS.md#contact-filters) · [学术归属](PRIORITY.md#contact-filters) · [计数程序](../scripts/contact_filters.py) · [复验](../scripts/check_contact_filters.py)
 
+[后续进展](BLEND.md#freeze)将本页的交集坐标和另行计算的全部面支撑规则同时冻结，要求两类支撑共用存活记录时仍能传递电路。
+
 <a name="result"></a>
 
 ## 1. 在同一张关联图上选择见证

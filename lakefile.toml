@@ -48,6 +48,13 @@ defaultTargets = [
   "StarTrace",
   "StarLayers",
   "WindowBits",
+  "BlendUnit",
+  "BlendCover",
+  "BlendPairs",
+  "BlendFlow",
+  "BlendFeedback",
+  "BlendScale",
+  "BlendFreeze",
   "BatchBox",
   "BatchWeight",
   "BatchTriangle",
@@ -1749,6 +1756,34 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "WindowBits"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlendUnit"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlendCover"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlendPairs"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlendFlow"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlendFeedback"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlendScale"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlendFreeze"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

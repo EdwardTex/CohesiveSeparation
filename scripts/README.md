@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Joint peeling · 联合剥离 | [Proof](../docs/BLEND.md#result) · [Review](../docs/PRIORITY.md#blend) | [Construction](blend.py) · [python3 -B scripts/check_blend.py](check_blend.py) |
 | Batched updates · 分批更新 | [Proof](../docs/TENSOR-BATCH.md#result) · [Review](../docs/PRIORITY.md#tensor-batch) | [Reference](tensor_batch.py) · [python3 -B scripts/check_tensor_batch.py](check_tensor_batch.py) |
 | Induced subgraphs · 诱导子图 | [Proof](../docs/WINDOWS.md#result) · [Review](../docs/PRIORITY.md#windows) | [Decoder](window_index.py) · [python3 -B scripts/check_windows.py](check_windows.py) |
 | Vertex activation · 固定图激活 | [Proof](../docs/COUPLES.md#result) · [Review](../docs/PRIORITY.md#couples) | [Index](couple_index.py) · [Graphs](couple_host.py) · [python3 -B scripts/check_couples.py](check_couples.py) |
