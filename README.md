@@ -4,7 +4,7 @@
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
-**[Our separation under full freezing](docs/TWIN-STREAM.md#birth)**　On one tripartite graph, every Core and Truss label stays fixed and no maximal clique is lost. Even comparing the number of births with a threshold set in advance and growing with the graph faces an OMv lower bound.
+**[Our separation under full freezing](#links)**　A [growing threshold on three-part graphs](docs/TWIN-STREAM.md#birth) and a [fixed threshold on ordinary graphs](docs/LINK-INDEX.md#freeze) both encode online Boolean products with zero losses. Solution size and twin count determine when a constant-time test is possible.
 
 **[Our online theorem on twins](#stream)**　When can a single lookup detect any promotion while tracking one designated object still faces an online lower bound?
 
@@ -37,6 +37,24 @@
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [Twins](#clones) · [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="links"></a>
+
+### When does counting births take constant time?
+
+**Our result on maximal faces.** One edge or hyperedge arrives. Did more than a fixed $q\ge1$ maximal solutions appear? The [same extension graph](docs/LINK-INDEX.md#link) gives a fixed-budget [AC⁰ test](docs/KNOWN-GAP.md#static) on one explicit snapshot and different thresholds for repeated insertions. Here every step is timed, with polynomial preprocessing and a representative supplied when twins are promised.
+
+| Maximal solutions | Other twins needed for constant time | Proof |
+|---|---:|---|
+| Three-part cliques | 1 | [Constant delay at bounded size](docs/LINK-INDEX.md#height) · [Matching rates](docs/LINK-INDEX.md#rates) |
+| Ordinary cliques and variable-part cliques | 2 | [Peel the maximal-clique table](docs/LINK-INDEX.md#peel) · [Matrix](docs/LINK-INDEX.md#matrix) |
+| Mutual cliques, transitive tournaments, balanced cliques, fixed-window cliques | 2 | [Precise insertion models](docs/LINK-INDEX.md#models) |
+| Fixed-rank hypercliques | 2 | [Closed neighbourhoods](docs/LINK-INDEX.md#rows) · [Rank transfer](docs/LINK-INDEX.md#models) |
+| Maximal bicliques | $\infty$ | [Copies on the same shore can coexist](docs/LINK-INDEX.md#rectangle) |
+
+Upper bounds are unconditional. Necessity assumes [OMv][omv]. For ordinary cliques, one peer still permits a [lower bound with every Core and Truss label frozen](docs/LINK-INDEX.md#freeze) at every fixed $q\ge2$. With two peers, the comparison takes $O(q^2)$ time even for polynomial budgets.
+
+[中文证明](docs/LINK-INDEX.md#result) · [English proof](THEOREMS.md#links) · [Indices](scripts/link_index.py) · [Checks](scripts/check_link_index.py) · [Formal scope](docs/LINK-INDEX.md#audit)
 
 <a name="stream"></a>
 
@@ -442,6 +460,8 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Links and neighbourhood codes** | [LinkCopy](Lean/Incidence/LinkCopy.lean) · [LinkRows](Lean/Incidence/LinkRows.lean) · [LinkKernel](Lean/Incidence/LinkKernel.lean) · [LinkQuery](Lean/Incidence/LinkQuery.lean) |
+| **Lifting, peeling, scheduling and matrix tests** | [LinkLift](Lean/Incidence/LinkLift.lean) · [LinkPeel](Lean/Incidence/LinkPeel.lean) · [LinkFibre](Lean/Incidence/LinkFibre.lean) · [LinkMatrix](Lean/Incidence/LinkMatrix.lean) |
 | **Successive copies, matrix cells and local projection.** | [TwinCache](Lean/Incidence/TwinCache.lean) · [WingHistory](Lean/Incidence/WingHistory.lean) · [TwinThreshold](Lean/Incidence/TwinThreshold.lean) · [StarHistory](Lean/Incidence/StarHistory.lean) · [TwinProduct](Lean/Incidence/TwinProduct.lean) · [TwinLocal](Lean/Incidence/TwinLocal.lean) · [TwinBirth](Lean/Incidence/TwinBirth.lean) |
 | **Exceptions and the intersection switch.** | [PinRead](Lean/Incidence/PinRead.lean) · [LostIndex](Lean/Incidence/LostIndex.lean) · [Proof](docs/PINS.md#pin) |
 | **Two global butterfly tests.** | [TwinWing](Lean/Incidence/TwinWing.lean) · [TwinWingRaw](Lean/Incidence/TwinWingRaw.lean) · [Proof](docs/PINS.md#wing) |
@@ -545,17 +565,17 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 
 ## 3. Clique
 
-Static existence asks for a clique of a given size. The size is part of the input in the NP-completeness column. The parallel column fixes it. The dynamic column asks for the indicated **small pattern**, independently of maximal-solution output.
+Static existence asks for a clique of a given size. The size is part of the input in the NP-completeness column. The parallel column fixes it. The dynamic column separates small-pattern existence from the [maximal-solution birth budget](#links).
 
-| Graph | Static existence | Dynamic existence and counting LB | Parallel existence | Proof inputs and related work |
+| Graph | Static existence | Dynamic existence and counting | Parallel existence | Proof inputs and related work |
 |---|---|---|---|---|
-| Undirected | [Clique NP-complete](ATLAS.md#clique-transfer) | [Triangle](ATLAS.md#clique-transfer) · [Counting under full freezing](docs/CLONES.md#facets) · [Birth threshold under full freezing](docs/TWIN-STREAM.md#birth) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [maintenance][mc] |
-| Directed | [Bidirected clique and induced transitive tournament NP-complete](ATLAS.md#clique-transfer) | [Three vertices](ATLAS.md#clique-transfer) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [enumeration](docs/ENUMERATION.md#delay) |
-| Bipartite | [(p,q)-biclique NP-complete](ATLAS.md#biclique) | [Four-cycle](ATLAS.md#biclique) | [Fixed shores in AC⁰](ATLAS.md#fixed-size) | [Balanced biclique][bi] · [maintenance][mb] |
-| Multipartite | [Variable parts NP-complete](ATLAS.md#clique-transfer) | [Three-part triangle](ATLAS.md#clique-transfer) · [Birth threshold under full freezing](docs/TWIN-STREAM.md#birth) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
-| Temporal | [Interval intersection](ATLAS.md#intersection) and [window frequency](docs/TEMPORAL.md#clique) NP-complete | [Triangle](ATLAS.md#clique-transfer) | [Fixed size and frequency in AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [window model][window] |
-| Signed | [Balanced clique NP-complete](ATLAS.md#clique-transfer) | [Balanced triangle](ATLAS.md#clique-transfer) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
-| Uniform hypergraph | [Fixed rank r ≥ 3 NP-complete](ATLAS.md#hyperclique) | [r+1 vertices](ATLAS.md#hyperclique) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [three frozen labels](docs/UNIFORM-SEAL.md#exponential) |
+| Undirected | [Clique NP-complete](ATLAS.md#clique-transfer) | [Triangle](ATLAS.md#clique-transfer) · [Counting under full freezing](docs/CLONES.md#facets) · [Birth threshold under full freezing](docs/TWIN-STREAM.md#birth) · [Birth budget](docs/LINK-INDEX.md#peel) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [maintenance][mc] |
+| Directed | [Bidirected clique and induced transitive tournament NP-complete](ATLAS.md#clique-transfer) | [Three vertices](ATLAS.md#clique-transfer) · [Birth budget](docs/LINK-INDEX.md#models) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [enumeration](docs/ENUMERATION.md#delay) |
+| Bipartite | [(p,q)-biclique NP-complete](ATLAS.md#biclique) | [Four-cycle](ATLAS.md#biclique) · [Birth budget](docs/LINK-INDEX.md#rectangle) | [Fixed shores in AC⁰](ATLAS.md#fixed-size) | [Balanced biclique][bi] · [maintenance][mb] |
+| Multipartite | [Variable parts NP-complete](ATLAS.md#clique-transfer) | [Three-part triangle](ATLAS.md#clique-transfer) · [Birth threshold under full freezing](docs/TWIN-STREAM.md#birth) · [Birth budget](docs/LINK-INDEX.md#height) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
+| Temporal | [Interval intersection](ATLAS.md#intersection) and [window frequency](docs/TEMPORAL.md#clique) NP-complete | [Triangle](ATLAS.md#clique-transfer) · [Birth budget](docs/LINK-INDEX.md#models) | [Fixed size and frequency in AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [window model][window] |
+| Signed | [Balanced clique NP-complete](ATLAS.md#clique-transfer) | [Balanced triangle](ATLAS.md#clique-transfer) · [Birth budget](docs/LINK-INDEX.md#models) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
+| Uniform hypergraph | [Fixed rank r ≥ 3 NP-complete](ATLAS.md#hyperclique) | [r+1 vertices](ATLAS.md#hyperclique) · [Birth budget](docs/LINK-INDEX.md#rows) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [three frozen labels](docs/UNIFORM-SEAL.md#exponential) |
 
 <a name="enumeration"></a>
 
@@ -594,6 +614,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_clones.py
+python3 -B scripts/check_link_index.py
 python3 -B scripts/check_twin_stream.py
 python3 -B scripts/check_pins.py
 python3 -B scripts/check_face_series.py
@@ -639,7 +660,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [344 modules](lakefile.toml) · [1805 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [352 modules](lakefile.toml) · [1836 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -25,6 +25,14 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import LinkCopy
+import LinkRows
+import LinkKernel
+import LinkQuery
+import LinkLift
+import LinkPeel
+import LinkFibre
+import LinkMatrix
 import TwinBirth
 import TwinLocal
 import TwinProduct
@@ -601,6 +609,37 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms LinkCopy.compose
+#print axioms LinkCopy.copied
+#print axioms LinkCopy.incompatible
+#print axioms LinkCopy.persist
+#print axioms LinkCopy.advance
+#print axioms LinkRows.adjacent
+#print axioms LinkRows.force
+#print axioms LinkRows.single
+#print axioms LinkRows.first
+#print axioms LinkRows.advance
+#print axioms LinkKernel.same
+#print axioms LinkKernel.movedUnique
+#print axioms LinkKernel.recover
+#print axioms LinkQuery.invariant
+#print axioms LinkQuery.fixed
+#print axioms LinkQuery.encode
+#print axioms LinkQuery.overflow
+#print axioms LinkLift.kept
+#print axioms LinkLift.extend
+#print axioms LinkLift.exact
+#print axioms LinkPeel.advance
+#print axioms LinkPeel.fixed
+#print axioms LinkFibre.split
+#print axioms LinkFibre.firstPass
+#print axioms LinkFibre.unique
+#print axioms LinkFibre.budget
+#print axioms LinkFibre.release
+#print axioms LinkFibre.tree
+#print axioms LinkMatrix.count
+#print axioms LinkMatrix.answer
+#print axioms LinkMatrix.corner
 #print axioms TwinBirth.uniform
 #print axioms TwinBirth.excess
 #print axioms TwinBirth.answer

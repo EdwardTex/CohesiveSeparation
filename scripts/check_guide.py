@@ -64,6 +64,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'Lean/Incidence/Link{name}.lean' for name in
+                 ('Copy', 'Rows', 'Kernel', 'Query', 'Lift', 'Peel', 'Fibre', 'Matrix')} <= evidence
+                and {f'docs/LINK-INDEX.md#{s}' for s in
+                ('result', 'link', 'rows', 'peel', 'height', 'matrix', 'freeze', 'rectangle',
+                 'models', 'rates', 'audit')} <= set(all_links)
+                and {'#links', 'THEOREMS.md#links', 'scripts/link_index.py',
+                     'scripts/check_link_index.py'} <= set(all_links),
+                f'{path} missing birth-index proofs')
         require({f'Lean/Incidence/{name}.lean' for name in
                  ('TwinBirth', 'TwinLocal', 'TwinProduct', 'TwinCache', 'WingHistory', 'TwinThreshold', 'StarHistory')}
                 <= evidence and {f'docs/TWIN-STREAM.md#{s}' for s in
@@ -306,6 +314,12 @@ def stream_bounds(path):
 def main():
     docs = list(ROOT.glob('*.md')) + list(ROOT.glob('*/*.md'))
     entries = {path: check(path) for path in docs if not path.parent.name.startswith('.')}
+    for name,first,last in [('docs/LINK-INDEX.md', 'result', 'link'),
+                            ('README.md', 'links', 'stream'), ('README.zh.md', 'links', 'stream')]:
+        body = (ROOT/name).read_text()
+        section = body.split(f'<a name="{first}"></a>',1)[1].split(f'<a name="{last}"></a>',1)[0]
+        thresholds = [line.split('|')[2].strip() for line in section.splitlines() if line.startswith('| ')][1:]
+        require(thresholds == ['1', '2', '2', '2', r'$\infty$'], f'{name} invalid birth-index thresholds')
     online = stream_bounds(ROOT / 'docs/TWIN-STREAM.md')
     require(len(online) == 5 and all(stream_bounds(ROOT / name) == online
             for name in ('README.md', 'README.zh.md')), 'Online thresholds differ from the proof')
@@ -317,7 +331,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links and both five-model threshold tables.')
+          'link occurrences, 63 complexity cells per language, matching proof links, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

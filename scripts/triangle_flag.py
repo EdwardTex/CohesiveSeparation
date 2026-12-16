@@ -11,6 +11,7 @@ class TriangleFlag:
         self.cut = isqrt(bound) + 1
         self.adj = [set() for _ in range(n)]
         self.heavy = set()
+        self.counts = {}
         self.common = {}
         for a, b in edges:
             self.adj[a].add(b)
@@ -21,22 +22,30 @@ class TriangleFlag:
 
     def _promote(self, v):
         for w in self.heavy:
-            self.common[v, w] = self.common[w, v] = any(
+            self.counts[v, w] = self.counts[w, v] = sum(
                 z in self.adj[w] for z in self.adj[v])
+            self.common[v, w] = self.common[w, v] = bool(self.counts[v, w])
         self.heavy.add(v)
 
     def insert(self, a, b):
+        return self.insert_count(a, b) > 0
+
+    def insert_count(self, a, b):
+        """Return the exact number of triangles created by this insertion."""
+
         assert a != b and b not in self.adj[a]
         if a in self.heavy and b in self.heavy:
-            answer = self.common[a, b]
+            answer = self.counts[a, b]
         else:
             if a in self.heavy:
                 a, b = b, a
-            answer = any(z in self.adj[b] for z in self.adj[a])
+            answer = sum(z in self.adj[b] for z in self.adj[a])
         for x, y in ((a, b), (b, a)):
             if x in self.heavy:
                 for w in self.heavy:
                     if y in self.adj[w]:
+                        self.counts[x, w] += 1
+                        self.counts[w, x] += 1
                         self.common[x, w] = self.common[w, x] = True
         self.adj[a].add(b)
         self.adj[b].add(a)

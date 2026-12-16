@@ -10,6 +10,8 @@ defaultTargets = [
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
   "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
   "TagTwin", "TagCopy", "TagSharp", "TagLookup", "TagLift", "TagCount", "TagPartner",
+  "LinkCopy", "LinkRows", "LinkLift", "LinkKernel", "LinkQuery",
+  "LinkPeel", "LinkMatrix", "LinkFibre",
   "TwinBirth", "TwinLocal", "TwinProduct", "TwinCache", "WingHistory", "TwinThreshold", "StarHistory",
   "PinRead", "TwinWing", "TwinWingRaw", "LostIndex", "TwinSink",
   "CloneSupport", "CloneCone", "CloneFlow", "CloneCore", "CloneFacet",
@@ -1186,4 +1188,36 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "TwinBirth"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkCopy"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkRows"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkLift"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkKernel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkQuery"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkPeel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkMatrix"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LinkFibre"
 srcDir = "Lean/Incidence"

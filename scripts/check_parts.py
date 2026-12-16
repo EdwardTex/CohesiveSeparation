@@ -192,6 +192,7 @@ def check_flag():
                 expected = bool(flag.adj[x] & flag.adj[y])
                 assert flag.insert(x, y) == expected
                 for a, b in combinations(flag.heavy, 2):
+                    assert flag.counts[a, b] == len(flag.adj[a] & flag.adj[b])
                     assert flag.common[a, b] == bool(flag.adj[a] & flag.adj[b])
             assert flag.heavy
 

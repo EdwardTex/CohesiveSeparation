@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**固定预算也难吗？** [在线极大解分界](docs/LINK-INDEX.md#result)给出三部图、普通团、闭合二部团三种结论。三部图可[常数延迟枚举](docs/LINK-INDEX.md#height)，普通团可以[剥离极大面表](docs/LINK-INDEX.md#peel)，闭合二部团允许[同岸共存](docs/LINK-INDEX.md#rectangle)。
+
 **层号全部冻结，计数能否快速维护？** [三部图六块构造](docs/TWIN-STREAM.md#birth)使全部核数和边层号始终分别为 $2K,K$。即使零失效、每步有任意固定数目的同邻点，比较本步极大团新生数与预给的增长阈值仍有 OMv 条件下界。
 
 **连续插入时如何复用旧表？** [在线分界](docs/TWIN-STREAM.md#result)用同一套同邻承诺比较全局标志和成员查询。区别在于哪些历史计时。[三部矩阵](docs/TWIN-STREAM.md#matrix)给出全层冻结的负例，[支撑二](docs/TWIN-STREAM.md#low)分开单步 L 完全与在线 OMv 条件下界。
