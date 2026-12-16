@@ -162,4 +162,4 @@ $$
 
 [CauseTable](../Lean/Incidence/CauseTable.lean) 证明有限极小集、小表覆盖、单条和成对判据。[CauseKeyed](../Lean/Incidence/CauseKeyed.lean) 证明键图单调性与保答案转移。[CauseOracle](../Lean/Incidence/CauseOracle.lean) 覆盖带大集合的扩展、准确计数和缺口逻辑。[CauseHub](../Lean/Incidence/CauseHub.lean) 在给定邻域、支撑条件下证明投影与提升。[CauseClique](../Lean/Incidence/CauseClique.lean) 处理相容赋值和二部容量等式。实体连边满足这些前提、归约的资源界和复杂度类完备性仍是纸面证明。[同图测试](../scripts/check_causes.py)与[跨模型测试](../scripts/check_cause_models.py)仅检查有限实例，后者对共用三角表的几个特例复用见证，另检验选择图、二部与三均匀提升。
 
-后续先研究无符号简单图上三个输出在**同一宿主**的限制，再把单个输出换成整张标签表冻结，最后考察非单调的极大面失效能否用加入与排除两种证书处理。[文献边界](PRIORITY.md#causes)与[总路线](INCIDENCE.md#plan)
+[无符号图两边定理](STAR-PAIR.md#result)已在同一宿主上把读数推进到两张完整表是否冻结。更高晋升层和非单调极大面失效的证书问题仍待研究。[文献边界](PRIORITY.md#causes)与[总路线](INCIDENCE.md#plan)

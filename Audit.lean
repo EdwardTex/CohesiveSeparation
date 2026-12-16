@@ -107,6 +107,10 @@ import CauseOracle
 import CauseKeyed
 import CauseHub
 import CauseClique
+import StarBarrier
+import StarFeedback
+import StarSwitch
+import StarPattern
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3020,6 +3024,38 @@ import SilentBitruss
 #print axioms CauseClique.assignment
 #print axioms CauseClique.bigger
 #print axioms CauseClique.tight
+
+#print axioms StarBarrier.skipOne
+#print axioms StarBarrier.union
+#print axioms StarBarrier.internal
+#print axioms StarBarrier.completion
+#print axioms StarBarrier.cannotShare
+#print axioms StarBarrier.exchange
+#print axioms StarBarrier.swap
+#print axioms StarBarrier.permanent
+#print axioms StarBarrier.saturate
+
+#print axioms StarFeedback.read
+#print axioms StarFeedback.quiet
+#print axioms StarFeedback.exactGate
+#print axioms StarFeedback.changed
+#print axioms StarFeedback.frozen
+#print axioms StarFeedback.localized
+#print axioms StarFeedback.interval
+#print axioms StarFeedback.independent
+
+#print axioms StarSwitch.prune
+#print axioms StarSwitch.thin
+#print axioms StarSwitch.force
+#print axioms StarSwitch.requires
+#print axioms StarSwitch.supply
+#print axioms StarSwitch.ceiling
+
+#print axioms StarPattern.allOn
+#print axioms StarPattern.frozenSmall
+#print axioms StarPattern.unique
+#print axioms StarPattern.sat
+#print axioms StarPattern.quantified
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

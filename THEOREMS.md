@@ -2,6 +2,62 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="star-pair"></a>
+
+## Two star edges control two complete label tables and clique existence
+
+[Chinese proof](docs/STAR-PAIR.md#result) · [Prior work](docs/PRIORITY.md#star-pair) · [Construction](scripts/star_pair.py) · [Recomputation](scripts/check_star_pair.py)
+
+Fix a simple undirected graph. All vertices are present. Logical inputs own disjoint nonempty bundles of missing edges. Relative to the initial graph let $C$ mean some vertex core number changes, $T$ mean some initial edge's truss support level changes, and $Q$ mean a clique of size at least $k\ge5$ exists. Truss levels count triangles directly. All bits are monotone.
+
+**Representation.** Give two monotone circuits $c,t$ false on empty input and a Boolean verifier $R$ of polynomial size. One polynomial-size host with bundles $\{xw_i,xy_i\}$ realizes
+
+$$
+ (C,T,Q)=\left(c(A),t(B),[\exists Y\subseteq B,\exists z,\ R(Y,z)]\right)
+$$
+
+even when the two groups of edges are inserted independently on subsets $A,B$. Logical batches take $A=B$. Every changed old label moves from two to three. One fixed vertex and one fixed old edge report exactly the corresponding global changes. Every inserted edge keeps its level after insertion. This controls differences from the initial tables. More objects can change after the first positive answer. Conversely unroll the [keyed positive circuits](docs/CAUSES.md#models) for all old objects at one above their initial levels and take disjunctions. Clique existence has the required verifier.
+
+**Lower bound and exchange.** If a single insertion creates the first clique on at least $r+2$ vertices, the clique already had minimum degree $r$ before insertion. The endpoints were in the old $r$-core. Union any new feasible set with that core and remove the inserted edge. The endpoints remain supported, and nobody else loses a neighbor. Thus the entire membership table at $r$ is unchanged. A missing edge of a clique on $r+1$ shows sharpness. Set $r=3$, let $c$ and $Q$ both be OR of all inputs and let $t$ be false. Each singleton input must add at least two edges, even if no star is required. This proves worst-case optimality of $2m$ edges for representations requiring a designated 3-core bit or restricting old promotions to two through three. It leaves unrestricted higher Core promotions open.
+
+For single-edge star inputs each leaf pivotal for $Q$ in any context belongs permanently to the $r$-core, since its witnessing clique minus the center exists initially. Any two such leaves are interchangeable at that layer. With other edits fixed, union a feasible set after one insertion with the prior core. Switch to the other edge. Both leaves already have support and the center trades one neighbor for a distinct previously absent neighbor. Reverse the argument. Membership therefore depends only on the number of enabled pivotal leaves with other inputs fixed. Once $r$ are enabled, the center itself survives and further additions among these leaves are ineffective. [Direct Lean proof](Lean/Incidence/StarBarrier.lean)
+
+**Rings.** Build two [3-core ring networks](docs/BIPARTITE.md#core) with switch columns $w_i,z_i$. Identify their permanent input rows into $x$, retaining all private permanent rectangles. Add a rectangle if there are no inputs. Give every gate an extra request for the output. By [output feedback](https://arxiv.org/pdf/2509.13584#page=35), a true output allows the full set of true gates. Any live gate forces a live output in a feasible set for the original circuit. Thus a false output leaves no gate. Every vertex has degree at least two, including the cut columns. Every column has degree at most three, ruling out level four. When gates are off, no ring rows survive, so ordinary and switch columns fail, contacts lose all but their one padding column and those padding columns also fail. Only the permanent rectangles remain at level three. The first network meets the outside only at the permanent center and contributes no triangles. Its output row reports $C$.
+
+**Truss.** To protect an edge, attach a complete tripartite graph of part sizes three along it. Each private edge has exactly three supports. Low padding attaches a complete four-vertex graph along one edge. Its five other edges cannot survive support three. Add a hub $h$ adjacent to all second-network vertices. Protect $hx$ and nonswitch base edges. Give low padding to the other spokes and to permanently installed $xz_i$. Protect $y_i z_i$ and both edges of a private path $x,u_i,z_i$. The selector below supports $xy_i$ whenever present.
+
+At support three the only possible third vertices for $xz_i$ are $u_i,y_i,h$ after the low padding drops out. The switch edge and $hz_i$ are necessary and supply the missing triangles when present. Spokes project to the enabled second 3-core, adjoining the permanent rectangle at $x$ if needed. Conversely take spokes on that core, protected edges with their blocks, supported selector edges and enabled $xz_i$ having $z_i$ in the core. This realizes every required triangle. At support four the private protections fail and $xz_i$ is unavailable. Column spokes have at most three supports. Delete these, then row spokes and $hx$. No other peripheral triangles remain. Thus if $t$ is false only permanent rectangle spokes and $hx$ survive at three among spokes, and no old level changes. If true the output spoke changes from two to three.
+
+Every second-network base vertex has a protected incident edge, as do $h,u_i$. These vertices outside the selector have core number six. At seven remove private block vertices and $u_i$. Columns then have degree at most five even counting the hub and a possible selector contact. Remove columns, noncentral rows and the hub. Low padding private vertices have core number three.
+
+**Selector.** Use the [single-edge selector](docs/CAUSES.md#selector) sharing only $x,y_i$, padded to at least five parts. With $n$ selector vertices set $D=\max(4,n-2)$. Attach a complete tripartite block with part sizes $D$ along each permanent selector edge. For each optional $xy_i$ use two such blocks sharing only an independent part of size $D$. One contains $x$, the other $y_i$, outside the shared part. All common vertices support the optional edge. Attach a private complete bipartite block of shore sizes $2D$ at each selector vertex.
+
+At support $D+1$ the periphery has failed. Remove edges using ordinary private vertices, including nonshared private vertices of double blocks. Shared vertices then see only the two endpoints and cannot sustain the arms. The remaining selector has at most $n-2$ supports per edge. Thus all tripartite and present selector edges have exact level $D$. Bipartite padding has no triangles. Selector and block vertices have exact core number $2D$ by the same deletion order above that level and internal minimum degrees. A private vertex cannot participate in a five-clique. The first ring network is bipartite, the second with hub has clique number at most three, and the extra paths and links to selector leaves give no five-clique. Hence every clique of the target size is in the selector. With total circuit and reference length $L$ this uses $O(L+n^3)$ vertices and $O(L+n^4)$ edges. The slots are logspace enumerable.
+
+**Which patterns can a subset produce?** Promise no initial target clique. For each row ask whether any subset of bundles realizes that exact pattern. The upper bounds allow arbitrary bundles. Lower bounds use the two-edge construction.
+
+| $CTQ$ | Fixed $k=5$ | Input $k\ge5$ |
+|---|---|---|
+| 000 | Always | Always |
+| 001 | P-complete | NP-complete |
+| 010 | NP-complete | $\Sigma_2^P$-complete |
+| 011 | NP-complete | NP-complete |
+| 100 | NP-complete | $\Sigma_2^P$-complete |
+| 101 | NP-complete | NP-complete |
+| 110 | NP-complete | $\Sigma_2^P$-complete |
+| 111 | P-complete | NP-complete |
+
+Use empty and full batches for 000 and 111. For fixed 001 enumerate five-sets and take only bundles needed to complete their pairs. Shrinking preserves frozen tables. Otherwise guess a batch, compute both tables, and certify clique presence or universally exclude a clique. Fixed-size absence is polynomial to check.
+
+For fixed five, two adjacent universal vertices plus $x$ and leaves carrying a bipartite relation detect an enabled related pair. Three mutually adjacent universal vertices and independent leaves detect OR. Apply the same selector protection. For 001 and 111 use one input, OR for $Q$, and the input conjoined with a [monotone circuit value](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138) for $c$. Choose $t$ false or the input respectively, testing complementary P-complete values. For mixed table targets use paired literal flags. The positive table requires every variable represented and every clause hit, the negative table detects a conflict. Choose OR or false as needed for $Q$. For 110 use the positive test for both tables and a bipartite matching of conflicting flags for $Q$. These tests encode satisfiability.
+
+For variable size and final bit one use one input, setting each desired positive table to that input and requiring the input and SAT in the selector. For final bit zero and a positive table reduce $\exists a\,\forall z\,R(a,z)$ with a nonempty first block. Each required positive table checks that at least one flag is enabled per variable. Negative tables stay fixed. The selector guesses a compatible full assignment and a counterexample. Without a clique, any assignment selected from the enabled flags succeeds for every $z$. Conversely enable only a winning assignment's flags.
+
+**Online.** For fixed five take the bipartite relation of a Boolean matrix, both circuits false and only the $xy_i$ switches. Both complete old tables freeze on all histories. The [OuMv rollback proof](docs/CAUSES.md#online) excludes deterministic exact amortized $O(m^{1-\epsilon})$ updates under OMv, even requiring speed only on false histories, with polynomial preprocessing and space and logarithmic words. Here $m$ counts optional edges. The same bound holds for either global change bit or its designated membership probe. Put the matrix function in just that circuit, leave the other false, and use an empty bipartite relation for the five-clique selector. Expose only the corresponding group of switches. The other table stays fixed, no five-clique occurs, and there are no old promotions at all on false histories. Each matrix family has certificate size at most two, so the supplied pair table also gives $O(1+m/\log(m+2))$ updates. A fixed snapshot admits uniform AC⁰ clique testing.
+
+[Proof coverage](docs/STAR-PAIR.md#scope) · [Feedback](Lean/Incidence/StarFeedback.lean) · [Support](Lean/Incidence/StarSwitch.lean) · [Patterns](Lean/Incidence/StarPattern.lean). The geometric realizations and resource bounds remain paper proofs.
+
+
 <a name="causes"></a>
 
 ## Simultaneous representation on every subset of the same edits

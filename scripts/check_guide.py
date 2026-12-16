@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+STAR_PAIR_SECTIONS = ('result', 'barrier', 'rings', 'truss', 'selector', 'patterns', 'online', 'scope')
 CAUSE_SECTIONS = ('result', 'models', 'selector', 'shared', 'peeling', 'oracle', 'online', 'scope')
 FAN_SECTIONS = ('result', 'geometry', 'rule', 'strip', 'trace', 'gate', 'cost')
 SIX_SECTIONS = ('result', 'site', 'freeze', 'cost', 'scope')
@@ -70,6 +71,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'star-pair':
+                require({f'STAR-PAIR.md#{k}' for k in STAR_PAIR_SECTIONS} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits',
+                                '2509.13584#page=35', '2502.05348#page=7')),
+                        f'{path} missing two-table comparisons')
             if match[1] == 'causes':
                 require({f'CAUSES.md#{k}' for k in CAUSE_SECTIONS} <=
                         set(links(ROOT/'docs/PRIORITY.md', section, {}))
@@ -298,6 +305,12 @@ def check(path):
                 (r'C=1', r'K\le4', r'D\le2', r'D\le3', 'docs/FAN.md#rule')) and
                 all(k in budgets[1] for k in (r'C\ge2', r'K\ge5', 'D=0', 'docs/FAN.md#result')),
                 f'{path} missing rank-five completion and loss budgets')
+        require({f'docs/STAR-PAIR.md#{k}' for k in STAR_PAIR_SECTIONS} <= set(all_links)
+                and {'#star-pair', 'THEOREMS.md#star-pair', 'docs/PRIORITY.md#star-pair',
+                     'scripts/star_pair.py', 'scripts/check_star_pair.py'} <= set(all_links)
+                and {f'Lean/Incidence/Star{mod}.lean' for mod in
+                     ('Barrier', 'Feedback', 'Switch', 'Pattern')} <= set(all_links),
+                f'{path} missing full-table links')
         require({f'docs/CAUSES.md#{k}' for k in CAUSE_SECTIONS} <= set(all_links)
                 and {'#causes', 'THEOREMS.md#causes', 'docs/PRIORITY.md#causes',
                      'scripts/causes.py', 'scripts/check_causes.py',
@@ -898,6 +911,24 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/STAR-PAIR.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="star-pair"></a>', 1)[1].split('<a name="causes"></a>', 1)[0]
+        classes = {}
+        for line in body.splitlines():
+            if not re.match(r'^\| \[?[01]{3}', line):
+                continue
+            label, a, b = line.split('|')[1:4]
+            for bits in re.findall('[01]{3}', label):
+                require(bits not in classes, f'{name} repeated target {bits}')
+                classes[bits] = tuple(v.strip().split()[0].split('-')[0] for v in (a, b))
+        yes = '恒真' if name in ('README.zh.md', 'docs/STAR-PAIR.md') else 'Always'
+        require(classes == {
+            '000': (yes, yes), '001': ('P', 'NP'), '111': ('P', 'NP'),
+            '011': ('NP', 'NP'), '101': ('NP', 'NP'),
+            **{s: ('NP', r'$\Sigma_2^P$') for s in ('010', '100', '110')}
+        }, f'{name} inconsistent full-table classification')
     for name in ('README.md', 'README.zh.md', 'docs/CAUSES.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -1203,7 +1234,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

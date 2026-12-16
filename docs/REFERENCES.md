@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Two star edges · 两表冻结**　[English proof](../THEOREMS.md#star-pair) · [中文证明](STAR-PAIR.md#result) · [Output feedback](https://arxiv.org/pdf/2509.13584#page=35) · [先行结果与增量](PRIORITY.md#star-pair)
+
 **Simultaneous representation · 同图三路**　[English proof](../THEOREMS.md#causes) · [中文证明](CAUSES.md#shared) · [Goldsmith et al., Prop. 3](https://downloads.webis.de/publications/papers/goldsmith_2008.pdf#page=5) · [已有方法与候选结论](PRIORITY.md#causes)
 
 **Maximal losses · 四与五的分界**　[English proof](../THEOREMS.md#fan) · [中文证明](FAN.md#result) · [Das et al., Sec. 4.3](https://arxiv.org/pdf/1601.06311#page=9) · [极大面失效与联合判定](PRIORITY.md#fan)

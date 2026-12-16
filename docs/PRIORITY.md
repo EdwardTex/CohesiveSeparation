@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至同图三路实现与小批次判定。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至无符号图两张完整标签表与团存在位的同步表示。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -519,9 +519,26 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 **Search limits.** 检索 monotone formula prime implicants size、longest prime implicant、succinct abduction minimal witnesses、k-core maximization edge addition、signed graphs simultaneous k-core truss balanced clique circuit、database provenance minimal witnesses、largest minimal solution abduction 等。上述来源中未定位到相同三路共用星形编辑的表示命题。仍需核查数据库溯源、单调投影、极小解释和受限更新模型中的等价表述。未穷尽会议、学位论文及预印本，不能把未命中作为首创证据。
 
 
+<a name="star-pair"></a>
+
+## 33. 无符号星形插入与完整旧标签
+
+**候选贡献。** [同步表示](STAR-PAIR.md#result)在同一无向简单图上把两个单调电路的答案同时等同于两张旧标签表的全局变化位，所有旧晋升限制为二到三，另留出可变目标团的验证器。每位两条同中心边在这个要求下最坏最优。进一步考察[八种目标组合](STAR-PAIR.md#patterns)。目前不把单个归约步骤分别列为首创。
+
+| 对照原文 | 继承与增量 |
+|---|---|
+| [Li 等，核更新定理 1](https://ronghuali.github.io/PaperFiles/Efficient%20Core%20Maintenance%20in%20Large%20Dynamic%20Graphs.pdf#page=3) | 已知插边影响局限于较低端的核层。补出大团时低层不变是直接推论。[单边障碍](STAR-PAIR.md#barrier)用于核算表示所需总边数，另证明不同批次内会触发团的叶点在指定位上可交换。 |
+| [Couto 与 Fernandes，定理 20](https://arxiv.org/pdf/2509.13584#page=35) · [定理 21](https://arxiv.org/pdf/2509.13584#page=37) | 原文已有输出反馈和增量 Core、Truss 的困难性。[反馈](STAR-PAIR.md#rings)依此使用。这里还要在同一普通图中排除其他层的晋升，逐条控制[辐条和开关](STAR-PAIR.md#truss)以及[选择边](STAR-PAIR.md#selector)。 |
+| [先前的符号图构造](CAUSES.md#shared) · [旧稿](../paper/main.pdf) | 前者读指定点和边，后者研究冻结下的解族变化。本次把是否冻结本身作为两个独立可指定的布尔函数，允许两条边分步插入。 |
+| [Goldsmith 等命题 3](https://downloads.webis.de/publications/papers/goldsmith_2008.pdf#page=5) · [The Complexity of Blocking All Solutions，第 7 页](https://arxiv.org/pdf/2502.05348#page=7) | 冲突对是已知方法。已有团阻断问题通过选择待删点排除大团。这里选择插入包，约束是两张层号表各自是否改变，没有删点预算。第二层量词本身不主张首创。 |
+| [OuMv 定理 2.7](https://arxiv.org/pdf/1511.06773#page=14) · [此前的小表推论](CAUSES.md#online) | [在线下界](STAR-PAIR.md#online)仍按开关数计。收紧条件为固定五点、每次一条星边、全历史两表冻结。它来自表示构造与已知模拟的组合。[Lean 与实体复算范围](STAR-PAIR.md#scope)单列。 |
+
+**Search limits.** 补查 core number change insertion edge、simultaneous k-core trussness clique prescribed labels、boundedness core maintenance truss、monotone circuit k-core edge insertion、clique interdiction polynomial hierarchy 等。尚未定位到同样的同步全表表示和分包最优性。仍需查图实现问题、带指定修改列表的逻辑归约、数据库视图更新及阻断问题中的同义模型。以上核查不能证明全球首创。
+
+
 <a name="process"></a>
 
-## 33. 复查记录与下一轮
+## 34. 复查记录与下一轮
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 

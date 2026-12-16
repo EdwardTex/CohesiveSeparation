@@ -70,6 +70,10 @@ defaultTargets = [
   "CauseKeyed",
   "CauseHub",
   "CauseClique",
+  "StarBarrier",
+  "StarFeedback",
+  "StarSwitch",
+  "StarPattern",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1870,6 +1874,22 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "CauseClique"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarBarrier"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarFeedback"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarSwitch"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarPattern"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

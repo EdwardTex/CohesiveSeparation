@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Full prior tables · 旧表是否冻结 | [两条边](STAR-PAIR.md#result) · [下界](STAR-PAIR.md#barrier) | [八种组合](STAR-PAIR.md#patterns) · [在线](STAR-PAIR.md#online) · [核查](PRIORITY.md#star-pair) |
 | One edit list, three answers · 同图三路 | [同时实现](CAUSES.md#shared) · [七类图](CAUSES.md#models) | [小表](CAUSES.md#result) · [在线](CAUSES.md#online) · [核查](PRIORITY.md#causes) |
 | Which peer labels suffice? 标签与方向 | [逐项判据](TAG-CHANNELS.md#result) · [远端指定查询](TAG-CHANNELS.md#remote) | [任意正环流配额](ROLE-CONE.md#result) · [完整旧表](ROLE-CONE.md#table) |
 | Which rank matters? 冻结哪一阶？ | [两种读数](FROZEN-RANK.md#result) · [升秩](FROZEN-RANK.md#lift) | [索引](FROZEN-RANK.md#index) · [任意阶差的剥离界](FROZEN-RANK.md#peel) |
