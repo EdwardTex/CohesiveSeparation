@@ -31,6 +31,11 @@ defaultTargets = [
   "QuotaForest",
   "QuotaPorts",
   "QuotaGate",
+  "ProbeRanks",
+  "ProbeCount",
+  "ProbeBlocks",
+  "ProbeFaces",
+  "ProbeRows",
   "MixedCover",
   "MixedBlock",
   "MixedReach",
@@ -1567,6 +1572,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "PortWitness"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeRanks"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeCount"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeBlocks"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeFaces"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ProbeRows"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

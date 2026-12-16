@@ -201,6 +201,8 @@ L 困难性从[有向线上的先后次序 ORD](https://www.sciencedirect.com/sc
 
 仅插入且带同邻承诺时，参见[固定树归约与无承诺的试探下界](MIXED-PORTS.md#pair)。
 
+[二部双二核的后续紧界](TREE-PROBES.md#lower)适用于预先选定查询地址的情形，更新可自适应。
+
 <a name="one"></a>
 
 ## 7. 第 1 层蝴蝶的在线判定

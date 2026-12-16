@@ -68,6 +68,11 @@ import QuotaUpdate
 import QuotaForest
 import QuotaPorts
 import QuotaGate
+import ProbeRanks
+import ProbeCount
+import ProbeBlocks
+import ProbeFaces
+import ProbeRows
 import MixedCover
 import MixedBlock
 import MixedReach
@@ -2638,6 +2643,32 @@ import SilentBitruss
 #print axioms PortWitness.extract
 #print axioms PortWitness.build
 #print axioms PortWitness.positions
+
+#print axioms ProbeRanks.differs
+#print axioms ProbeRanks.charged
+#print axioms ProbeRanks.hits
+#print axioms ProbeRanks.diagonal
+#print axioms ProbeRanks.skew
+#print axioms ProbeCount.flatBound
+#print axioms ProbeCount.budget
+#print axioms ProbeCount.trace
+#print axioms ProbeCount.bound
+#print axioms ProbeBlocks.fresh
+#print axioms ProbeBlocks.delegate
+#print axioms ProbeBlocks.stop
+#print axioms ProbeBlocks.chain
+#print axioms ProbeBlocks.cost
+#print axioms ProbeFaces.classify
+#print axioms ProbeFaces.preserve
+#print axioms ProbeFaces.birth
+#print axioms ProbeRows.symm
+#print axioms ProbeRows.offDiag
+#print axioms ProbeRows.degree
+#print axioms ProbeRows.hole
+#print axioms ProbeRows.peers
+#print axioms ProbeRows.one
+#print axioms ProbeRows.low
+#print axioms ProbeRows.high
 
 #print axioms MixedCover.push
 #print axioms MixedCover.pull

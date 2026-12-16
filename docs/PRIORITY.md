@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -246,17 +246,33 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Public searches included `mixed directed undirected graph k core multiple constraints arc consistency`, `graph covering local bijective semi-edge`, `incremental cycle detection cell probe lower bound`, `incremental marked subtree emptiness` and `dynamic dyadic range emptiness`. The cited results establish specific ingredients. This comparison cannot exclude equivalent formulations in constraint propagation, dynamic query evaluation, or incremental range searching. No first-in-literature claim follows. Recheck the one-peer case against any algorithm with the same preprocessing, worst-case and Boolean interface before upgrading it.
 
+<a name="tree-probes"></a>
+
+## 16. 固定树查询与同图三个读数
+
+**2026-12-16。** [中文命题](TREE-PROBES.md#result) · [English proof](../THEOREMS.md#tree-probes)。本轮将读取地址预定的模型与一般自适应模型分开核对。前者允许更新自适应，查询地址可用公开树和当前操作序号，只问布尔值。
+
+| 研究环节 | 接近的结果 | 归属与适用条件 |
+|---|---|---|
+| 把子树判空看作一维区间判空 | Mortensen、Pagh 与 Pătraşcu [第 4 个定理](https://people.csail.mit.edu/mip/papers/dyn1d/arxiv.pdf#page=4)给动态一维报告的更新查询权衡，[第 8 节](https://people.csail.mit.edu/mip/papers/dyn1d/arxiv.pdf#page=16)的下界处理大小比较的位探测 | 用 DFS 序化成区间是直接推论。位探测不直接给按字读取、只永久加标的判空下界。[首条路径留下记录、其余只递归一次](TREE-PROBES.md#upper)按查询所读字数给出上界 |
+| 确认查询限制 | Brody 与 Larsen [非自适应定义及索引定理 1.1](https://theoryofcomputing.org/articles/v011a019/v011a019.pdf#page=6)允许自适应更新，其索引问题预装任意字符串组，更新选择下标 | 这里预装公开完美二叉树，查询族层叠且历史只增。任意字符串不能当作树的子树族。两者的预装信息也不同 |
+| 检查固定树下界中的组合步骤 | [Hegedüs 与 Frankl 定理 1.6](https://arxiv.org/pdf/2307.14704#page=3)叙述已有斜集合对不等式。树上相反方向的祖先问题见[前轮](#mixed-ports) | 直接引用斜交界。**候选贡献**是[从多尺度段写入抽出同一时刻、同一条路径的集合对](TREE-PROBES.md#lower)，连同完美二叉树的固定查询次数紧界。完全自适应的固定树模型仍未决 |
+| 将同一个查询放到三种结构上 | [Couto 与 Fernandes 引理 22](https://arxiv.org/pdf/2509.13584#page=39)给出 2-core 森林判据。Das 等[引理 1、2](https://arxiv.org/pdf/1601.06311#page=7)从插边公共邻域恢复新生极大团 | 旧工具可判定核心路径与新生数。[同图三问、局部加两点后冻结全部旧层号](TREE-PROBES.md#graph)列为候选贡献。区别于各建一张图实现同一谓词 |
+| 反查一个新生时真正改变的统计量 | Das 等的[增量枚举](https://arxiv.org/pdf/1601.06311#page=7)涉及显式输出。项目已有[全局新生数超预算](TWIN-STREAM.md#birth)和[路径矩阵](PATH-MATRIX.md#proof)，下界来源为[Pătraşcu 定理 2](https://arxiv.org/pdf/1010.3783#page=4) | [任意行成为唯一新生团的观察点集合](TREE-PROBES.md#rows)列为候选贡献。此处查询指定点自初始以来的参与数是否增加，点名可变。未主张输出可常数时间写完，也未把读数下界移到全局计数 |
+
+**Search limits.** Public searches included `incremental marked descendant subtree emptiness`, `nonadaptive queries dynamic prefix emptiness`, `1D dynamic range reporting cell probe lower bound`, `skew Bollobas set pairs` and `maximal clique per-vertex participation count dynamic lower bounds`. This review does not exclude related formulations in dynamic Boolean range queries, laminar set systems, adaptive dictionaries or clique centrality. The scoped candidates above carry no claim of established priority.
+
 <a name="process"></a>
 
-## 16. 复查记录与下一轮
+## 17. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) |
-| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) · [源对](MIXED-PORTS.md#online) |
-| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) · [三个读数](#tree-probes) |
+| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) · [源对](MIXED-PORTS.md#online) · [查询下界](TREE-PROBES.md#lower) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) · [树上审计](TREE-PROBES.md#scope) |
 
 [导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献的对照节，另查本轮候选标记与检索边界。论文是否直接蕴含命题仍需核对原文。
 

@@ -18,6 +18,34 @@ for test in scripts/check_*.py; do
 done
 ```
 
+The [three-readout example](../docs/TREE-PROBES.md#graph) below marks point 4. Each line independently recovers its ancestor path. In the frozen version the first two sets are empty and the last set is unchanged.
+
+在[同图三问](../docs/TREE-PROBES.md#graph)中标记点 4。三行各自重算一次祖先路径。改用冻结版，前两个变化集为空，最后一个仍是原路径。
+
+```sh
+PYTHONPATH=scripts python3 -B - <<'PYTHON'
+from check_caps import labels, triangle_motifs
+from check_tree_probes import maximal
+from three_readouts import TreeHost, edge
+def read(host, marks):
+    edges = host.graph(marks)
+    core = labels(range(host.n), map(set, edges))
+    truss = labels(edges, triangle_motifs(edges))
+    adj = [set() for _ in range(host.n)]
+    for u, v in edges:
+        adj[u].add(v)
+        adj[v].add(u)
+    cliques = maximal(adj)
+    return ([core[v] for v in host.points],
+            [truss[edge(host.hub, v)] for v in host.points],
+            [sum(a in c for c in cliques) for a in host.observers])
+for frozen in (False, True):
+    g = TreeHost([None, 0, 0, 1, 1, 2, 2], frozen)
+    for before, after in zip(read(g, []), read(g, [4])):
+        print([i for i in range(7) if before[i] < after[i]])
+PYTHON
+```
+
 Try the [mixed example](../docs/MIXED-PORTS.md#result) from the home page. The first five entries give static membership, raw global and designated promotion, then the two supplied-table tasks. The last two indicate worst-case constant time for online global reporting and membership. `None` records the unresolved tree case. For a general paired-port `Rule` use `Cover(rule).model`.
 
 [首页混合例子](../docs/MIXED-PORTS.md#result)的前五项依次为静态成员、原图全局与指定晋升、给旧表全局与指定晋升。最后两项表示在线全局和成员是否能保证最坏常数时间。`None` 表示固定树问题未决。一般端口表可用 `Cover(rule).model` 转成简单类型图。
@@ -44,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Tree queries · 树查询 | [Proof](../docs/TREE-PROBES.md#result) · [Review](../docs/PRIORITY.md#tree-probes) | [Index](tree_probes.py) · [Graph families](three_readouts.py) · [python3 -B scripts/check_tree_probes.py](check_tree_probes.py) |
 | Mixed ports · 混合端口 | [Proof](../docs/MIXED-PORTS.md#result) · [Review](../docs/PRIORITY.md#mixed-ports) | [Index](mixed_ports.py) · [Wiring](mixed_wires.py) · [Forest](two_core_stream.py) · [python3 -B scripts/check_mixed_ports.py](check_mixed_ports.py) |
 | Connected templates · 连通模板 | [Proof](../docs/TYPE-KERNEL.md#result) · [Review](../docs/PRIORITY.md#type-kernel) | [Index and cliques](type_kernel.py) · [Wiring](kernel_wires.py) · [python3 -B scripts/check_type_kernel.py](check_type_kernel.py) |
 | Incidence stars · 关联星 | [Proof](../docs/STAR-QUOTAS.md#result) · [Review](../docs/PRIORITY.md#star-quotas) | [Index and enumerator](star_quotas.py) · [python3 -B scripts/check_star_quotas.py](check_star_quotas.py) |

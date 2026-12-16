@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#oracle) · [English proof](../THEOREMS.md#oracle) · [参考文献](REFERENCES.md) · [复验](../scripts/check_path_matrix.py)
 
+[后续单新生构造](TREE-PROBES.md#rows)将一整行编码在同一个极大团中，全局计数与任意点局部判定因而分离。
+
 <a name="result"></a>
 
 ## 1. 一条可复用的归约

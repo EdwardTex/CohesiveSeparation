@@ -2,6 +2,64 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="tree-probes"></a>
+
+## Three readouts of the same tree
+
+[中文证明](docs/TREE-PROBES.md#result) · [Prior work](docs/PRIORITY.md#tree-probes) · [Tree index](scripts/tree_probes.py) · [Graphs](scripts/three_readouts.py) · [Checks](scripts/check_tree_probes.py)
+
+**Candidate theorem.** Mark vertices permanently on a preloaded rooted tree, initially unmarked. Ask whether an inclusive subtree contains any mark. Write $H=\log N/\log\log N$ with $N$ bounding the explicit instance size. Use deterministic exact cell probes, logarithmic words, polynomial space and preprocessing. Queries choose their $q$ addresses nonadaptively from the public initial input, query and current operation number. Decoding and static computation are free. All history-dependent state resides in charged cells. Updates may be adaptive. Charge from the first operation.
+
+| Tree | Update cost | Reads |
+|---|---|---|
+| Perfect binary, fixed $q\ge1$ | $\Theta_q(H^{1/q})$ | $q$ |
+| Perfect binary, free choice of $q$ | Optimal sum of both costs $\Theta(\log\log N)$ | Nonadaptive |
+| Arbitrary | $O(q\lceil(\log N)^{1/q}\rceil)$ | $q$ |
+
+Upper bounds hold per operation. Lower bounds need only amortized writes on a sequence of distinct marks before a single query. The general adaptive query boundary in the [paired-port theorem](#mixed-ports) remains open.
+
+### [A fixed list of query addresses](docs/TREE-PROBES.md#upper)
+
+Partition the tree into connected blocks in $D$ ordered layers. A single word in a block summarizes the union of the root paths entering it, restricted to that block. For binary trees of logarithmic height group $\lfloor\log_2 w\rfloor$ consecutive depths for word size $w$. Each component fits a bitmap and $D=O(H)$. On arbitrary trees group vertices by the floor of the binary logarithm of subtree size. Each component is a chain since at most one child stays in the same group. Store its deepest covered vertex. Here $D=O(\log N)$.
+
+Pad to $k^q$ layers for $k=\lceil D^{1/q}\rceil$. At one probe use block summaries directly. Otherwise partition into $k$ bands. For each connected component of a band store the last vertex of the **first** path entering it. Give later arrivals their own recursive structure inside the component with one fewer query probe. To mark a vertex scan path components from bottom to top, writing empty entries. At the first occupied entry recurse only there and stop. Both arrivals pass through the component root, so the previous path already covered every higher vertex of this path. Read all enclosing first entries and the final block word in parallel. A positive answer is the OR of their individual coverage tests. This costs $O(qk)$ update probes. Choosing $q$ near $\log_2 D$ yields the balanced bound. [Lean](Lean/Incidence/ProbeBlocks.lean)
+
+### [From writes to ordered set pairs](docs/TREE-PROBES.md#lower)
+
+Let $U$ bound the amortized number of writes on all pure marking prefixes. For large $h$ choose a power of two $R\in[h^{10},2h^{10})$, set $B=R^2$ and $F=B^h$. Use a perfect binary tree containing $F$ disjoint complete subtrees of $F$ leaves each. Its size is $\Theta(F^2)$, so $H=\Theta(h)$ even under polynomial expansion. Intermediate sizes can leave subtrees unused. In a selected subtree take query levels $i=1,\ldots,h$ every $\log_2 B$ steps down, ending at the leaves. It suffices to consider $q,U\le h$.
+
+**Align time across scales.** At scale $d$ use segments of $M=R^{2d-1}$ marks. Draw a uniform offset $s$ from 1 through $M$. After $F+s-M$ filler marks use $F/M$ segments, each on a fresh subtree assigned by random permutation. Fillers use distinct leaves of unused subtrees. Within each segment sample $M$ distinct leaves uniformly without replacement and mark them in sample order. Select a uniform segment and a uniform sampled leaf $X$ within it. Its end time $T$ is uniform from $F+1$ through $2F$. The joint distribution of $T$, selected subtree and $X$ is the same for every scale. Expected segment writes are at most $2MU$ by the bound on the whole history.
+
+**Rank cells by frequency.** At fixed $T$ and subtree, let $p_a$ be the probability that any of the $h$ ancestor queries of a uniform leaf reads address $a$. Then $\sum_a p_a\le qh$. Ignore zero frequencies. Define $r(a)$ to be the first $i\ge1$ with $p_a\ge R^{-2i}$. Every address of a level-$i$ query has frequency at least $B^{-i}$, hence rank at most $i$. Let $C_i(X)$ be that query's set of ranks. At scale $d$, rank below $d$ implies frequency at least $R/M$, rank above $d$ implies frequency less than $1/(RM)$.
+
+**Publish only frequent cells.** Condition on the schedule, subtree assignment and memory before the segment. Its sample is still uniform. Use a preview containing final values at ranks below $d$ and initial segment values elsewhere. Evaluate at time $T$, extending decoders arbitrarily to unreachable inputs. Predict a leaf positive if **some query at level at least $d$ reading no rank-$d$ cell** returns true in the preview. Queries reading that middle rank will be covered directly.
+
+With at most $32Mh$ writes the predicted set has density at most $\delta=(1+32h)/R$. Genuine positive paths have density at most $M/B^d=1/R$. Any other prediction needs a changed cell of rank above $d$, each covering less than $1/(RM)$ of the leaves. There are at most $2^{wqhM/R}$ possible previews. For each yielding density at most $\delta$, the probability that at least a quarter of the sample lands in the predicted set is at most $2^M\delta^{M/4}$ by a union bound over sample positions. Multiplication by the number of previews still gives $o(1)$ as $w=O(h\log h)$. This permits the published contents to depend on the entire sample.
+
+**Charge rare writes.** A random sampled leaf shares any rank-above-$d$ address with another sampled leaf with probability at most $2qh/R$, by conditioning on the first leaf and taking a union bound. Dropping all colliding leaves makes the remaining paths' rare changed cells disjoint. With probability at least $15/16$ there are at most $32M\max(1,U)$ writes. In this budget at most an eighth of the sample can individually charge more than $256\max(1,U)$ such cells. Therefore with probability at least $1/2$ the sampled triple admits a history with a set $A_d$ of size at most $u=1+\lfloor256\max(1,U)\rfloor$ consisting of $d$ and the ranks above $d$ of changed cells on its path. It intersects every $C_i(X)$ for $i\ge d$. Either that query reads rank $d$, or its real answer is true and its preview false. [Lean difference and hit](Lean/Incidence/ProbeRanks.lean)
+
+**Extract a common path.** Averaging gives one triple with at least $h/2$ good scales, each using its own history. Set $C_0=\varnothing$. In increasing order use pairs $(A_d,C_{d-1})$. Each pair is disjoint by rank. Every earlier left set meets every later right set. Pad with private elements and apply the [skew set-pair inequality, Theorem 1.6 at zero](https://arxiv.org/pdf/2307.14704#page=3). Thus $h/2\le {u+q\choose q}$, proving both lower bounds. For fixed $q$ a [direct Lean count](Lean/Incidence/ProbeCount.lean) suffices. Compress ranks to the last good scale at or below them, indexed from zero, using zero below the first. To reach column $i$ start in row zero, take a hit $k$ in that column, and if $k<i$ jump to row $k+1$. The hits increase strictly, so there are at most $q$ choices in succession. The number of possible endpoints plus one is at most $(u+1)^q$.
+
+This settles the nonadaptive constant-time peer cut for ordinary 2-core and bipartite $(2,2)$-core membership at **two**. At one peer the [hanging square reduction](docs/MIXED-PORTS.md#pair) preserves fixed addresses. Its reverse uses the tree index plus a fixed component LCA word, or a degree word for initially isolated points, giving optimal combined cost $\Theta(\log\log N)$. At two peers copy the representative and read one bit.
+
+### [An ordinary graph with all three answers](docs/TREE-PROBES.md#graph)
+
+Start with a rooted tree. Give each vertex $v$ private vertices $u,w,x$ and edges $vu,uw,vx$. Attach a permanent square one edge above the root. Mark $v$ by inserting $xw$, with $u$ as the post-insertion peer of $x$. For a frozen variant include two further local points adjacent respectively to $\{x,u\}$ and $\{v,w\}$. Call this bipartite graph $J$. Its core numbers $c_J$ are one or two. Peel the two optional points, local gadgets, tree and square at three. In the ordinary variant the tree vertices in the 2-core are exactly the ancestors of marks, since all branches outside the cycles and their connecting paths are pendant trees. In the frozen variant minimum degree is already two.
+
+Let $L$ be tree height plus three. Take disjoint cliques $P,Q$ of size at least $L+4$ each. Only $z\in Q$ sees the body, and it sees all of $J$. In $P$ put observers $o_v$ and at least $L$ fillers. Assign each body vertex $a$ a neighbourhood $P_a$ in $P$ of size $L$. Each local group, including its tree vertex, takes precisely its ancestor observers including its own and fills from one common ordered list. The permanent square takes only fillers. Every two lists share at least two fillers.
+
+Body core numbers are $L+1+c_J(a)$ by the fixed external support. The triangle support level of $za$ equals $c_J(a)$ since spokes project to a core of $J$ and body edges have at least two permanent supports. A body edge $ab$ has level $|P_a\cap P_b|$. Each body-to-padding edge has level $L$. Indeed same-group edges and padding edges sustain $L$ together, using one same-group neighbour and $L-1$ padding points for each padding contact. Above two all spokes disappear. Above $L$ all body edges disappear and then all padding contacts. Each clique of size $s$ retains exactly core number $s-1$ and internal support level $s-2$.
+
+Besides $P,Q$ the maximal cliques are precisely $\{z,a,b\}$ and $\{a,b\}\cup(P_a\cap P_b)$ per body edge. The body is triangle-free, and a singleton body point can always extend with a same-group neighbour. [Lean padding-side classification](Lean/Incidence/ProbeFaces.lean) Each insertion has two births and zero losses. At a tree vertex $v$, core membership at $L+3$, spoke membership at two and growth in the number of maximal cliques containing $o_v$ answer the same subtree query. The frozen variant keeps every old label and the same local clique increments. These are queries on the stated preloaded family, with public names. There is no promise of a fixed numerical core threshold across tree heights.
+
+### [One birth carrying an arbitrary incidence row](docs/TREE-PROBES.md#rows)
+
+For any public Boolean matrix set $L$ to the maximum row weight plus two. For $t\ge1$ fixed peers set $D=t+1$. Use just $P$ with column observers and fillers, size at least $L+D+1$. Each row is a separate complete bipartite graph with $D+1$ vertices on each shore, missing disjoint diagonal positions zero and $D$. Insert position zero once per selected row. The last hole remains. Each row vertex sees the same $L$ padding points including exactly that row's observers. Internal minimum degree is $D$ and a $(D+1)$-core would require both complete shores. The edited left endpoint has $D-1$ other peers. [Lean](Lean/Incidence/ProbeRows.lean)
+
+All row vertices have core number $L+D$. All row and padding-contact edges have support level $L$ by the preceding argument without $z$. Clique-internal labels stay fixed. Exactly one maximal clique of size $L+2$ is born, none are lost. An observer's count increment is its selected column sum. Hence the [path matrix](docs/PATH-MATRIX.md#proof) gives an unconditional amortized $\Omega(\log N/\log\log N)$ obstruction on update plus arbitrary point query even with fully adaptive reads, while the global number of maximal cliques needs only a counter. This tests growth since preprocessing, with a variable observer, and makes no constant bound on clique size or explicit output time.
+
+The 25 new audited declarations cover selected lemmas. Probability extraction, the full host layer calculation and asymptotic arguments are mathematical proofs outside Lean. [Scope and tests](docs/TREE-PROBES.md#scope)
+
 <a name="mixed-ports"></a>
 
 ## One graph for mixed one-sided and two-sided quotas

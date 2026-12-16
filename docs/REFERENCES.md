@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Three readouts · 树上三个读数**　[English proof](../THEOREMS.md#tree-probes) · [中文证明](TREE-PROBES.md#result) · [查新](PRIORITY.md#tree-probes) · [Range reporting](https://people.csail.mit.edu/mip/papers/dyn1d/arxiv.pdf#page=4) · [Nonadaptive reads](https://theoryofcomputing.org/articles/v011a019/v011a019.pdf#page=6) · [Skew set pairs](https://arxiv.org/pdf/2307.14704#page=3) · [Clique insertion](https://arxiv.org/pdf/1601.06311#page=7)
+
 **Mixed ports · 混合端口**　[English proof](../THEOREMS.md#mixed-ports) · [中文证明](MIXED-PORTS.md#result) · [逐项对照](PRIORITY.md#mixed-ports) · [Graph covers](https://arxiv.org/pdf/2103.15214#page=7) · [Incremental connectivity](https://people.csail.mit.edu/mip/papers/unions/unions.pdf#page=2) · [2-core via spanning forests](https://arxiv.org/pdf/2509.13584#page=39)
 
 **Connected templates · 连通类型图**　[English proof](../THEOREMS.md#type-kernel) · [中文证明](TYPE-KERNEL.md#result) · [归属](PRIORITY.md#type-kernel) · [Twins on both shores](https://arxiv.org/pdf/2611.04900#page=11) · [Multilayer cores](https://fgullo.github.io/files/papers/CIKM17_MLCores.pdf#page=2) · [Acyclic joins with inequalities, Thm. 19](https://webusers.imj-prg.fr/~arnaud.durand/papers/BDGlongversion.pdf#page=25) · [Dynamic bicore, Prop. 6](https://arxiv.org/pdf/2509.13584#page=19)
