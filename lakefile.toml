@@ -121,6 +121,14 @@ defaultTargets = [
   "ChainChoice",
   "ChainModel",
   "ChainGame",
+  "CubeSix",
+  "CubeTerminal",
+  "CubeBlock",
+  "CubeFocus",
+  "CubeChoice",
+  "CubeGame",
+  "CubeFormula",
+  "CubeRank",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2125,6 +2133,38 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ChainGame"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeSix"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeTerminal"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeBlock"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeFocus"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeChoice"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeGame"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeFormula"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CubeRank"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

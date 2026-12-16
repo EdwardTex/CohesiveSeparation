@@ -9,6 +9,11 @@ LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
 PROFILE_DOCS = {
+    'cube-depth': (('result', 'terminal', 'block', 'game', 'formula', 'rank', 'rounds', 'hosts', 'recognition', 'scope'),
+                   ('STACS.2025.66.pdf#page=9', 'questions/52546/', '2301.00136#page=1',
+                    'monotonednf.pdf#page=1', '10.1137/0217078', 'Q32.pdf#page=3'),
+                   ('CubeSix', 'CubeTerminal', 'CubeBlock', 'CubeFocus', 'CubeChoice', 'CubeGame',
+                    'CubeFormula', 'CubeRank')),
     'chain-depth': (('result', 'gate', 'end', 'game', 'cost', 'host', 'scope'),
                     ('STACS.2025.66.pdf#page=7', 'questions/52546/', '2301.00136#page=1',
                      '2505.07604#page=1', '2603.28031#page=1', 'TBD2024.pdf#page=5'),
@@ -382,6 +387,13 @@ def check(path):
             needed.update(f'Lean/Incidence/{m}.lean' for m in modules)
             needed.update((f'#{tag}', f'THEOREMS.md#{tag}', f'docs/PRIORITY.md#{tag}',
                            f'scripts/check_{stem}.py'))
+            if tag == 'cube-depth':
+                needed.add('scripts/check_cube_rank.py')
+                for family in ('core', 'truss', 'clique'):
+                    part = body.split(f'<a name="{family}"></a>', 1)[1].split('<a name=', 1)[0]
+                    rows = [r for r in part.splitlines() if r.startswith('| ') and r.count('|') == 6][1:8]
+                    require(len(rows) == 7 and all('docs/CUBE-DEPTH.md#hosts' in r for r in rows),
+                            f'{path} missing coordinate-probe transfer in {family}')
             if tag == 'chain-depth':
                 needed.add('scripts/check_chain_hosts.py')
             if tag == 'core-forest':
@@ -1357,7 +1369,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, independent probes, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

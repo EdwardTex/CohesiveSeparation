@@ -158,6 +158,14 @@ import ChainGuard
 import ChainChoice
 import ChainModel
 import ChainGame
+import CubeSix
+import CubeTerminal
+import CubeBlock
+import CubeFocus
+import CubeChoice
+import CubeGame
+import CubeFormula
+import CubeRank
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3411,6 +3419,85 @@ import SilentBitruss
 #print axioms ChainDepth.exactBudget
 #print axioms ChainDepth.baseline
 #print axioms ChainDepth.depth
+
+#print axioms CubeDepth.lower0
+#print axioms CubeDepth.lower1
+#print axioms CubeDepth.lower2
+#print axioms CubeDepth.lower3
+#print axioms CubeDepth.lower4
+#print axioms CubeDepth.lower5
+#print axioms CubeDepth.lower6
+#print axioms CubeDepth.lower7
+#print axioms CubeDepth.lower8
+#print axioms CubeDepth.lower9
+#print axioms CubeDepth.lower10
+#print axioms CubeDepth.lower11
+#print axioms CubeDepth.lower12
+#print axioms CubeDepth.lower13
+#print axioms CubeDepth.lower14
+#print axioms CubeDepth.lower15
+#print axioms CubeDepth.sixHard
+
+#print axioms CubeDepth.execute
+#print axioms CubeDepth.nineEasy
+#print axioms CubeDepth.winEasy
+#print axioms CubeDepth.forced
+#print axioms CubeDepth.termRise
+
+#print axioms CubeDepth.combineAux
+#print axioms CubeDepth.combine
+#print axioms CubeDepth.argsQ
+#print axioms CubeDepth.duoEasy
+#print axioms CubeDepth.selectEasy
+#print axioms CubeDepth.guardEasy
+#print axioms CubeDepth.opUp
+#print axioms CubeDepth.pairUp
+#print axioms CubeDepth.guardUp
+#print axioms CubeDepth.order
+
+#print axioms CubeDepth.maskHard
+#print axioms CubeDepth.focusQ
+#print axioms CubeDepth.focused
+#print axioms CubeDepth.avoid
+#print axioms CubeDepth.focusEq
+#print axioms CubeDepth.switchUp
+
+#print axioms CubeDepth.moveEasy
+#print axioms CubeDepth.moveHard
+#print axioms CubeDepth.given
+#print axioms CubeDepth.simplePlan
+#print axioms CubeDepth.reversePlan
+#print axioms CubeDepth.strategy
+#print axioms CubeDepth.residual
+#print axioms CubeDepth.fallback
+#print axioms CubeDepth.fixedHard
+#print axioms CubeDepth.routeHard
+
+#print axioms CubeDepth.resetQ
+#print axioms CubeDepth.cleanQ
+#print axioms CubeDepth.erased
+#print axioms CubeDepth.hidden
+#print axioms CubeDepth.carry
+#print axioms CubeDepth.saved
+#print axioms CubeDepth.winning
+#print axioms CubeDepth.losing
+#print axioms CubeDepth.rises
+#print axioms CubeDepth.depth
+
+#print axioms CubeDepth.positive
+#print axioms CubeDepth.substitute
+#print axioms CubeDepth.validChoice
+#print axioms CubeDepth.expand
+
+#print axioms CubeDepth.boundedLeaves
+#print axioms CubeDepth.evenTest
+#print axioms CubeDepth.dropLast
+#print axioms CubeDepth.different
+#print axioms CubeDepth.parity
+#print axioms CubeDepth.scoreLimit
+#print axioms CubeDepth.counts
+#print axioms CubeDepth.strictMass
+#print axioms CubeDepth.projection
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

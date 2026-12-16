@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Independent probes · 独立位 | [Proof](../docs/CUBE-DEPTH.md#result) · [Review](../docs/PRIORITY.md#cube-depth) | [python3 -B scripts/check_cube_depth.py](check_cube_depth.py) · [python3 -B scripts/check_cube_rank.py](check_cube_rank.py) |
 | Adaptive depth · 不限轮数 | [Proof](../docs/CHAIN-DEPTH.md#result) · [Review](../docs/PRIORITY.md#chain-depth) | [python3 -B scripts/check_chain_depth.py](check_chain_depth.py) · [python3 -B scripts/check_chain_hosts.py](check_chain_hosts.py) |
 | Core forests · 核层森林 | [Proof](../docs/CORE-FOREST.md#result) · [Review](../docs/PRIORITY.md#core-forest) | [python3 -B scripts/check_core_forest.py](check_core_forest.py) · [python3 -B scripts/check_forest_clock.py](check_forest_clock.py) · [python3 -B scripts/check_forest_lift.py](check_forest_lift.py) |
 | Shared inputs · 共用记录 | [Proof](../docs/MENU-SHIFT.md#result) · [Review](../docs/PRIORITY.md#menu-shift) | [python3 -B scripts/check_menu_shift.py](check_menu_shift.py) · [python3 -B scripts/check_menu_hosts.py](check_menu_hosts.py) |

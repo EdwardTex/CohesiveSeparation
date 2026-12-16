@@ -2,6 +2,64 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="cube-depth"></a>
+
+## Independent switches across the seven graph models
+
+[Classification](docs/CUBE-DEPTH.md#result) · [Host table](docs/CUBE-DEPTH.md#hosts) · [Priority review](docs/PRIORITY.md#cube-depth) · [Scope](docs/CUBE-DEPTH.md#scope)
+
+**Promise.** A hidden subset of single records is inserted. A probe returns whether any old object newly meets one peeling quota. Every nonconstant probe is one original switch bit, and every bit occurs. Duplicates and constants are allowed. The target asks whether the resulting graph has a clique meeting the input threshold, absent initially. The two query models simulate one another exactly, including simultaneous batches. Existence of a strategy depends only on the target on the full Boolean cube. Realizing all combinations of replies alone would not imply this promise.
+
+**Theorem.** For an input budget $k$, the problem of deciding if an exact deterministic strategy fits on every path is $\Pi_2^P$-complete in one round, $\Sigma_{2r-1}^P$-complete for fixed $r\ge2$, and PSPACE-complete for a supplied round limit or fully adaptive play. For fixed $k$ the classification is $\mathrm{coBH}_{2^{k+1}-1}$. If the full batch is positive, fixed $k\ge1$ gives $\mathrm{BH}_{2^{k+1}-2}$. Input budgets at most $\lfloor\log_2 N\rfloor$ for encoding length $N$ give $\Theta_2^P$-completeness. These last budget bounds work for any positive round allowance. Reductions are polynomial-time many-one and respect the promises. Even **explicit positive depth-three formulas**, disjunctions of bounded-width CNFs, give the PSPACE lower bound for fully adaptive coordinate queries.
+
+**[A monotone terminal](docs/CUBE-DEPTH.md#terminal).** Write juxtaposition for AND and $+$ for OR. On six bits take
+
+$$
+ L=ace+bce+ade+bde+abf+acf+bdf+cdf+aef,\qquad H=L+bcd.
+$$
+
+On seven bits let $T_w=pH+wL$. The [restriction certificates](Lean/Incidence/CubeSix.lean) give $D(H)=6$ by fixing each possible first question and recursively permuting the remaining coordinates down to one bit. The [explicit trees](Lean/Incidence/CubeTerminal.lean) give $D(L)\le5$ and $D(T_1)\le6$. Fixing $p=1$ gives the reverse bound on $T_1$, while $D(T_0)=7$ by disjoint addition. If one extra unread bit selects $w$, ask $p$ first. Either compute $H$, or read that bit and compute $L$. Seven queries suffice. Independent [truth-table minimax](scripts/check_cube_depth.py) gives $D(L)=5$ and tests all 7,828,354 monotone functions on six bits with the last bit distinguished. None has $D(F|_{p=0})<D(F)=D(F|_{p=1})$. A smaller example would pad to six. Thus $T_1$ has minimum arity by exhaustive computation.
+
+**[Two ordered functions](docs/CUBE-DEPTH.md#block).** Put four bits in a square, with row conjunctions $R_0,R_1$. With private bits $i,j$ and two private two-bit conjunctions $P,Q$, let $A=iR_0(j+P)+jR_1(i+Q)$. Define $B$ by transposition, fresh private bits and exchanging all ANDs with ORs. A complete row meets both columns, so $A\le B$. After the two controls, read at most four bits. Retain row zero, set the other row and $Q$ to one, and all private bits of $B$ to one. This leaves $B=1$ and $A=j+iR_0P$ of depth six. Either row works, and dually either column leaves $A=0$ and $B$ of depth six. Every specified bit is fixed by at least one of these four restrictions. [Order and upper bound](Lean/Incidence/CubeBlock.lean) · [Restrictions](Lean/Incidence/CubeFocus.lean)
+
+On a fresh control $c$ and fresh block $Z$ let $S(c,Z,U,V)$ be $A(Z)U$ on zero, $B(Z)+V$ on one. Two nonconstant tails may share their inputs. Its depth is $7+\max(D(U),D(V))$. Read the control and the appropriate guard for the upper bound. The row and column restrictions give $c+A U$ and $c(B+V)$ and the [additivity lemma](Lean/Incidence/ChainDepth.lean) applies.
+
+**[Exact depth](docs/CUBE-DEPTH.md#game).** Take a quantified 3CNF with $n$ successive pairs $\exists y\ \forall x$. Gate variables for conversion to 3CNF can be quantified existentially at the end, with dummy variables for alternation. As in the [earlier construction](#chain-depth), use the choice-pair approach of [Loff and Milovanov](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=6). Set $b_m=15m+6$ for $m$ remaining pairs. At zero pairs use $T_w$ for the matrix result. Otherwise put $d=b_{m-1}$. Use fresh bits $a,b,x$, two fresh blocks $Z,U$ and the OR $g$ of $d+7$ fresh bits. Use $10,01$ to encode true and false, $00$ to blank only the remaining matrix, and $11$ for fallback. With shared suffix variables and $F_{ab,j}$ denoting the suffix for $x=j$, set
+
+$$
+ V_{ab}=S(x,U,F_{ab,0},F_{ab,1}),\qquad F=S(a\land b,Z,V_{ab},g).
+$$
+
+The blank matrix gives a pointwise minimum by induction. This handles both moves out of $00$. The ordered guards handle moves into $11$ and the rise of $x$.
+
+1. With $p=1$ all matrices agree. The inner task costs $d+7$ independently of $a,b$. The outer row restriction leaves $ab+A V$ of depth $d+15$. Reading both choices, solving the guard and then the selected task matches it.
+2. With a single extra unread bit selecting between any two matrices, the same strategy costs at most $d+16$ by carrying that bit into the suffix or ignoring it in the fallback.
+3. For truth, ask the winning choice bit first. On one read the other bit and use the fallback or two winning universal successors. On zero skip the other bit. The cost is at most $1+6+7+(d+1)$ by item 2.
+4. For falsity, either choice bit can be answered one. Keep a row. The other choice bit OR the conjunction of the guard and a legal inner task costs at least $1+6+(d+8)$ because some universal successor loses. A fallback question is wasted by the baseline row restriction. Any question in the normal branch is wasted by fixing that branch and keeping a column, leaving $ab(B+g)$ of depth $2+6+d+7$. Any outer block question can be fixed by one of those two types of restriction.
+
+Consequently truth costs $15n+6$ and falsity $15n+7$. [First questions](Lean/Incidence/CubeChoice.lean) · [All lengths](Lean/Incidence/CubeGame.lean)
+
+**[Positive formula](docs/CUBE-DEPTH.md#formula).** With outer guards $A_t,B_t$, inner guards $A_u,B_u$ and selected suffix $W$, each stage is
+
+$$
+ C+E W,\qquad C=ab(B_t+g)+A_t x B_u,\qquad E=A_t(A_u+x).
+$$
+
+When $A_u\ne\neg x$, the suffix cannot affect this expression. Replace $x,\neg x$ in the matrix by $x,A_u$. Use $a,b$ for $y,\neg y$ and conjoin every $a+b$ to the matrix result. When both choice bits are set, the suffix is irrelevant. The all-zero choice forces a false matrix. Expanding the nested expression yields each $C$ times all preceding $E$ factors, and a final term with all factors times the terminal. Split long fallback disjunctions into separate terms and split the two terminal disjuncts. Each remaining local factor or substituted 3CNF clause is monotone on constantly many bits, so has a constant-size positive CNF from its maximal false assignments. The resulting OR of CNFs has size $O(n^3+|\varphi|)$ on $O(n^2)$ variables. [Local identities](Lean/Incidence/CubeFormula.lean)
+
+**[Small budgets](docs/CUBE-DEPTH.md#rank).** Put $M=2^k$. For the monotone target $f$ certify a feasible tree computing any $g\le f$. It suffices to certify the least input of each positive leaf by a clique. The integer $m=M\Pr[g=1]$ under uniform bits is a sum of $2^{k-j}$ for positive leaves fixing $j$ bits. It is below $M$ because $f(0)=0$. Score $2m$, optionally adding one for a certified positive input rejected by the tree. The maximum is even exactly for exact recovery. A strict underapproximation loses at least one mass unit against an exact tree, and if none is exact every candidate can claim its odd bonus. [Lean score lemma](Lean/Incidence/CubeRank.lean)
+
+For polynomial $M$, threshold scores are NP predicates, since a tree has at most $M$ leaves. Ask thresholds $1$ through $2M-1$. The [Boolean hierarchy](https://userpages.cs.umbc.edu/chang/papers/Q32/Q32.pdf#page=3) counts the parity of satisfied nested predicates, here accepting an even count. With a positive full batch the first test always succeeds, so remove it and accept an odd count.
+
+For hardness take $2M-1$ formulas with $t$ satisfiable. On $k+1$ bits encoding $z$, require $z\ge2M-t$. Certify $2M-z$ distinct satisfiable formulas. For even $t$ the high $k$ bits determine the answer in one round. For odd $t$ the target has an odd number of positives, impossible at depth $k$ since each leaf covers an even number. For full-batch positivity append one tautology to $2M-2$ formulas. For logarithmic budgets pad any parallel SAT list with contradictions and one tautology to this length. Ensure the encoding length is at least $M$. Parity of a variable list is hard for parallel NP queries by guessing any certified subset of true answers and scoring twice its size plus the postprocessing output treating the rest as false. Thresholding this score gives a SAT list whose parity equals that output.
+
+**[Rounds](docs/CUBE-DEPTH.md#rounds).** Use the [essential variables](#core-forest) of the remaining subcube in the final round. For one round, pair the rails of at least two universal bits and use the target “any conflict OR (all pairs covered AND (extra bit OR existence of a witness))”. Every rail is necessary by setting only its mate. The extra bit is necessary exactly when some universal word has no witness. Set the budget to the number of rails. For fixed $r\ge2$ the [extra-round reduction](docs/CORE-FOREST.md#clock) already uses independent bits. For variable rounds take the number of bits as the limit. Depth-first strategy search, enumerating compatible inputs and certificates at leaves, takes polynomial space.
+
+**[Transfer](docs/CUBE-DEPTH.md#hosts).** Instantiate all [programmable Truss columns](docs/BATCH-GAME.md#support) and [signed and bipartite degree columns](docs/BATCH-GAME.md#degree) with the identity functions. Require both bipartite core quotas at least two. Use [width-one counts](docs/CHAIN-DEPTH.md#host) for scalar cores, [one data endpoint per column](docs/MENU-SHIFT.md#degree) with no auxiliary code for directed and all-radius event cores, [indexed identities](docs/BATCH-GAME.md#parts) for variable parts and [contact columns](docs/MENU-SHIFT.md#contact) for intersection support. Unused addresses return zero. Each clique selector can guess a present submask and a witness by monotonicity. These are separate hosts, except that the [ordinary graph lift](docs/CORE-FOREST.md#lift) preserves mixed access on persistent objects. Scalar deletion from full uses the complements of loss probes. The results concern strategy design. They impose no running-time bound on algorithms given the actual updates.
+
+
+**[Recognizing the probe promise](docs/CUBE-DEPTH.md#recognition).** Test columns without inspecting the target. For monotone probes, equal answers at the empty and full inputs certify a constant. Probe $q$ is bit $i$ exactly when $q(e_i)=1$ and $q(\mathbf 1-e_i)=0$, since these are the least input with that bit on and the greatest with it off. This gives polynomial time on polynomial menus. With a variable number of parts the recognition problem is DP-complete for Core and for Truss. Existence of representatives for all bits has an NP certificate, while absence of a column outside the allowed set is in coNP. For SAT–UNSAT use two bits $x,y$. Include a fixed column $y$, a column $x$ for each satisfying assignment to the first formula, and $x\lor y$ for each satisfying assignment to the second. Other addresses give zero. The [address program](docs/PROBE-COVER.md#index) and [support transfer](docs/PROBE-COVER.md#cone) realize these columns. This checks only the observation promise.
+
 <a name="chain-depth"></a>
 
 ## Exact depth with fully adaptive core queries
@@ -41,7 +99,7 @@ Take $d_i=D+3i$ for $D$ above the full selector's maximum degree. Compute perman
 
 More generally, take explicit chain lengths $w_i+1$, use $w_i$ records and set $d_0=D$, $d_{i+1}=d_i+w_i+1$, with $K$ also above every $d_i+w_i$. Strict separation of the intervals suffices for the same peeling argument. Existential certificate bits can be ordinary unconstrained variable parts since monotonicity is needed only for the accepted count vectors. Size is polynomial in $\sum_i w_i$ and verifier size. Query simulation respects batches and hence preserves the optimum for every round limit.
 
-The [simultaneous lift](docs/CORE-FOREST.md#lift) shifts the graph clique threshold by two. On these lifted graphs, comparing only persistent objects, access to either table or both together preserves optimum depth. The reduction leaves open the all-binary monotone case. Lean covers the game induction. The circuit and host reductions are mathematical proofs with [small checks](scripts/check_chain_hosts.py).
+The [simultaneous lift](docs/CORE-FOREST.md#lift) shifts the graph clique threshold by two. On these lifted graphs, comparing only persistent objects, access to either table or both together preserves optimum depth. The [binary construction](#cube-depth) now handles the all-binary monotone case. Lean covers the game induction. The circuit and host reductions are mathematical proofs with [small checks](scripts/check_chain_hosts.py).
 
 
 <a name="core-forest"></a>
