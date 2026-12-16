@@ -65,6 +65,12 @@ def check(path):
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
         require({f'Lean/Incidence/{name}.lean' for name in
+                 ('TwinBirth', 'TwinLocal', 'TwinProduct', 'TwinCache', 'WingHistory', 'TwinThreshold', 'StarHistory')}
+                <= evidence and {f'docs/TWIN-STREAM.md#{s}' for s in
+                ('result', 'copy', 'matrix', 'wing', 'star', 'transfer', 'gates', 'cost', 'low', 'birth', 'audit')}
+                <= set(all_links) and {'#stream', 'THEOREMS.md#stream', 'scripts/twin_stream.py',
+                'scripts/check_twin_stream.py'} <= set(all_links), f'{path} missing online twin evidence')
+        require({f'Lean/Incidence/{name}.lean' for name in
                  ('PinRead', 'TwinWing', 'TwinWingRaw', 'LostIndex', 'TwinSink')} <= evidence
                 and {f'docs/PINS.md#{section}' for section in
                      ('result', 'pin', 'wing', 'ports', 'intersection', 'switch', 'tables', 'directed', 'audit')}
@@ -290,9 +296,19 @@ def query_bounds(path):
     return [tuple(cell.strip() for cell in row.strip('|').split('|')[1:]) for row in rows]
 
 
+def stream_bounds(path):
+    rows = [line for line in path.read_text().splitlines()
+            if line.startswith('| [') and line.count('|') == 4 and line.endswith('$ |')
+            and ('TWIN-STREAM.md#' in line or path.name == 'TWIN-STREAM.md')]
+    return [(row.split('#', 1)[1].split(')')[0], *row.split('|')[2:4]) for row in rows]
+
+
 def main():
     docs = list(ROOT.glob('*.md')) + list(ROOT.glob('*/*.md'))
     entries = {path: check(path) for path in docs if not path.parent.name.startswith('.')}
+    online = stream_bounds(ROOT / 'docs/TWIN-STREAM.md')
+    require(len(online) == 5 and all(stream_bounds(ROOT / name) == online
+            for name in ('README.md', 'README.zh.md')), 'Online thresholds differ from the proof')
     bounds = query_bounds(ROOT / 'docs/PINS.md')
     require(len(bounds) == 5 and all(query_bounds(ROOT / name) == bounds
             for name in ('README.md', 'README.zh.md')), 'Old-table thresholds differ from the proof')
@@ -301,7 +317,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language and matching contribution and matrix proof links.')
+          'link occurrences, 63 complexity cells per language, matching proof links and both five-model threshold tables.')
 
 
 if __name__ == '__main__':

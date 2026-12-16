@@ -71,7 +71,7 @@ def wires(size, arcs, switches):
     return events, keys, (0, 1)
 
 
-def tiles(asks, guard=False):
+def tiles(asks, guard=False, *, rims=None):
     """One punctured square torus per gate. Each input gives two holes."""
     holes = [[] for _ in asks]
     for i, clauses in enumerate(asks):
@@ -158,6 +158,8 @@ def tiles(asks, guard=False):
         assert len(incidence[e]) == 2 and events[e] == 2
         for t in incidence[e]:
             assert all(len(incidence[x]) == 2 for x in t)
+    if rims is not None:
+        rims.update(ports)
     return events, links, probes, triangles
 
 

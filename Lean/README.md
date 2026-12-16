@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Online twins · 连续复制 | [Cache](Incidence/TwinCache.lean) · [Wings](Incidence/WingHistory.lean) · [Pairs](Incidence/TwinThreshold.lean) · [Stars](Incidence/StarHistory.lean) · [Matrix](Incidence/TwinProduct.lean) · [Projection](Incidence/TwinLocal.lean) · [Births](Incidence/TwinBirth.lean) | [22 个声明与纸笔部分](../docs/TWIN-STREAM.md#audit) |
 | Old decompositions · 完整旧分解 | [PinRead](Incidence/PinRead.lean) · [TwinWing](Incidence/TwinWing.lean) · [Raw](Incidence/TwinWingRaw.lean) · [LostIndex](Incidence/LostIndex.lean) · [TwinSink](Incidence/TwinSink.lean) | [全局与指定](../docs/PINS.md#result) |
 | Twins · 同邻点 | [Replacement](Incidence/CloneSupport.lean) · [Core](Incidence/CloneCore.lean) · [Cone](Incidence/CloneCone.lean) · [Flow](Incidence/CloneFlow.lean) · [Facets](Incidence/CloneFacet.lean) | [读表分界与完全冻结](../docs/CLONES.md#result) |
 | Row keys · 按行计键 | [RowKeys](Incidence/RowKeys.lean) · [Product](Incidence/TagProduct.lean) · [Cut](Incidence/TagCut.lean) · [Host](Incidence/TagHost.lean) | [乘积与触发](../docs/TAGGED.md#product) |

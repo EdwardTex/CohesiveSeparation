@@ -97,6 +97,9 @@ def intersection_motifs(H):
     seen = set()
     for e in H:
         for a, b in combinations(sorted(e), 2):
+            # f and g are interchangeable. Avoid scanning a hub for every incident record.
+            if len(star[a]) > len(star[b]):
+                a, b = b, a
             for f in star[a]:
                 for c in f-e:
                     for g in star[b] & star[c]:

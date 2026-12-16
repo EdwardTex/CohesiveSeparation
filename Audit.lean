@@ -25,6 +25,13 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import TwinBirth
+import TwinLocal
+import TwinProduct
+import TwinCache
+import WingHistory
+import TwinThreshold
+import StarHistory
 import PinRead
 import TwinWing
 import TwinWingRaw
@@ -594,6 +601,28 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms TwinBirth.uniform
+#print axioms TwinBirth.excess
+#print axioms TwinBirth.answer
+#print axioms TwinLocal.localCore
+#print axioms TwinProduct.force
+#print axioms TwinProduct.realize
+#print axioms TwinProduct.answer
+#print axioms TwinProduct.excessive
+#print axioms TwinProduct.reserve
+#print axioms TwinCache.anchored
+#print axioms TwinCache.advance
+#print axioms TwinCache.update
+#print axioms WingHistory.pattern
+#print axioms WingHistory.wide
+#print axioms WingHistory.narrow
+#print axioms TwinThreshold.saturated
+#print axioms TwinThreshold.existed
+#print axioms TwinThreshold.unique
+#print axioms TwinThreshold.firstPair
+#print axioms StarHistory.spare
+#print axioms StarHistory.clean
+#print axioms StarHistory.pullback
 #print axioms PinRead.sound
 #print axioms PinRead.exact
 #print axioms PinRead.decideAll

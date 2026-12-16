@@ -4,6 +4,10 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**层号全部冻结，计数能否快速维护？** [三部图六块构造](docs/TWIN-STREAM.md#birth)使全部核数和边层号始终分别为 $2K,K$。即使零失效、每步有任意固定数目的同邻点，比较本步极大团新生数与预给的增长阈值仍有 OMv 条件下界。
+
+**连续插入时如何复用旧表？** [在线分界](docs/TWIN-STREAM.md#result)用同一套同邻承诺比较全局标志和成员查询。区别在于哪些历史计时。[三部矩阵](docs/TWIN-STREAM.md#matrix)给出全层冻结的负例，[支撑二](docs/TWIN-STREAM.md#low)分开单步 L 完全与在线 OMv 条件下界。
+
 **给完整旧分解会改变分界吗？** [五种模型的全局与指定判定](docs/PINS.md#result)比较原图、目标层旧表、完整旧表。Bitruss 在支撑 $B$ 下给出三个不同的门槛。交集支撑在 $B$ 个同邻点时，全局进入 AC⁰，指定仍 P 完全。
 
 **同邻点能替代多少计算？** [七图型替换判据](docs/CLONES.md#models)给出逐轮压缩和混合增删的查表条件。[精确分界](docs/CLONES.md#result)比较 Core、Truss 和双需求 D-Truss。即使把全部旧层号给出，[新生极大团计数](docs/CLONES.md#facets)仍为 #P 完全。

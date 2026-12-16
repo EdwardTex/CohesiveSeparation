@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#pins) · [English proof](../THEOREMS.md#pins) · [原替换定理](CLONES.md#cover) · [实体图复验](../scripts/check_pins.py)
 
+本页计一次判定的全部代价。[连续插入版](TWIN-STREAM.md#result)另允许一次预处理，并证明两种读出的在线门槛。
+
 <a name="result"></a>
 
 ## 1. 同一类局部编辑，四种输入和查询

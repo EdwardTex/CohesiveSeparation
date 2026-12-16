@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Online twins · 连续复制 | [Queries and assumptions](../docs/TWIN-STREAM.md#result) | [Indices](twin_stream.py) · [Streams, matrix, frozen births, switches, neighbourhoods](check_twin_stream.py) |
 | Full old tables · 全部旧层号 | [Queries and reductions](../docs/PINS.md#result) | [Bitruss, intersection, directed grids](check_pins.py) · [Old levels and leakage](check_clones.py) |
 | Twin thresholds · 同邻点 | [Old tables](../docs/CLONES.md#result) · [Full labels](../docs/CLONES.md#facets) | [Single and mixed edits, maximal cliques](check_clones.py) |
 | Fixed rank · 固定秩 | [Projections](../docs/RANK-CAP.md) · [Edit degree](../docs/EDIT-DEGREE.md) | [Tables](rank_cap.py) · [Rank and budgets](check_rank_cap.py) · [Single center](check_star_batch.py) |
