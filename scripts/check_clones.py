@@ -94,6 +94,8 @@ def pivots(data, k):
         low = set.union(*core(pre, k, k))
         high = set.union(*core(edges, k, k))
         assert low == fixed and (target in high) == yes
+        assert labels(vertices(pre), map(set, pre)) == {
+            i: k if i in fixed else k-1 for i in vertices(pre)}
         assert bool(high-low) == (size == k or yes)
 
 
@@ -122,6 +124,8 @@ def cones(data, k):
         assert after == mirror(high)
         if size == k:
             assert before == mirror(low)
+            # The second threshold axis leaks the post-edit answer.
+            assert directed(A - {edit}, 0, k) == mirror(high) - {edit}
         # Choose hubs -> columns -> rows -> hubs as the forward rotation.
         assert ((target, -1) in after-before) == bool(after-before-{edit}) == yes
 

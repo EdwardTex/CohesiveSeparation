@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Old decompositions · 完整旧分解 | [PinRead](Incidence/PinRead.lean) · [TwinWing](Incidence/TwinWing.lean) · [Raw](Incidence/TwinWingRaw.lean) · [LostIndex](Incidence/LostIndex.lean) · [TwinSink](Incidence/TwinSink.lean) | [全局与指定](../docs/PINS.md#result) |
 | Twins · 同邻点 | [Replacement](Incidence/CloneSupport.lean) · [Core](Incidence/CloneCore.lean) · [Cone](Incidence/CloneCone.lean) · [Flow](Incidence/CloneFlow.lean) · [Facets](Incidence/CloneFacet.lean) | [读表分界与完全冻结](../docs/CLONES.md#result) |
 | Row keys · 按行计键 | [RowKeys](Incidence/RowKeys.lean) · [Product](Incidence/TagProduct.lean) · [Cut](Incidence/TagCut.lean) · [Host](Incidence/TagHost.lean) | [乘积与触发](../docs/TAGGED.md#product) |
 | Substitution · 替代与查表 | [Twin](Incidence/TagTwin.lean) · [Lookup](Incidence/TagLookup.lean) · [Count](Incidence/TagCount.lean) · [Partner](Incidence/TagPartner.lean) · [Lift](Incidence/TagLift.lean) | [三个计数](../docs/TAGGED.md#online) |

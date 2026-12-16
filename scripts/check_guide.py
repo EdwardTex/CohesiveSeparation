@@ -64,6 +64,13 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'Lean/Incidence/{name}.lean' for name in
+                 ('PinRead', 'TwinWing', 'TwinWingRaw', 'LostIndex', 'TwinSink')} <= evidence
+                and {f'docs/PINS.md#{section}' for section in
+                     ('result', 'pin', 'wing', 'ports', 'intersection', 'switch', 'tables', 'directed', 'audit')}
+                <= set(all_links)
+                and {'#pins', 'THEOREMS.md#pins', 'scripts/check_pins.py'} <= set(all_links),
+                f'{path} missing full-decomposition comparisons or audit scope')
         require({f'Lean/Incidence/Clone{name}.lean' for name in
                  ('Support', 'Core', 'Cone', 'Flow', 'Facet')} <= evidence
                 and {f'docs/CLONES.md#{section}' for section in
@@ -276,9 +283,19 @@ def check(path):
     return all_links, matrix
 
 
+def query_bounds(path):
+    rows = [line for line in path.read_text().splitlines()
+            if line.startswith('| ') and line.endswith(' |') and line.count('|') == 7
+            and line.rsplit('|', 2)[1].strip().startswith('$B')]
+    return [tuple(cell.strip() for cell in row.strip('|').split('|')[1:]) for row in rows]
+
+
 def main():
     docs = list(ROOT.glob('*.md')) + list(ROOT.glob('*/*.md'))
     entries = {path: check(path) for path in docs if not path.parent.name.startswith('.')}
+    bounds = query_bounds(ROOT / 'docs/PINS.md')
+    require(len(bounds) == 5 and all(query_bounds(ROOT / name) == bounds
+            for name in ('README.md', 'README.zh.md')), 'Old-table thresholds differ from the proof')
     en, zh = [entries[ROOT/name] for name in ('README.md', 'README.zh.md')]
     require(en[1] == zh[1], 'Proof targets differ between English and Chinese matrices')
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},

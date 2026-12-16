@@ -2,6 +2,48 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="pins"></a>
+
+## Can the rest of the old decomposition disclose the answer?
+
+[Decision matrix](README.md#pins) · [中文证明](docs/PINS.md#result) · [Regression tests](scripts/check_pins.py)
+
+Fix $B\ge3$ and the promised lower bound $t$ on post-insertion twins, excluding the edited point. Bitruss also allows $B=2$. A global query asks whether any old object enters the specified level. A designated query asks about one given old object. The target in D-Truss is $(B,B)$, counting distinct third vertices independently for cycles and transitive triangles. A full old decomposition gives every old level in the same model, including all pairs of nonnegative thresholds in the directed case. Correctness of the input table is a promise. We give uniform AC⁰ algorithms using only one level and log-space reductions producing all levels. The hardness statements concern a single step with no prior processing.
+
+### How a global decision can precede full recovery
+
+Use the [replacement theorem](#clones) with clean objects $C$ avoiding the edited point. Let $P\subseteq C$ be an exceptional set contained in some post-edit self-supporting family. Allow that family to contain changed objects. Require the replacement test only on $C\setminus P$. Suppose each object $a$ has a clean representative $r(a)$ with the same post-edit bit. The global answer is positive exactly when either a member of $P$ was absent from the old level or an old zero has a representative with an old one. Both conditions suffice by monotonicity. If all exceptions already survive, union the old solution with the clean part of the new solution. This union supports itself in the old graph by the replacement test, so every clean bit agrees. The representative test now detects every remaining gain. [Lean](Lean/Incidence/PinRead.lean)
+
+### Bitruss needs fewer copies for computation than for freezing
+
+Insert cell $xy$. With $B-1$ other copies of row $x$, first count butterflies through $xy$. Fewer than $B$ precludes any gain. Otherwise all cells of those butterflies survive after insertion. For another row outside the class, the pair of columns gives a $(B+1)\times2$ rectangle. For another row in the class, three columns give $2(B-1)$ witnesses per cell. With just two columns the initial count supplies the required rows. A gain now occurs exactly if a touched old cell was previously below quota. If all were already live, union with the old solution after dropping the new cell. No other cell loses a witness. [Lean on actual matrices](Lean/Incidence/TwinWing.lean)
+
+With $B$ other copies, **even without old bits**, the global answer is positive exactly at post-degree two. With at least three columns, old cells in row $x$ can use another old column and $B$ complete copies. The copies support one another in three columns. Any other touched row already has $B$ partners on the two columns it uses. With two columns the single old cell at $x$ always gains. If exactly $B$ other rows cover the column pair, they are all twins and their cells all gain too. Their degree is two, so no butterfly can carry the change further. With more such rows only the old cell at $x$ gains. [Lean global formula](Lean/Incidence/TwinWingRaw.lean) · [Designated formula](docs/PINS.md#wing)
+
+**Lower bounds.** Use the [feedback ladder](docs/BIPARTITE.md#ladder) for monotone circuit value. Gate true inputs and the output by a control gate requiring the output. Reserve one control diagonal $P$. Row $x$ and $t$ twins cover columns $y,c,w,d$, initially omitting $xy$. Add $B$ rows on $c,w,d$ and $B+1$ on $y,w$. Give a new row $v$ two cells $P=vy,Q=vc$. To protect $Q$, attach a private $2\times(B+1)$ rectangle. No new butterfly crosses an attachment since two alternative paths between its endpoints would have total length at least six.
+
+* At $t=B-2$ protect $Q$. The port receives at most $t$ board witnesses before insertion and $t+1$ afterwards. Its last unit must come from the gate. The only possible activation is joint with a true output. This gives both lower bounds with old levels.
+* At $t=B-1$ leave $Q$ unprotected. It cannot survive before insertion. Afterwards $P,Q$ support each other independently of the output. Global gain is certain but the designated output rung reads the circuit.
+* At $t=B-1$ protect $Q$. Previously $P$ needed the gate square, so it survived exactly on true circuits. Now it always survives. All other new butterfly cells were already protected. Both the global query and the port read the complement, handled by dualizing the circuit. This is the raw-input reduction.
+
+For the first two constructions every old cell meets $B-1$. The port, logic cells and any unprotected $Q$ fail at $B$. At larger thresholds private supports and rungs disappear, taking all gate squares with them. Only the constant board needs a higher-level calculation. Thus even the complete old decomposition is available in log space. The closures of the old column sets of rows through $y$ give exactly four maximal biclique births. [Detailed board](docs/PINS.md#ports)
+
+### Intersection support has two distinct decision thresholds
+
+Let $X$ be the class of at least $B+1$ points. An intersection triangle consists of three hyperedges with pairwise intersections but no triple intersection. All edges participating in such triangles that use at least two points of $X$ form a self-supporting family. Fix a recipient. For two class points, varying the other point by swaps gives at least $B$ distinct partner pairs. If the recipient uses neither point, hold one point fixed. With three points, first merge the partners' points, keeping the recipient's distinct. All original intersections occurred outside the class. The partners cannot become identical since equal remainders would share a triple intersection with the recipient. Again there are $B$ choices. Use the clean part of this family as $P$. Elsewhere, a clean recipient affected by a witness through $x$ avoids the whole class. Replacing $x$ by any other copy supplies $B$ clean alternatives. The global test therefore works already at $t=B$, while direct lookup works at $B+1$. [Proof](docs/PINS.md#intersection)
+
+For hardness represent a bipartite base edge $uv$ by $\{u,v,p_{uv}\}$ and each spoke by $\{i,v,q_v\}$ with private tags. Only the two endpoint spokes at the same index and their base edge form a triangle. The [hub projection](#clones) gives hardness with a full old table at $t=B-1$, and without a table at every fixed $t$. For higher uniformities add private padding per role, shared across copies of that role.
+
+To keep designated hardness at $t=B$, replace one permanent neighbor of the switch column by a leaf $v$ with spokes $D_i=\{i,a,v\}$. Add $A_i=\{i,a,b\}$ and $E_i=\{i,b,d\}$ using fresh $b,d$. Omit $A_x$. Extra triangles are exactly $A_i,D_j,E_j$ with $i\ne j$. Before insertion $E_j$ fails for $j\ne x$, killing all $A_i$ and then $E_x$. The leaf alone cannot support any $D_j$. After insertion all three roles support themselves. This restores the permanent input to the switch. The output spoke reads the circuit. All old objects have level $B-1$ except the permanent rectangles and their spokes at $B$. [Gate logic in Lean](Lean/Incidence/LostIndex.lean) · [Physical construction](docs/PINS.md#switch)
+
+### Old tables for Core, Truss and directed support
+
+In the [two Core gadgets](docs/CLONES.md#core) minimum old degree is at least $B-1$. Only permanent rectangles survive at $B$. At most one column has larger degree, precluding any higher core. In the $B$-hub cone every old edge has at least $B-1$ triangles, and no base edge has more than $B$. The [common-neighborhood projection](Lean/Incidence/CloneCone.lean) gives level $B$ exactly on the permanent part with its spokes. This produces every old level. [Proof](docs/PINS.md#tables)
+
+In the earlier bidirected reduction, the $(0,B)$ entry can already read the answer. Omitting just one arc leaves a transitive orientation for every surviving arc of that triangle. Instead orient the cone cyclically by parts and add $B$ common sinks. Every skeleton vertex points to each sink. Treat all hubs as one group and each base vertex as a singleton group. Each group has $B+2$ private vertices, bidirected internally and to its group and the sinks. For quotas at most $B$ auxiliary arcs support themselves. Every skeleton arc receives exactly $B$ flow witnesses from the sinks and its cycles are exactly the skeleton triangles. For a larger flow quota all skeleton arcs die. For a larger cycle quota base arcs die first, then spokes. The remaining groups share only independent sinks and can be solved separately in constant size. Every old threshold pair can therefore be supplied. This single-arc construction has $B$ new maximal induced transitive tournaments and no losses. It allows private bidirected arcs and makes no tripartiteness promise. [Abstract Lean implications](Lean/Incidence/TwinSink.lean) · [Directed realization](docs/PINS.md#directed)
+
+[Audit scope](docs/PINS.md#audit) distinguishes Lean statements from the written geometry, algorithms and reductions. Single-step hardness does not give an online lower bound after preprocessing.
+
 <a name="clones"></a>
 
 ## A sharp change in what an old table can tell us
@@ -52,7 +94,7 @@ A fresh interchangeable point preserves maximality on sets avoiding the deleted 
 
 Each block gives degree $4s$ and support $3s$. Private vertices and edges touching them attain these exact local counts. Higher levels would have to fit on the $n+2s<3s$ original vertices. Edges between $X,Z$ have exactly $n$ common neighbors and receive that much support through the blocks. All old levels therefore freeze. The common neighborhood of $x,z$ induces exactly $F$. Adding the endpoints bijects its maximal cliques to all births. Counting births stays #P-complete under [polynomial-time Turing reductions](docs/ENUMERATION.md#count) even with all old labels supplied. [Lean certificates](Lean/Incidence/CloneFacet.lean) · [Bijection](Lean/Enumeration/DeltaFamily.lean) · [Construction and audit scope](docs/CLONES.md#audit)
 
-Lean covers the abstract implications. The physical graph realizations, reductions and algorithmic costs are written proofs. The one-threshold hardness with a correct old table makes no claim about additionally receiving every other threshold.
+Lean covers the abstract implications. The physical graph realizations, reductions and algorithmic costs are written proofs. The [full-table theorem](#pins) uses a different directed construction to supply every threshold.
 
 <a name="tags"></a>
 

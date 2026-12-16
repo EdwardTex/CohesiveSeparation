@@ -10,6 +10,7 @@ defaultTargets = [
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
   "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
   "TagTwin", "TagCopy", "TagSharp", "TagLookup", "TagLift", "TagCount", "TagPartner",
+  "PinRead", "TwinWing", "TwinWingRaw", "LostIndex", "TwinSink",
   "CloneSupport", "CloneCone", "CloneFlow", "CloneCore", "CloneFacet",
   "RowKeys", "TagProduct", "TagCut", "TagHost", "TagBudget",
   "FaceThin", "FaceAdjoin", "FaceInsert", "FaceGlobal", "FaceOriented", "FaceJoint", "FaceBudget",
@@ -1136,4 +1137,24 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "CloneFacet"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PinRead"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TwinWing"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TwinWingRaw"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "LostIndex"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TwinSink"
 srcDir = "Lean/Incidence"

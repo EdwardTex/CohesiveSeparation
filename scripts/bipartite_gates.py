@@ -87,13 +87,15 @@ class Board:
         return (x, y), (x, c)
 
 
-def ladder(asks, switches, k, mode='feedback'):
+def ladder(asks, switches, k, mode='feedback', *, make_switch=None):
     board = Board()
     ports = [[] for _ in asks]
     keys = []
     special = set()
     for i in switches:
-        if mode == 'read':
+        if make_switch is not None:
+            e, contact = make_switch(board, k)
+        elif mode == 'read':
             e, contact = board.read(k)
         elif mode == 'lost':
             assert k == 2

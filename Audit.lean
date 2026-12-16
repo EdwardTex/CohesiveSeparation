@@ -25,6 +25,11 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import PinRead
+import TwinWing
+import TwinWingRaw
+import LostIndex
+import TwinSink
 import CloneSupport
 import CloneCone
 import CloneFlow
@@ -589,6 +594,26 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms PinRead.sound
+#print axioms PinRead.exact
+#print axioms PinRead.decideAll
+#print axioms TwinWing.separate
+#print axioms TwinWing.boundary
+#print axioms TwinWing.pair
+#print axioms TwinWing.protect
+#print axioms TwinWing.global
+#print axioms TwinWingRaw.supply
+#print axioms TwinWingRaw.others
+#print axioms TwinWingRaw.twice
+#print axioms TwinWingRaw.global
+#print axioms LostIndex.allOthers
+#print axioms LostIndex.distinct
+#print axioms LostIndex.off
+#print axioms LostIndex.on
+#print axioms LostIndex.signal
+#print axioms TwinSink.grow
+#print axioms TwinSink.low
+#print axioms TwinSink.high
 #print axioms CloneSupport.rules
 #print axioms CloneSupport.invariant
 #print axioms CloneSupport.pool

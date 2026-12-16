@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**给完整旧分解会改变分界吗？** [五种模型的全局与指定判定](docs/PINS.md#result)比较原图、目标层旧表、完整旧表。Bitruss 在支撑 $B$ 下给出三个不同的门槛。交集支撑在 $B$ 个同邻点时，全局进入 AC⁰，指定仍 P 完全。
+
 **同邻点能替代多少计算？** [七图型替换判据](docs/CLONES.md#models)给出逐轮压缩和混合增删的查表条件。[精确分界](docs/CLONES.md#result)比较 Core、Truss 和双需求 D-Truss。即使把全部旧层号给出，[新生极大团计数](docs/CLONES.md#facets)仍为 #P 完全。
 
 **同一实例的静态、动态、并行差别。** 从[二部 Core 到按键计数的 Truss](docs/TAGGED.md#hard)，固定支撑至少三，原图上的指定成员和一步晋升都是 P 完全。插入端点有合格替代且给正确旧表时，[整表恢复在一致 AC⁰](docs/TAGGED.md#read)。逐次提供对换时，[三个计数](docs/TAGGED.md#online)就能精确求出本步旧对象晋升数。
