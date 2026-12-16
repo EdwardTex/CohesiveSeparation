@@ -2,9 +2,13 @@
 
 [English](../README.md#papers) · [中文](../README.zh.md#papers) · [完整矩阵](../ATLAS.md) · [Lean](../Lean/README.md)
 
+**[Claim-by-claim review · 学术优先权核查](PRIORITY.md)**　[Framework](PRIORITY.md#framework) · [Original manuscript](PRIORITY.md#paper) · [Frozen product and dynamic lower bounds](PRIORITY.md#online) · [检索范围](PRIORITY.md#process)
+
 **Repository manuscript · 仓库原稿**　Tian and Yang, [Two Edges Suffice](../paper/main.pdf) · [source](../paper/main.tex) · [proof map](../THEOREMS.md). Sections 2–4 prove the frozen-label extremum and reverse separation. Section 5 covers bipartite edits and a directed construction. The other results on the homepages are developed in the linked research notes.
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
+
+**Fixed graph histories · 全程冻结**　[Theorem](../THEOREMS.md#frozen-product) · [中文证明](FROZEN-PRODUCT.md#result) · [Couto–Fernandes, Table 1](https://arxiv.org/pdf/2509.13584#page=33) and [Thm. 21](https://arxiv.org/pdf/2509.13584#page=37). The exact threshold concerns second types on existing pairs, fixed third-vertex quotas and the stated peer and charging conventions.
 
 **Frozen graph classification · 无类型图冻结分类**　[Project theorem](../THEOREMS.md#pair-classes) · [中文证明](PAIR-CLASSES.md#result). [ORD and undirected connectivity](BIPARTITE.md#low), [directed reachability](https://staff.science.uva.nl/r.dehaan/complexity2025/files/lecture6.pdf#page=16) and [monotone circuit value](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138) supply source problems and algorithms. 最低层试算、游走内部压缩和冻结归约是本项目的证明。
 

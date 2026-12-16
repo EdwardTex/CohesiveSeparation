@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Fixed graph histories · 全程冻结 | [Thresholds](../docs/FROZEN-PRODUCT.md#result) · [Review](../docs/PRIORITY.md#online) | [Physical hosts](frozen_product.py) · [Prefix and probe tests](check_frozen_product.py) |
 | Selective triangles · 支撑二与冻结 | [Classification](../docs/PAIR-CLASSES.md#result) · [Frozen graph](../THEOREMS.md#pair-classes) | [Classifier](pair_classes.py) · [Physical checks](check_pair_classes.py) |
 | Receiver rules · 选择性支撑 | [Classification](../docs/ROOTED.md#result) · [One birth](../THEOREMS.md#rooted) | [Tables and hosts](rooted.py) · [Fixed points and physical checks](check_rooted.py) |
 | Typed records · 兼容表 | [Classification](../docs/TIME-KEYS.md#result) · [Time and peers](../THEOREMS.md#time-keys) | [Constructions](time_keys.py) · [Physical checks](check_time_keys.py) |

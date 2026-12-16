@@ -2,6 +2,9 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "SplitHub",
+  "UnitSwitch",
+  "FrozenSwitch",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1370,4 +1373,16 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "PairShadow"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SplitHub"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "UnitSwitch"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FrozenSwitch"
 srcDir = "Lean/Incidence"

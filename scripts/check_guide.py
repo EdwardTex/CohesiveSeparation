@@ -64,6 +64,16 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/FROZEN-PRODUCT.md#{label}' for label in
+                 ('result', 'upper', 'grid', 'switch', 'unit', 'cost', 'scope')}
+                <= set(all_links) and {'#frozen-product', 'THEOREMS.md#frozen-product',
+                    'scripts/frozen_product.py', 'scripts/check_frozen_product.py'} <= set(all_links)
+                and {f'Lean/Incidence/{module}.lean' for module in
+                     ('SplitHub', 'UnitSwitch', 'FrozenSwitch')} <= evidence,
+                f'{path} missing fixed graph history proofs')
+        require({'docs/PRIORITY.md', *(f'docs/PRIORITY.md#{a}' for a in
+                 ('framework', 'paper', 'online', 'process'))} <= set(all_links),
+                f'{path} missing claim comparisons')
         require({f'docs/PAIR-CLASSES.md#{label}' for label in
                  ('result', 'first', 'link', 'walk', 'fork', 'feedback', 'frozen', 'matrix', 'scope')}
                 <= set(all_links) and {'#pair-classes', 'THEOREMS.md#pair-classes',
@@ -461,7 +471,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

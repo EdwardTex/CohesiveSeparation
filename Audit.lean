@@ -43,6 +43,9 @@ import KeyChain
 import RootWire
 import RootBudget
 import PairRelay
+import SplitHub
+import UnitSwitch
+import FrozenSwitch
 import PairShadow
 import PairClass
 import PairLift
@@ -2343,3 +2346,21 @@ import SilentBitruss
 #print axioms PairShadow.block
 #print axioms PairShadow.lift
 #print axioms PairShadow.frozen
+
+#print axioms SplitHub.spread
+#print axioms SplitHub.force
+#print axioms SplitHub.fill
+#print axioms SplitHub.product
+#print axioms SplitHub.read
+
+#print axioms UnitSwitch.classify
+#print axioms UnitSwitch.select
+#print axioms UnitSwitch.force
+#print axioms UnitSwitch.product
+#print axioms UnitSwitch.column
+
+#print axioms FrozenSwitch.sink
+#print axioms FrozenSwitch.detour
+#print axioms FrozenSwitch.strict
+#print axioms FrozenSwitch.gate
+#print axioms FrozenSwitch.missing

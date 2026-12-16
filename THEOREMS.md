@@ -2,6 +2,43 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="frozen-product"></a>
+
+## How many peers suffice when every update preserves the underlying graph?
+
+[中文证明](docs/FROZEN-PRODUCT.md#result) · [Comparison with prior work](docs/PRIORITY.md#online) · [Generator](scripts/frozen_product.py) · [Physical checks](scripts/check_frozen_product.py)
+
+**Theorem under review for priority.** Use a finite alphabet of at least two symbols, a permutation-equivariant receiver table on triangles, and a fixed demand $B\ge1$ for **distinct opposite vertices**. Each witness needs all three records alive. Read the greatest feasible set. Every update puts a second type on a previously occupied pair. The marked endpoint has at least $t$ other peers after insertion with identical typed stars under renaming and no internal edges. Supply one representative if $t>0$. Every untyped edge, peeling level and maximal clique stays fixed.
+
+Use the [deterministic exact word RAM](docs/TWIN-STREAM.md#result) with logarithmic words, capacity $N$ for vertices plus records, and polynomial preprocessing and space. Report whether any old record rose after each insertion, charging histories with no old rises. Alternatively support arbitrary membership queries, charging all histories. Algorithms must always be correct. If pruning leaves a nonempty alphabet and some original pattern fails to support everyone, the exact threshold for worst-case constant time in both interfaces is **$t=B$**. Below it the unconditional amortized bound is $\Omega(\log N/\log\log N)$ for global updates or for updates plus membership queries. The threshold is zero for the empty solution and for universal reception. This claim does not cover counting full triples.
+
+**Upper bounds.** Universal reception lifts the untyped solution by taking every record on each live pair, by [PairShadow](Lean/Incidence/PairShadow.lean). At $t\ge B$ all receivers outside the marked star can replace any lost witness by $B$ distinct peer witnesses. Receivers moving to a peer retain all their keys. Compose names for membership and compare star counts for the global bit, [as in the ordinary construction](docs/TWIN-STREAM.md#copy).
+
+**Lower bound input.** At $t=B-1$ encode a Boolean matrix $M$ with selected rows and columns. A hit is a selected 1-entry. Each switch already carries a substitute. A single record insertion opens it. Use [permanent blocks](docs/ROOTED.md#host) on protected edges, and pad an edge by a fresh triangle with the other two edges protected. Every pad is one key even when both symbols are present.
+
+**Stratified tables, $B\ge2$.** At a sink every productive recipe for a sink receiver is fully receiving. The [replacement lemma](Lean/Incidence/FrozenSwitch.lean) gives a full pattern $(a,b,c)$ and $z\ne b$ such that neither $a$ nor $c$ receives on $(a,z,c)$. Discard rows on pruned symbols. A shared public hub for both switches could accept two substitutes together. Use one distinct hub per row and one per column.
+
+Give row $i$ a group $R_i$ and column $j$ a group $C_j$ of $B$ vertices each. Their respective hubs are $h_i,g_j$. Within each group every spoke to its own hub carries $z$ and all except the marked one also carry $b$. Each 1-entry adds all cross edges of type $c$, all edges from $h_i$ to $C_j$ and from $g_j$ to $R_i$ of type $a$, and $B-2$ private hubs joined to the two groups with types $b,a$.
+
+A live cross edge must use every one of the $B$ possible hubs. Its type-$a$ arm at $h_i$ must use all $B$ row vertices. This forces the row switch. The opposite hub forces the column switch. A hit gives a self-supporting complete tripartite cell. [SplitHub](Lean/Incidence/SplitHub.lean)
+
+For a fixed old probe add a column-side vertex $p$, a row-side vertex $q$, edge $pq$ of type $c$ with $B-1$ pads, edges $p h_i$ of type $a$ and protected $q h_i$ of type $b$. Protect all edges of type $c$ from $p$ to $R_i$ together in a full block using the entire group as one part. No cross edge or private arm gains an extra key. Without a hit a row switch has only $p$ as a possible key, then $p h_i$ has only $q$, and the probe fails. A hit supplies the whole row and activates the probe. [Geometry and proof](docs/FROZEN-PRODUCT.md#grid)
+
+**Feedback tables, $B\ge2$.** Use the [strict and mixed switches](docs/PAIR-CLASSES.md#feedback) in a circuit where a root requires an open row, a row requires a column on a 1-entry, and an open column requires the root. Pad OR gates with $B-1$ keys and mutual interiors with $B-2$. Reserve a separate centre and $B-1$ copies of its whole star per switch. Its unpadded upstream edge needs all copies. Keep the fan inside a long wire with ordinary sliding triangles on either side.
+
+In a component with mutual steps include a detour $a,b,a$ with the same protected third type on both steps. The substitute either cannot receive on either side or supplies neither adjacent $a$. In a purely strict component use two consecutive strict steps $a\to b\to d$, padding $b$ with $B-1$ keys. The substitute $a$ cannot support the first step since identical positions would create a mutual loop. If it lives it must use the second step, so it cannot support $d$ there. No cut can feed a supplier backwards. The root is live exactly on a hit. On negative histories no logical record lives. [Switch proof](docs/FROZEN-PRODUCT.md#switch) · [FrozenSwitch](Lean/Incidence/FrozenSwitch.lean)
+
+**Unit demand.** There are no promised peers. Each 1-entry gives a row-column edge. Use a common hub. On the productive alphabet let $V_a$ list the ordered pairs for which $a$ receives, irrespective of the other two positions.
+
+* If views differ choose $(l,n)\in V_z-V_a$. From a pair in $V_a$, change one coordinate at a time to $(l,n)$. The first exit gives $(b,c)\in V_a$ and $(w,c)\notin V_a$ by symmetry. Each row starts with $z$ supported by a private triangle with protected sides $l,n$ that cannot support the inserted $a$. Each column starts with $w$ and can add $b$, each with its own private support. Protect every cross edge of type $c$. The inserted row record lives exactly on a selected incident column. Write rows first for a global rise. Interchange roles to read membership at each queried column.
+* If all views are the same nonfull symmetric relation $H$, choose $c,d$ with opposite truth values for $H(c,c),H(d,c)$. Otherwise symmetry would make $H$ constant. Give each cross edge type $c$. At each spoke start with the failing symbol and add the successful one. A live spoke needs an open opposite spoke, which in turn needs an open neighbour. A hit sustains the all-$c$ triangle if $H(c,c)$ holds. Otherwise take both symbols on both spokes. Each spoke record can use the opposite $d$ and the base $c$, and the base can use a mixed pair. The old base and the new column record both live. If $H$ is full on the retained alphabet, use an unproductive substitute and a retained symbol.
+
+[Unit proof](docs/FROZEN-PRODUCT.md#unit) · [UnitSwitch](Lean/Incidence/UnitSwitch.lean)
+
+**Accounting.** The host uses constant size per incidence and per switch. The [path matrix and negative snapshot](docs/PATH-MATRIX.md#proof) give the unconditional bound. Under OMv the [rollback and timeout argument](docs/TWIN-STREAM.md#cost) excludes amortized $O(N^{1/2-\epsilon})$ global updates or simultaneous update and query bounds of this order for fixed $\epsilon>0$. For $B\ge2$ the member reduction only needs one final probe and allows query time $O(N^{1-\epsilon})$. Unit demand may query a different member per column. [Costs](docs/FROZEN-PRODUCT.md#cost)
+
+The three Lean modules cover 15 audited declarations about the cells, probe, type choices and switches. Host realization, some lifting arguments and machine costs remain written proofs. [Test coverage and limitations](docs/FROZEN-PRODUCT.md#scope)
+
 <a name="pair-classes"></a>
 
 ## Can typed peeling change when the entire untyped graph stays fixed?
@@ -59,7 +96,7 @@ Use the [strict switch](docs/ROOTED.md#budget) if the component has no mutual st
 
 For fixed $2\le p<s$ allow multiple symbols per $p$-set and count distinct added vertex sets or full assignments. The usual [unit classification](#rooted) applies per assignment. For demand $b\ge2$ outside $(2,3,2)$ the [single-record bounds](docs/ROOTED.md#time) carry over by restriction for hardness and explicit peeling or peer substitution for upper bounds. This extension leaves the untyped birth budget unrestricted.
 
-The [online threshold](docs/ROOTED.md#time) remains $t=b$ for nonempty $U$. Distinct peer replacements give distinct keys in either convention. Below threshold the simple subclass gives an unconditional amortized $\Omega(\log N/\log\log N)$ bound on negative global histories and on updates plus membership queries in the stated deterministic word RAM. At triangle demand two with endpoint keys, one peer and strict feedback, even the frozen switches implement the [path matrix](docs/PATH-MATRIX.md#proof) by connecting a root to switched rows, ones to columns, and switched columns back to the root. Only a hit produces a directed cycle. The frozen online classification for stratified tables remains open.
+The [online threshold](docs/ROOTED.md#time) remains $t=b$ for nonempty $U$. Distinct peer replacements give distinct keys in either convention. Below threshold the simple subclass gives an unconditional amortized $\Omega(\log N/\log\log N)$ bound on negative global histories and on updates plus membership queries in the stated deterministic word RAM. At triangle demand two with endpoint keys, one peer and strict feedback, even the frozen switches implement the [path matrix](docs/PATH-MATRIX.md#proof) by connecting a root to switched rows, ones to columns, and switched columns back to the root. Only a hit produces a directed cycle. The [fixed-graph online theorem](#frozen-product) now covers every positive quota with opposite-vertex keys, including stratified tables.
 
 The six linked Lean modules cover 30 audited declarations. The physical realizations, their application to the abstract lemmas, complexity bounds and online reductions are written proofs. [Test coverage and limits](docs/PAIR-CLASSES.md#scope)
 

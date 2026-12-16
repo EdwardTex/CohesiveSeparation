@@ -1,0 +1,64 @@
+# 逐项核查学术贡献 · Claim-by-claim literature review
+
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [本轮定理](FROZEN-PRODUCT.md#result) · [English proof](../THEOREMS.md#frozen-product)
+
+**2026-12-16 首轮核查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+
+**Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
+
+<a name="framework"></a>
+
+## 1. 哪些部分已经属于文献？
+
+| 命题 | 核对的原文 | 处理 |
+|---|---|---|
+| 单调性质反复剥离得到最大核 | Batagelj and Zaveršnik, [Generalized Cores, Thm. 2.1](https://arxiv.org/pdf/cs/0202039#page=2) | 已有。将带键计数写成单调性质后，可直接借用这条原理。 |
+| Core、Truss、不同阶团支撑出自共同的包含关系 | Sarıyüce et al., [Nucleus Decompositions, Defs. 3.1–3.2](https://sariyuce.com/papers/tweb17.pdf#page=6) · Burkhardt, Faber and Harris, [Bounds and algorithms for graph trusses, §1](https://arxiv.org/pdf/1806.05523#page=2) | 已有。后者明确给出边作点、三角形作超边的核对应。这里研究成员位，未要求 nucleus 的连通性。 |
+| 在边上给一般单调函数、保留时间事件身份 | Oettershagen, Konstantinidis and Italiano, [Def. 1](https://arxiv.org/pdf/2309.11843#page=3) 和 [Def. 3](https://arxiv.org/pdf/2309.11843#page=4) | 已有。他们的时间支撑数可选事件对。同一个第三点可贡献多次。本轮[定理](FROZEN-PRODUCT.md#result)按第三点去重，不能直接写作该论文的模型。 |
+| 按时间条件过滤三角形，按点三元组计数 | Hu et al., [Defs. 1–4](https://jszy.whu.edu.cn/_resources/group1/M00/00/ED/wKgCBWbG78CABPc0AB2i6f4T6gM524.pdf#page=3) | 已有。该文对聚合边计最小跨度合格的三角形。这里不同类型记录可有不同存活位。 |
+| 多层边、分层计算支撑 | Behrouz et al., [FirmTruss, Defs. 1, 5–6](https://www.vldb.org/pvldb/vol16/p505-behrouz.pdf#page=4) | 已有。该文对边模式要求足够多层各自达标。这里一个见证可跨类型，接收位置由整个模式决定。 |
+| 多层图上的动态 FirmTruss 维护 | Liu et al., ADMA 2026, [作者机构摘要](https://scholars.hkbu.edu.hk/en/publications/efficient-firmtruss-maintenance-ondynamic-multilayer-graphs/) · [出版记录](https://doi.org/10.1007/978-981-92-7741-4_18) | **只核到摘要。** 插入、删除、维护剥离序与剩余支撑已有研究。尚未核对全文的更新限制与复杂度，保留追查。 |
+| 时序边核的流式维护 | Weng et al., [TECM，PVLDB 19(4)](https://desert0616.github.io/pdf/p726-tan.pdf#page=1) | 已有利用时间邻域和局部 H-index 的维护算法，需与[事件核](CORE-CHANNELS.md#time)的更新模型分开。 |
+| 对称递归与无向可达性、对数空间的联系 | Egri, Larose and Tesson, [Symmetric Datalog and Constraint Satisfaction Problems in Logspace](https://lics.siglog.org/archive/2007/EgriLaroseTesson-SymmetricDatalogand.html) | 已有方法背景。不能仅凭规则对称就把带禁键、带固定终止键的游走归入该片段。 |
+
+**Scope of the proposed synthesis.** Monotone peeling, clique containment, hypergraph projections, temporal events and symmetric recursion all have predecessors. The claims to compare are which substitutions preserve the counted keys, what one physical edit can realize, and which other outputs can stay fixed.
+
+<a name="paper"></a>
+
+## 2. 原稿的冻结分离
+
+| 原稿命题 | 最近的已核结果 | 判断 |
+|---|---|---|
+| 单次插边只改变一个极大团，则旧边 Truss 全不变 | Zhou et al., [Efficient Truss Maintenance, Thm. 2(a)](https://arxiv.org/pdf/1402.2807#page=4) · [原稿第 4 节](../paper/main.tex)也注明此关系 | **直接推论。** 若有 $h$ 个共同邻点，唯一新团的两个旧面在无失效时都可扩张。影响区每条旧边的传统 truss 指数至少 $h+2$，超过原文的 $h+1$ 界。$h=0$ 直接成立。项目给出另一份可行集证明与形式化。 |
+| 不加冻结限制时的极大团变动、通过新增边定位新生团 | Das, Svendsen and Tirthapura, [Thm. 3](https://arxiv.org/pdf/1601.06311#page=5) 和 [Lemma 1](https://arxiv.org/pdf/1601.06311#page=7) | **已有问题与工具。** 不能把无约束的变动规模和新生团定位算为本项目首创。 |
+| $n\ge9$ 时同时冻结全部点核数和旧边支撑层，至少两条插入的精确极值 $5g(n-3)$ | 对照前两项及[原稿第 2–3 节](../paper/main.pdf) | **候选贡献。** 要求两个快照中逐项相等，极值对预算饱和，恰由两条相邻插入达到。未在上述无约束界中找到带这两项限制的上界。 |
+| 核数全不变且极大团差恰为二，分别用两生、或一生一失实现二次数量旧边变层 | 对照 Zhou 的层区间与 Das 等的解族变动界 · [项目构造](../paper/main.pdf) | **候选贡献。** 要核对的是四项条件同时成立的构造。单独说一次插边能影响很多边不足以区别已有工作。 |
+
+The one-change implication follows from Zhou et al. The exact extremum under simultaneous label equality and the two constrained quadratic constructions are the narrower manuscript claims still under review.
+
+<a name="online"></a>
+
+## 3. 单步与连续更新的优先权边界
+
+**最接近的复杂度论文。** Couto and Fernandes, *Hardness of Dynamic Core and Truss Decompositions*（[v2，2026-06-23](https://arxiv.org/abs/2509.13584)），核对 [Prop. 4](https://arxiv.org/pdf/2509.13584#page=15)、[Table 1](https://arxiv.org/pdf/2509.13584#page=33) 和 [Thm. 21 及证明](https://arxiv.org/pdf/2509.13584#page=37)。普通 $k$-Truss 的电路归约、动态下界量级、OMv 下增量显式全表维护的非有界性都有先例。他们还使用了输出反馈，使假值阶段只改变常数条边。**反馈技巧和下界指数都不单独主张新颖。** 下表关心的差别包括更新语义、给谁计时、输出要求和同邻承诺。
+
+| 维度 | 最近文献中的问题 | 本项目须额外证明 |
+|---|---|---|
+| 输入与操作 | 普通图插边或删边，Truss 指数是支撑加二 | 底图从头到尾相同，每步只给已有点对加第二个类型，保留至少 $t$ 个带类型同邻点 |
+| 答案与计费 | 指定成员/层号查询、显式维护全部层号等不同任务 | [全局](FROZEN-PRODUCT.md#result)只读一个变化位，只给从未有旧晋升的历史计时。另证隐式成员查询。没有要求负例的所有带类型层号都冻结 |
+| 计算来源 | [Henzinger et al., Thm. 2.7](https://arxiv.org/pdf/1511.06773#page=14) 给出 OuMv 条件来源，[Pătraşcu, Thm. 2](https://arxiv.org/pdf/1010.3783#page=3) 给出静态可达性探测界 | 从真实编辑到布尔积的构造、[负例快照](PATH-MATRIX.md#proof)计费。静态探测界与 OMv 假说需分列 |
+| 静态关系与动态关系 | Berkholz et al., [Thm. 1.2](https://arxiv.org/pdf/1702.06370#page=2)，Kara et al., [Thms. 1, 3](https://drops.dagstuhl.de/storage/00lipics/lipics-vol328-icdt2025/LIPIcs.ICDT.2025.12/LIPIcs.ICDT.2025.12.pdf#page=2) | $U(i)M(i,j)V(j)$ 是已有的查询形式。需要将其实现成有限接收表的最大自支撑集，并检查所有旧记录在负例前缀的位。普通布尔合取查询的结论不会自动验证这个实现 |
+
+**候选贡献 A，单步。** [部分接收分类](PAIR-CLASSES.md#result)固定支撑二、给一个同邻点和旧位，按严格弧的返回路及共接收者的配对清单给出 L、NL、P 完全性。带终止键的内部压缩与冻结版归约是重点。对称全收或全拒表已有本仓库[前一版判据](TIME-KEYS.md#chain)，不重复计算贡献。
+
+**候选贡献 B，在线。** [全程固定底图的门槛](FROZEN-PRODUCT.md#result)同时量化有限非平凡接收表和固定正配额。与仓库[普通三部矩阵](TWIN-STREAM.md#matrix)相比，拆开行列中心防止替代类型互供，单位配额另按接收清单分类。与[先前的支撑二反馈例](PAIR-CLASSES.md#matrix)相比，新范围包括全部分层表、支撑一和更高阈值。全接收时的投影恒等是例外。**未定位到同条件结论，保留为候选，不能将“未找到”写成“首次”。**
+
+The closest dynamic predecessor already gives circuit reductions, lower bounds and a feedback construction for ordinary trusses. Our candidate is the exact peer threshold for fixed third-vertex quotas over all productive non-universal tables, under a fixed underlying graph, one new type per update and the stated charging rules. The single-update trichotomy is a separate candidate.
+
+<a name="process"></a>
+
+## 4. 复查记录与下一轮
+
+本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
+
+后续每批结果应在**选定命题时**记录最接近的定理、参数和反例风险，在**得到证明时**按实际有效的最弱前提重新检索，并在**汇总发布时**同步更新本表、引用与首页标签。若已有命题直接覆盖，保留复现和形式化，把首创性表述撤掉。优先追踪单调递归查询、重复层记录和仅插入更新的交叉工作，并把其他尚未分项核对的矩阵命题逐批纳入。

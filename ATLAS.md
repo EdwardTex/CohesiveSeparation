@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**在线定理与文献核查。** [整段历史底图不变](docs/FROZEN-PRODUCT.md#result)时，按第三点去重的三角形剥离有精确同邻门槛。[逐项对照](docs/PRIORITY.md#online)区分普通动态下界、显式全表、隐式成员和阴性全局查询。
+
 **冻结所有普通图结构还能得到什么？** [选择性三角形支撑二](docs/PAIR-CLASSES.md#result)按严格弧的返回路和共同接收者的配对清单给出 L、NL、P 完全性。[单步冻结](docs/PAIR-CLASSES.md#frozen)和[在线界](docs/PAIR-CLASSES.md#matrix)区分无类型图与带类型记录。
 
 **见证能给哪些记录提供支撑？** [任意固定阶数的接收者分类](docs/ROOTED.md#result)在单位配额下从一张类型图读出静态成员与单步复杂度。[极大团新生数](docs/ROOTED.md#budget)和[在线同邻门槛](docs/ROOTED.md#time)再把结果连回复杂度矩阵。
