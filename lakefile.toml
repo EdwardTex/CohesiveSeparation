@@ -47,6 +47,12 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "RidgeRead",
+  "RidgeJoin",
+  "RidgeLevel",
+  "RidgeMatrix",
+  "RidgeCost",
+  "RidgeWindow",
   "SparseHistory",
   "SparseMask",
   "SparseStars",
@@ -1707,6 +1713,30 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ContactPacking"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RidgeRead"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RidgeJoin"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RidgeLevel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RidgeMatrix"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RidgeCost"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RidgeWindow"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

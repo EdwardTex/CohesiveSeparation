@@ -56,6 +56,13 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'ridge-stream':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'RIDGE-STREAM.md#{key}' for key in
+                         ('result', 'read', 'join', 'host', 'freeze', 'lower', 'models', 'scope')}
+                        <= set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and 'https://arxiv.org/pdf/2312.09331#page=18' in section,
+                        f'{path} missing comparison for online prefix accounting')
             if match[1] == 'sparse-stream':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'SPARSE-STREAM.md#{key}' for key in
@@ -174,6 +181,17 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/RIDGE-STREAM.md#{label}' for label in
+                 ('result', 'read', 'join', 'host', 'freeze', 'lower', 'models', 'scope')}
+                <= set(all_links) and {'#ridge-stream', 'THEOREMS.md#ridge-stream',
+                    'docs/PRIORITY.md#ridge-stream', 'scripts/ridge_index.py',
+                    'scripts/check_ridge_index.py'} <= set(all_links)
+                and {f'Lean/Incidence/Ridge{mod}.lean' for mod in
+                     ('Read', 'Join', 'Level', 'Matrix', 'Cost', 'Window')}
+                <= set(all_links), f'{path} missing online prefix evidence')
+        require(all('docs/RIDGE-STREAM.md#models' in r[3]
+                    and 'docs/PRIORITY.md#ridge-stream' in r[5] for r in cells),
+                f'{path} missing transfer restrictions for online prefixes')
         require({f'docs/SPARSE-STREAM.md#{label}' for label in
                  ('result', 'history', 'index', 'stars', 'trade', 'hosts', 'lower', 'scope')}
                 <= set(all_links) and {'#sparse-stream', 'THEOREMS.md#sparse-stream',
@@ -652,6 +670,15 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/RIDGE-STREAM.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="ridge-stream"></a>', 1)[1].split('<a name="sparse-stream"></a>', 1)[0]
+        require(all(k in body for k in (r'N^{p-1}/m^{p-2}', 'OMv', 'p+1', 'O_p(mz)',
+                    r'mz/N^\epsilon', 'd=m')), f'{name} missing cost or conditional limits')
+        if not name.startswith('README'):
+            require(all(k in body for k in ('n^2s^{p-2}', 's^{p-1}', 'p-1', 'AGM',
+                    'AC⁰', 'TC⁰', '2n', 'n^{2-')), f'{name} missing transfer parameters')
     for name in ('README.md', 'README.zh.md', 'docs/SPARSE-STREAM.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -860,7 +887,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

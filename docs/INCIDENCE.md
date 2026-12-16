@@ -134,6 +134,8 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 
 <a name="exterior"></a>
 
+**把初图和后续操作分开计费。** 对秩 $p$ 的新记录，[一次扩张](RIDGE-STREAM.md#read)同时连接新生长度、记录层号和局部计数。唯一新生零失效时，[两个在线关系](RIDGE-STREAM.md#join)与[坐标复用和分批归约](RIDGE-STREAM.md#lower)给出同一条条件紧曲线。下一步检验每步两个变长极大面时，如何把并集拆成两项并维护重叠部分。
+
 **在面上加入时间顺序。** [最早的一条编辑](SPARSE-STREAM.md#history)把单步新生上限转化成同一面内整段历史的长度界。[七种图的索引](SPARSE-STREAM.md#index)只保留与新记录能同时出现的编辑。二部图中，[核冻结与零失效](SPARSE-STREAM.md#stars)自动限制每点编辑度，得到[三与四两个门槛](SPARSE-STREAM.md#result)。下一步检验哪些剥离冻结条件还能推出编辑度约束，或允许无界编辑度而保持短掩码。
 
 **同一组三角形，改变计数键的筛选条件。** [线性点数判据](CONTACT-FILTERS.md#limit)读三对交集的大小。对每个通过判据的选择，[两组横截](CONTACT-FILTERS.md#build)给出同一套冻结证明。[反向的形状隔离](CONTACT-FILTERS.md#sparse)把图 Truss 的计算放回其中一项，同时固定总层号。

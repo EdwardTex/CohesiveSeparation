@@ -4,6 +4,8 @@
 
 [中文首页](../README.zh.md#rank-transfer) · [English proof](../THEOREMS.md#rank-transfer) · [普通图原型](PATH-PEEL.md#result) · [索引与升秩](../scripts/frozen_rank.py) · [复验](../scripts/check_frozen_rank.py)
 
+[只有一个新生解时](RIDGE-STREAM.md#read)，记录阶的完整读数由新解长度决定。[在线长度下界](RIDGE-STREAM.md#lower)允许所有旧面支撑规则同时冻结。
+
 <a name="result"></a>
 
 ## 1. 从边到任意固定秩

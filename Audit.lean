@@ -84,6 +84,12 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import RidgeRead
+import RidgeJoin
+import RidgeLevel
+import RidgeMatrix
+import RidgeCost
+import RidgeWindow
 import SparseHistory
 import SparseMask
 import SparseStars
@@ -2816,6 +2822,36 @@ import SilentBitruss
 #print axioms ContactPacking.pack
 #print axioms ContactPacking.round
 #print axioms ContactPacking.level
+
+#print axioms RidgeRead.occurs
+#print axioms RidgeRead.single
+#print axioms RidgeRead.untouched
+#print axioms RidgeRead.sign
+
+#print axioms RidgeJoin.opposite
+#print axioms RidgeJoin.pairKey
+#print axioms RidgeJoin.patch
+#print axioms RidgeJoin.refresh
+
+#print axioms RidgeLevel.transfer
+#print axioms RidgeLevel.record
+#print axioms RidgeLevel.safe
+
+#print axioms RidgeMatrix.write
+#print axioms RidgeMatrix.probe
+#print axioms RidgeMatrix.unique
+#print axioms RidgeMatrix.extra
+#print axioms RidgeMatrix.noLoss
+
+#print axioms RidgeCost.heavy
+#print axioms RidgeCost.rebuild
+#print axioms RidgeCost.shieldSize
+#print axioms RidgeCost.vertexCap
+
+#print axioms RidgeWindow.fromAny
+#print axioms RidgeWindow.tickets
+#print axioms RidgeWindow.rectangular
+#print axioms RidgeWindow.batches
 
 #print axioms SparseHistory.code
 #print axioms SparseHistory.separate

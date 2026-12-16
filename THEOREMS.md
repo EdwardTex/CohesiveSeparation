@@ -2,6 +2,60 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="ridge-stream"></a>
+
+## The online cost of a unique new facet after preprocessing
+
+[中文证明](docs/RIDGE-STREAM.md#result) · [Literature comparison](docs/PRIORITY.md#ridge-stream) · [Indexes and physical hosts](scripts/ridge_index.py) · [Differential tests](scripts/check_ridge_index.py)
+
+**Candidate theorem.** Fix $p\ge2$ and insert missing records of a simple $p$-uniform hypergraph on a fixed domain. Faces require every $p$-subset. Assume one new maximal face and no loss at every step. Supply no peer, old answers or solution lists. Let $N$ bound vertices plus final records, $1\le m\le N$ bound online operations including reads, and $1\le d\le m$ bound the number of insertions containing any one $(p-1)$-set (ridge). Use exact deterministic word RAM with logarithmic words and polynomial preprocessing and space. Charge from the first online operation. Write
+
+$$
+g=(N^{p-1}/m^{p-2})^{1/p},\qquad z=\min\{m,d,g\}.
+$$
+
+Each of the following interfaces has total cost $O_p(mz)$. Under OMv none admits $O(mz/N^\epsilon)$ for any constant $\epsilon>0$ at fixed polynomial scales. The hard instances have maximum birth length $h\le p+1$ and freeze **every old face rank** under every uniform monotone profile test at that rank.
+
+* Report birth length immediately, even just whether it exceeds $p$.
+* Report the inserted record's simplex truss level immediately, even just whether positive.
+* Read the exact participation increase $\delta(v)$ since preload at an arbitrary point, with $h\le p+1$. Testing $\delta(v)>0$ under this length bound takes constant time per operation.
+
+The first two upper bounds allow losses and unrestricted length. Exact local increases without a length bound cost $O_p(m\min\{m,z+h\})$ under zero losses. This is still $O_p(mz)$ when $d=m$ since $h=O_p(N^{1/p})$ and $g\ge N^{1/p}$. With no ridge restriction the largest average cost over lengths occurs at $m\asymp\sqrt N$, while at $m=N$ it is $O_p(N^{1/p})$.
+
+**[Readouts](docs/RIDGE-STREAM.md#read).** Each one-point extension of $E$ extends to a birth and every point outside $E$ in a birth gives such an extension. Thus a unique birth is $C=E\cup W(E)$ where $W(E)$ is the extension list. Record $E$ has raw support $\binom{|W(E)|}i$ in coordinate $p+i$. Retaining all records of $C$ attains this vector everywhere inside the block. Its exact simplex level is $|W(E)|$. An explicit snapshot gives the characteristic vector and fixed thresholds in AC⁰, integer answers in TC⁰. An explicit insertion table gives all prefix relations by parallel OR and the same classes for positivity and exact increases.
+
+For positivity mark the endpoints and the extensions precomputed using only preload plus $E$. Every previously edited point is marked already. At an untouched point every required record other than $E$ is unchanged since it contains that point. This works at any birth count with no losses and costs $O_p(1+K(h-p))$ for at most $K$ births. The [row lower bound](docs/FACET-ROWS.md#cost) therefore matches the uniform $N^{1/p}$ exponent at fixed $K$ even without an edit cap.
+
+**[Two small relations](docs/RIDGE-STREAM.md#join).** Store previous edit lists and full lists of completions at each ridge. For each choice of one ridge of $E$ use its edit list and all the other full lists. Scan the shortest, verifying membership in all and excluding $E$ itself. Deduplicate, ignoring extensions already in the prepaid list. This covers every further extension. To update counters also traverse the prepaid list. Alternatively keep timestamps and test the queried point against every previous edit at its insertion time in $O_p(m^2)$ total. Switch to the log if cumulative traversal would exceed this bound.
+
+Fix the slot of the restricted ridge in sorted $E$. A scan's $j$-th item yields a distinct tuple $(E,j)$. The projection dropping $j$ has size at most $m$. Each other projection keeps a ridge and an ordinal at most its final list length. Their sizes are at most $pm$ for the restricted slot and $pN$ for each other slot. Each variable occurs in $p$ projections, so [AGM Lemma 2](https://arxiv.org/pdf/1711.03860#page=6) with weights $1/p$ gives $(m\cdot pm\cdot(pN)^{p-1})^{1/p}=p\,mg$. Sum over the $p$ choices. Scanning the edit list alone also bounds work by $O_p(md)$ and $O_p(m^2)$. The proof uses ordinals because different lists need not contain the same item at position $j$.
+
+An alternative without tables for every hypothetical insertion makes ridges heavy initially at degree $t=\lceil\sqrt N\rceil$, and later at $2t$. Materialize intersections when all ridges are heavy. Two distinct ridges of the same record determine it by union. Pair each changed heavy ridge with all $O_p(N/t)$ heavy ridges, testing for a new extension. When a ridge becomes heavy, scan its $2t$ entries for each newly materialized key. At least $t$ online additions pay for this $O_p(N)$ cost. All other lookups can scan a light list. This gives amortized $O_p(\sqrt N+|W(E)|)$ listing even without a birth bound.
+
+**[Shared matrix](docs/RIDGE-STREAM.md#host).** Use $p-1$ coordinate parts of width $1\le s\le n$, one part of rows $u_i$ and one of columns $v_j,t_i$. A tuple $Q$ takes one vertex per coordinate part. Preload all $Q+t_i$. Allow pairs $(u_i,v_j)$ on matrix ones and $(u_i,t_i)$ for every row. Include each allowed pair with every choice from $p-2$ coordinate parts. In a fresh $Q$, insert selected $Q+u_i$ then probe selected $Q+v_j$. The former extend by $t_i$ alone. The latter extend by precisely the selected rows hitting column $j$. A simplex must fill all parts so past tuples cannot interfere. Under at most one hit per probed column, every birth is unique. For the local interface read all row counters after each round and subtract previous counts and this round's writes. A positive remainder detects a hit. There are $s^{p-1}$ rounds, ridge edit load at most $2n$.
+
+**[Protection](docs/RIDGE-STREAM.md#freeze).** Use complete transversal $p$-graphs on $p+1$ equal parts of width $b$. Their only possible profile coordinates for a transversal $r$-face are $(p+1-r)b^{p-r}$ at $p$ if $r<p$ and $b^{p+1-r}$ at $p+1$. All unspecified points are private.
+
+1. Complete each static public record to a simplex with one private point.
+2. For $p>2$, split each public part into groups of at most $s$. For each choice of groups in $p-1$ distinct parts, share them with a width-$s$ block, padding privately. There are $O_p((n/s)^2)$ blocks since only two parts need splitting.
+3. Take the least $b$ with $b^{p-1}\ge(n+1)s^{p-2}$, hence $b\ge s$. Split each public part into groups of at most $b$, sharing just one group with each width-$b$ block. Cost $O_p(nb^{p-1})$.
+
+Total vertices plus records are $O_p(n^2s^{p-2})$. Every face of size at least $p$ using a private point lies in its block. No block extends an edit. Dropping an endpoint of a birth leaves a static record with a spare, an earlier write with its helper, or a ridge covered by a block. The [loss formula](Lean/Enumeration/DeltaFamily.lean) proves zero losses.
+
+At rank $p$ a completed simplex uses only old records already at level one and the new record of raw support one. No promotion above one can use it. At one, remove it and union with the old one-layer. Any remaining unprotected record touched no new simplex. Higher ranks have no witnesses.
+
+For $2\le r<p$ all public transversal objects attain the width-$s$ vector. Larger blocks sharing only one part cannot share a transversal $r$-face. If a monotone test rejects the vector, remove the private objects of the first two block families. Public objects using both a row and a column have only coordinate choices left, bounded by that vector. After their removal no witness can use both parts. Remove objects using either one, now with at most $s^{p-r}$ witnesses of size $p$. Coordinate-only objects have no witnesses left. At rank one all public vertices attain the width-$b$ vector. If rejected, remove private vertices first. Remaining row and column counts are at most $s^{p-1}+(p-1)(n+1)s^{p-2}\le p b^{p-1}$ and $(n+1)s^{p-1}\le b^p$. Removing these vertices leaves too few parts. Private objects attain their own raw vectors inside their blocks. This proves the claimed freezes separately for every rank, excluding intersection-based hypertruss.
+
+**[Long histories under OMv](docs/RIDGE-STREAM.md#lower).** Take $m,d$ at fixed polynomial scales in $N$. The constant-$z$ case costs linear time just processing requests. Otherwise choose $n=\Theta(z)$ small enough for $2n\le d$ and reserve $L'=\Theta(m/n)$ rounds allowing $3n$ operations per round. For $m\le n^p$ use $s\asymp(m/n)^{1/(p-1)}$ rounded up. Space is $O_p(n^{p/(p-1)}m^{(p-2)/(p-1)})=O_p(N)$ by $n\le g$. For $m>n^p$ use disjoint copies of width $n$ costing $O_p(m)$ in total. Constant slack and isolates fit the budgets.
+
+Suppose a batch costs $T=O(mz/N^\epsilon)=O(L'n^{2-\eta})$ for some $\eta>0$. Reduce [OMv](https://arxiv.org/pdf/1511.06773#page=3) of dimension $B_0$ using blocks of side $n\asymp B_0^\rho$ for a sufficiently small positive $\rho$. All parameters are polynomial in $n$. For each matrix block maintain independent simulations for [dyadic sampling](docs/SPARSE-STREAM.md#lower) of selected rows, repeating each rate $O(\log B_0)$ times. If there are $a>0$ useful selected rows some rate in $(1/(2a),1/a]$ isolates exactly one with constant probability, giving a legal positive round. A true negative always produces legal negatives.
+
+For each arriving vector start with all rows unresolved. Visit the column blocks in each row block, using unresolved rows on the left and that vector segment on the right. Run one round per simulation. Cap each simulation at the **whole batch** time and address limits. After negative answers keep the states until $L'$ rounds are used. On any positive, timeout or invalid output, spend $O(n^2)$ directly evaluating this block, resolve all hit rows and discard the entire batch for this block. Reset by undoing logged writes. Conditional on no previous miss, retained histories contain only true negative rounds. A negative cannot trigger a discard. One legal positive suffices regardless of the other trials. A union bound keeps failure below $1/3$. Stop on a spurious discard or excess global time.
+
+There are $O(B_0^3/n^2)$ block calls. Full batches charge to $L'$ calls each. Every early discard resolves a new output row, so there are $O(B_0^2)$ partial batches including leftovers. Up to logarithms, total time is $O(B_0^3/n+B_0^3/n^\eta+B_0^2(T+n^2))$ plus polynomial-in-$n$ preprocessing per block. Taking $\rho$ small gives truly subcubic time, a contradiction.
+
+[Transfer](docs/RIDGE-STREAM.md#models) covers ordinary, multipartite, fixed projection, reciprocal, transitive and balanced faces with the stated restrictions. For bipartite rectangles only the positivity argument transfers directly. [Audit scope](docs/RIDGE-STREAM.md#scope) identifies the formalized structural and charging lemmas. The full hosts, AGM application, probabilistic simulation and complexity classification remain written proofs.
+
 <a name="sparse-stream"></a>
 
 ## Local counting with bounded edit incidence
