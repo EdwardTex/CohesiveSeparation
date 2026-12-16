@@ -35,6 +35,8 @@
 
 ### 本项目的主要定理
 
+**[原创定理候选 · 单向与双向配额的统一分类](#mixed-ports)**　同一张图按谁读取谁来分块，同时给出五种并行分类和在线全局门槛。成员查询只剩一处固定树问题待定。[首创性核查](docs/PRIORITY.md#mixed-ports)
+
 **[原创定理候选 · 连通类型图的在线分界](#type-kernel)**　先在类型图上剥离，再从剩余形状判断全局检测何时比任意成员查询需要更少同邻点。覆盖至少三类、双向正配额的任意连通简单模板。[首创性核查](docs/PRIORITY.md#type-kernel)
 
 **[原创定理候选 · 超边关联核的半数门槛](#star-quotas)**　一张带颜色的关联图同时给出两种在线查询的精确门槛。顶点配额为 $(9,1)$、超边每色各需一个点时，全程无晋升时全局检测的常数时间门槛为四个同邻点，任意历史的成员查询门槛为九个。[首创性对照](docs/PRIORITY.md#star-quotas)
@@ -85,7 +87,7 @@
 
 ## 原创研究与证明
 
-**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [用同一矩阵编码路径](#oracle) → [比较七类核](#channels) → [升秩并保留两种读数](#rank-transfer) → [比较同邻点的标签和角色](#tag-channels) → [按兼容表分类](#time-keys) → [分类接收者依赖](#rooted) → [冻结整个无类型图](#pair-classes) → [全程保持底图不变](#frozen-product) → [逐事件计数](#event-product) → [重数索引](#event-index) → [分类多配额规则](#role-product) → [处理重叠需求](#cover-family) → [比较总数键](#total-quota) → [分开并行与在线门槛](#peer-layers) → [从类型箭头计算三个界](#quota-flow) → [让两端同时获得支撑](#mutual) → [允许非对称整数配额](#port-states) → [求解星形关联模板](#star-quotas) → [分类任意连通正配额模板](#type-kernel) → [冻结高阶对象](#path) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列结果给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
+**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [用同一矩阵编码路径](#oracle) → [比较七类核](#channels) → [升秩并保留两种读数](#rank-transfer) → [比较同邻点的标签和角色](#tag-channels) → [按兼容表分类](#time-keys) → [分类接收者依赖](#rooted) → [冻结整个无类型图](#pair-classes) → [全程保持底图不变](#frozen-product) → [逐事件计数](#event-product) → [重数索引](#event-index) → [分类多配额规则](#role-product) → [处理重叠需求](#cover-family) → [比较总数键](#total-quota) → [分开并行与在线门槛](#peer-layers) → [从类型箭头计算三个界](#quota-flow) → [让两端同时获得支撑](#mutual) → [允许非对称整数配额](#port-states) → [求解星形关联模板](#star-quotas) → [分类任意连通正配额模板](#type-kernel) → [合并单向和双向需求](#mixed-ports) → [冻结高阶对象](#path) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列结果给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
 **如何读贡献标注。** 项目定理表示证明收录于本仓库。候选贡献附有[逐项文献对照](docs/PRIORITY.md)，其余条目的优先权未逐项审定。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
 
@@ -95,6 +97,28 @@
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+
+<a name="mixed-ports"></a>
+
+### 一次插入的困难性由哪些分量决定？
+
+用[成对端口](docs/MIXED-PORTS.md#cover)表示一条记录的两端，反向要求可以为零。$a\to b$ 表示 $a$ 需要活的 $b$ 邻点。对每个强连通分量 $S$ [求静态类别和全局门槛](docs/MIXED-PORTS.md#blocks) $(K_S,g_S)$。$w_S$ 是它发出的最大配额，含外出项。$d_S$ 是从它可达的所有分量中的最大配额，含自身。源对指恰有两种类型且无外来箭头的分量。
+
+| 问题 | 取下列分量中最难的 $K_S$ |
+|---|---|
+| [静态成员](docs/MIXED-PORTS.md#result) | 全部 |
+| [原图全局晋升](docs/MIXED-PORTS.md#parallel) | 非源对或 $t<w_S$ |
+| [原图指定晋升](docs/MIXED-PORTS.md#parallel) | 非源对或 $t<d_S$ |
+| [给旧位全局晋升](docs/MIXED-PORTS.md#switch) | $t<g_S$ |
+| [给旧位指定晋升](docs/MIXED-PORTS.md#parallel) | $t<d_S$ |
+
+按 AC⁰、L、NL、P 排序，空取 AC⁰。插入后标记端有至少 $t$ 个其他同型点与它有完全相同的带标签邻域，正数时给一个代表名。**例子。** 两类各要对方两份，其中一类还要第三类一份，第三类要第四类五份。两个同邻点时，检测有无晋升在 AC⁰，问指定点是否晋升仍 L 完全，给旧位也一样。
+
+预处理后，[全阴性历史的全局检测](docs/MIXED-PORTS.md#blocks)最坏常数时间恰当 $t\ge\max_S g_S$。[任意历史成员查询](docs/MIXED-PORTS.md#online)另有公式。**未决边界。** 配额 $(2,2)$、外出项至多一的源对在一个同邻点时，与[固定树上永久加标和子树判空](docs/MIXED-PORTS.md#pair)双向等价。[生成森林判据](https://arxiv.org/pdf/2509.13584#page=39)已有证明。
+
+[带角色 Truss 与团枚举](docs/MIXED-PORTS.md#scope) · [English proof](THEOREMS.md#mixed-ports) · [学术归属](docs/PRIORITY.md#mixed-ports)
+
+Lean 4 · [MixedCover](Lean/Incidence/MixedCover.lean) · [MixedBlock](Lean/Incidence/MixedBlock.lean) · [MixedReach](Lean/Incidence/MixedReach.lean) · [MixedHull](Lean/Incidence/MixedHull.lean) · [分类器](scripts/mixed_ports.py) · [开关](scripts/mixed_wires.py) · [树索引](scripts/two_core_stream.py) · [复验](scripts/check_mixed_ports.py)
 
 <a name="type-kernel"></a>
 
@@ -1000,7 +1024,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 无向 | [2 为 L 完全](docs/BIPARTITE.md#low) · [3 为 P 完全](ATLAS.md#core-hardness) | [2 多对数](docs/BIPARTITE.md#low) · [3 零变下界](docs/ONLINE.md#hosts) · [两种判定分界](docs/CLONES.md#core) · [同邻点在线界](docs/TWIN-STREAM.md#gates) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#scalar) | [2 在 NC²](docs/BIPARTITE.md#low) · [3 有 P 障碍](ATLAS.md#core-hardness) · [完整旧层号](docs/PINS.md#tables) · [单步判定](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
 | 有向 | [双单位配额 NL 完全，其他正配额 P 完全](docs/CORE-CHANNELS.md#static) · [单向配额](docs/QUOTA-FLOW.md#result) | [全 1 目标下界](docs/GAP.md#cost) · [零变下界](ATLAS.md#directed) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) · [单向配额](docs/QUOTA-FLOW.md#forest) | [全 1 在 NC²，其他正配额有 P 障碍](docs/CORE-CHANNELS.md#static) · [单步判定](docs/CORE-CHANNELS.md#one) · [单向配额](docs/QUOTA-FLOW.md#upper) | [Lean](Lean/Directed/DirectedFreeze.lean) · [出发问题][cf] · [归属](docs/PRIORITY.md#quota-flow) |
 | 二部 | [一岸为 1 在 AC⁰，(2,2) 为 L 完全](docs/BIPARTITE.md#low) · [其余正阈值对 P 完全](docs/BIPARTITE.md#core) · [定向点对](docs/QUOTA-FLOW.md#circuit) · [带颜色关联](docs/STAR-QUOTAS.md#result) | [(2,2) 多对数](docs/BIPARTITE.md#low) · [高阈值对零变下界](docs/BIPARTITE.md#core) · [同邻列](docs/CLONES.md#raw) · [同邻点在线界](docs/TWIN-STREAM.md#gates) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#ports) · [定向点对](docs/QUOTA-FLOW.md#lower) · [半数门槛](docs/STAR-QUOTAS.md#half) | [低阈值在 NC²](docs/BIPARTITE.md#low) · [高阈值有 P 障碍](docs/BIPARTITE.md#core) · [单步判定](docs/CORE-CHANNELS.md#one) · [定向点对](docs/QUOTA-FLOW.md#result) · [同邻分界](docs/STAR-QUOTAS.md#parallel) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [命题 6][cf] · [归属](docs/PRIORITY.md#quota-flow) · [关联核归属](docs/PRIORITY.md#star-quotas) |
-| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) · [双向单位需求](docs/MUTUAL.md#result) · [非对称矩阵](docs/PORT-STATES.md#result) · [连通正配额图](docs/TYPE-KERNEL.md#trim) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) · [共同门槛](docs/MUTUAL.md#online) · [最大配额开关](docs/PORT-STATES.md#online) · [同邻门槛](docs/TYPE-KERNEL.md#result) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) · [单步判定](docs/CORE-CHANNELS.md#one) · [独立环数](docs/MUTUAL.md#gates) · [四分类](docs/PORT-STATES.md#upper) · [双向门](docs/TYPE-KERNEL.md#wires) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] · [归属](docs/PRIORITY.md#mutual) · [双端](docs/PRIORITY.md#port-states) · [类型图归属](docs/PRIORITY.md#type-kernel) |
+| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) · [双向单位需求](docs/MUTUAL.md#result) · [非对称矩阵](docs/PORT-STATES.md#result) · [连通正配额图](docs/TYPE-KERNEL.md#trim) · [混合配额](docs/MIXED-PORTS.md#blocks) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) · [共同门槛](docs/MUTUAL.md#online) · [最大配额开关](docs/PORT-STATES.md#online) · [同邻门槛](docs/TYPE-KERNEL.md#result) · [成员门槛](docs/MIXED-PORTS.md#online) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) · [单步判定](docs/CORE-CHANNELS.md#one) · [独立环数](docs/MUTUAL.md#gates) · [四分类](docs/PORT-STATES.md#upper) · [双向门](docs/TYPE-KERNEL.md#wires) · [五种读数](docs/MIXED-PORTS.md#parallel) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] · [归属](docs/PRIORITY.md#mutual) · [双端](docs/PRIORITY.md#port-states) · [类型图归属](docs/PRIORITY.md#type-kernel) · [混合端口归属](docs/PRIORITY.md#mixed-ports) |
 | 时序 | [半径 ≥1 时第 2 层 NL 完全](docs/TEMPORAL.md#reachability) · [≥3 为 P 完全](docs/TEMPORAL.md#core) · [单位速率滑窗](docs/SLIDE-CORE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE-CORE.md#cost) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#time) · [全半径与一次新生](docs/TIME-KEYS.md#online) | [2 在 NC²](docs/TEMPORAL.md#reachability) · [≥3 有 P 障碍](docs/TEMPORAL.md#core) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) · [单步判定](docs/CORE-CHANNELS.md#parallel) | [Lean](Lean/Temporal/TimeWire.lean) · [事件模型][events] |
 | 符号 | [双单位配额 NL 完全，其他正配额 P 完全](docs/CORE-CHANNELS.md#static) | [零变下界](ATLAS.md#signed) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) | [全 1 在 NC²，其他正配额有 P 障碍](docs/CORE-CHANNELS.md#static) · [单步判定](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [另见负度上限][caps] |
 | 均匀超图 | [诱导超边度 ≥2 为 P 完全](docs/UNIFORM.md#core) · [跨阶隔离](docs/RANK-ISOLATION.md#host) · [单向锚点](docs/QUOTA-FLOW.md#rank) | [仅新生一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#ports) · [单向锚点](docs/QUOTA-FLOW.md#rank) | [P 障碍](docs/UNIFORM.md#results) · [单步判定](docs/CORE-CHANNELS.md#one) · [单向锚点](docs/QUOTA-FLOW.md#rank) | [Lean](Lean/Peeling/GateFamily.lean) · [电路问题][cvp] |
@@ -1140,7 +1164,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [429 个模块](lakefile.toml) · [2283 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [433 个模块](lakefile.toml) · [2308 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

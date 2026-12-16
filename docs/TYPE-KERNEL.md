@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#type-kernel) · [English proof](../THEOREMS.md#type-kernel) · [文献核查](PRIORITY.md#type-kernel) · [分类、索引与枚举](../scripts/type_kernel.py) · [接线](../scripts/kernel_wires.py) · [复验](../scripts/check_type_kernel.py)
 
+[后续混合端口定理](MIXED-PORTS.md#result)同时处理单向和双向要求，单列[双二配额的固定树问题](MIXED-PORTS.md#pair)。
+
 <a name="result"></a>
 
 ## 1. 任意连通简单类型图上的正配额

@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#quota-flow) · [English proof](../THEOREMS.md#quota-flow) · [逐项文献对照](PRIORITY.md#quota-flow) · [算法和构造](../scripts/quota_flow.py) · [独立复验](../scripts/check_quota_flow.py)
 
+[后续混合端口定理](MIXED-PORTS.md#result)同时处理单向和双向要求，单列[双二配额的固定树问题](MIXED-PORTS.md#pair)。
+
 <a name="result"></a>
 
 ## 1. 从类型表直接计算分类

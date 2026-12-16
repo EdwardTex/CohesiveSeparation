@@ -56,6 +56,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'mixed-ports':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'MIXED-PORTS.md#{key}' for key in
+                         ('result', 'cover', 'switch', 'parallel', 'online', 'pair', 'scope')}
+                        <= set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing comparison for mixed ports')
             if match[1] == 'type-kernel':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'TYPE-KERNEL.md#{key}' for key in ('result', 'half', 'lower', 'wires', 'clique')}
@@ -116,6 +122,15 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/MIXED-PORTS.md#{label}' for label in
+                 ('result', 'cover', 'blocks', 'switch', 'parallel', 'online', 'pair', 'scope')}
+                <= set(all_links) and {'#mixed-ports', 'THEOREMS.md#mixed-ports',
+                    'docs/PRIORITY.md#mixed-ports', 'scripts/mixed_ports.py',
+                    'scripts/mixed_wires.py', 'scripts/two_core_stream.py',
+                    'scripts/check_mixed_ports.py'} <= set(all_links)
+                and {f'Lean/Incidence/Mixed{mod}.lean' for mod in
+                     ('Cover', 'Block', 'Reach', 'Hull')} <= set(all_links),
+                f'{path} missing evidence for mixed ports')
         require({f'docs/TYPE-KERNEL.md#{label}' for label in
                  ('result', 'trim', 'half', 'upper', 'lower', 'wires', 'clique', 'scope')}
                 <= set(all_links) and {'#type-kernel', 'THEOREMS.md#type-kernel',
@@ -565,6 +580,15 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/MIXED-PORTS.md', 'THEOREMS.md'):
+        start, end = ('result', 'cover') if name.startswith('docs/') else ('mixed-ports', 'type-kernel')
+        body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        section = body.split(f'<a name="{end}"></a>', 1)[0]
+        rows = [s.split('|')[2].strip() for s in section.splitlines() if s.startswith('| ')][1:]
+        require(len(rows) == 5 and [re.findall(r't<([wdg])_S', r) for r in rows] ==
+                [[], ['w'], ['d'], ['g'], ['d']] and
+                [i for i, r in enumerate(rows) if '源对' in r or 'source pairs' in r] == [1, 2],
+                f'{name} inconsistent mixed quota tasks')
     for name in ('README.md', 'README.zh.md', 'docs/TYPE-KERNEL.md', 'THEOREMS.md'):
         start, end = ('result', 'trim') if name.startswith('docs/') else ('type-kernel', 'star-quotas')
         body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
@@ -719,7 +743,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

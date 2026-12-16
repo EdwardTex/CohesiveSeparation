@@ -134,7 +134,9 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 
 <a name="exterior"></a>
 
-**从星推广到连通图。** 在[两个方向均有正配额的类型图](TYPE-KERNEL.md#result)上，先剥到每行至少两份需求。删空时选合法根，用[入选名单](TYPE-KERNEL.md#half)和[同一张位置团图](TYPE-KERNEL.md#clique)处理不同任务。剩余部分中至少两个类型还能转向时，[双向线路](TYPE-KERNEL.md#wires)把最大配额同时变成两道门槛。下一步应研究只有一个方向收支撑的类型边混在双向部分时，哪些分量会一起决定门槛。
+**单向与双向需求共用一张图。** [覆盖](MIXED-PORTS.md#cover)把端口变成简单二部类型边。[分块](MIXED-PORTS.md#blocks)区分谁能先改变、谁只读取变化和谁能观察结果。下一步检验[永久加标与子树判空](MIXED-PORTS.md#pair)是否能同时做到最坏常数时间，再研究一条记录同时供给三个以上对象的情形。
+
+**从星推广到连通图。** 在[两个方向均有正配额的类型图](TYPE-KERNEL.md#result)上，先剥到每行至少两份需求。删空时选合法根，用[入选名单](TYPE-KERNEL.md#half)和[同一张位置团图](TYPE-KERNEL.md#clique)处理不同任务。剩余部分中至少两个类型还能转向时，[双向线路](TYPE-KERNEL.md#wires)把最大配额同时变成两道门槛。混合方向的后续结论见[分量读数](MIXED-PORTS.md#result)。
 
 **从星形类型图读两岸。** 将一个接收者看成一条可收缩超边，按不同颜色保留足够多的顶点，另一岸的点按颜色各自要求最少关联数。任意正配额的[静态、单步与在线分界](STAR-QUOTAS.md#result)包含[三类型路径](PORT-STATES.md#example)。全局门槛的一半现象来自[死叶的合格中心集合必相交](STAR-QUOTAS.md#half)。无环两行还给出[共同的团参与和枚举](STAR-QUOTAS.md#clique)。[相连的多个中心](TYPE-KERNEL.md#trim)已能一起分类。整条新超边编辑的批量费用仍需分析。
 

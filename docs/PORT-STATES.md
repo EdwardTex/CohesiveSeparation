@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#port-states) · [English proof](../THEOREMS.md#port-states) · [既有结论与候选贡献](PRIORITY.md#port-states) · [分类器](../scripts/port_states.py) · [独立检查](../scripts/check_port_states.py)
 
+[后续混合端口定理](MIXED-PORTS.md#result)同时处理单向和双向要求，单列[双二配额的固定树问题](MIXED-PORTS.md#pair)。
+
 <a name="result"></a>
 
 ## 1. 先扣掉父点已经支付的一份

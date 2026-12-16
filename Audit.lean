@@ -68,6 +68,10 @@ import QuotaUpdate
 import QuotaForest
 import QuotaPorts
 import QuotaGate
+import MixedCover
+import MixedBlock
+import MixedReach
+import MixedHull
 import KernelPeel
 import KernelCut
 import KernelEntry
@@ -2634,6 +2638,32 @@ import SilentBitruss
 #print axioms PortWitness.extract
 #print axioms PortWitness.build
 #print axioms PortWitness.positions
+
+#print axioms MixedCover.push
+#print axioms MixedCover.pull
+#print axioms MixedCover.exactBit
+#print axioms MixedCover.delta
+#print axioms MixedCover.peers
+#print axioms MixedCover.firstHit
+#print axioms MixedBlock.solve
+#print axioms MixedBlock.downstream
+#print axioms MixedBlock.global
+#print axioms MixedBlock.noSpurious
+#print axioms MixedBlock.transfer
+#print axioms MixedReach.blocked
+#print axioms MixedReach.fwdPos
+#print axioms MixedReach.backPos
+#print axioms MixedReach.forward
+#print axioms MixedReach.backward
+#print axioms MixedReach.enter
+#print axioms MixedReach.leave
+#print axioms MixedHull.single
+#print axioms MixedHull.pick
+#print axioms MixedHull.update
+#print axioms MixedHull.query
+#print axioms MixedHull.anchored
+#print axioms MixedHull.square
+#print axioms MixedHull.cutoff
 
 #print axioms KernelPeel.bounded
 #print axioms KernelPeel.unique

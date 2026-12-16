@@ -31,6 +31,10 @@ defaultTargets = [
   "QuotaForest",
   "QuotaPorts",
   "QuotaGate",
+  "MixedCover",
+  "MixedBlock",
+  "MixedReach",
+  "MixedHull",
   "KernelPeel",
   "KernelCut",
   "KernelEntry",
@@ -1563,6 +1567,22 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "PortWitness"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MixedCover"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MixedBlock"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MixedReach"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MixedHull"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

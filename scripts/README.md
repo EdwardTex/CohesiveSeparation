@@ -18,6 +18,19 @@ for test in scripts/check_*.py; do
 done
 ```
 
+Try the [mixed example](../docs/MIXED-PORTS.md#result) from the home page. The first five entries give static membership, raw global and designated promotion, then the two supplied-table tasks. The last two indicate worst-case constant time for online global reporting and membership. `None` records the unresolved tree case. For a general paired-port `Rule` use `Cover(rule).model`.
+
+[首页混合例子](../docs/MIXED-PORTS.md#result)的前五项依次为静态成员、原图全局与指定晋升、给旧表全局与指定晋升。最后两项表示在线全局和成员是否能保证最坏常数时间。`None` 表示固定树问题未决。一般端口表可用 `Cover(rule).model` 转成简单类型图。
+
+```sh
+PYTHONPATH=scripts python3 -B - <<'PYTHON'
+from mixed_ports import Matrix
+s = Matrix([[0, 2, 1, 0], [2, 0, 0, 0], [0, 0, 0, 5], [0]*4])
+assert s.classify(2) == ('L', 'AC0', 'L', 'AC0', 'L', True, False)
+print(s.classify(2))
+PYTHON
+```
+
 For the three-type path in the [four-case theorem](../docs/PORT-STATES.md#example), the following prints AC0, NL and P. The classifier handles general ports with `Rule(src, rev, k)`. The three arrays give source types, reverse indices and quotas. `Rule.matrix` creates a port for each ordered pair of types.
 
 ```sh
@@ -31,6 +44,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Mixed ports · 混合端口 | [Proof](../docs/MIXED-PORTS.md#result) · [Review](../docs/PRIORITY.md#mixed-ports) | [Index](mixed_ports.py) · [Wiring](mixed_wires.py) · [Forest](two_core_stream.py) · [python3 -B scripts/check_mixed_ports.py](check_mixed_ports.py) |
 | Connected templates · 连通模板 | [Proof](../docs/TYPE-KERNEL.md#result) · [Review](../docs/PRIORITY.md#type-kernel) | [Index and cliques](type_kernel.py) · [Wiring](kernel_wires.py) · [python3 -B scripts/check_type_kernel.py](check_type_kernel.py) |
 | Incidence stars · 关联星 | [Proof](../docs/STAR-QUOTAS.md#result) · [Review](../docs/PRIORITY.md#star-quotas) | [Index and enumerator](star_quotas.py) · [python3 -B scripts/check_star_quotas.py](check_star_quotas.py) |
 | Two-ended records · 双端配额 | [Proof](../docs/PORT-STATES.md#result) · [Review](../docs/PRIORITY.md#port-states) | [Classifier](port_states.py) · [python3 -B scripts/check_port_states.py](check_port_states.py) |

@@ -199,6 +199,8 @@ L 困难性从[有向线上的先后次序 ORD](https://www.sciencedirect.com/sc
 
 动态可直接采用 [Couto 与 Fernandes 第 6 节](https://arxiv.org/pdf/2509.13584#page=43)的摊还 O(log² n) 更新、O(log n) 查询算法。对任意一次插入，若有点新入核，两个端点必须均在新核，且至少一端原不在旧核。反向显然。因此在更新前后只查两端就能得到变化位，删除时交换前后。此项也适用于无向 2-core。
 
+仅插入且带同邻承诺时，参见[固定树归约与无承诺的试探下界](MIXED-PORTS.md#pair)。
+
 <a name="one"></a>
 
 ## 7. 第 1 层蝴蝶的在线判定

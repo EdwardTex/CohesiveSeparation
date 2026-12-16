@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Mixed ports · 混合端口 | [MixedCover](Incidence/MixedCover.lean) · [MixedBlock](Incidence/MixedBlock.lean) · [MixedReach](Incidence/MixedReach.lean) · [MixedHull](Incidence/MixedHull.lean) | [覆盖、分块、接入和树上判据](../docs/MIXED-PORTS.md#scope) |
 | Connected templates · 连通模板 | [KernelPeel](Incidence/KernelPeel.lean) · [KernelCut](Incidence/KernelCut.lean) · [KernelEntry](Incidence/KernelEntry.lean) · [KernelGate](Incidence/KernelGate.lean) | [底部、根、入选与双向门](../docs/TYPE-KERNEL.md#scope) |
 | Incidence stars · 关联星 | [StarLayers](Incidence/StarLayers.lean) · [StarEdit](Incidence/StarEdit.lean) · [StarCache](Incidence/StarCache.lean) · [StarTrace](Incidence/StarTrace.lean) | [投影、端点、分数与名单](../docs/STAR-QUOTAS.md#scope) |
 | Two-ended records · 双端配额 | [PortMessages](Incidence/PortMessages.lean) · [PortDepth](Incidence/PortDepth.lean) · [PortShape](Incidence/PortShape.lean) · [PortWitness](Incidence/PortWitness.lean) | [父点删补、分量和树赋值](../docs/PORT-STATES.md#scope) |

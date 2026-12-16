@@ -4,6 +4,8 @@
 
 [单向类型配额表](QUOTA-FLOW.md#result)另给出任意固定非负矩阵的分类，每条弧只向一个端点支付。下文的有向入出度配额允许两端各收一项。
 
+[后续混合端口定理](MIXED-PORTS.md#result)同时处理单向和双向要求，单列[双二配额的固定树问题](MIXED-PORTS.md#pair)。
+
 <a name="result"></a>
 
 ## 1. 七类输入的常数时间门槛

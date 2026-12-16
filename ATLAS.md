@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**混合端口。** [五种读数](docs/MIXED-PORTS.md#result) · [单向环接线](docs/MIXED-PORTS.md#switch) · [任意历史](docs/MIXED-PORTS.md#online) · [固定树边界](docs/MIXED-PORTS.md#pair) · [学术归属](docs/PRIORITY.md#mixed-ports)
+
 **连通正配额模板。** [静态、单步与在线分类](docs/TYPE-KERNEL.md#result) · [合法根](docs/TYPE-KERNEL.md#half) · [双向接线](docs/TYPE-KERNEL.md#wires) · [团参与和枚举](docs/TYPE-KERNEL.md#clique) · [文献核查](docs/PRIORITY.md#type-kernel)
 
 **带颜色的关联核。** [两岸全部正配额的分类](docs/STAR-QUOTAS.md#result) · [超边收缩](docs/STAR-QUOTAS.md#projection) · [半数算法](docs/STAR-QUOTAS.md#half) · [团枚举](docs/STAR-QUOTAS.md#clique) · [首创性](docs/PRIORITY.md#star-quotas)
