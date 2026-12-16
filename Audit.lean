@@ -25,6 +25,9 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import FrozenOrder
+import FrozenPattern
+import FrozenSpectrum
 import FrozenDense
 import FrozenFlag
 import LinkCopy
@@ -611,6 +614,29 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms FrozenOrder.triple
+#print axioms FrozenOrder.difference
+#print axioms FrozenOrder.first
+#print axioms FrozenOrder.second
+#print axioms FrozenOrder.stepRatio
+#print axioms FrozenOrder.exactCut
+#print axioms FrozenOrder.scan
+#print axioms FrozenOrder.damage
+#print axioms FrozenOrder.reserve
+#print axioms FrozenOrder.surplus
+#print axioms FrozenOrder.balance
+#print axioms FrozenOrder.smaller
+#print axioms FrozenPattern.valid
+#print axioms FrozenPattern.square
+#print axioms FrozenPattern.tight
+#print axioms FrozenSpectrum.greatest
+#print axioms FrozenSpectrum.remove
+#print axioms FrozenSpectrum.upper
+#print axioms FrozenSpectrum.lower
+#print axioms FrozenSpectrum.exactProfile
+#print axioms FrozenSpectrum.exterior
+#print axioms FrozenSpectrum.promote
+#print axioms FrozenSpectrum.squareGain
 #print axioms FrozenDense.avoid
 #print axioms FrozenDense.cover
 #print axioms FrozenDense.force

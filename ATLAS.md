@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**支撑阶之间能否统一？** [多阶分界](docs/FROZEN-ORDER.md#result)把顶点与边的不同读数放在同一张面图。冻结一个固定阶的边层号即可加速预算一判定，冻结顶点的全部固定阶联合门槛仍有 OMv 条件下界。[预算至少二](docs/FROZEN-ORDER.md#hub)和[变阶查询](docs/FROZEN-ORDER.md#growth)有不同的困难侧。
+
 **冻结哪一层会改变判定代价？** [预算一与二](docs/FROZEN-FLAG.md#result)给出普通团的精确同邻点门槛。冻结 Truss 把预算一所需的其他同邻点从两个降到一个。只冻结 Core 或预算至少二时仍需两个。必要性依赖 OMv。[双向投影、窗口投影与平衡团](docs/FROZEN-FLAG.md#models)使用各自的支撑层号。
 
 **固定预算也难吗？** [在线极大解分界](docs/LINK-INDEX.md#result)给出三部图、普通团、闭合二部团三种结论。三部图可[常数延迟枚举](docs/LINK-INDEX.md#height)，普通团可以[剥离极大面表](docs/LINK-INDEX.md#peel)，闭合二部团允许[同岸共存](docs/LINK-INDEX.md#rectangle)。

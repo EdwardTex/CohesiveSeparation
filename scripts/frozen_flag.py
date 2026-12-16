@@ -1,16 +1,25 @@
-"""Budget one on ordinary graphs with frozen old triangle peeling levels.
+"""Budget one on ordinary graphs with frozen old edge peeling levels.
 
 advance(x, r, z) inserts xz. The post-edit open neighbourhoods of x and
 r must coincide. These promises are trusted. Dictionaries stand in for
-direct addressing on the fixed vertex set.
+direct addressing on the fixed vertex set. With order k, supports are
+cliques on k+2 vertices. For a strictly increasing mixed score take the
+largest extension order in its profile.
 """
 from itertools import combinations
 
 from link_index import Names
 
 
+def square_gain(m, k):
+    """Does the second obstruction strictly improve every order 1 through k?"""
+    return m >= 3 and k <= m and (m-2)*(m-k) > (k-1)*(k-2)
+
+
 class FrozenFlag(Names):
-    def __init__(self, vertices, edges):
+    def __init__(self, vertices, edges, order=1):
+        if order < 1:
+            raise ValueError("positive extension order required")
         super().__init__(vertices)
         adj = {v: set() for v in self.rep}
         for a, b in edges:
@@ -25,6 +34,9 @@ class FrozenFlag(Names):
                     continue
                 outside = adj[v] - link
                 early = {p for p in adj if not adj[p].isdisjoint(outside)}
+                if not square_gain(len(link), order):
+                    self.table[u, v] = early, tuple(link)
+                    continue
                 base = link | {u, v}
                 types = {}
                 for y in adj.keys() - base:
@@ -43,18 +55,17 @@ class FrozenFlag(Names):
         super().advance(x, r)
         if entry is None:
             return True
-        early, pair = entry
-        return p in early or any(len(self.inverse[d]) > 1 for d in pair)
-
+        early, candidates = entry
+        return p in early or any(len(self.inverse[d]) > 1 for d in candidates)
 
 
 class BalancedFlag:
     """Signs are bits. A negative edge changes sheet. Updates are atomic."""
-    def __init__(self, vertices, signs):
+    def __init__(self, vertices, signs, order=1):
         lifts = [(v, s) for v in vertices for s in (0, 1)]
         edges = [((a, s), (b, s ^ sign))
                  for (a, b), sign in signs.items() for s in (0, 1)]
-        self.index = FrozenFlag(lifts, edges)
+        self.index = FrozenFlag(lifts, edges, order)
 
     def advance(self, x, r, z, sign):
         Names.advance(self.index, (x, 1), (r, 1))

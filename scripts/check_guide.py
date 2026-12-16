@@ -64,6 +64,12 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'Lean/Incidence/Frozen{name}.lean' for name in
+                 ('Order', 'Pattern', 'Spectrum')} <= evidence
+                and {f'docs/FROZEN-ORDER.md#{name}' for name in
+                     ('result', 'reserve', 'cut', 'index', 'separate', 'zero', 'hub', 'growth', 'models', 'audit')}
+                <= set(all_links) and {'#order', 'THEOREMS.md#order', 'scripts/check_frozen_order.py'}
+                <= set(all_links), f'{path} missing higher support evidence')
         require({'Lean/Incidence/FrozenDense.lean', 'Lean/Incidence/FrozenFlag.lean',
                  'docs/FROZEN-FLAG.md#lower', 'docs/FROZEN-FLAG.md#dense',
                  'docs/FROZEN-FLAG.md#index'} <= evidence
@@ -328,12 +334,16 @@ def main():
         thresholds = [line.split('|')[2].strip() for line in section.splitlines() if line.startswith('| ')][1:]
         require(thresholds == ['1', '2', '2', '2', r'$\infty$'], f'{name} invalid birth-index thresholds')
     for name, start, end in [('docs/FROZEN-FLAG.md', 'result', 'trace'),
-                             ('README.md', 'flag', 'links'), ('README.zh.md', 'flag', 'links')]:
+                             ('docs/FROZEN-ORDER.md', 'result', 'cut'),
+                             ('README.md', 'order', 'links'), ('README.zh.md', 'order', 'links')]:
         body = (ROOT/name).read_text()
         section = body.split(f'<a name="{start}"></a>', 1)[1].split(f'<a name="{end}"></a>', 1)[0]
         rows = [line for line in section.splitlines() if line.startswith('| ')][1:]
         counts = [[c.strip(' *') for c in row.split('|')[2:4]] for row in rows]
-        require(counts == [['2', '2'], ['1', '2']], f'{name} invalid frozen birth thresholds')
+        expected = [['2', '2'], ['1', '2']]
+        if name != 'docs/FROZEN-FLAG.md':
+            expected.append(['1', '2'])
+        require(counts == expected, f'{name} invalid frozen birth thresholds')
     online = stream_bounds(ROOT / 'docs/TWIN-STREAM.md')
     require(len(online) == 5 and all(stream_bounds(ROOT / name) == online
             for name in ('README.md', 'README.zh.md')), 'Online thresholds differ from the proof')

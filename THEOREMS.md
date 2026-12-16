@@ -2,6 +2,58 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="order"></a>
+
+## Which clique supports make online uniqueness easy?
+
+[Thresholds](README.md#order) · [中文证明](docs/FROZEN-ORDER.md#result) · [Index](scripts/frozen_flag.py) · [Tests](scripts/check_frozen_order.py)
+
+**Theorem.** At object rank $r=1,2$ count in coordinate $i$ the $(r+i)$ cliques containing the object whose every rank-$r$ subface survives. Apply a common increasing Boolean test $P$ to these coordinates and take the greatest self-supporting subset. Different tests have their own subsets. Freezing means preserving each old membership at every step. In the [insertion model below](#flag), fix $b\ge1$, a budget $q\ge1$ and ask if the number of maximal clique births exceeds $q$.
+
+* Even freezing all increasing tests of the first $b$ **vertex** coordinates still requires two other twins for constant time.
+* Freezing the complete levels of any one **edge** coordinate suffices with one other twin for $q=1$. This also holds for all thresholds of a common integer score monotone in each coordinate and strictly increasing whenever every coordinate increases strictly.
+* Even freezing every increasing test of the first $b$ coordinates at both ranks separately, one other twin is necessary for $q=1$ and two for $q\ge2$. The [two-peer algorithm](#links) needs no freezes.
+
+Upper bounds allow arbitrary losses. Necessity assumes OMv and excludes amortized $O(N^{1/2-\epsilon})$ updates one peer below the threshold even without losses. Here $N$ bounds vertices plus edges, all insertions are timed, preprocessing and space are polynomial, and one representative is supplied when a peer is promised. A single explicit snapshot still admits a [uniform AC⁰ test](docs/KNOWN-GAP.md#static).
+
+**Counting the two forbidden subgraphs.** Use the [traced link proof](#flag) with a complete initial common neighbourhood of size $m$. The anchor edge attains the raw profile $T_m(i)=\binom mi$ inside a clique. Its level for the chosen score transfers by freezing and the twin swap. A subgraph containing the current edge and beating $T_m$ strictly in every coordinate on every edge is impossible.
+
+For $m\ge3$ and $b\le m$, three doubled parts give at least $\binom{m-1}i+2\binom{m-1}{i-1}>T_m(i)$ on every edge. In the second obstruction the nine distinguished points are the two pairs, $v,j,k$ and the two extra points. The other $m-3$ points are universal. Every edge link contains a four-cycle joined to a clique of size $m-3$. For an edge consuming zero, one or two universal points, [finite verification](Lean/Incidence/FrozenPattern.lean) finds the cycle and the requisite zero, one or two replacement points inside the nine. The edge between the extra points realizes exactly this link. Thus the minimum is
+$$
+P_m(i)=[z^i]\,(1+2z)^2(1+z)^{m-3},\qquad
+P_m(i)-T_m(i)=\binom{m-2}{i-1}-\binom{m-3}{i-3}.
+$$
+Use zero for out-of-range indices. The difference is positive at one and two. For $3\le i\le m$, comparing the binomial coefficients gives $(m-2)(m-i)>(i-1)(i-2)$. It suffices to test $i=b$, including the two small orders. This is the [exact cutoff](Lean/Incidence/FrozenOrder.lean) for strict improvement of this whole obstruction, with no claim of necessity for other methods.
+
+When the test passes, the two geometric implications of [the original decision rule](Lean/Incidence/FrozenFlag.lean) hold verbatim. Otherwise store the link itself and inspect every multiplicity. For $m\ge\max(3,2b)$ the test always passes, and a complete link satisfies $\binom m2\le N$. Thus queries take worst-case $O(1+\min\{b,\sqrt N\})$ even when $b$ varies. The index takes $O(n^4)$ preprocessing time and $O(n^3)$ space on $n$ points. A single frozen order $i$ uses $b=i$.
+
+**A strict separation from every smaller order.** For $k\ge2,w\ge3$, take a complete tripartite graph with parts $U,B,J$ of sizes $3,w,3$. Add $v$ seeing just the first point of each part. Join a clique $A$ of size $a=2k-3$ to everything. Insert all missing edges from $v$ to $B$, then to $U$, using the first point of the relevant part as peer. The final insertion gives $w$ births.
+
+Put $m=a+2$. Away from $v$, each edge link contains an independent triple joined to an $a$-clique. Replace used universal endpoints by points of unused parts, reserving one whole part for the triple. The support lower bound $\binom ai+3\binom a{i-1}$ equals $\binom mi$ at $i=k$ and strictly exceeds it at every $1\le i<k$ by [binomial comparison](Lean/Incidence/FrozenOrder.lean). Each edge at $v$ belongs to an $(m+2)$-clique. Above $\binom mk$ at order $k$, remove edges from the two unconnected members of $J$ to $B$, then their edges to $U$ and $A$. Edges between $U,B$ now have only $A,v$ and the first point of $J$ available, so peel next. Remaining edges touching $U$ or $B$ have too few common neighbours, then only $m$ points remain. Thus every edge has precisely the same order-$k$ level throughout. Initially the edge from $v$ to the first point of $U$ has only $\binom mi$ witnesses at each order. At the end every edge at $v$ can use an extra choice from $U$ or $B$ outside the chosen clique for every smaller positive order. The whole graph then exceeds the old level for every one of these orders. [Full argument](docs/FROZEN-ORDER.md#separate)
+
+**A common deletion order.** A set with internal profiles at least $T$ survives if $P(T)$ holds. If $P(T)$ fails, any sequence of batches with residual profiles at most $T$ disappears. Otherwise take the first batch containing a survivor. Identical residual systems after the batches have identical answers in this case. [Abstract proof](Lean/Incidence/FrozenSpectrum.lean)
+
+For a public set $U$, take $d\ge |U|+1$ and $H=2bd$. Make two disjoint $(H+1)$ cliques. In each, join the first $H-d$ points to all of $U$. The tails are private. For $1\le i\le b$ the two fronts give each public point at least $2\binom{H-d}i\ge\binom Hi$ incident $(i+1)$ cliques. Indeed deleting $d$ points loses at most $d\binom{H-1}{i-1}$ subsets, a fraction at most $di/H\le1/2$.
+
+For an arbitrary graph on $U$ and a hub $h$ with updates only between them, add these two cliques and a separate $(H+1)$ clique sharing only $h$. Every vertex reaches $T_H$. Delete tails and the private neighbours of $h$, then fronts, then the original domain. The residual degree is at most $H$ at each deletion. Every vertex therefore reads $P(T_H)$ for every increasing test. Applying this to the [one-peer matrix with a spare point](#links) preserves peers, edited links and absence of losses. This proves the vertex-only lower bound.
+
+**Joint lower bound at $q\ge2$.** Keep the paired rows, paired columns and activation sequence of that matrix. Use $d=4n+q$ and $H=2bd$ for an $n$ by $n$ matrix. Put the following pieces inside the permanent hub neighbourhood.
+
+1. A clique $F$ of size $H$ and $q-2$ independent points $J$, with no edges between the pieces. Both see all columns.
+2. Two auxiliary cliques as above, with fronts seeing all row points and $J$.
+
+Add the spare point avoiding $h$ and adjacent to all its possible neighbours. With all points except $h$ now forming $U$, apply the preceding vertex construction externally with $d'=|U|+1,H'=2bd'$. This freezes all vertex tests.
+
+The spokes from $h$ to $U$ attain at least $T_H$ in the whole graph. Their edge profiles count cliques through the corresponding vertices inside the hub neighbourhood. Rows and $J$ use the fronts. Auxiliary vertices use their cliques, columns use $F$, and $F$ uses at least one permanent column point. Every other edge belongs to a clique of size at least $H+2$ since the outer front has size at least $H+1$. Thus $P(T_H)$ suffices everywhere. When it fails, delete spokes to inner tails, inner fronts, rows and $J$, columns, then $F$. Each endpoint then has at most $H$ remaining neighbours inside the original hub neighbourhood. The other edges form a fixed system once the spokes are gone. All old edge memberships are therefore frozen simultaneously for all these tests.
+
+For a nonempty column $j$ the link consists of its active multipartite rows, $F$ and $q-2$ isolated points. The count is $q-1+2^{a_j}$ for $a_j$ activated incident rows. Skip empty columns. The peer and spare prevent losses. Fixed $b,q$ give linear vertices and quadratic edges. [Rollback](docs/TWIN-STREAM.md#cost) gives the conditional square-root barrier by [Henzinger et al., Theorem 2.7](https://arxiv.org/pdf/1511.06773#page=14).
+
+**No peers.** In the [tripartite reduction](docs/FROZEN-FLAG.md#lower), only the triangle coordinate of an edge can be nonzero and all its levels are frozen. Higher object ranks have no positive extension coordinates. For vertices, complete tripartite blocks of part size $K$ give at least $(2K,K^2,0,\ldots)$. Remove private vertices, then the common set $P$ of the construction, then the original domain. At each deletion the two opposite shores supply at most $K$ neighbours each, proving the matching simultaneous upper bound. This even freezes every increasing test at every rank separately.
+
+**Growing order.** For $q=t=1$, fixed rational $0<\alpha\le1/2$ and only $(2,b+2)$ frozen, OMv excludes amortized $O(b^{1-\epsilon})$ time at $b=\Theta(N^\alpha)$. Split the matrix into square blocks of side $l=\lceil n^{2\alpha}\rceil$, padding boundary blocks. Use the one-peer budget-one construction separately in each block with $b=l+3$. A clique takes at most one point per row group, one column point, and at most one of the hub and spare. Thus all target levels are zero. Pad each instance to size $\Theta(n^2)$ using isolated points. Over $n$ pairs, rolling back and combining block answers would cost $O(n^3/l+n^3/l^\epsilon)$. This argument leaves open a requirement of positive support on each query edge.
+
+**Transfer and formal scope.** Use variable parts or the mutual or fixed-window projection with its own maintenance cost. For sign-preserving peers and balanced cliques allowing one faction, each balanced clique through an edge lifts uniquely through a fixed lift of that edge. This preserves every coordinate in every round, so the [atomic two-sheet update](docs/FROZEN-FLAG.md#models) applies. All-positive signs give the lower bounds. The three Lean modules above cover the finite pattern, arithmetic and abstract peeling implications. Graph embeddings, interpreting the counts, combining the interfaces, reductions and time analysis are written proofs. [Scope and tests](docs/FROZEN-ORDER.md#audit)
+
 <a name="flag"></a>
 
 ## A frozen Truss separates birth budgets one and two

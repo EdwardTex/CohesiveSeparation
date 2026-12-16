@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Higher supports · 多阶冻结 | [FrozenOrder](Incidence/FrozenOrder.lean) · [FrozenPattern](Incidence/FrozenPattern.lean) · [FrozenSpectrum](Incidence/FrozenSpectrum.lean) | [组合计数](../docs/FROZEN-ORDER.md#cut) · [联合判定](../docs/FROZEN-ORDER.md#reserve) · [审计](../docs/FROZEN-ORDER.md#audit) |
 | Frozen levels · 冻结与预算一 | [FrozenDense](Incidence/FrozenDense.lean) · [FrozenFlag](Incidence/FrozenFlag.lean) | [两种支撑证书](../docs/FROZEN-FLAG.md#dense) · [审计范围](../docs/FROZEN-FLAG.md#audit) |
 | Birth budgets · 在线计数 | [LinkCopy](Incidence/LinkCopy.lean) · [LinkRows](Incidence/LinkRows.lean) · [LinkKernel](Incidence/LinkKernel.lean) · [LinkQuery](Incidence/LinkQuery.lean) · [LinkLift](Incidence/LinkLift.lean) · [LinkPeel](Incidence/LinkPeel.lean) · [LinkFibre](Incidence/LinkFibre.lean) · [LinkMatrix](Incidence/LinkMatrix.lean) | [31 个审计声明与形式化范围](../docs/LINK-INDEX.md#audit) |
 | Online twins · 连续复制 | [Cache](Incidence/TwinCache.lean) · [Wings](Incidence/WingHistory.lean) · [Pairs](Incidence/TwinThreshold.lean) · [Stars](Incidence/StarHistory.lean) · [Matrix](Incidence/TwinProduct.lean) · [Projection](Incidence/TwinLocal.lean) · [Births](Incidence/TwinBirth.lean) | [22 个声明与纸笔部分](../docs/TWIN-STREAM.md#audit) |
