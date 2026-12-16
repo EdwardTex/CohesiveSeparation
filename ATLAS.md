@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**单位门槛下的冻结。** [五阶首次晋升](docs/RANK-SWITCH.md#five) · [指定目标的静态、并行与在线下界](docs/RANK-SWITCH.md#cost) · [全局判定仍开放](docs/RANK-SWITCH.md#scope) · [首创性核查](docs/PRIORITY.md#rank-switch)
+
 **联合剥离的秩分界。** [静态与并行](docs/BLEND.md#result) · [三元和四元的单位门槛](docs/BLEND.md#unit) · [分别冻结下的在线下界](docs/BLEND.md#cost) · [文献核查](docs/PRIORITY.md#blend)
 
 **一般超图的动态上界。** [三元与高阶](docs/TENSOR-BATCH.md#result) · [从新解到固定行](docs/TENSOR-BATCH.md#boxes) · [更新预算](docs/TENSOR-BATCH.md#schedule) · [算术依据](docs/PRIORITY.md#tensor-batch)

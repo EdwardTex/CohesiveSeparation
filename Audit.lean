@@ -85,6 +85,10 @@ import StarCache
 import StarTrace
 import StarLayers
 import WindowBits
+import RelayJoin
+import RelayBudget
+import RelaySwitch
+import RelayFreeze
 import BlendUnit
 import BlendCover
 import BlendPairs
@@ -2870,6 +2874,29 @@ import SilentBitruss
 #print axioms WindowBits.block
 #print axioms WindowBits.pivot
 #print axioms WindowBits.fixed
+
+#print axioms RelayJoin.symm
+#print axioms RelayJoin.rev
+#print axioms RelayJoin.one
+#print axioms RelayJoin.both
+#print axioms RelayJoin.joined
+
+#print axioms RelayBudget.step
+#print axioms RelayBudget.cover
+#print axioms RelayBudget.six
+#print axioms RelayBudget.traces
+#print axioms RelayBudget.zone
+#print axioms RelayBudget.bare
+#print axioms RelayBudget.overlap
+#print axioms RelayBudget.five
+
+#print axioms RelaySwitch.remove
+#print axioms RelaySwitch.off
+#print axioms RelaySwitch.on
+#print axioms RelaySwitch.signal
+
+#print axioms RelayFreeze.blocked
+#print axioms RelayFreeze.unchanged
 
 #print axioms BlendUnit.move
 #print axioms BlendUnit.extend

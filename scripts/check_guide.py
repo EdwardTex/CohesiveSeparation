@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+RANK_SECTIONS = ('result', 'five', 'switch', 'off', 'freeze', 'cost', 'scope')
 BLEND_SECTIONS = ('result', 'unit', 'ports', 'geometry', 'compiler', 'backup', 'freeze', 'cost', 'scope')
 BATCH_SECTIONS = ('result', 'boxes', 'decode', 'schedule', 'product', 'triple', 'higher', 'scope')
 WINDOW_SECTIONS = ('result', 'trace', 'count', 'parity', 'single', 'cone', 'parallel', 'scope')
@@ -64,6 +65,14 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'rank-switch':
+                require({'https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2',
+                         'https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4',
+                         'https://arxiv.org/pdf/2509.13584#page=37',
+                         *(f'RANK-SWITCH.md#{k}' for k in RANK_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '全局')),
+                        f'{path} missing rank comparisons')
             if match[1] == 'blend':
                 require({'https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2',
                          'https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4',
@@ -239,6 +248,15 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/RANK-SWITCH.md#{k}' for k in RANK_SECTIONS} <= set(all_links)
+                and {'#rank-switch', 'THEOREMS.md#rank-switch', 'docs/PRIORITY.md#rank-switch',
+                     'scripts/rank_switch.py', 'scripts/check_rank_switch.py'} <= set(all_links)
+                and {f'Lean/Incidence/Relay{mod}.lean' for mod in
+                     ('Join', 'Budget', 'Switch', 'Freeze')} <= set(all_links)
+                and all('docs/PRIORITY.md#rank-switch' in r[5] and 'docs/RANK-SWITCH.md#' in r[3]
+                        for r in uniform)
+                and all('docs/RANK-SWITCH.md#' in uniform[1][i] for i in (2, 4)),
+                f'{path} missing rank boundary or frozen target')
         require({f'docs/BLEND.md#{k}' for k in BLEND_SECTIONS} <= set(all_links)
                 and {'#blend', 'THEOREMS.md#blend', 'docs/PRIORITY.md#blend',
                      'scripts/blend.py', 'scripts/check_blend.py'} <= set(all_links)
@@ -787,6 +805,12 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/RANK-SWITCH.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="rank-switch"></a>', 1)[1].split('<a name="blend"></a>', 1)[0]
+        require(all(k in body for k in ('J_1', 'AC⁰', 'OMv', r'1/2-\epsilon', r'p\ge6', r'p\ge7')),
+                f'{name} missing rank switch conditions')
     for name in ('README.md', 'README.zh.md', 'docs/BLEND.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -1055,7 +1079,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

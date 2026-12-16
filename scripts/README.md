@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Frozen unit thresholds · 冻结与秩界 | [Proof](../docs/RANK-SWITCH.md#result) · [Review](../docs/PRIORITY.md#rank-switch) | [Construction](rank_switch.py) · [python3 -B scripts/check_rank_switch.py](check_rank_switch.py) |
 | Joint peeling · 联合剥离 | [Proof](../docs/BLEND.md#result) · [Review](../docs/PRIORITY.md#blend) | [Construction](blend.py) · [python3 -B scripts/check_blend.py](check_blend.py) |
 | Batched updates · 分批更新 | [Proof](../docs/TENSOR-BATCH.md#result) · [Review](../docs/PRIORITY.md#tensor-batch) | [Reference](tensor_batch.py) · [python3 -B scripts/check_tensor_batch.py](check_tensor_batch.py) |
 | Induced subgraphs · 诱导子图 | [Proof](../docs/WINDOWS.md#result) · [Review](../docs/PRIORITY.md#windows) | [Decoder](window_index.py) · [python3 -B scripts/check_windows.py](check_windows.py) |

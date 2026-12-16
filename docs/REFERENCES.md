@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Frozen unit thresholds · 单位门槛下的秩界**　[English proof](../THEOREMS.md#rank-switch) · [中文证明](RANK-SWITCH.md#result) · [Couto and Fernandes](https://arxiv.org/pdf/2509.13584#page=37) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) · [首创性核查](PRIORITY.md#rank-switch)
+
 **Joint support · 联合剥离**　[English proof](../THEOREMS.md#blend) · [中文证明](BLEND.md#result) · [Qin et al., hyper-triangles](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2) · [Wang et al., inner and outer support](https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4) · [归属](PRIORITY.md#blend)
 
 **Batched hyperclique updates · 极大超团分批更新**　[English proof](../THEOREMS.md#tensor-batch) · [中文证明](TENSOR-BATCH.md#result) · [Chan et al., Cor. 2.7](https://arxiv.org/pdf/2611.06813#page=5) · [Uznański, Thm. 1.1](https://arxiv.org/pdf/2610.10494#page=2) · [归属与检索边界](PRIORITY.md#tensor-batch)

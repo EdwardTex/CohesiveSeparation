@@ -48,6 +48,10 @@ defaultTargets = [
   "StarTrace",
   "StarLayers",
   "WindowBits",
+  "RelayJoin",
+  "RelayBudget",
+  "RelaySwitch",
+  "RelayFreeze",
   "BlendUnit",
   "BlendCover",
   "BlendPairs",
@@ -1756,6 +1760,22 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "WindowBits"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RelayJoin"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RelayBudget"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RelaySwitch"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RelayFreeze"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

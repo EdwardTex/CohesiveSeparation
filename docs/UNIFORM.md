@@ -4,6 +4,8 @@
 
 [矩阵](../ATLAS.md) · [三重冻结与枚举](UNIFORM-SEAL.md) · [在线计费](ONLINE.md) · [核验程序](../scripts/check_uniform.py)
 
+[单位门槛的秩界](RANK-SWITCH.md#result)给出五阶首次晋升和七阶起全部面支撑冻结下的指定目标归约。
+
 [两种支撑共同剥离](BLEND.md#result)在门槛均为一时已 P 完全。三元和四元冻结单纯形首层后，[联合旧位不再晋升](BLEND.md#unit)。较大交集门槛仍可在[两种支撑分别冻结](BLEND.md#freeze)时计算电路。
 
 [交集支撑的同邻点分界](PINS.md#intersection)比较完整旧表下的全局与指定判定。
