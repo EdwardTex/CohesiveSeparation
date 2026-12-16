@@ -47,6 +47,13 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "ForkCover",
+  "ForkBound",
+  "ForkSeed",
+  "ForkMask",
+  "ForkBridge",
+  "ForkCone",
+  "ForkLayer",
   "RidgeRead",
   "RidgeJoin",
   "RidgeLevel",
@@ -1713,6 +1720,34 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ContactPacking"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForkCover"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForkBound"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForkSeed"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForkMask"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForkBridge"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForkCone"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForkLayer"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

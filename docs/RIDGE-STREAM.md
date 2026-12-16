@@ -162,4 +162,4 @@ $$
 - [RidgeRead](../Lean/Incidence/RidgeRead.lean)检查扩张、唯一恢复与未触点等价。[RidgeJoin](../Lean/Incidence/RidgeJoin.lean)检查余维一面的替换、增量交与转重。[RidgeWindow](../Lean/Incidence/RidgeWindow.lean)检查选表、序号上界、规模恒等式和批次费用。
 - [RidgeLevel](../Lean/Incidence/RidgeLevel.lean)检查新层号的向量夹逼和旧层保护。[RidgeMatrix](../Lean/Incidence/RidgeMatrix.lean)检查单轮抽象邻接、命中、补点及无失效条件。[RidgeCost](../Lean/Incidence/RidgeCost.lean)检查重表费用与单轮补块的数量不等式。
 - [程序](../scripts/check_ridge_index.py)核对 1,431 步一般历史、910 次转重前后查询及 15 次转重，检查秩二至五的实体图共 146 步，包括多轮复用。另在 512 次小矩阵块调用中枚举单行抽样，模拟 30 个非法试验的沉默或中止。独立重建面、旧标量标签和若干联合测试。字典模拟直接寻址。不能据这些测试穷尽单调规则。
-- 组合实现、所有参数下的物理冻结、AGM 引用、RAM 计时及随机复杂度归约仍为书面证明。[文献核查](PRIORITY.md#ridge-stream)将已有连接上界与本命题分开。未处理一般变长多新生的精确计数、允许失效时的有符号增量及同规模下额外冻结交集型 Hypertruss 的下界。
+- 组合实现、所有参数下的物理冻结、AGM 引用、RAM 计时及随机复杂度归约仍为书面证明。[文献核查](PRIORITY.md#ridge-stream)将已有连接上界与本命题分开。[后续证明](FORK.md#result)在固定余维一面编辑度时允许多个变长新解。这里未处理一般变长多新生的精确计数、允许失效时的有符号增量及同规模下额外冻结交集型 Hypertruss 的下界。

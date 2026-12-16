@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Third birth · 第三个新解 | [Proof](../docs/FORK.md#result) · [Review](../docs/PRIORITY.md#fork) | [Index](fork_index.py) · [Graphs](fork_host.py) · [python3 -B scripts/check_fork.py](check_fork.py) |
 | Ridge incidence · 在线长度 | [Proof](../docs/RIDGE-STREAM.md#result) · [Review](../docs/PRIORITY.md#ridge-stream) | [Indexes and hosts](ridge_index.py) · [python3 -B scripts/check_ridge_index.py](check_ridge_index.py) |
 | Local counts · 编辑历史 | [Proof](../docs/SPARSE-STREAM.md#result) · [Review](../docs/PRIORITY.md#sparse-stream) | [Index](sparse_stream.py) · [Hosts](sparse_hosts.py) · [python3 -B scripts/check_sparse_stream.py](check_sparse_stream.py) |
 | Intersection shapes · 交集形状 | [Proof](../docs/CONTACT-FILTERS.md#result) · [Review](../docs/PRIORITY.md#contact-filters) | [Counts and graphs](contact_filters.py) · [python3 -B scripts/check_contact_filters.py](check_contact_filters.py) |

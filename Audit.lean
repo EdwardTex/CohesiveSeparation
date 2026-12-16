@@ -84,6 +84,13 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import ForkCover
+import ForkBound
+import ForkSeed
+import ForkMask
+import ForkBridge
+import ForkCone
+import ForkLayer
 import RidgeRead
 import RidgeJoin
 import RidgeLevel
@@ -2822,6 +2829,33 @@ import SilentBitruss
 #print axioms ContactPacking.pack
 #print axioms ContactPacking.round
 #print axioms ContactPacking.level
+
+#print axioms ForkCover.separate
+#print axioms ForkCover.cut
+#print axioms ForkCover.future
+
+#print axioms ForkBound.charge
+#print axioms ForkBound.pack
+
+#print axioms ForkSeed.inside
+#print axioms ForkSeed.finish
+#print axioms ForkSeed.descend
+#print axioms ForkSeed.pair
+#print axioms ForkSeed.two
+
+#print axioms ForkMask.preserve
+#print axioms ForkMask.overflow
+#print axioms ForkMask.locate
+
+#print axioms ForkBridge.classify
+#print axioms ForkBridge.shores
+#print axioms ForkBridge.hit
+
+#print axioms ForkCone.project
+#print axioms ForkCone.apex
+
+#print axioms ForkLayer.triangle
+#print axioms ForkLayer.write
 
 #print axioms RidgeRead.occurs
 #print axioms RidgeRead.single

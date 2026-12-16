@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-16 更新至在线长度与余维一面编辑度。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-16 更新至历史容量和第三个新解。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -322,11 +322,30 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Searched public papers for `dynamic set intersection reporting`, `dynamic simplex counting hypergraphs`, `Loomis-Whitney dynamic single tuple update`, `dynamic maximal clique enumeration insertion` and `unique witness OuMv`. Checked the cited full statements including the treatment of nonempty initial relations. Further priority checks should include degree-constrained join evaluation, recent work on online maintenance after preprocessing, and promise versions of dynamic conjunctive queries. A matched exponent is not by itself evidence of priority.
 
+<a name="fork"></a>
+
+## 21. 余维一面编辑度、历史容量及第三个新解
+
+**2026-12-16。** [命题与输入](FORK.md#result) · [English proof](../THEOREMS.md#fork)。本次反查改变了候选范围。单新生有现成的逆向删除表述，普通图的相应历史量级也可由旧定理直接推出。
+
+| 核查步骤 | 已有结果及可直接推出的部分 | 剩余问题 |
+|---|---|---|
+| [历史容量](FORK.md#capacity) | 倒放单新生历史，每次删掉的记录只属于一个极大团，即 Dochtermann 的 exposed circuit。[定理 3.1](https://arxiv.org/pdf/1812.08128#page=2)给出与线性商的关系。限制到最终面后仍有此性质，因每个局部补全可向全域补全。 | 一般固定 $K$ 容许多个极大补全。这里控制每个余维一面上的编辑数，并用递归种子界住所有历史项。 |
+| $p=2,K=1$ | 最终面内的编辑图不含诱导 $2K_2$。否则在两条独立边中先插入一条时，后者两端都能单独加入，却不能共同加入。去掉孤点后至多一个非平凡连通分量。[Chung、Gyárfás、Tuza、Trotter 的极值定理](https://fanchung.ucsd.edu/mypaps/fanpap/106maxedges.pdf#page=1)已给出 $O(d^2)$，且有更好的常数。 | 不主张这一特例的阶或网格例子的首创性。本项目[按点限制度数](SPARSE-STREAM.md#history)也已处理普通图固定 $K$ 的量级。 |
+| [分离两个解](FORK.md#seed)和[查漏](FORK.md#search) | [Das 等引理 1、2](https://arxiv.org/pdf/1601.06311#page=7)把图插边的新团定位在公共邻域。本项目已有[区分种子](KNOWN-GAP.md#static)和[按点编辑度构造掩码](SPARSE-STREAM.md#index)。从一对不相容点拆开两解也是直接推论。 | 关键在于无须扫描长解就取得障碍。只存初图前 $C+1$ 个缺项，用容量溢出保证可在常数点内找障碍，再只对小种子所需的编辑建表。 |
+| [第三个解](FORK.md#bridge)、[剥离保护](FORK.md#freeze)、[升秩](FORK.md#lift)及[条件代价](FORK.md#cost) | [Henzinger 等定理 2.7](https://arxiv.org/pdf/1511.06773#page=14)提供预处理后在线向量对下界。[二部矩形](SPARSE-STREAM.md#lower)已有抽样隔离和即时计数分界。[任意点计数](FACET-ROWS.md#cost)已有相同指数，但查询点可变。 | 核查组合条件，编辑仅交于固定的 $p-2$ 点，零失效，至多三个新解，所有旧面支撑规则冻结。读数只需第三个新解是否存在，或最后读一次固定点的精确增量。 |
+
+**候选贡献。** 对固定 $K$ 和 $p\ge3$ 在只限余维一面编辑度时的 $O_{p,K}(d^p)$ 历史容量及其在线用途。固定 $d$ 时的双解常数时间标识恢复，以及上述联合承诺下三新生的条件紧指数。已把单新生的逆向解释、普通图已知极值量级、通用种子法、OMv 与抽样工具分开归属。三个以上新解的[未决范围](FORK.md#scope)单列。
+
+**Priority assessment.** Reversing a one-birth history deletes exposed circuits in [Dochtermann's terminology](https://arxiv.org/pdf/1812.08128#page=2). For ordinary graphs and one birth, an induced pair of independent edits inside a final clique would force two completions at the earlier edit. The [extremal bound for graphs without such a pair](https://fanchung.ucsd.edu/mypaps/fanpap/106maxedges.pdf#page=1) already gives the quadratic order. The candidates here concern higher ranks under a ridge bound and the online two-to-three transition under simultaneous restrictions on updates, losses and peeling. The sources reviewed do not establish priority.
+
+**Search limits.** 检索了 exposed circuits、linear quotients 与 codegree、gap-free hypergraphs、bounded induced matching、incremental maximal clique maintenance、OMv 与 maximal cliques 等组合。原文定位见表。尚未穷尽代数中按生成元排序得到的度数界、特殊团族的数据结构、动态诱导四环和最近会议论文的引文网络。未找到覆盖整个命题的文本仍不能确立学术优先权。
+
 <a name="process"></a>
 
-## 21. 复查记录与下一轮
+## 22. 复查记录与下一轮
 
-**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
+**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 

@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Bounded births · 第三个新解**　[English proof](../THEOREMS.md#fork) · [中文证明](FORK.md#result) · [Exposed circuits](https://arxiv.org/pdf/1812.08128#page=2) · [Induced matching exclusion](https://fanchung.ucsd.edu/mypaps/fanpap/106maxedges.pdf#page=1) · [Dynamic cliques](https://arxiv.org/pdf/1601.06311#page=7) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) · [排除项](PRIORITY.md#fork)
+
 **Ridge incidence · 预处理后的在线代价**　[English proof](../THEOREMS.md#ridge-stream) · [中文证明](RIDGE-STREAM.md#result) · [AGM](https://arxiv.org/pdf/1711.03860#page=6) · [Insert-only queries](https://arxiv.org/pdf/2312.09331#page=9) · [Initial database accounting](https://arxiv.org/pdf/2312.09331#page=18) · [OMv](https://arxiv.org/pdf/1511.06773#page=3) · [逐项归属](PRIORITY.md#ridge-stream)
 
 **Local counts · 编辑历史**　[English proof](../THEOREMS.md#sparse-stream) · [中文证明](SPARSE-STREAM.md#result) · [DynamicBC](https://arxiv.org/pdf/1707.08272#page=3) · [Contranominal scales](https://arxiv.org/pdf/2106.10978#page=4) · [Triangle queries](https://arxiv.org/pdf/1804.02780#page=3) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) · [逐项归属](PRIORITY.md#sparse-stream)
