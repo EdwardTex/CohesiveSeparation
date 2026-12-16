@@ -31,6 +31,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Connected templates · 连通模板 | [Proof](../docs/TYPE-KERNEL.md#result) · [Review](../docs/PRIORITY.md#type-kernel) | [Index and cliques](type_kernel.py) · [Wiring](kernel_wires.py) · [python3 -B scripts/check_type_kernel.py](check_type_kernel.py) |
 | Incidence stars · 关联星 | [Proof](../docs/STAR-QUOTAS.md#result) · [Review](../docs/PRIORITY.md#star-quotas) | [Index and enumerator](star_quotas.py) · [python3 -B scripts/check_star_quotas.py](check_star_quotas.py) |
 | Two-ended records · 双端配额 | [Proof](../docs/PORT-STATES.md#result) · [Review](../docs/PRIORITY.md#port-states) | [Classifier](port_states.py) · [python3 -B scripts/check_port_states.py](check_port_states.py) |
 | Mutual support · 双向单位需求 | [Proof](../docs/MUTUAL.md#result) · [Review](../docs/PRIORITY.md#mutual) | [Algorithms](mutual_support.py) · [python3 -B scripts/check_mutual_support.py](check_mutual_support.py) |

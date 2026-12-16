@@ -2,6 +2,84 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="type-kernel"></a>
+
+## Positive quotas on any connected simple type graph
+
+[中文完整证明](docs/TYPE-KERNEL.md#result) · [Literature review](docs/PRIORITY.md#type-kernel) · [Index](scripts/type_kernel.py) · [Physical circuits](scripts/kernel_wires.py) · [Checks](scripts/check_type_kernel.py)
+
+Fix a connected simple type graph $H$ with at least three types and positive integer demands $k_{ab},k_{ba}$ on every edge. The data graph is simple, partitioned by type and uses only these pairs. A live vertex of type $a$ needs $k_{ab}$ different live neighbours of type $b$ for each adjacent type. Take the greatest solution. Let $M$ be the largest demand. Insert a single missing edge, marking one endpoint with at least $t$ other same-type vertices of identical open neighbourhood after the edit. Supply one name for positive $t$. All parameters are fixed.
+
+**Candidate theorem.** Repeatedly remove types whose remaining outgoing sum is below two. Call the remainder $C$. For a single edge or star let $D$ be the maximum over the original table after subtracting one from each demand from a degree-one type of $C$ to its unique neighbour in $C$. No demand on a removed edge is discounted. Tight means that every remaining row sum is two.
+
+| Remainder | Static class $K$ | Global $g$ | Member |
+|---|---|---|---|
+| Empty | AC⁰ | $\min_r g_r$ | $M$ |
+| Edge | L-complete if tight, P-complete otherwise | $D$ | $M$ |
+| Star with at least two edges | NL-complete if tight, P-complete otherwise | $D$ | $M$ |
+| Other nonempty | NL-complete if tight, P-complete otherwise | $M$ | $M$ |
+
+For an empty remainder choose a root $r$ of the tree such that every nonroot demands one parent. Let $L_r$ be its children that themselves have children. Write $A_r$ for the largest demand of a nonroot towards a child, with empty maxima zero. Minimize over all such roots.
+
+$$g_r=\max\left(A_r,\ \max_{b\in L_r}\lfloor k_{rb}/2\rfloor,\ \max_{b,c\in L_r,\ b\ne c}\min(k_{rb},k_{rc})\right).$$
+
+$K$ also covers any and designated promotions for raw single edits at every $t$. With correct old bits the respective problems are in AC⁰ at and above $g$ and $M$, with class $K$ below. Use AC⁰ reductions for L and logspace reductions for NL and P. Sequential peeling is linear. Online the cuts give worst-case constant time under the [preloaded word RAM convention](docs/PATH-MATRIX.md#proof). Global reporting must always be correct, charging only histories with no promotion. Membership charges all histories including arbitrary point queries. Below each cut the unconditional amortized obstruction is $\Omega(\log N/\log\log N)$ for the combined cost, where $N$ bounds vertices and edges. Rebuild on positives for global reporting.
+
+**Two adjacent centres.** Give $X,Y$ mutual demands $p,q$. Both have ordinary leaf children with maximum demands $a,b$ towards them. With $p=q=1$ either centre can be the root and $g=\min(a,b)$. For $p>1,q=1$, rooting at $X$ gives $g=\max(b,\lfloor p/2\rfloor)$. Rooting at an ordinary adjacent leaf, when allowed, moves $p$ below the root and cannot improve the cut. Exchange sides for the reverse case. When both demands exceed one the remaining edge gives $g=\max(a,b,p-1,q-1)$. All four cases have $M=\max(a,b,p,q)$.
+
+### Reduction to the remainder
+
+No subset with internal outgoing sums at least two can lose a first vertex. Deleting one eligible type at a time leaves a connected remainder or a last singleton. The removed trees each demand one parent. For an empty remainder the last singleton gives a legal root. Take the remainder or a legal root as the base. Call a vertex ready if it has enough ready children of every child type. Solve the internal rules on ready base vertices. Retain each ready child adjacent to a live parent, proceeding outwards. Restriction of any feasible set works by induction from the leaves. In the other direction each required ready child can be added with its parent so the extension is feasible. [Lean projection](Lean/Incidence/KernelPeel.lean)
+
+Apply the [residual port theorem](#port-states). A closed state walk cannot use a removed edge since the deepest type cannot return. Within the remainder each arrival subtracts one from the outgoing sum. A single edge admits only returns. On a simple cycle both forward orientations close and any demand above one gives a branch in its own forward orientation. In every other remainder with at least three vertices all oriented edges communicate. After arriving across an edge temporarily delete it. A cycle on the arrival side permits a detour back. An original leaf permits reversal by its demand of at least two. If the arrival side is a tree, a bridge leaves an original leaf there, possibly the arrival type alone. For a nonbridge, if every leaf of the resulting tree is one of the two endpoints, restoring the edge gives a simple cycle. Thus all immediate reversals can be implemented and connectedness suffices. This proves the static table.
+
+### Upper bounds
+
+At $t\ge M$ copy the named peer's old bit to the marked point. Removing this point from the new solution leaves enough alternatives for every other point. This step also works whenever all demands towards the marked type are at most $t$. A promotion occurs exactly when both endpoints are live afterwards and at least one was dead. Otherwise the union of both solutions already works before insertion.
+
+For nonempty $C$ only $D<M$ needs more work. Cap ready-child counts at their thresholds. Only a marked parent can newly become ready, since a marked ready child already has enough ready peers. A new ready point also has enough ready peers to keep all counts above it saturated. In a remaining star, keep capped lists of ready ends per type for each ready centre. A newly ready end cannot change these counts. A newly ready centre copies its peer's lists. Insertions within the base update the lists directly. A marked centre is live exactly when ready with full lists. Its group suffices to support every listed end, which needs at most $t+1$ centres. For a remaining edge track both shores. A newly ready point either has a full copied list and rises, or has a short complete list, permitting explicit notifications in the other direction. For a base edge the other endpoint must also be ready. For a child insertion at a previously ready base vertex the base does not change and only the attached child needs testing. Other marks use copying. All single-edit tests with old bits use bounded counts and constant-depth readiness.
+
+For the tree formula the zero case is a star of ordinary leaves, testable by centre degrees. Otherwise $t\ge1$. At a minimizing root only one demand above $t$ may go to a nonleaf, and that demand $p$ satisfies $p\le2t+1$. Every ordinary leaf is ready permanently, so even large demands towards leaves only need point increments. Maintain capped counts for all other small demands as above. Without an exceptional nonleaf, root readiness gives membership. Check both endpoints of root edits, using copying further down.
+
+For the exceptional nonleaf, call root points rows and its points columns. Rows enter when all other root tests pass. A row is live iff admitted and incident to at least $p$ ready columns. A column is live iff ready and adjacent to a live row. Two extensions to the [star cache](#star-quotas) are essential.
+
+* For each row keep up to $p$ explicit entries for initial ready neighbours and new edges to already ready columns. When a column becomes ready it is marked. Append it to its representative's successor list even if no admitted row is affected. Store at each explicit entry the length of its column's list at that moment. Traverse only the suffix after that offset, then all descendants, stopping after $p$ names. Every later successor copied that incidence. A nonexplicit incidence originated from a unique earlier neighbour. Seeds and copied entries are disjoint. This works even for newly admitted rows with no row peer and arbitrarily many older successors. [Lean forest](Lean/Incidence/KernelEntry.lean)
+* Only admitted dead rows contribute scores. On admission or a point increment retrieve the list, report if full, otherwise notify every listed column of the row's degree. A newly ready column seeing a live row immediately rises. Maintain this flag on direct insertions. Otherwise its named peer's witness supplies a sample affected row, if any. A score is witnessed by a neighbouring row of at least that degree. For each indexed row all or at least $t+1$ neighbouring ready columns score at least its degree. Scan the sample's list, filtering witnesses outside the batch. A maximum row's high scores must meet the $t$ peers since its degree is below $p\le2t+1$. Thus the largest retained score is exact. Report at saturation, otherwise notify only the winning row's new list, including all peers and the new column. This restores coverage, including after admitting rows during the history. [Lean overlap](Lean/Incidence/StarCache.lean)
+
+An insertion at a live row tests the child's old bit and readiness. At an unadmitted row just record the entry if applicable. Deeper marks use copying except for fresh activation of the exceptional column.
+
+### Lower bounds and single-edit controls
+
+Use [path incidence](docs/PATH-MATRIX.md#proof). Pad every unspecified slot from permanent complete type blocks, sharing padding within peer groups. An independent switch of size $k_{ab}$ gives an $a$ point exactly that many otherwise permanently supported identical $b$ neighbours, withholding the last incidence and marking that neighbour. For arbitrary membership use a maximum switch at each row. If $a$ has another neighbour type, read columns of that type each needing one incident row. Otherwise the $M$ identical $b$ points must themselves require the row point. Read columns of another type adjacent to $b$, attaching each to complete incident groups. Either version opens a whole row with one edit. The column bit is the exact intersection.
+
+For global tree reporting below the cut, $t=0$ uses the [nonstar matrix](#mutual) with all demands padded to one missing slot, or a star end demanding two or more as the meeting point below. For positive $t$ call demands above $t$ high. The following obstructions exhaust failure of the root criterion. [Lean alternatives](Lean/Incidence/KernelCut.lean)
+
+* A high source that cannot be a root has an ancestor demanding at least two children on the path to that source, or rerooting there would work. Put two sets of independent switches at the source type. Each nonzero cell has a private ancestor point needing two children, linked by two private paths to its row and column. Intermediate points need both neighbours. Each switch also needs a path.
+* Two distinct legal roots with high demands have a path of unit pairs between them. Switches facing off that path need an incident line. Give each nonzero cell a line between the corresponding switches.
+* For two high nonleaf children at one root, use one root point per nonzero cell. Rows and columns use respective groups of $t+1$ child points incident to their cells. In each group all but one are ready. Complete the last downward edge marking its parent in that group. Each cell has permanent padding leaving $t+1$ slots of each type. Groups need a live cell as parent.
+* One nonleaf demand $p\ge2(t+1)$ uses two groups of that same type at each cell with $p-2(t+1)$ padding. The count is $p-2$ plus the two switch bits.
+
+Each case has no promotion before a hit, and one hit supplies a feasible witness.
+
+For a nonempty remainder of size at least three use a circuit whose shared gates require both a predecessor and a successor at distinct ports of an internal turn. A private relay needs both neighbouring data points, including two distinct points on returns. At a branch a private AND fork needs one predecessor and two successors, counting repeated ports with multiplicity. OR offers several outgoing paths. The output needs an external predecessor. True inputs require the external end, false inputs have no successor. Any internal survivor forces the output by tracing predecessors, and a true input by tracing successors. Conversely a true proof tree from the output supplies every selected predecessor. [Lean semantics](Lean/Incidence/KernelGate.lean)
+
+Choose a demand achieving $g$, preferring a retained or downward direction. Close both external ends through a common control. Outside a simple cycle the two paths can leave and return along the same type edge with different private stations. One incident station is enough because any use forces both ends. Controls are as follows.
+
+* For a downward demand bring a chain from the base to its source and require all $g$ identical suppliers there. Each supplier needs the source. Each chain point needs both neighbours. For a retained demand from an internal type use a zero-length chain and route through a different neighbour type.
+* For a retained leaf with at least two internal types, the leaf needs all $g$ identical points of its neighbour type. Each needs that leaf and the same external stations of another internal type. Each station **must turn** to a different type to prevent the identical group filling both slots of a return.
+* For a retained leaf in a star use $g$ identical auxiliaries needing it and a single extra neighbour requiring it and an external station. This keeps the two paths from replacing a missing supplier.
+* On a simple cycle a downward control needs both cycle directions. For a cycle demand the source needs its predecessor and the whole group. The group needs the source and the next station which turns onwards. Choose the forward direction containing this demand, or a branching direction if available for a downward control.
+
+Withhold the last group incidence and mark its supplier. All logical points are dead initially. Opening promotes the output exactly on acceptance. For online reporting give every row and column a separate control. At each nonzero cell link them by two oppositely oriented private paths. Neither can survive without both controls and both work together at a hit. [Construction](scripts/kernel_wires.py) · [Port paths and parity of subdivisions](docs/TYPE-KERNEL.md#wires)
+
+If $g<M$ in a star, designated promotion at $M-1$ uses the [independent star signal](docs/STAR-QUOTAS.md#parallel) with padded fringe. A remaining edge uses [bicore switches](docs/CORE-CHANNELS.md#ports) and the [rectangle and forest](docs/STAR-QUOTAS.md#parallel) at two. A downward control there gates a necessary feedback-ring point or cycle-closing tail. Online it gates row and column points on one shore with a two-slot meeting point on the other. The extra type guarantees such an arm at the pair of twos. For arbitrary raw promises use the [turn observer](docs/PORT-STATES.md#online) or an adjacent fringe observer at an already padded output on the appropriate shore.
+
+### Full cliques and scope
+
+In the empty case expand each parent position into its prescribed child positions. Require adjacency along the tree and distinct names for same-type siblings. Full position cliques are maximal and their union of names is exactly the live set. Extend any live point first up to a root, then fill all remaining slots. For births split by the exact nonempty subset of position edges using the inserted edge. One edit may recur in a single assignment. Each disjoint case is a full acyclic join with disequalities, hence linear preprocessing and constant delay by [Bagan, Durand and Grandjean, Theorem 19](https://webusers.imj-prg.fr/~arnaud.durand/papers/BDGlongversion.pdf#page=25). With $h$ child slots try lists shorter than $h$ first. Every larger list can extend a partial distinct choice. Bottom-up filtering and parent-first enumeration give a direct implementation. Nonempty remainders inherit the [parity exclusion](#port-states).
+
+[Protected triangles and butterflies](docs/PORT-STATES.md#transfer) preserve these role-specific edits. The four Lean modules check semantic steps. Physical realizations, complexity costs and the enumerator have written proofs. [Scope](docs/TYPE-KERNEL.md#scope)
+
 <a name="star-quotas"></a>
 
 ## Exact online thresholds for coloured incidence stars

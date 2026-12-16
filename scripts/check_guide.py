@@ -56,6 +56,11 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'type-kernel':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'TYPE-KERNEL.md#{key}' for key in ('result', 'half', 'lower', 'wires', 'clique')}
+                        <= set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing comparison for connected type graphs')
             if match[1] == 'star-quotas':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'STAR-QUOTAS.md#{key}' for key in ('result', 'half', 'lower', 'parallel', 'clique')}
@@ -111,6 +116,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/TYPE-KERNEL.md#{label}' for label in
+                 ('result', 'trim', 'half', 'upper', 'lower', 'wires', 'clique', 'scope')}
+                <= set(all_links) and {'#type-kernel', 'THEOREMS.md#type-kernel',
+                    'docs/PRIORITY.md#type-kernel', 'scripts/type_kernel.py',
+                    'scripts/kernel_wires.py', 'scripts/check_type_kernel.py'} <= set(all_links)
+                and {f'Lean/Incidence/Kernel{mod}.lean' for mod in
+                     ('Peel', 'Cut', 'Entry', 'Gate')} <= set(all_links),
+                f'{path} missing evidence for connected type graphs')
         require({f'docs/STAR-QUOTAS.md#{label}' for label in
                  ('result', 'projection', 'half', 'upper', 'lower', 'parallel', 'clique', 'scope')}
                 <= set(all_links) and {'#star-quotas', 'THEOREMS.md#star-quotas',
@@ -552,6 +565,20 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/TYPE-KERNEL.md', 'THEOREMS.md'):
+        start, end = ('result', 'trim') if name.startswith('docs/') else ('type-kernel', 'star-quotas')
+        body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        section = body.split(f'<a name="{end}"></a>', 1)[0]
+        rows = [s.split('|') for s in section.splitlines() if s.startswith('| ')][1:]
+        require([[c.strip() for c in r[3:5]] for r in rows] ==
+                [[g, '$M$'] for g in (r'$\min_r g_r$', '$D$', '$D$', '$M$')] and
+                [re.findall(r'AC⁰|NL|L|P', r[2]) for r in rows] ==
+                [['AC⁰'], ['L', 'P'], ['NL', 'P'], ['NL', 'P']],
+                f'{name} inconsistent connected template table')
+        if not name.startswith('README'):
+            require(r'g_r=\max\left(A_r,\ \max_{b\in L_r}\lfloor k_{rb}/2\rfloor,\ '
+                    r'\max_{b,c\in L_r,\ b\ne c}\min(k_{rb},k_{rc})\right)' in section,
+                    f'{name} inconsistent root formula')
     for name in ('README.md', 'README.zh.md', 'docs/STAR-QUOTAS.md', 'THEOREMS.md'):
         start, end = ('result', 'projection') if name.startswith('docs/') else ('star-quotas', 'port-states')
         body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
@@ -692,7 +719,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

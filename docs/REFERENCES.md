@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Connected templates · 连通类型图**　[English proof](../THEOREMS.md#type-kernel) · [中文证明](TYPE-KERNEL.md#result) · [归属](PRIORITY.md#type-kernel) · [Twins on both shores](https://arxiv.org/pdf/2611.04900#page=11) · [Multilayer cores](https://fgullo.github.io/files/papers/CIKM17_MLCores.pdf#page=2) · [Acyclic joins with inequalities, Thm. 19](https://webusers.imj-prg.fr/~arnaud.durand/papers/BDGlongversion.pdf#page=25) · [Dynamic bicore, Prop. 6](https://arxiv.org/pdf/2509.13584#page=19)
+
 **Incidence stars · 关联核**　[English proof](../THEOREMS.md#star-quotas) · [中文证明](STAR-QUOTAS.md#result) · [逐项核查](PRIORITY.md#star-quotas) · [Incidence pruning](https://arxiv.org/pdf/2301.06712#page=4) · [Hypergraphs and factor graphs](https://arxiv.org/pdf/2307.15346#page=1) · [Dynamic set intersection](https://arxiv.org/pdf/1407.6755#page=2) · [Dynamic aggregations](https://arxiv.org/pdf/2607.23881#page=1)
 
 **Two-ended records · 双端配额**　[English proof](../THEOREMS.md#port-states) · [中文证明](PORT-STATES.md#result) · [逐项核查](PRIORITY.md#port-states) · [Warning Propagation, Lemma 3.1](https://arxiv.org/pdf/1503.09030#page=7) · [Multi-type messages](https://arxiv.org/pdf/2111.15577#page=1) · [Bi-core decomposition, `5](https://jshun.csail.mit.edu/bicore.pdf#page=9) · [Bipartite core, Prop. 6](https://arxiv.org/pdf/2509.13584#page=19)

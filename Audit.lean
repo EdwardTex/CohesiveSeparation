@@ -68,6 +68,10 @@ import QuotaUpdate
 import QuotaForest
 import QuotaPorts
 import QuotaGate
+import KernelPeel
+import KernelCut
+import KernelEntry
+import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
@@ -2630,6 +2634,30 @@ import SilentBitruss
 #print axioms PortWitness.extract
 #print axioms PortWitness.build
 #print axioms PortWitness.positions
+
+#print axioms KernelPeel.bounded
+#print axioms KernelPeel.unique
+#print axioms KernelPeel.restrictLive
+#print axioms KernelPeel.baseBit
+#print axioms KernelPeel.lift
+#print axioms KernelPeel.kernel
+#print axioms KernelPeel.complete
+#print axioms KernelPeel.rebuild
+#print axioms KernelCut.halfCase
+#print axioms KernelCut.alternatives
+#print axioms KernelCut.discount
+#print axioms KernelEntry.sample
+#print axioms KernelEntry.correct
+#print axioms KernelEntry.recover
+#print axioms KernelEntry.once
+#print axioms KernelEntry.preserve
+#print axioms KernelEntry.short
+#print axioms KernelGate.sound
+#print axioms KernelGate.source
+#print axioms KernelGate.build
+#print axioms KernelGate.test
+#print axioms KernelGate.reachesEnd
+#print axioms KernelGate.matrix
 
 #print axioms StarCache.meet
 #print axioms StarCache.probe

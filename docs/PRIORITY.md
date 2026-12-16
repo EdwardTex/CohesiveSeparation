@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -213,17 +213,33 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 **Search limits.** Queries included `k q core incidence hypergraph`, `heterogeneous k-core percolation`, `degree threshold dynamic query aggregation`, `twins core maintenance` and `dynamic set intersection high frequency duplicated rows`. The comparison concerns single-incidence promises on preloaded instances. Related aggregation and restricted-update models still need theorem-level checks. No priority claim follows from the absence of an exact keyword match.
 
 
+<a name="type-kernel"></a>
+
+## 14. 连通正配额模板的两道精确门槛
+
+**2026-12-16。** [中文定理](TYPE-KERNEL.md#result) · [English proof](../THEOREMS.md#type-kernel)。限定连通简单类型图、至少三类、每条类型边双向正配额、一条数据边插入、插后同型同邻且给一名代表。已知工具与本次新增推理分开列出。
+
+| 核查阶段 | 最接近的结果 | 如何处理 |
+|---|---|---|
+| 从星推广到一般类型图 | [多层核定义，第 2 页](https://fgullo.github.io/files/papers/CIKM17_MLCores.pdf#page=2)按层使用度向量。[沿边消息引理 3.1](https://arxiv.org/pdf/1503.09030#page=7)已用父点扣减描述核。另见[剩余端口](#port-states) | [删除类型、计算资格和读静态类别](TYPE-KERNEL.md#trim)沿用已有剥离和消息方法。类型依赖可通过分层加补点表示，不能把换一种图表示当作优先权依据。 |
+| 反查同邻点与剥离 | Bressan 等 [定义 2.2、2.3](https://arxiv.org/pdf/2611.04900#page=11)对点和超边都使用相同关联邻域，并在[消去过程中合并同邻项](https://arxiv.org/pdf/2611.04900#page=16) | 同邻关系本身有先例。该消去过程会合并名字，本页配额按不同名字计数。例如果有两个同邻对象且需求恰为二，直接合并会丢失一份支撑。仍须区分静态压缩与插后承诺。 |
+| 检查常数时间上界 | [动态聚合查询模型](https://arxiv.org/pdf/2607.23881#page=3)计空库更新的摊还时间。[星形半数证明](#star-quotas)只要求在固定死行上恢复短名单 | **候选贡献**为[合法根公式及动态入选](TYPE-KERNEL.md#half)。只对还有孩子的两个方向取较小配额，大的普通叶配额可逐项处理。记录后继序列的进入位置允许事后查询此前未入选的行。计费从预装完成后开始，只对全程无晋升的全局历史要求每步常数时间。 |
+| 反查困难侧和反例 | Couto 与 Fernandes [命题 6](https://arxiv.org/pdf/2509.13584#page=19)给二部核动态归约。[Pătraşcu 定理 2](https://arxiv.org/pdf/1010.3783#page=4)和[路径矩阵](PATH-MATRIX.md#proof)提供下界来源 | [四类树障碍](TYPE-KERNEL.md#lower)与[双向线路](TYPE-KERNEL.md#wires)把这些界接到同一参数。候选增量包括一种端点折减何时消失的充要条件，即比较原最大值与单边或星折减后的整表最大值。实图测试排除了允许同邻组后的第一站直接返回的接线。 |
+| 复核团枚举优先权 | Bagan、Durand 和 Grandjean [定义与定理 19](https://webusers.imj-prg.fr/~arnaud.durand/papers/BDGlongversion.pdf#page=25)覆盖带不等约束的自由连通无环查询 | [位置团](TYPE-KERNEL.md#clique)按使用编辑边的确切位置集拆分后，每一项都直接适用。线性预处理和常数延迟归已有理论。本项目给出具体的成员等价、拆分和验证。 |
+
+**Search limits.** Searches included `false twins core maintenance`, `twin vertices k-core dynamic graph decomposition`, `dynamic bipartite core maintenance twin neighborhoods`, `fixed pattern core typed degree requirements arc consistency`, `multilayer core heterogeneous network`, `update dependent query maintenance` and `acyclic conjunctive queries inequalities constant delay`. Priority remains open for the joint cut under post-edit neighbourhood equality. The comparison does not exhaust restricted dynamic joins, vertex activation indices or unpublished work. [Formal coverage](TYPE-KERNEL.md#scope)
+
 <a name="process"></a>
 
-## 14. 复查记录与下一轮
+## 15. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) |
-| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) |
-| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) |
+| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) |
 
 [导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献的对照节，另查本轮候选标记与检索边界。论文是否直接蕴含命题仍需核对原文。
 

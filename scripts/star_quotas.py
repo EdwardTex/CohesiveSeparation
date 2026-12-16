@@ -55,7 +55,30 @@ def peel(s, labels, n, edges):
         active = fresh
 
 
-class Half:
+class Scores:
+    """Coverage updates shared by fixed and growing sets of indexed rows."""
+
+    def refresh(self, x, neighbours):
+        for y in neighbours:
+            if self.score[y] < len(neighbours):
+                self.score[y], self.arg[y] = len(neighbours), x
+
+    def top(self, y, z):
+        # z is an arbitrary dead heavy neighbour. Discard witnesses outside y's row.
+        return max((self.score[r], self.arg[r]) for r in self.near(z)
+                   if self.arg[r] in self.g.row[y])
+
+    def batch(self, y, representative, z):
+        # The new centre has not entered the ready lists yet.
+        value, x = self.top(y, z)
+        if value + 1 >= self.p:
+            return True
+        self.links[representative].append(y)
+        self.refresh(x, self.near(x))
+        return False
+
+
+class Half(Scores):
     """Only dead heavy leaves are indexed. All adjacency is held by the caller."""
 
     def __init__(self, g, heavy):
@@ -79,31 +102,12 @@ class Half:
                     todo.append(z)
         return found
 
-    def refresh(self, x, neighbours):
-        for y in neighbours:
-            if self.score[y] < len(neighbours):
-                self.score[y], self.arg[y] = len(neighbours), x
-
     def point(self, x, y):
         self.base[x].add(y)
         a = self.near(x)
         if len(a) >= self.p:
             return True
         self.refresh(x, a)
-        return False
-
-    def top(self, y, z):
-        # z is an arbitrary dead heavy neighbour. Discard witnesses outside y's row.
-        return max((self.score[r], self.arg[r]) for r in self.near(z)
-                   if self.arg[r] in self.g.row[y])
-
-    def batch(self, y, representative, z):
-        # The new centre has not entered the ready lists yet.
-        value, x = self.top(y, z)
-        if value + 1 >= self.p:
-            return True
-        self.links[representative].append(y)
-        self.refresh(x, self.near(x))
         return False
 
 

@@ -31,6 +31,10 @@ defaultTargets = [
   "QuotaForest",
   "QuotaPorts",
   "QuotaGate",
+  "KernelPeel",
+  "KernelCut",
+  "KernelEntry",
+  "KernelGate",
   "StarCache",
   "StarTrace",
   "StarLayers",
@@ -1559,6 +1563,22 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "PortWitness"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "KernelPeel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "KernelCut"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "KernelEntry"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "KernelGate"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

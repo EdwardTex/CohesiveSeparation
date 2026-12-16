@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Connected templates · 连通模板 | [KernelPeel](Incidence/KernelPeel.lean) · [KernelCut](Incidence/KernelCut.lean) · [KernelEntry](Incidence/KernelEntry.lean) · [KernelGate](Incidence/KernelGate.lean) | [底部、根、入选与双向门](../docs/TYPE-KERNEL.md#scope) |
 | Incidence stars · 关联星 | [StarLayers](Incidence/StarLayers.lean) · [StarEdit](Incidence/StarEdit.lean) · [StarCache](Incidence/StarCache.lean) · [StarTrace](Incidence/StarTrace.lean) | [投影、端点、分数与名单](../docs/STAR-QUOTAS.md#scope) |
 | Two-ended records · 双端配额 | [PortMessages](Incidence/PortMessages.lean) · [PortDepth](Incidence/PortDepth.lean) · [PortShape](Incidence/PortShape.lean) · [PortWitness](Incidence/PortWitness.lean) | [父点删补、分量和树赋值](../docs/PORT-STATES.md#scope) |
 | Mutual support · 双向单位需求 | [MutualSupport](Incidence/MutualSupport.lean) · [MutualEdit](Incidence/MutualEdit.lean) · [MutualGap](Incidence/MutualGap.lean) · [MutualMatrix](Incidence/MutualMatrix.lean) | [消息重建、树证书、同态、冻结与矩阵](../docs/MUTUAL.md#scope) |

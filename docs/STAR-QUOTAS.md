@@ -2,6 +2,8 @@
 
 [双语首页](../README.zh.md#star-quotas) · [English proof](../THEOREMS.md#star-quotas) · [首创性核查](PRIORITY.md#star-quotas) · [分类、索引和枚举](../scripts/star_quotas.py) · [独立复验](../scripts/check_star_quotas.py)
 
+[后续一般定理](TYPE-KERNEL.md#result)把这里的星形公式推广到任意连通简单正配额模板，允许批量计数中的行也在更新中加入。
+
 <a name="result"></a>
 
 ## 1. 每种颜色有两项配额
