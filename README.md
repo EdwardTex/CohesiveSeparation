@@ -4,6 +4,8 @@
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
+**[Our result on twins and old tables](#clones)**　How much information do we need to detect a promotion, identify one particular survivor or count new maximal cliques?
+
 **[Our unifying theorem](#lift)**　For ordinary cliques, transitive tournaments and uniform hypercliques, the first promotion threshold equals the minimum cost of one static support test. [Lean proof](Lean/Incidence/FaceBudget.lean) · [One arc attains three thresholds](#levels) · [When one lookup suffices](#tags)
 
 | Readout | Objects | What counts |
@@ -31,6 +33,27 @@
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="clones"></a>
+
+### How many identical neighborhoods make an update easy?
+
+**Our result · One more twin changes the complexity of a single update.** Insert $xz$ at fixed support $B\ge3$. After insertion, at least $t$ other vertices have the same open neighborhood as $x$. In a directed graph compare both directions and insert one arc. The table below assumes the correct old bits for this threshold. “Any” asks if some old object enters the level. “Specified” tests one given old object.
+
+| Query with old bits | $t\le B-2$ | $t=B-1$ | $t\ge B$ |
+|---|---|---|---|
+| [Core, any vertex](docs/CLONES.md#core) | P-complete | **AC⁰** | AC⁰ |
+| [Core, specified vertex](docs/CLONES.md#core) | P-complete | P-complete | **AC⁰** |
+| [Truss, either query](docs/CLONES.md#cone) | P-complete | P-complete | **AC⁰** |
+| [D-Truss, both quotas $B$, either query](docs/CLONES.md#flow) | P-complete | P-complete | **AC⁰** |
+
+**Without the old bits**, [Core at $B-1$](docs/CLONES.md#raw) and [Truss even at $B$](docs/CLONES.md#cone) remain P-complete. The same [replacement proof](docs/CLONES.md#cover) gives [static compression for seven models](docs/CLONES.md#models) and [table recovery after mixed edits](docs/CLONES.md#read).
+
+**Sharp freezing bounds across all seven inputs.** For $B\ge2$, to freeze every object avoiding $x$, the worst case needs $B$ other copies for Core and triangle or simplex support, and $B+1$ for butterfly and intersection support. [Matching examples](docs/CLONES.md#sharp)
+
+**What about Clique?** We can freeze **every** old Core and Truss level, lose no maximal cliques and still make the births correspond one-to-one with the maximal cliques of any input graph. [Construction and #P-completeness](docs/CLONES.md#facets)
+
+[中文证明](docs/CLONES.md#result) · [English proof](THEOREMS.md#clones) · [Physical graph checks](scripts/check_clones.py) · [Lean scope and open cases](docs/CLONES.md#audit)
 
 <a name="births"></a>
 
@@ -385,6 +408,9 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Compression and mixed edits.** | [CloneSupport](Lean/Incidence/CloneSupport.lean) · [Proof](docs/CLONES.md#read) |
+| **Two Core queries and exact hub projections.** | [CloneCore](Lean/Incidence/CloneCore.lean) · [CloneCone](Lean/Incidence/CloneCone.lean) · [Proof](docs/CLONES.md#cone) |
+| **Two rotations, maximality and level certificates.** | [CloneFlow](Lean/Incidence/CloneFlow.lean) · [CloneFacet](Lean/Incidence/CloneFacet.lean) · [Proof](docs/CLONES.md#facets) |
 | **Exact product for multiple demands and distinct tags.** | [RowKeys](Lean/Incidence/RowKeys.lean) · [TagProduct](Lean/Incidence/TagProduct.lean) · [TagCut](Lean/Incidence/TagCut.lean) · [Proof](docs/TAGGED.md#product) |
 | **Physical edits and sharp budgets.** | [TagHost](Lean/Incidence/TagHost.lean) · [TagBudget](Lean/Incidence/TagBudget.lean) · [TagSharp](Lean/Incidence/TagSharp.lean) · [Proof](docs/TAGGED.md#budget) |
 | **Substitutions, freezing and recovery.** | [TagTwin](Lean/Incidence/TagTwin.lean) · [TagCopy](Lean/Incidence/TagCopy.lean) · [TagLookup](Lean/Incidence/TagLookup.lean) · [Proof](docs/TAGGED.md#read) |
@@ -451,9 +477,9 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
-| Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
+| Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) · [Two query thresholds](docs/CLONES.md#core) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
 | Directed | [(1,1) NL-complete](docs/GAP.md#three) · [In/out (3,3) P-complete](ATLAS.md#directed) | [Unit target LB](docs/GAP.md#cost) · [Frozen LB](ATLAS.md#directed) | [NL case in NC²](docs/GAP.md#three) · [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] |
-| Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] |
+| Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) · [Twin columns](docs/CLONES.md#raw) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] |
 | Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Any nonunit positive profile in ≥3 parts P-complete](docs/QUOTA.md#vertex) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) · [unit-rate windows](docs/SLIDE-CORE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE-CORE.md#cost) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
 | Signed | [Positive/negative minima (3,1) P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
@@ -467,13 +493,13 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
-| Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) · [Keyed updates with swaps](docs/TAGGED.md#online) | [L vs P at support 2](docs/HUBS.md#boundary) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
-| Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
-| Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
+| Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Twin threshold](docs/CLONES.md#cone) | [L vs P at support 2](docs/HUBS.md#boundary) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
+| Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) · [One arc with old bits](docs/CLONES.md#flow) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
+| Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) · [Butterfly copies](docs/CLONES.md#models) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Any gap and positive quotas](docs/QUOTA.md#result) · [Any gap at unit demands](docs/GAP.md#result) · [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Quota LB](docs/QUOTA.md#cost) · [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
-| Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) · [unit-rate windows](docs/SLIDE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE.md#cost) | [P barrier](docs/TEMPORAL.md#truss) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
+| Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) · [unit-rate windows](docs/SLIDE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE.md#cost) · [Mixed edits](docs/CLONES.md#read) | [P barrier](docs/TEMPORAL.md#truss) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) · [equal counts](docs/EXCHANGE.md#signed) · [batches](docs/BATCH-CAP.md#result) | [P barrier](docs/HUB-TRANSFER.md#other) · [old table](docs/EXCHANGE.md#test) · [batch AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
-| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Keyed updates with swaps](docs/TAGGED.md#online) | [Both P barriers](docs/UNIFORM.md#results) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
+| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Copy bounds](docs/CLONES.md#models) | [Both P barriers](docs/UNIFORM.md#results) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
 
@@ -485,7 +511,7 @@ Static existence asks for a clique of a given size. The size is part of the inpu
 
 | Graph | Static existence | Dynamic existence LB | Parallel existence | Proof inputs and related work |
 |---|---|---|---|---|
-| Undirected | [Clique NP-complete](ATLAS.md#clique-transfer) | [Triangle](ATLAS.md#clique-transfer) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [maintenance][mc] |
+| Undirected | [Clique NP-complete](ATLAS.md#clique-transfer) | [Triangle](ATLAS.md#clique-transfer) · [Counting under full freezing](docs/CLONES.md#facets) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [maintenance][mc] |
 | Directed | [Bidirected clique and induced transitive tournament NP-complete](ATLAS.md#clique-transfer) | [Three vertices](ATLAS.md#clique-transfer) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [enumeration](docs/ENUMERATION.md#delay) |
 | Bipartite | [(p,q)-biclique NP-complete](ATLAS.md#biclique) | [Four-cycle](ATLAS.md#biclique) | [Fixed shores in AC⁰](ATLAS.md#fixed-size) | [Balanced biclique][bi] · [maintenance][mb] |
 | Multipartite | [Variable parts NP-complete](ATLAS.md#clique-transfer) | [Three-part triangle](ATLAS.md#clique-transfer) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
@@ -572,7 +598,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [327 modules](lakefile.toml) · [1728 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [332 modules](lakefile.toml) · [1763 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

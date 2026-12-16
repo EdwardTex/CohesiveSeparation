@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**同邻点能替代多少计算？** [七图型替换判据](docs/CLONES.md#models)给出逐轮压缩和混合增删的查表条件。[精确分界](docs/CLONES.md#result)比较 Core、Truss 和双需求 D-Truss。即使把全部旧层号给出，[新生极大团计数](docs/CLONES.md#facets)仍为 #P 完全。
+
 **同一实例的静态、动态、并行差别。** 从[二部 Core 到按键计数的 Truss](docs/TAGGED.md#hard)，固定支撑至少三，原图上的指定成员和一步晋升都是 P 完全。插入端点有合格替代且给正确旧表时，[整表恢复在一致 AC⁰](docs/TAGGED.md#read)。逐次提供对换时，[三个计数](docs/TAGGED.md#online)就能精确求出本步旧对象晋升数。
 
 **一个静态测试给出三类图的动态门槛。** 固定 $d=r-p\ge0,\ m=s-p>d,\ k\ge2$。最小新生数等于[通过局部支撑测试的最少极大面数](docs/FACE-LIFT.md#result)，允许失效也无法更省。[Lean 跨模型比较](Lean/Incidence/FaceBudget.lean)证明三均匀超团门槛 ≤ 传递锦标赛门槛 ≤ 普通团门槛。[指定判定的复杂度](docs/FACE-LIFT.md#scope)依赖独立归约。

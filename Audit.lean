@@ -25,6 +25,11 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import CloneSupport
+import CloneCone
+import CloneFlow
+import CloneCore
+import CloneFacet
 import RowKeys
 import TagProduct
 import TagTwin
@@ -584,6 +589,41 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms CloneSupport.rules
+#print axioms CloneSupport.invariant
+#print axioms CloneSupport.pool
+#print axioms CloneSupport.transfer
+#print axioms CloneSupport.freeze
+#print axioms CloneSupport.rounds
+#print axioms CloneSupport.lookup
+#print axioms CloneSupport.mixed
+#print axioms CloneCone.stable
+#print axioms CloneCone.extend
+#print axioms CloneCone.greatest
+#print axioms CloneCone.slice
+#print axioms CloneCone.common
+#print axioms CloneCone.allUsed
+#print axioms CloneCone.forced
+#print axioms CloneCone.tight
+#print axioms CloneCone.edge
+#print axioms CloneCone.loose
+#print axioms CloneFlow.upper
+#print axioms CloneFlow.neighbors
+#print axioms CloneFlow.reverse
+#print axioms CloneFlow.reverseEdge
+#print axioms CloneFlow.realize
+#print axioms CloneFlow.both
+#print axioms CloneCore.degree
+#print axioms CloneCore.block
+#print axioms CloneCore.outside
+#print axioms CloneCore.global
+#print axioms CloneCore.raw
+#print axioms CloneFacet.keep
+#print axioms CloneFacet.localized
+#print axioms CloneFacet.zero
+#print axioms CloneFacet.count
+#print axioms CloneFacet.exact
+#print axioms CloneFacet.frozen
 #print axioms RowKeys.extensions
 #print axioms RowKeys.stable
 #print axioms RowKeys.greatest

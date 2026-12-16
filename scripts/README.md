@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Twin thresholds · 同邻点 | [Old tables](../docs/CLONES.md#result) · [Full labels](../docs/CLONES.md#facets) | [Single and mixed edits, maximal cliques](check_clones.py) |
 | Fixed rank · 固定秩 | [Projections](../docs/RANK-CAP.md) · [Edit degree](../docs/EDIT-DEGREE.md) | [Tables](rank_cap.py) · [Rank and budgets](check_rank_cap.py) · [Single center](check_star_batch.py) |
 | Known lists and defects · 已知表与缺陷 | [Fixed budgets](../docs/KNOWN-GAP.md) | [Completion](constant_cap.py) · [Tests](check_constant_cap.py) · [Defects](defect_delta.py) · [Tests](check_defect_delta.py) |
 | Net changes · 联合净差 | [Regions](../docs/NET-ROUTE.md) · [Budget](../docs/NET-CAP.md) | [Snapshot and prefix checks](check_net_route.py) · [Sequential budget simulation](net_cap.py) |

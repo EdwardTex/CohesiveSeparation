@@ -64,6 +64,13 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'Lean/Incidence/Clone{name}.lean' for name in
+                 ('Support', 'Core', 'Cone', 'Flow', 'Facet')} <= evidence
+                and {f'docs/CLONES.md#{section}' for section in
+                     ('result', 'cover', 'models', 'sharp', 'read', 'core', 'raw', 'cone', 'flow', 'facets', 'audit')}
+                <= set(all_links)
+                and {'#clones', 'THEOREMS.md#clones', 'scripts/check_clones.py'} <= set(all_links),
+                f'{path} missing twin thresholds, full-label separation or proof scope')
         require({'Lean/Incidence/RowKeys.lean'} | {f'Lean/Incidence/Tag{name}.lean' for name in
                  ('Product', 'Cut', 'Host', 'Budget', 'Sharp', 'Twin', 'Copy', 'Lookup', 'Lift', 'Count', 'Partner')}
                 <= evidence

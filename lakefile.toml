@@ -10,6 +10,7 @@ defaultTargets = [
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
   "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
   "TagTwin", "TagCopy", "TagSharp", "TagLookup", "TagLift", "TagCount", "TagPartner",
+  "CloneSupport", "CloneCone", "CloneFlow", "CloneCore", "CloneFacet",
   "RowKeys", "TagProduct", "TagCut", "TagHost", "TagBudget",
   "FaceThin", "FaceAdjoin", "FaceInsert", "FaceGlobal", "FaceOriented", "FaceJoint", "FaceBudget",
   "FaceEighteenWidth", "FaceInteger", "FaceRidge", "FaceDirectedRate",
@@ -1115,4 +1116,24 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "TagPartner"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CloneSupport"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CloneCone"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CloneFlow"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CloneCore"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CloneFacet"
 srcDir = "Lean/Incidence"

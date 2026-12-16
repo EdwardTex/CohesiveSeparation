@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| How many twins suffice? 同邻点何时足够？ | [七类输入](CLONES.md#models) · [判定分界](CLONES.md#result) | [全层号冻结与计数](CLONES.md#facets) · [English](../THEOREMS.md#clones) |
 | When does one old bit suffice? 一次查表何时足够？ | [同键替代](TAGGED.md#read) · [在线计数](TAGGED.md#online) | [二部 Core 到按键 Truss](TAGGED.md#hard) · [English](../THEOREMS.md#tags) |
 | When does local support suffice? 局部支撑何时足够？ | [真实晋升](FACE-LIFT.md#result) · [旧支撑上限](FACE-LIFT.md#host) | [模型比较](FACE-LIFT.md#models) · [English](../THEOREMS.md#lift) |
 | Can parts change the threshold exponentially? 分部会引起指数差距吗？ | [五圈乘积](FACE-PROFILE.md#separation) | [Lean](../Lean/Incidence/FacePentagons.lean) · [复验](../scripts/check_face_profile.py) |
