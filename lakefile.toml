@@ -111,6 +111,11 @@ defaultTargets = [
   "MenuCode",
   "MenuContact",
   "MenuWeight",
+  "CoreForest",
+  "ForestLoss",
+  "ForestProbes",
+  "ForestClock",
+  "ForestLift",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2075,6 +2080,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "MenuWeight"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoreForest"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForestLoss"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForestProbes"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForestClock"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ForestLift"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

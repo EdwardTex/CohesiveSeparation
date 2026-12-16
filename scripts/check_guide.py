@@ -9,6 +9,10 @@ LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
 PROFILE_DOCS = {
+    'core-forest': (('result', 'cuts', 'image', 'converse', 'probes', 'clock', 'lift', 'scope'),
+                    ('TBD2024.pdf#page=5', '2505.07604#page=1', 'LIPIcs.CCC.2017.27.pdf#page=7',
+                     '2410.02665#page=9', 'STACS.2025.66.pdf', '2509.13584#page=15'),
+                    ('CoreForest', 'ForestLoss', 'ForestProbes', 'ForestClock', 'ForestLift')),
     'menu-shift': (('result', 'cost', 'code', 'guard', 'degree', 'contact', 'four', 'weight', 'scope'),
                    ('S0895480101384633', '10.1016/j.tcs.2008.08.034', 'p2185-qin.pdf#page=2',
                     '2309.11843#page=3', 'p1546-liao.pdf#page=3', 'icdt_asy.pdf#page=2'),
@@ -374,6 +378,8 @@ def check(path):
             needed.update(f'Lean/Incidence/{m}.lean' for m in modules)
             needed.update((f'#{tag}', f'THEOREMS.md#{tag}', f'docs/PRIORITY.md#{tag}',
                            f'scripts/check_{stem}.py'))
+            if tag == 'core-forest':
+                needed.update(('scripts/check_forest_clock.py', 'scripts/check_forest_lift.py'))
             if tag == 'menu-shift':
                 needed.add('scripts/check_menu_hosts.py')
             if tag == 'batch-game':
@@ -1345,7 +1351,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

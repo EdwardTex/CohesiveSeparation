@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Core forests · 核层森林 | [Proof](../docs/CORE-FOREST.md#result) · [Review](../docs/PRIORITY.md#core-forest) | [python3 -B scripts/check_core_forest.py](check_core_forest.py) · [python3 -B scripts/check_forest_clock.py](check_forest_clock.py) · [python3 -B scripts/check_forest_lift.py](check_forest_lift.py) |
 | Shared inputs · 共用记录 | [Proof](../docs/MENU-SHIFT.md#result) · [Review](../docs/PRIORITY.md#menu-shift) | [python3 -B scripts/check_menu_shift.py](check_menu_shift.py) · [python3 -B scripts/check_menu_hosts.py](check_menu_hosts.py) |
 | Rounds · 限轮查询 | [Proof](../docs/BATCH-GAME.md#result) · [Review](../docs/PRIORITY.md#batch-game) | [python3 -B scripts/check_batch_game.py](check_batch_game.py) · [python3 -B scripts/check_batch_parts.py](check_batch_parts.py) |
 | Exact recovery · 精确恢复 | [Proof](../docs/EXACT-PROBES.md#result) · [Review](../docs/PRIORITY.md#exact-probes) | [python3 -B scripts/check_exact_probes.py](check_exact_probes.py) · [Physical host](check_probe_channels.py) |

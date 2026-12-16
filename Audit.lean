@@ -148,6 +148,11 @@ import MenuGuard
 import MenuCode
 import MenuContact
 import MenuWeight
+import CoreForest
+import ForestLoss
+import ForestProbes
+import ForestClock
+import ForestLift
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3292,6 +3297,46 @@ import SilentBitruss
 
 #print axioms MenuWeight.indistinguishable
 #print axioms MenuWeight.dichotomy
+
+#print axioms CoreForest.mono
+#print axioms CoreForest.inside
+#print axioms CoreForest.separator
+#print axioms CoreForest.necessary
+#print axioms CoreForest.first
+#print axioms CoreForest.lastGap
+#print axioms CoreForest.build
+
+#print axioms ForestLoss.lower
+#print axioms ForestLoss.stable
+#print axioms ForestLoss.anti
+#print axioms ForestLoss.transfer
+#print axioms ForestLoss.separator
+#print axioms ForestLoss.first
+#print axioms ForestLoss.nextGap
+#print axioms ForestLoss.build
+
+#print axioms ForestProbes.interval
+#print axioms ForestProbes.nested
+#print axioms ForestProbes.ideal
+#print axioms ForestProbes.transitive
+#print axioms ForestProbes.meet
+#print axioms ForestProbes.splice
+#print axioms ForestProbes.walk
+#print axioms ForestProbes.minimum
+
+#print axioms ForestClock.left
+#print axioms ForestClock.right
+#print axioms ForestClock.sensitive
+#print axioms ForestClock.fresh
+#print axioms ForestClock.account
+#print axioms ForestClock.project
+
+#print axioms ForestLift.spoke
+#print axioms ForestLift.cross
+#print axioms ForestLift.auxiliary
+#print axioms ForestLift.remainingB
+#print axioms ForestLift.remainingC
+#print axioms ForestLift.rounds
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

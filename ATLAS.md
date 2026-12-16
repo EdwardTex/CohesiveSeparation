@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**哪些核层能一起变化？** [插入与删除](docs/CORE-FOREST.md#image) · [限轮分类](docs/CORE-FOREST.md#result) · [同图保持三种读数](docs/CORE-FOREST.md#lift) · [先例](docs/PRIORITY.md#core-forest)
+
 **同一批输入。** [四路实现与记录数](docs/MENU-SHIFT.md#four) · [有向与时序每位一条](docs/MENU-SHIFT.md#degree) · [查新](docs/PRIORITY.md#menu-shift)
 
 **限轮查询。** [七类宿主与包长](docs/BATCH-GAME.md#result) · [按轮强制顺序](docs/BATCH-GAME.md#slots) · [先例](docs/PRIORITY.md#batch-game)

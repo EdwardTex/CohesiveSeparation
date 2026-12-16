@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#exact-probes) · [English proof](../THEOREMS.md#exact-probes) · [逐项查新](PRIORITY.md#exact-probes) · [复算](../scripts/check_exact_probes.py)
 
+[核层森林](CORE-FOREST.md#result)处理一般团在单记录标量核下的限轮恢复。
+
 [后续分类](BATCH-GAME.md#result)处理任意达标团与固定轮数。有关有限预算和包长仍开放的部分见[范围](BATCH-GAME.md#scope)。
 
 <a name="result"></a>
