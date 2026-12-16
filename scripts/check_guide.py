@@ -64,6 +64,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/EVENT-INDEX.md#{label}' for label in
+                 ('result', 'link', 'query', 'trace', 'key', 'algorithm', 'lower', 'scope')}
+                <= set(all_links) and {'#event-index', 'THEOREMS.md#event-index',
+                    'docs/PRIORITY.md#index', 'scripts/event_index.py',
+                    'scripts/check_event_index.py'} <= set(all_links)
+                and {f'Lean/Incidence/Event{mod}.lean' for mod in
+                     ('Rollback', 'History', 'Band', 'Stream')} <= set(all_links),
+                f'{path} missing event index proofs')
         require({f'docs/EVENT-PRODUCT.md#{label}' for label in
                  ('result', 'transfer', 'local', 'terminal', 'grid', 'cost', 'parallel', 'scope')}
                 <= set(all_links) and {'#event-product', 'THEOREMS.md#event-product',
@@ -432,8 +440,18 @@ def main():
                 if row.startswith('| ')][1:]
         counts = [[v.strip(' *').split()[0] for v in row.split('|')[2:4]] for row in rows]
         require(counts == ([['0', '0']] if model else []) + [
-            ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$[B-1,B]$', '$B$'], ['$B$', '$B$']],
+            ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/EVENT-INDEX.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="event-index"></a>', 1)[1].split('<a name="event-product"></a>', 1)[0]
+        rows = [row for row in body.splitlines() if row.startswith('| ')][1:]
+        bounds = [[v.strip() for v in row.split('|')[1:4]] for row in rows]
+        low = [['$B<q$', '0', '0'], ['$B=q$', '0', '$B$']]
+        mid = ([r'$q<B\le2q$'] if name == 'THEOREMS.md' else ['$q<B<2q$', '$B=2q$'])
+        require(bounds == low + [[b, '$B-1$', '$B$'] for b in mid] + [['$B>2q$', '$B$', '$B$']],
+                f'{name} inconsistent multiplicity theorem')
     # The exceptional low layer has four independent single-step readouts.
     for name, start, end in [('THEOREMS.md', 'tag-channels', 'role-cone'),
                              ('docs/TAG-CHANNELS.md', 'result', 'copy')]:
@@ -488,7 +506,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

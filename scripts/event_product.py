@@ -1,4 +1,4 @@
-"""Universal event support. Physical pairs have one or two records."""
+"""Universal event support. Physical pairs have positive integer multiplicities."""
 from collections import defaultdict, deque
 from itertools import combinations, product
 
@@ -50,7 +50,9 @@ def old_rise(e, weights, link, stale):
 
 
 class Product:
-    def __init__(self, k):
+    def __init__(self, k, q=2):
+        assert 2 <= q <= k
+        self.q = q
         self.k, self.next_id = k, 0
         self.weights, self.edits, self.centers = {}, {}, {}
         self.probe = None
@@ -84,8 +86,9 @@ class Product:
     def mark(self, name, group, h):
         self.centers[name] = group
         self.edits[name] = edge(group[0], h)
+        self.weights[self.edits[name]] = self.q-1
         for x in group[1:]:
-            self.weights[edge(x, h)] = 2
+            self.weights[edge(x, h)] = self.q
 
     def terminal(self, name, d, b, membership):
         k = self.k
@@ -93,18 +96,20 @@ class Product:
         h = self.new()
         a = self.new() if membership else d
         self.block([a], h)
-        if k == 2:
+        if k == self.q:
             assert membership
-            leaf = self.new()
-            self.block([leaf], h)
+            leaves = [self.new() for _ in range(k-1)]
+            for leaf in leaves:
+                self.block([leaf], h)
             for x in X:
-                self.add(x, leaf)
+                for leaf in leaves:
+                    self.add(x, leaf)
                 self.add(x, h)
                 if x != X[0]:
-                    self.baseline.update(edge(x, v) for v in (leaf, h, a))
+                    self.baseline.update(edge(x, v) for v in leaves+[h, a])
         else:
             self.block(X, h)
-            self.pad(X, a, k-3)
+            self.pad(X, a, k-self.q-1)
         self.mark(name, X, h)
         if membership:
             self.add(a, d)
@@ -173,7 +178,7 @@ class Product:
 
     def grid(self, matrix):
         k = self.k
-        assert k >= 5
+        assert k > 2*self.q
         hubs = {}
         for name in sorted({item for ij in matrix for item in enumerate(ij)}):
             X = [self.new() for _ in range(k)]
@@ -189,7 +194,7 @@ class Product:
                 self.add(a, hubs[1, j])
             for b in C:
                 self.add(b, hubs[0, i])
-            for _ in range(k-4):
+            for _ in range(k-2*self.q):
                 c = self.new()
                 for a in R+C:
                     self.add(a, c)
@@ -197,7 +202,7 @@ class Product:
     def core_link(self, clauses):
         """One edit, k-1 other peers. The link realizes a (3,2)-core."""
         k = self.k
-        assert k >= 3
+        assert k > self.q
         host = Host(clauses)
         self.next_id = host.next_id
         X = [self.new() for _ in range(k)]
@@ -205,7 +210,7 @@ class Product:
         self.block([a], h)
         self.block(X, h)
         self.mark(0, X, h)
-        self.pad(X, a, k-3)
+        self.pad(X, a, k-self.q-1)
         blocked = {host.switch[g][1] for g in host.off}
         # Replace a spare type-2 incidence by the private input leaf.
         change, spare, *_ = [c for c, (i, rs) in host.columns.items()

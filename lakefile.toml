@@ -7,6 +7,10 @@ defaultTargets = [
   "FrozenSwitch",
   "EventStar",
   "EventGate",
+  "EventRollback",
+  "EventHistory",
+  "EventBand",
+  "EventStream",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1395,4 +1399,20 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "EventGate"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EventRollback"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EventHistory"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EventBand"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EventStream"
 srcDir = "Lean/Incidence"

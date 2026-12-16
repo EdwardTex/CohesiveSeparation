@@ -5,6 +5,12 @@ open Cone Online TwinProduct
 
 -- The two spokes toward h and d have different roles. One
 -- contributes a multiplicity, the other contributes one key.
+theorem terminalQ {k q w s : Nat} (h : q < k) (a : w ≤ q) (b : s ≤ 1) :
+    k ≤ k-q-1 + w + s ↔ w = q ∧ s = 1 := by omega
+
+theorem cellQ {k q l r p : Nat} (h : 2*q < k) (a : l ≤ q) (b : r ≤ q)
+    (c : p ≤ k-2*q) : k ≤ l + r + p ↔ l = q ∧ r = q ∧ p = k-2*q := by omega
+
 theorem terminal {k w s : Nat} (h : 3 ≤ k) (a : w ≤ 2) (b : s ≤ 1) :
     k ≤ k-3 + w + s ↔ w = 2 ∧ s = 1 := by omega
 

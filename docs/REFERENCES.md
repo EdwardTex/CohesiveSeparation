@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Multiplicity and online history · 重数与历史索引**　[Theorem](../THEOREMS.md#event-index) · [中文证明](EVENT-INDEX.md#result) · [Comparison](PRIORITY.md#index). [Liu, Liu and Zhang, edge-weighted truss maintenance](https://doi.org/10.1142/S0129054123460036) is a comparison target. Only the abstract and opening material were available for this review.
+
 **Full event triples · 完整事件三元组**　[Project theorem](../THEOREMS.md#event-product) · [中文证明](EVENT-PRODUCT.md#result) · [Priority comparison](PRIORITY.md#events). [Oettershagen et al., Def. 3](https://arxiv.org/pdf/2309.11843#page=4) counts event pairs. [Hu et al., Defs. 3–4](https://arxiv.org/pdf/2606.11582#page=3) count span-qualified vertex triangles for aggregate edges.
 
 **Fixed graph histories · 全程冻结**　[Theorem](../THEOREMS.md#frozen-product) · [中文证明](FROZEN-PRODUCT.md#result) · [Couto–Fernandes, Table 1](https://arxiv.org/pdf/2509.13584#page=33) and [Thm. 21](https://arxiv.org/pdf/2509.13584#page=37). The exact threshold concerns second types on existing pairs, fixed third-vertex quotas and the stated peer and charging conventions.

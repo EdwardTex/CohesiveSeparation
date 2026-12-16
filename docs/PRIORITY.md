@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -67,13 +67,28 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 | 维护时间跨度受限的 Truss | Hu 等，[动态索引版定义 3–4](https://arxiv.org/pdf/2606.11582#page=3) 对聚合边按合格点三元组计数。同一窗口中翻倍一对不改变其三角形集合，却能改变事件计数的成员位。两篇工作的“支撑”不能互换。 |
 | 单步判定的 P 困难性 | [Couto–Fernandes 命题 4 与图 8](https://arxiv.org/pdf/2509.13584#page=15)及本仓库[三覆盖点](HUBS.md#hard)、[局部事件核](TIME-KEYS.md#link)均为先行工具。该图的双线代表一个子图。单快照困难性直接包含普通图情形。一般插入可新建点对，[事件计数的 L 完全性](TIME-KEYS.md#result)针对全局、带旧位和一个同邻点。 |
 | 同一编辑、同一支撑二、同一旧位输入的两种读出 | **候选。** 全收表只给已有对加第二种类型，[全局充要条件](EVENT-PRODUCT.md#local)甚至不需要同邻点，指定晋升[给一位同邻点仍 P 完全](EVENT-PRODUCT.md#parallel)。支撑至少三时，给 $B-1$ 位同邻点和旧位仍可让任一旧晋升读出电路值。 |
-| 固定图上的在线门槛 | **候选。** [非全收表](EVENT-PRODUCT.md#transfer)的贡献是对既有宿主证明两种键等效。[全收表](EVENT-PRODUCT.md#result)的支撑二门槛为全局 0、成员 2，支撑至少五时二者同为 $B$。普通增量下界和矩阵查询形式的来源见[前节](#online)。支撑三、四的全局值未定。 |
+| 固定图上的在线门槛 | **候选。** [非全收表](EVENT-PRODUCT.md#transfer)的贡献是对既有宿主证明两种键等效。[全收表](EVENT-PRODUCT.md#result)的支撑二门槛为全局 0、成员 2，支撑至少五时二者同为 $B$。普通增量下界和矩阵查询形式的来源见[前节](#online)。[重数门槛](#index)进一步给出支撑三、四的精确值。 |
 
 **Search scope.** Searches included `temporal truss maintenance event triangle decomposition`, `multigraph truss decomposition parallel edges multiplicity`, `weighted triangle support product`, `P-complete weighted core truss temporal graph` and `truss maintenance twins temporal OMv`. The event definition and multiplicity identity are established or immediate. The candidate statements distinguish a second event on an existing edge, a supplied old level, the promised peers and the charged output. A broader audit of weighted multigraph variants and dynamic recursive queries remains open.
 
+<a name="index"></a>
+
+## 5. 重数门槛与历史信息
+
+**2026-12-16 跟进。** 起点为[事件定义](#events)和[普通 Truss 下界](#online)。考查的编辑把某个已有对的重数加一，达到至少 $q$。所有时间戳可取自同一窗口。按实际证明复查了 `truss weighted edge multiplicity`、`weighted growth potential support`、`temporal truss event support dynamic maintenance`、`truss twin vertices insertion` 和 `truss neighborhood link core`。
+
+| 结论 | 对照与处理 |
+|---|---|
+| 边权维护、索引筛选可能受影响的边 | Bin Liu, Zhenming Liu and Feiteng Zhang, [Algorithms for the Truss Maintenance Problem on Edge-Weighted Graphs](https://doi.org/10.1142/S0129054123460036)，[可读摘要及首页](https://www.researchgate.net/publication/372783863_Algorithms_for_the_Truss_Maintenance_Problem_on_Edge-Weighted_Graphs)介绍 WGPS、WRPS。**未取得完整正文核对支撑公式和复杂度定理**。不能据此认定与本项目等价或已排除重叠。 |
+| 事件支撑、邻域投影、同邻替换 | [事件对定义](https://arxiv.org/pdf/2309.11843#page=4)已有。邻域投影、代表名和复制等沿用仓库的[事件核](TIME-KEYS.md#link)及[连续更新](TWIN-STREAM.md#copy)。单独使用这些工具不列作本轮新贡献。 |
+| 动态困难侧 | [普通图电路及反馈下界](https://arxiv.org/pdf/2509.13584#page=37)已有。$q$ 份版本的[开关与私有中心](EVENT-INDEX.md#lower)是对前一批 $q=2$ 构造的参数推广。 |
+| 首次相关更新与查询界 | **候选贡献。** [回退证明](EVENT-INDEX.md#trace)把整个阴性历史限制到首次相关更新。[唯一列证明](EVENT-INDEX.md#key)在 $B<2q$ 时排除漏报，在 $B=2q$ 时把可能遗漏的历史归到一个初始签名和一个列名。结合困难侧得到[精确门槛](EVENT-INDEX.md#result)。临界例只排除给定的静态缓存方案。 |
+
+**Scope.** The proposed contribution is the matching threshold with fixed untyped graph, universal full-event support, post-edit multiplicity floor and the two stated charging conventions. The comparison with Liu, Liu and Zhang is preliminary. The mechanism at equality uses one historical bit per requested key. We have no information-theoretic lower bound on auxiliary storage.
+
 <a name="process"></a>
 
-## 5. 复查记录与下一轮
+## 6. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 

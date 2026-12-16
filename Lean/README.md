@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Event history · 事件历史 | [EventRollback](Incidence/EventRollback.lean) · [EventHistory](Incidence/EventHistory.lean) · [EventBand](Incidence/EventBand.lean) · [EventStream](Incidence/EventStream.lean) | [回退、唯一键、临界值、任意长度轨迹](../docs/EVENT-INDEX.md#scope) |
 | Full event triples · 事件三元组 | [EventStar](Incidence/EventStar.lean) · [EventGate](Incidence/EventGate.lean) | [全局判据、局部配额和整组强制](../docs/EVENT-PRODUCT.md#scope) |
 | Fixed graph histories · 全程冻结 | [UnitSwitch](Incidence/UnitSwitch.lean) · [SplitHub](Incidence/SplitHub.lean) · [FrozenSwitch](Incidence/FrozenSwitch.lean) | [单位配额、整格强制与复制开关](../docs/FROZEN-PRODUCT.md#scope) |
 | Selective triangles · 支撑二与冻结 | [FirstRise](Incidence/FirstRise.lean) · [PairLift](Incidence/PairLift.lean) · [PairWalk](Incidence/PairWalk.lean) · [PairClass](Incidence/PairClass.lean) · [PairRelay](Incidence/PairRelay.lean) · [PairShadow](Incidence/PairShadow.lean) | [最低晋升层、局部核、游走、反馈和冻结](../docs/PAIR-CLASSES.md#scope) |

@@ -48,6 +48,10 @@ import UnitSwitch
 import FrozenSwitch
 import EventStar
 import EventGate
+import EventRollback
+import EventHistory
+import EventBand
+import EventStream
 import PairShadow
 import PairClass
 import PairLift
@@ -2380,3 +2384,32 @@ import SilentBitruss
 #print axioms EventGate.product
 #print axioms EventGate.bases
 #print axioms EventGate.lift
+
+#print axioms EventGate.terminalQ
+#print axioms EventGate.cellQ
+
+#print axioms EventRollback.expand
+#print axioms EventRollback.stable
+#print axioms EventRollback.covers
+#print axioms EventRollback.reserve
+#print axioms EventRollback.undo
+#print axioms EventRollback.obstruction
+
+#print axioms EventHistory.full
+#print axioms EventHistory.unique
+#print axioms EventHistory.decode
+#print axioms EventHistory.boundary
+
+#print axioms EventBand.singleSide
+#print axioms EventBand.twoSides
+#print axioms EventBand.hub
+#print axioms EventBand.mass
+#print axioms EventBand.near
+#print axioms EventBand.read
+
+#print axioms EventStream.forward
+#print axioms EventStream.changed
+#print axioms EventStream.compose
+#print axioms EventStream.trace
+#print axioms EventStream.lookup
+#print axioms EventStream.decision
