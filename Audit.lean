@@ -85,6 +85,11 @@ import StarCache
 import StarTrace
 import StarLayers
 import WindowBits
+import BatchBox
+import BatchWeight
+import BatchTriangle
+import BatchProduct
+import BatchCost
 import WindowTrace
 import WindowDecode
 import WindowParity
@@ -2858,6 +2863,33 @@ import SilentBitruss
 #print axioms WindowBits.block
 #print axioms WindowBits.pivot
 #print axioms WindowBits.fixed
+
+#print axioms BatchBox.boundary
+#print axioms BatchBox.snapshot
+#print axioms BatchBox.transport
+#print axioms BatchBox.constantOnBox
+#print axioms BatchBox.fixedRow
+
+#print axioms BatchWeight.fresh
+#print axioms BatchWeight.preserve
+#print axioms BatchWeight.join
+#print axioms BatchWeight.publish
+#print axioms BatchWeight.indicator
+
+#print axioms BatchTriangle.unique
+#print axioms BatchTriangle.diagonal
+
+#print axioms BatchProduct.split
+#print axioms BatchProduct.scale
+#print axioms BatchProduct.swap
+#print axioms BatchProduct.transpose
+#print axioms BatchProduct.trace
+
+#print axioms BatchCost.slice
+#print axioms BatchCost.lag
+#print axioms BatchCost.triple
+#print axioms BatchCost.balance
+#print axioms BatchCost.strict
 
 #print axioms WindowTrace.charge
 #print axioms WindowTrace.fit

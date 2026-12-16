@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至诱导计数、支撑奇偶与并行分离。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至动态极大面分批算法及算术依据。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -397,11 +397,26 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** 检索过 inclusion oracle、randomised enumeration of small witnesses、hidden hypergraph additive queries、edge-detecting queries、universal sets、low-degree Boolean polynomials、dynamic parity subgraph counting、incremental maximal clique maintenance 和 parity of induced subgraphs。下一轮需对照群测试中的放宽答复模型、在线自归约、带建议的枚举复杂度和数据库中受限输出的动态聚合。
 
+<a name="tensor-batch"></a>
+
+## 25. 从极大面到动态乘法表
+
+**候选贡献。** [一般流的最坏更新定理](TENSOR-BATCH.md#result)限定简单均匀超图、预装后逐条插入、固定新生上限和余维一面编辑度、允许失效、确定性多项式预处理。优先权问题是如何把历史极大面的快照编译成适合矩阵乘法的固定行，从而对一般三元输入取得 $O(N^{0.6635})$，并把同一方法延伸到高阶。没有把 $3.957$、张量求导、重轻划分或分批本身归给本项目。
+
+| 证明步骤 | 已有结果与定位 | 本项目的处理 |
+|---|---|---|
+| [固定行](TENSOR-BATCH.md#boxes)和[解码](TENSOR-BATCH.md#decode) | Das 等[引理 1、2](https://arxiv.org/pdf/1601.06311#page=7)刻画普通图插边时的新解。项目此前的[历史容量](FORK.md#capacity)和[修复](COUPLES.md#repair)已给出小表。 | 点按常数多个集合的成员位分组、有限子集和编码均按常规方法处理。候选增量是利用行产生时的新解，剔除当时已插入的混合记录，使所有未来不相交查询都具有常数个积的精确表示。 |
+| [调度](TENSOR-BATCH.md#schedule) | Kara 等[按度分区与辅助视图](https://arxiv.org/pdf/1804.02780#page=3)研究动态三角形计数。 | 这里由面内容量把轻点的初图度换成最长新解的界。重表还必须接收轻点行。延迟一批发布是通用技术。 |
+| [三元全表](TENSOR-BATCH.md#product) | Chan、Itakura、Ma、Yu [引理 2.3](https://arxiv.org/pdf/2611.06813#page=3)、[引理 2.4](https://arxiv.org/pdf/2611.06813#page=4)、[定理 2.6 和推论 2.7](https://arxiv.org/pdf/2611.06813#page=5)及[参数](https://arxiv.org/pdf/2611.06813#page=6)给出等差编码、交换和分组乘法。Wang 等[命题 38](https://arxiv.org/pdf/2611.37796#page=38)另给四面体张量的次四次电路界。 | 两个静态问题的原始输入有别。文中给出对偶数组嵌入和两次矩阵乘法，按已有算术方法的推论归类。三元超团猜想不能用作这里的下界。 |
+| [三元指数](TENSOR-BATCH.md#triple)和[高阶指数](TENSOR-BATCH.md#higher) | [Baur–Strassen](https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf#page=1)给出同时求偏导的方法。[Uznański 定理 1.1](https://arxiv.org/pdf/2610.10494#page=2)给出矩形乘法指数。 | 求导直接展开，矩形界照引。新推导是按本模型的更新预算选取输入规模和块长。[审计边界](TENSOR-BATCH.md#scope)分开列出外部算术依据和 Lean 证明。 |
+
+**Search limits.** 本轮检索 dynamic maximal hypercliques、change-sensitive maximal clique maintenance、incremental hyperclique enumeration、3-wise matrix product、hyperclique tensor contraction、weighted graph tensors、dynamic triangle counting。核对截至 2026-12-17 可访问的上述原文。新算术输入是 2026 年预印本，尚未独立验证其证明。仍需追踪后续修订、批量集合交查询和动态多路连接中的等价表述。未在这些来源中定位到同一动态定理，不能由此断言首创。
+
 <a name="process"></a>
 
-## 25. 复查记录与下一轮
+## 26. 复查记录与下一轮
 
-**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
+**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 

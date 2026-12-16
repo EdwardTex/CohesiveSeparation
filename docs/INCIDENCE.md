@@ -134,7 +134,7 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 
 <a name="exterior"></a>
 
-**把初图和后续操作分开计费。** 对秩 $p$ 的新记录，[一次扩张](RIDGE-STREAM.md#read)同时连接新生长度、记录层号和局部计数。唯一新生零失效时，[两个在线关系](RIDGE-STREAM.md#join)与[坐标复用和分批归约](RIDGE-STREAM.md#lower)给出同一条条件紧曲线。当每个余维一面的编辑度有界，[历史容量](FORK.md#capacity)让两个任意长解能从[一个局部障碍](FORK.md#seed)分开，读出交集大小。[第三个解](FORK.md#cost)已能在所有旧面支撑位冻结时传递矩阵命中。[低阶重建](SECTIONS.md#rank)把静态、并行和动态的输入分开。[按交集查漏](SECTIONS.md#cells)在宽度二时给线性于解长的代价。三阶四新生、每对点只编辑一次时，超过线性部分的困难性与[六点超团计数](SECTIONS.md#switch)相同。[固定图的激活度数](COUPLES.md#degree)进一步接管这种计数。[匹配条件](COUPLES.md#filter)下得到紧指数。[诱导子图归约](WINDOWS.md#result)使一般情形也只需研究一位原始支撑的代价。[显式并行分离](WINDOWS.md#parallel)表明这条在线归约依赖预处理。下一步处理两边均有大匹配的空矩形。
+**把初图和后续操作分开计费。** 对秩 $p$ 的新记录，[一次扩张](RIDGE-STREAM.md#read)同时连接新生长度、记录层号和局部计数。唯一新生零失效时，[两个在线关系](RIDGE-STREAM.md#join)与[坐标复用和分批归约](RIDGE-STREAM.md#lower)给出同一条条件紧曲线。当每个余维一面的编辑度有界，[历史容量](FORK.md#capacity)让两个任意长解能从[一个局部障碍](FORK.md#seed)分开，读出交集大小。[第三个解](FORK.md#cost)已能在所有旧面支撑位冻结时传递矩阵命中。[低阶重建](SECTIONS.md#rank)把静态、并行和动态的输入分开。[按交集查漏](SECTIONS.md#cells)在宽度二时给线性于解长的代价。三阶四新生、每对点只编辑一次时，超过线性部分的困难性与[六点超团计数](SECTIONS.md#switch)相同。[固定图的激活度数](COUPLES.md#degree)进一步接管这种计数。[匹配条件](COUPLES.md#filter)下得到紧指数。[诱导子图归约](WINDOWS.md#result)使一般情形也只需研究一位原始支撑的代价。[显式并行分离](WINDOWS.md#parallel)表明这条在线归约依赖预处理。[历史快照](TENSOR-BATCH.md#boxes)把每条记录的兼容关系写成常数个积。[一般流的分批上界](TENSOR-BATCH.md#result)把三元四新生的指数区间收至 $[1/3,0.6635]$。下一步要判断一般输入能否达到匹配子类的条件下界。
 
 **在面上加入时间顺序。** [最早的一条编辑](SPARSE-STREAM.md#history)把单步新生上限转化成同一面内整段历史的长度界。[七种图的索引](SPARSE-STREAM.md#index)只保留与新记录能同时出现的编辑。二部图中，[核冻结与零失效](SPARSE-STREAM.md#stars)自动限制每点编辑度，得到[三与四两个门槛](SPARSE-STREAM.md#result)。下一步检验哪些剥离冻结条件还能推出编辑度约束，或允许无界编辑度而保持短掩码。
 

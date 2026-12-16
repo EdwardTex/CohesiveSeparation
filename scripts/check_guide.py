@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+BATCH_SECTIONS = ('result', 'boxes', 'decode', 'schedule', 'product', 'triple', 'higher', 'scope')
 WINDOW_SECTIONS = ('result', 'trace', 'count', 'parity', 'single', 'cone', 'parallel', 'scope')
 COUPLE_SECTIONS = ('result', 'graph', 'repair', 'degree', 'filter', 'host', 'ice', 'load', 'random', 'scope')
 READOUT_SECTIONS = ('result', 'rank', 'score', 'cells', 'switch', 'pair', 'ice', 'scope')
@@ -62,6 +63,14 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'tensor-batch':
+                require({'https://arxiv.org/pdf/2611.06813#page=5',
+                         'https://arxiv.org/pdf/2610.10494#page=2',
+                         'https://arxiv.org/pdf/2611.37796#page=38',
+                         *(f'TENSOR-BATCH.md#{k}' for k in BATCH_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '预印本')),
+                        f'{path} missing tensor and dynamic comparisons')
             if match[1] == 'windows':
                 require({'https://www.wisdom.weizmann.ac.il/~naor/PAPERS/splitters.pdf#page=2',
                          'https://arxiv.org/pdf/1001.0405#page=1',
@@ -221,6 +230,14 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/TENSOR-BATCH.md#{k}' for k in BATCH_SECTIONS} <= set(all_links)
+                and {'#tensor-batch', 'THEOREMS.md#tensor-batch', 'docs/PRIORITY.md#tensor-batch',
+                     'scripts/tensor_batch.py', 'scripts/check_tensor_batch.py'} <= set(all_links)
+                and {f'Lean/Incidence/Batch{mod}.lean' for mod in
+                     ('Box', 'Weight', 'Triangle', 'Product', 'Cost')} <= set(all_links)
+                and 'docs/TENSOR-BATCH.md#result' in cells[6][3]
+                and 'docs/PRIORITY.md#tensor-batch' in cells[6][5],
+                f'{path} missing batch proof or hypergraph cell')
         require({f'docs/WINDOWS.md#{label}' for label in WINDOW_SECTIONS} <= set(all_links)
                 and {'#windows', 'THEOREMS.md#windows', 'docs/PRIORITY.md#windows',
                      'scripts/window_index.py', 'scripts/check_windows.py'} <= set(all_links)
@@ -752,6 +769,15 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/TENSOR-BATCH.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="tensor-batch"></a>', 1)[1].split('<a name="windows"></a>', 1)[0]
+        require(all(k in body for k in ('0.6635', '5p/(5p+8)', 'OMv', 'Uznański', 'Chan')),
+                f'{name} missing updates or attribution')
+        if not name.startswith('README'):
+            require(all(k in body for k in ('3.957', '6000/9043', 'D^2', 'p-2')),
+                    f'{name} missing tensor exponent inputs')
     for name in ('README.md', 'README.zh.md', 'docs/WINDOWS.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -1005,7 +1031,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

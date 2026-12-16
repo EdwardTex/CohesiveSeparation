@@ -116,6 +116,7 @@ $n$ 对总时间为 $O(n(nU+Q+n)\log^2 n)$，其中 $U$ 为摊还更新代价，
 - **二元模型。** 普通图、互弧投影、固定窗口投影、可变部数横截团可用二元结论。下界分别预装单向后补反向、取单时刻、每点单列一部。平衡团与向空对插弧的诱导传递锦标赛，缺对之外还有固定的禁三元组。上界按小种子的既有标签建表，扩张同时检查禁型。初图缺项至多 $C$ 时，预存各填法的一例禁型或空。超容量时在常数点并集内同时查缺对和禁型。历史证明中 $S$ 最终可行，因而过去的障碍只会是缺对。下界取全正或全序定向。冻结均限于对应面支撑，投影提取另计。
 - **二部。** 补齐两岸各自内部的边后，闭合全一矩形对应极大团。容量、常数时间双解标识和依赖 $h$ 的上界仍可用，但 $h$ 可线性大，四团构造也不满足两岸要求。另见[二部核冻结下的界](SPARSE-STREAM.md#result)。
 - **后续进展。** [交叠与冲突宽度](SECTIONS.md#cells)给出任意固定新生预算下两个受限类的条件紧指数。[未加权归约](SECTIONS.md#switch)将三阶四新生的大于线性部分转为六点超团计数。
+- **后续进展。** [历史快照与分批乘法](TENSOR-BATCH.md#result)在 $K\ge p+1$ 时改进一般输入的最坏规模上界。三元可取 $0.6635$。
 - **未闭合。** $p\ge3,K\ge4$ 的一般指数、增长的 $d$ 下双解恢复代价，以及同时冻结交集型 Hypertruss 的同规模下界仍待证明。[固定点读数](#cost)与[任意点查询](FACET-ROWS.md#cost)的下界不能互换。
 - **Lean 边界。** [ForkCover](../Lean/Incidence/ForkCover.lean)和 [ForkBound](../Lean/Incidence/ForkBound.lean)验证分离、后补记录与给定分支证书的计数。[ForkSeed](../Lean/Incidence/ForkSeed.lean)和 [ForkMask](../Lean/Incidence/ForkMask.lean)验证并集、下降、双解和限制表推理。[ForkBridge](../Lean/Incidence/ForkBridge.lean)、[ForkLayer](../Lean/Incidence/ForkLayer.lean)、[ForkCone](../Lean/Incidence/ForkCone.lean)验证抽象的跨边分类、支撑夹逼和锥投影。生成递归证书、具体组合数、图块与升秩实例、字 RAM 计费和随机归约仍为书面证明。
 - **有限检查。** [程序](../scripts/check_fork.py)穷举 10,624 次小图单步运行，复算 4,435 个随机前缀、67 步网格、54 步矩阵构造、714 组静态面受保护时的动态层对照、2,048 组锥投影和 32 次升秩。程序按需建表并返回实际集合，只验证语义，不测理论时间。

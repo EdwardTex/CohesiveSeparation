@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Batched hyperclique updates · 极大超团分批更新**　[English proof](../THEOREMS.md#tensor-batch) · [中文证明](TENSOR-BATCH.md#result) · [Chan et al., Cor. 2.7](https://arxiv.org/pdf/2611.06813#page=5) · [Uznański, Thm. 1.1](https://arxiv.org/pdf/2610.10494#page=2) · [归属与检索边界](PRIORITY.md#tensor-batch)
+
 **Induced subgraphs · 诱导计数与支撑奇偶**　[English proof](../THEOREMS.md#windows) · [中文证明](WINDOWS.md#result) · [Universal sets](https://www.wisdom.weizmann.ac.il/~naor/PAPERS/splitters.pdf#page=2) · [Additive queries](https://arxiv.org/pdf/1001.0405#page=1) · [Reed–Muller](https://who.paris.inria.fr/Anne.Canteaut/MPRI/rm.pdf#page=9) · [归属](PRIORITY.md#windows)
 
 **Vertex activation · 固定图激活**　[English proof](../THEOREMS.md#couples) · [中文证明](COUPLES.md#result) · [Set intersection](https://web.eecs.umich.edu/~pettie/papers/DynamicSetIntersection.pdf#page=1) · [Erdős–Pyber](https://www.renyi.hu/~tardos/erdospyber.pdf#page=4) · [Structured OMv](https://arxiv.org/pdf/2611.39095#page=4) · [归属](PRIORITY.md#couples)

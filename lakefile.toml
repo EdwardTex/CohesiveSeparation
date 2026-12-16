@@ -48,6 +48,11 @@ defaultTargets = [
   "StarTrace",
   "StarLayers",
   "WindowBits",
+  "BatchBox",
+  "BatchWeight",
+  "BatchTriangle",
+  "BatchProduct",
+  "BatchCost",
   "WindowTrace",
   "WindowDecode",
   "WindowParity",
@@ -1744,6 +1749,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "WindowBits"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchBox"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchWeight"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchTriangle"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchProduct"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchCost"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]
