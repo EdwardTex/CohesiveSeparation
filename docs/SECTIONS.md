@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#sections) · [English proof](../THEOREMS.md#sections) · [首创性对照](PRIORITY.md#sections) · [索引](../scripts/section_index.py) · [构造](../scripts/section_host.py) · [测试](../scripts/check_sections.py)
 
+[后续进展](WINDOWS.md#parity)用对数个诱导子图的未加权奇偶位代替整数权重。
+
 <a name="result"></a>
 
 ## 1. 在同一张面关联图上比较三种读数

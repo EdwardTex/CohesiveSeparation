@@ -84,6 +84,11 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import WindowBits
+import WindowTrace
+import WindowDecode
+import WindowParity
+import WindowCone
 import CoupleGraph
 import CoupleDecode
 import CoupleTrace
@@ -2844,6 +2849,40 @@ import SilentBitruss
 #print axioms ContactPacking.pack
 #print axioms ContactPacking.round
 #print axioms ContactPacking.level
+
+#print axioms WindowBits.add
+#print axioms WindowBits.twice
+#print axioms WindowBits.power
+#print axioms WindowBits.outside
+#print axioms WindowBits.top
+#print axioms WindowBits.block
+#print axioms WindowBits.pivot
+#print axioms WindowBits.fixed
+
+#print axioms WindowTrace.charge
+#print axioms WindowTrace.fit
+#print axioms WindowTrace.project
+#print axioms WindowTrace.bound
+#print axioms WindowTrace.choose
+#print axioms WindowTrace.certificate
+
+#print axioms WindowDecode.escape
+#print axioms WindowDecode.block
+#print axioms WindowDecode.her
+#print axioms WindowDecode.sound
+#print axioms WindowDecode.visible
+#print axioms WindowDecode.decode
+
+#print axioms WindowParity.oneLive
+#print axioms WindowParity.split
+#print axioms WindowParity.mass
+#print axioms WindowParity.select
+#print axioms WindowParity.hit
+
+#print axioms WindowCone.replace
+#print axioms WindowCone.coneShadow
+#print axioms WindowCone.apex
+#print axioms WindowCone.acceptZero
 
 #print axioms CoupleGraph.symm
 #print axioms CoupleGraph.hit

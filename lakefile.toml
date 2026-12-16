@@ -47,6 +47,11 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "WindowBits",
+  "WindowTrace",
+  "WindowDecode",
+  "WindowParity",
+  "WindowCone",
   "CoupleGraph",
   "CoupleDecode",
   "CoupleTrace",
@@ -1735,6 +1740,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ContactPacking"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowBits"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowTrace"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowDecode"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowParity"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowCone"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

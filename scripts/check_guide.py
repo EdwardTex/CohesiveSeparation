@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+WINDOW_SECTIONS = ('result', 'trace', 'count', 'parity', 'single', 'cone', 'parallel', 'scope')
 COUPLE_SECTIONS = ('result', 'graph', 'repair', 'degree', 'filter', 'host', 'ice', 'load', 'random', 'scope')
 READOUT_SECTIONS = ('result', 'rank', 'score', 'cells', 'switch', 'pair', 'ice', 'scope')
 FORK_SECTIONS = ('result', 'capacity', 'seed', 'search', 'bridge', 'freeze', 'lift', 'cost', 'scope')
@@ -61,6 +62,15 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'windows':
+                require({'https://www.wisdom.weizmann.ac.il/~naor/PAPERS/splitters.pdf#page=2',
+                         'https://arxiv.org/pdf/1001.0405#page=1',
+                         'https://who.paris.inria.fr/Anne.Canteaut/MPRI/rm.pdf#page=9',
+                         'https://people.csail.mit.edu/rrw/cs294-2018/ac0-switching-lemma.pdf#page=2',
+                         *(f'WINDOWS.md#{k}' for k in WINDOW_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '通用集合')),
+                        f'{path} missing universal sets or parity comparison')
             if match[1] == 'couples':
                 require({'https://www.renyi.hu/~tardos/erdospyber.pdf#page=4',
                          'https://arxiv.org/pdf/2611.39095#page=4',
@@ -211,6 +221,16 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/WINDOWS.md#{label}' for label in WINDOW_SECTIONS} <= set(all_links)
+                and {'#windows', 'THEOREMS.md#windows', 'docs/PRIORITY.md#windows',
+                     'scripts/window_index.py', 'scripts/check_windows.py'} <= set(all_links)
+                and {f'Lean/Incidence/Window{mod}.lean' for mod in
+                     ('Trace', 'Decode', 'Parity', 'Cone', 'Bits')}
+                <= set(all_links), f'{path} missing induced-subgraph proof')
+        require(all('docs/WINDOWS.md#scope' in r[3] and 'docs/PRIORITY.md#windows' in r[5]
+                    for r in cells) and 'docs/WINDOWS.md#single' in cells[6][3]
+                and 'docs/WINDOWS.md#parallel' in cells[6][4],
+                f'{path} missing count or parity transfer in the matrix')
         require({f'docs/COUPLES.md#{label}' for label in COUPLE_SECTIONS} <= set(all_links)
                 and {'#couples', 'THEOREMS.md#couples', 'docs/PRIORITY.md#couples',
                      'scripts/couple_host.py', 'scripts/couple_index.py',
@@ -732,6 +752,15 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/WINDOWS.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="windows"></a>', 1)[1].split('<a name="couples"></a>', 1)[0]
+        require(all(k in body for k in (r'\min(p,K-1)', r'\log(2N)', r'\bmod 2', 'AC⁰', 'OMv')),
+                f'{name} missing count or parity conditions')
+        if not name.startswith('README'):
+            require(all(k in body for k in ('AC⁰[2]', 'TC⁰', r'N^{1/p-\epsilon}', 'K-3', 'L-2')),
+                    f'{name} missing parity proof parameters')
     for name in ('README.md', 'README.zh.md', 'docs/COUPLES.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -976,7 +1005,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

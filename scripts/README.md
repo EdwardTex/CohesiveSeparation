@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Induced subgraphs · 诱导子图 | [Proof](../docs/WINDOWS.md#result) · [Review](../docs/PRIORITY.md#windows) | [Decoder](window_index.py) · [python3 -B scripts/check_windows.py](check_windows.py) |
 | Vertex activation · 固定图激活 | [Proof](../docs/COUPLES.md#result) · [Review](../docs/PRIORITY.md#couples) | [Index](couple_index.py) · [Graphs](couple_host.py) · [python3 -B scripts/check_couples.py](check_couples.py) |
 | Sections · 低阶共现 | [Proof](../docs/SECTIONS.md#result) · [Review](../docs/PRIORITY.md#sections) | [Index](section_index.py) · [Graphs](section_host.py) · [python3 -B scripts/check_sections.py](check_sections.py) |
 | Third birth · 第三个新解 | [Proof](../docs/FORK.md#result) · [Review](../docs/PRIORITY.md#fork) | [Index](fork_index.py) · [Graphs](fork_host.py) · [python3 -B scripts/check_fork.py](check_fork.py) |

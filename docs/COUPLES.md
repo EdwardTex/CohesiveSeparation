@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#couples) · [English proof](../THEOREMS.md#couples) · [优先权核查](PRIORITY.md#couples) · [索引](../scripts/couple_index.py) · [构造](../scripts/couple_host.py) · [复验](../scripts/check_couples.py)
 
+[后续进展](WINDOWS.md#single)在任意固定编辑度下把三元四新生的报告转为六点面数的奇偶，允许对数个诱导子实例。
+
 <a name="result"></a>
 
 ## 1. 哪个量决定维护代价？

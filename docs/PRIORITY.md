@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至匹配条件、逐阶冻结和固定 OR 表。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至诱导计数、支撑奇偶与并行分离。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -368,7 +368,7 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 | 核查对象 | 最接近的基础 | 本次如何划界 |
 |---|---|---|
 | [固定图](COUPLES.md#graph) | [Füredi 首页](https://users.renyi.hu/~furedi/PUBS3/furedi_153_r-cover-free.pdf#page=1)讨论无覆盖族。[Das 等引理 1、2](https://arxiv.org/pdf/1601.06311#page=7)定位插边新团。 | 两条的并不能覆盖第三条是已有性质。三元线性族满足它是直接推论。结合[本项目历史容量](FORK.md#capacity)后才得到不依赖解长的标识转换。 |
-| [遗漏修补](COUPLES.md#repair)、[计数拆分](COUPLES.md#degree)与[匹配条件](COUPLES.md#filter) | [Kopelowitz、Pettie、Porat 首页](https://web.eecs.umich.edu/~pettie/papers/DynamicSetIntersection.pdf#page=1)维护动态集合交报告。[Abboud 等 `1.2.1](https://arxiv.org/pdf/2611.39095#page=4)分析有 VC 维限制的 OMv。 | 激活邻域是一个动态集合与固定集合的交。这里查询有命中上限，空矩形仅在两侧各自点不交的元组上受限，$k$ 可增长。条件不等于有界 VC 维。极大匹配覆盖、日志回放各自不主张首创。 |
+| [遗漏修补](COUPLES.md#repair)、[计数拆分](COUPLES.md#degree)与[匹配条件](COUPLES.md#filter) | [Kopelowitz、Pettie、Porat 首页](https://web.eecs.umich.edu/~pettie/papers/DynamicSetIntersection.pdf#page=1)维护动态集合交报告。[Abboud 等第 1.2.1 节](https://arxiv.org/pdf/2611.39095#page=4)分析有 VC 维限制的 OMv。 | 激活邻域是一个动态集合与固定集合的交。这里查询有命中上限，空矩形仅在两侧各自点不交的元组上受限，$k$ 可增长。条件不等于有界 VC 维。极大匹配覆盖、日志回放各自不主张首创。 |
 | [实体宿主](COUPLES.md#host)与[冻结](COUPLES.md#ice) | [Henzinger 等定理 2.7](https://arxiv.org/pdf/1511.06773#page=14)给出 OuMv 下界。项目[已有构造](FORK.md#cost)也用行抽样。 | 条件下界工具、隔离抽样和回滚均已使用。新增约束是把关系实现成跨侧点对的合取，在匹配条件下同时实现命中读数、零失效以及所有阶旧面规则冻结。 |
 | [固定 OR 表](COUPLES.md#load)和[同图分离](COUPLES.md#random) | [Csirmaz、Ligeti、Tardos 定理 2](https://www.renyi.hu/~tardos/erdospyber.pdf#page=4)给出局部双团覆盖和分割的一般界。[Brody、Larsen 首页](https://theoryofcomputing.org/articles/v011a019/v011a019.pdf#page=1)研究非自适应动态数据结构。 | 一般 $O(s/\log s)$、按模式分块和覆盖计费属于既有基础。这里要求每条边由点许可矩阵中的 $p^2$ 项同时决定，并要求同一关系可快速在线筛选。固定 OR 表比一般非自适应模型更受限。 |
 
@@ -378,11 +378,30 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** 检索了 dynamic set intersection reporting、incremental maximal clique enumeration、structured OMv、bipartite independence number、local biclique cover、OR circuit lower bounds、non-adaptive dynamic data structures 和 cover-free families。还需追查承诺版邻域报告、半群数据结构、数据库连接的受限输出，以及有禁矩形条件的在线布尔乘法。
 
+<a name="windows"></a>
+
+## 24. 从新生数和奇偶位恢复新解
+
+[候选定理](WINDOWS.md#result) · [七种图的条件](WINDOWS.md#scope) · [English proof](../THEOREMS.md#windows)
+
+| 命题 | 核对过的邻近原文 | 归属与区别 |
+|---|---|---|
+| [诱导投影](WINDOWS.md#trace)与[计数解码](WINDOWS.md#count) | [Meeks 第 1 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol063-ipec2016/LIPIcs.IPEC.2016.22/LIPIcs.IPEC.2016.22.pdf#page=1)用判定接口枚举小见证。[Angluin、Chen 第 1 节](https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf#page=1)查询指定点集是否包含隐藏超边。[Naor、Schulman、Srinivasan 第 2 页](https://www.wisdom.weizmann.ac.il/~naor/PAPERS/splitters.pdf#page=2)给出通用集合的标准定义。 | 投影取极大项与点集分离工具是基础。子图新生数没有直接指出哪个原解被保留，还可能因取交而合并。关键是从所有测试超集的答数、整个初图和少量局部记录推回漏解种子。 |
+| [支撑奇偶](WINDOWS.md#parity)与[末阶接口](WINDOWS.md#single) | [Bshouty、Mazzawi 第 1 页](https://arxiv.org/pdf/1001.0405#page=1)用加性查询重建有界秩加权超图。[Canteaut 第 10.3.1 节](https://who.paris.inria.fr/Anne.Canteaut/MPRI/rm.pdf#page=9)给出 Reed–Muller 码最小距离。 | 非零低次多项式有常数比例非零点、按条件期望消除随机性都不列为贡献。这里的候选行可稠密，数量受预装图和插入限制控制。固定的同一组子流要处理所有将来触发点，每个实例只能返回一位。 |
+| [直接动态下界](WINDOWS.md#cone) | [Hanauer、Henzinger、Hua 摘要与问题定义](https://drops.dagstuhl.de/storage/00lipics/lipics-vol221-sand2022/LIPIcs.SAND.2022.18/LIPIcs.SAND.2022.18.pdf#page=1)讨论四点子图计数及指定边查询。[Henzinger 等定理 2.7](https://arxiv.org/pdf/1511.06773#page=14)给出 OuMv 条件下界。 | 与本项目[单全邻点](FORK.md#freeze)逐项对照。重复加点要保持存活对象的下闭包，才能覆盖任意固定选阶的异或。仅靠原有整数计数下界不能推出奇偶下界。 |
+| [静态与并行分离](WINDOWS.md#parallel) | [Goldberg、Roth 第 1 页](https://drops.dagstuhl.de/storage/00lipics/lipics-vol261-icalp2023/LIPIcs.ICALP.2023.68/LIPIcs.ICALP.2023.68.pdf#page=1)研究按模式参数化的模二子图计数。[PARITY 电路下界定理 1.1](https://people.csail.mit.edu/rrw/cs294-2018/ac0-switching-lemma.pdf#page=2)是已知基础。 | 二项式模二与常深电路障碍均已知。这里固定模式大小，考察含指定新记录的面，给出零失效、单新生、全阶旧位冻结且任意非空固定选阶都能携带奇偶的实例。 |
+
+**候选贡献。** 在原秩、原新生上限和原编辑度下，从确定性预选的对数个诱导子流实现计数到标识的归约。另保留同预算的一位支撑归约，以及在线条件下界与显式并行分离的冻结构造。没有把有限检索当作全球首创的证明。
+
+**Priority assessment.** The online claim combines promise preservation, a fixed nonadaptive family of restricted instances, sparse local records and decoding of unbounded faces. The circuit separation fixes the motif sizes and varies the explicit preload. Neither claim follows from comparing exponents alone.
+
+**Search limits.** 检索过 inclusion oracle、randomised enumeration of small witnesses、hidden hypergraph additive queries、edge-detecting queries、universal sets、low-degree Boolean polynomials、dynamic parity subgraph counting、incremental maximal clique maintenance 和 parity of induced subgraphs。下一轮需对照群测试中的放宽答复模型、在线自归约、带建议的枚举复杂度和数据库中受限输出的动态聚合。
+
 <a name="process"></a>
 
-## 24. 复查记录与下一轮
+## 25. 复查记录与下一轮
 
-**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
+**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
