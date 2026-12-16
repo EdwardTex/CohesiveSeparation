@@ -35,6 +35,8 @@
 
 ### 本项目的主要定理
 
+**[原创定理候选 · 一个新生团能写入多少信息？](#facet-rows)**　一条记录把任意矩阵行写入一个极大面，各阶旧剥离标签全部不动。检测指定点的参与数有无增加，上界和条件下界的指数相合。[学术归属](docs/PRIORITY.md#facet-rows)
+
 **[原创定理候选 · 同一张普通图上的三个读数](#tree-probes)**　插入一条边，Core、Truss 和局部极大团计数读出同一条祖先路径。进一步可让全部旧层号冻结，用唯一的新生团记录任意集合。[首创性核查](docs/PRIORITY.md#tree-probes)
 
 **[原创定理候选 · 单向与双向配额的统一分类](#mixed-ports)**　同一张图按谁读取谁来分块，同时给出五种并行分类和在线全局门槛。成员查询只剩一处固定树问题待定。[首创性核查](docs/PRIORITY.md#mixed-ports)
@@ -99,6 +101,23 @@
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+
+<a name="facet-rows"></a>
+
+### 一个新生极大解能编码什么？
+
+每次插入都让全局计数加一。哪些点多参与了一个解？即使 Core、Truss 以及所有更高阶的旧标签全部冻结，答案也可以是布尔矩阵中任意一行。[证明](docs/FACET-ROWS.md#freeze)在每行留下两个缺口，对任意固定记录秩 $p\ge2$ 成立。
+
+| 任务 | 结论 |
+|---|---|
+| [静态与并行](docs/FACET-ROWS.md#upper) | 显式关系表上，固定新生预算，单步恢复完整变化列表或报告超限在 AC⁰。 |
+| [在线报告](docs/FACET-ROWS.md#upper) | 给一个插后同邻代表，每步至多 $K$ 个新生。列出全部新生和失效的时间与实际写出的点名数成正比，解长可以增长。 |
+| [任意点在线查询](docs/FACET-ROWS.md#cost) | 更新 $O_{p,K}(N^{1/p})$，常数时间读净增。即使单新生零失效，OMv 猜想也排除更新与查询之和摊还 $O(N^{1/p-\epsilon})$。 |
+| [二部团例外](docs/FACET-ROWS.md#rectangle) | 同岸同邻迫使每个新生对应一个不同的失效解。去掉同邻承诺，两新生足以实现下界，冻结全部 Bitruss 层和双配额均至少二的所有核。 |
+
+$N$ 计点和记录。固定 $p,K$ 时索引用多项式预处理。[七种模型](docs/FACET-ROWS.md#models) · [中文证明](docs/FACET-ROWS.md#result) · [English proof](THEOREMS.md#facet-rows) · [学术归属](docs/PRIORITY.md#facet-rows) · [审计范围](docs/FACET-ROWS.md#scope)
+
+Lean 4 · [FacetDebt](Lean/Incidence/FacetDebt.lean) · [FacetGate](Lean/Incidence/FacetGate.lean) · [FacetBlocks](Lean/Incidence/FacetBlocks.lean) · [FacetFreeze](Lean/Incidence/FacetFreeze.lean) · [FacetPeer](Lean/Incidence/FacetPeer.lean) · [索引](scripts/facet_rows.py) · [复验](scripts/check_facet_rows.py)
 
 <a name="tree-probes"></a>
 
@@ -1081,13 +1100,13 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态存在性 | 动态存在与计数 | 并行存在性 | 归约起点与相关工作 |
 |---|---|---|---|---|
-| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) · [冻结分界](docs/FROZEN-FLAG.md#result) · [多阶冻结](docs/FROZEN-ORDER.md#result) · [无条件分界](docs/PATH-PEEL.md#result) · [路径下界](docs/PATH-MATRIX.md#birth) · [选择性支撑与两个新团](docs/ROOTED.md#budget) · [无类型团族完全冻结](docs/PAIR-CLASSES.md#frozen) · [在线冻结团族](docs/FROZEN-PRODUCT.md#cost) · [单新生与局部计数](docs/TREE-PROBES.md#rows) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] · [树查询归属](docs/PRIORITY.md#tree-probes) |
-| 有向 | [双向团、诱导传递锦标赛均 NP 完全](ATLAS.md#clique-transfer) | [三点](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [双向投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [枚举](docs/ENUMERATION.md#delay) |
-| 二部 | [(p,q) 二部团 NP 完全](ATLAS.md#biclique) | [四圈](ATLAS.md#biclique) · [新生预算](docs/LINK-INDEX.md#rectangle) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定双岸大小在 AC⁰](ATLAS.md#fixed-size) | [平衡二部团][bi] · [动态维护][mb] |
-| 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) · [全类型团参与](docs/MUTUAL.md#result) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) · [冻结下界](docs/FROZEN-FLAG.md#lower) · [部数可变](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [共同门槛](docs/MUTUAL.md#online) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [冻结分离](docs/MUTUAL.md#gap) | [Karp][karp] · [归属](docs/PRIORITY.md#mutual) |
-| 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [窗口投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [一次新生与剥离下界](docs/TIME-KEYS.md#online) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] |
-| 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [平衡团分界](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
-| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) · [路径下界](docs/PATH-MATRIX.md#birth) · [冻结记录阶](docs/FROZEN-RANK.md#result) · [带类型晋升的新生下界](docs/ROOTED.md#budget) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [单步新生判定](docs/KNOWN-GAP.md#static) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) |
+| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) · [冻结分界](docs/FROZEN-FLAG.md#result) · [多阶冻结](docs/FROZEN-ORDER.md#result) · [无条件分界](docs/PATH-PEEL.md#result) · [路径下界](docs/PATH-MATRIX.md#birth) · [选择性支撑与两个新团](docs/ROOTED.md#budget) · [无类型团族完全冻结](docs/PAIR-CLASSES.md#frozen) · [在线冻结团族](docs/FROZEN-PRODUCT.md#cost) · [单新生与局部计数](docs/TREE-PROBES.md#rows) · [局部净增指数](docs/FACET-ROWS.md#cost) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] · [树查询归属](docs/PRIORITY.md#tree-probes) · [参与数归属](docs/PRIORITY.md#facet-rows) |
+| 有向 | [双向团、诱导传递锦标赛均 NP 完全](ATLAS.md#clique-transfer) | [三点](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [双向投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [双向投影净增](docs/FACET-ROWS.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [枚举](docs/ENUMERATION.md#delay) · [参与数归属](docs/PRIORITY.md#facet-rows) |
+| 二部 | [(p,q) 二部团 NP 完全](ATLAS.md#biclique) | [四圈](ATLAS.md#biclique) · [新生预算](docs/LINK-INDEX.md#rectangle) · [路径下界](docs/PATH-MATRIX.md#birth) · [两新生与同岸失效](docs/FACET-ROWS.md#rectangle) | [固定双岸大小在 AC⁰](ATLAS.md#fixed-size) | [平衡二部团][bi] · [动态维护][mb] · [参与数归属](docs/PRIORITY.md#facet-rows) |
+| 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) · [全类型团参与](docs/MUTUAL.md#result) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) · [冻结下界](docs/FROZEN-FLAG.md#lower) · [部数可变](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [共同门槛](docs/MUTUAL.md#online) · [可变部数与局部计数](docs/FACET-ROWS.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [冻结分离](docs/MUTUAL.md#gap) | [Karp][karp] · [归属](docs/PRIORITY.md#mutual) · [参与数归属](docs/PRIORITY.md#facet-rows) |
+| 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [窗口投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [一次新生与剥离下界](docs/TIME-KEYS.md#online) · [单时刻局部计数](docs/FACET-ROWS.md#models) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] · [参与数归属](docs/PRIORITY.md#facet-rows) |
+| 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [平衡团分界](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [双阵营净增](docs/FACET-ROWS.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] · [参与数归属](docs/PRIORITY.md#facet-rows) |
+| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) · [路径下界](docs/PATH-MATRIX.md#birth) · [冻结记录阶](docs/FROZEN-RANK.md#result) · [带类型晋升的新生下界](docs/ROOTED.md#budget) · [全阶冻结与局部净增](docs/FACET-ROWS.md#freeze) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [单步新生判定](docs/KNOWN-GAP.md#static) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) · [参与数归属](docs/PRIORITY.md#facet-rows) |
 
 <a name="enumeration"></a>
 
@@ -1186,7 +1205,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [438 个模块](lakefile.toml) · [2333 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [443 个模块](lakefile.toml) · [2348 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

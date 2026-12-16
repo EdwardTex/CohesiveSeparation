@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Local participation · 逐点参与数**　[English proof](../THEOREMS.md#facet-rows) · [中文证明](FACET-ROWS.md#result) · [Modular substitution](https://www.mdpi.com/2227-7390/14/18/3352) · [Clique updates](https://arxiv.org/pdf/1601.06311#page=7) · [Biclique updates](https://arxiv.org/pdf/1707.08272#page=3) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) · [逐项归属](PRIORITY.md#facet-rows)
+
 **Three readouts · 树上三个读数**　[English proof](../THEOREMS.md#tree-probes) · [中文证明](TREE-PROBES.md#result) · [查新](PRIORITY.md#tree-probes) · [Range reporting](https://people.csail.mit.edu/mip/papers/dyn1d/arxiv.pdf#page=4) · [Nonadaptive reads](https://theoryofcomputing.org/articles/v011a019/v011a019.pdf#page=6) · [Skew set pairs](https://arxiv.org/pdf/2307.14704#page=3) · [Clique insertion](https://arxiv.org/pdf/1601.06311#page=7)
 
 **Mixed ports · 混合端口**　[English proof](../THEOREMS.md#mixed-ports) · [中文证明](MIXED-PORTS.md#result) · [逐项对照](PRIORITY.md#mixed-ports) · [Graph covers](https://arxiv.org/pdf/2103.15214#page=7) · [Incremental connectivity](https://people.csail.mit.edu/mip/papers/unions/unions.pdf#page=2) · [2-core via spanning forests](https://arxiv.org/pdf/2509.13584#page=39)

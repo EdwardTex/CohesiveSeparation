@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Local participation · 逐点参与数 | [Proof](../docs/FACET-ROWS.md#result) · [Review](../docs/PRIORITY.md#facet-rows) | [Index and graphs](facet_rows.py) · [python3 -B scripts/check_facet_rows.py](check_facet_rows.py) |
 | Tree queries · 树查询 | [Proof](../docs/TREE-PROBES.md#result) · [Review](../docs/PRIORITY.md#tree-probes) | [Index](tree_probes.py) · [Graph families](three_readouts.py) · [python3 -B scripts/check_tree_probes.py](check_tree_probes.py) |
 | Mixed ports · 混合端口 | [Proof](../docs/MIXED-PORTS.md#result) · [Review](../docs/PRIORITY.md#mixed-ports) | [Index](mixed_ports.py) · [Wiring](mixed_wires.py) · [Forest](two_core_stream.py) · [python3 -B scripts/check_mixed_ports.py](check_mixed_ports.py) |
 | Connected templates · 连通模板 | [Proof](../docs/TYPE-KERNEL.md#result) · [Review](../docs/PRIORITY.md#type-kernel) | [Index and cliques](type_kernel.py) · [Wiring](kernel_wires.py) · [python3 -B scripts/check_type_kernel.py](check_type_kernel.py) |

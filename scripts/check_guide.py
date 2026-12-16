@@ -56,6 +56,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'facet-rows':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'FACET-ROWS.md#{key}' for key in
+                         ('result', 'upper', 'freeze', 'models', 'rectangle', 'cost')}
+                        <= set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing comparison for individual participation')
             if match[1] == 'tree-probes':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'TREE-PROBES.md#{key}' for key in
@@ -128,6 +134,20 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/FACET-ROWS.md#{label}' for label in
+                 ('result', 'upper', 'freeze', 'models', 'rectangle', 'cost', 'scope')}
+                <= set(all_links) and {'#facet-rows', 'THEOREMS.md#facet-rows',
+                    'docs/PRIORITY.md#facet-rows', 'scripts/facet_rows.py',
+                    'scripts/check_facet_rows.py'} <= set(all_links)
+                and {f'Lean/Incidence/Facet{mod}.lean' for mod in
+                     ('Debt', 'Gate', 'Blocks', 'Freeze', 'Peer')} <= set(all_links),
+                f'{path} missing evidence for the local counts')
+        clique = body.split('<a name="clique"></a>', 1)[1]
+        cells = [r.split('|') for r in clique.splitlines()
+                 if r.startswith('| ') and r.count('|') == 6][1:8]
+        require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
+                and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
+                f'{path} missing model or priority link in the Clique matrix')
         require({f'docs/TREE-PROBES.md#{label}' for label in
                  ('result', 'upper', 'lower', 'graph', 'rows', 'scope')}
                 <= set(all_links) and {'#tree-probes', 'THEOREMS.md#tree-probes',
@@ -594,6 +614,16 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/FACET-ROWS.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="facet-rows"></a>', 1)[1].split('<a name="tree-probes"></a>', 1)[0]
+        require(all(k in body for k in (r'N^{1/p-\epsilon}', 'OMv', 'AC⁰', r'p\ge2')),
+                f'{name} missing a model restriction or the conditional bound')
+        if not name.startswith('README'):
+            require(all(k in body for k in (r'\le B-1', r'D\ge B', 'U-V',
+                    r'\Omega(\log N/\log\log N)', 'B=1,D=0')),
+                    f'{name} missing the empty-name proof or biclique exception')
     for name in ('README.md', 'README.zh.md', 'docs/TREE-PROBES.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -771,7 +801,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**一个解能写多少信息。** [按点名收费](docs/FACET-ROWS.md#upper) · [全阶冻结](docs/FACET-ROWS.md#freeze) · [七种模型](docs/FACET-ROWS.md#models) · [局部净增下界](docs/FACET-ROWS.md#cost) · [文献对照](docs/PRIORITY.md#facet-rows)
+
 **同一张普通图上的三问。** [结构与层号](docs/TREE-PROBES.md#graph) · [固定读取位置的下界](docs/TREE-PROBES.md#lower) · [冻结且只新生一个团](docs/TREE-PROBES.md#rows) · [学术归属](docs/PRIORITY.md#tree-probes)
 
 **混合端口。** [五种读数](docs/MIXED-PORTS.md#result) · [单向环接线](docs/MIXED-PORTS.md#switch) · [任意历史](docs/MIXED-PORTS.md#online) · [固定树边界](docs/MIXED-PORTS.md#pair) · [学术归属](docs/PRIORITY.md#mixed-ports)

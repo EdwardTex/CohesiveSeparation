@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#tree-probes) · [English proof](../THEOREMS.md#tree-probes) · [逐项查新](PRIORITY.md#tree-probes) · [树索引](../scripts/tree_probes.py) · [普通图](../scripts/three_readouts.py) · [复验](../scripts/check_tree_probes.py)
 
+[后续任意秩构造](FACET-ROWS.md#freeze)把观察点读数推广到均匀超图，另给出局部净增的条件指数。
+
 <a name="result"></a>
 
 ## 1. 固定树判空的进展

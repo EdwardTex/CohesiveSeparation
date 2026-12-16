@@ -47,6 +47,11 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "FacetDebt",
+  "FacetGate",
+  "FacetFreeze",
+  "FacetBlocks",
+  "FacetPeer",
   "StarEdit",
   "PortMessages",
   "PortDepth",
@@ -1640,4 +1645,24 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "StarEdit"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FacetDebt"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FacetGate"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FacetFreeze"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FacetBlocks"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FacetPeer"
 srcDir = "Lean/Incidence"

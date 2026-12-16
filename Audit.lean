@@ -84,6 +84,11 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import FacetDebt
+import FacetGate
+import FacetFreeze
+import FacetBlocks
+import FacetPeer
 import StarEdit
 import PortMessages
 import PortDepth
@@ -2745,3 +2750,23 @@ import SilentBitruss
 
 #print axioms StarEdit.endpoint
 #print axioms StarEdit.leafBlock
+
+#print axioms FacetDebt.expand
+#print axioms FacetDebt.append_sum
+#print axioms FacetDebt.aggregate
+#print axioms FacetDebt.covered
+#print axioms FacetDebt.missing
+
+#print axioms FacetGate.connected
+#print axioms FacetGate.force
+
+#print axioms FacetFreeze.full
+#print axioms FacetFreeze.residual
+
+#print axioms FacetBlocks.split
+#print axioms FacetBlocks.lost
+#print axioms FacetBlocks.reject
+
+#print axioms FacetPeer.paired
+#print axioms FacetPeer.injection
+#print axioms FacetPeer.other

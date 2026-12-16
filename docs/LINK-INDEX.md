@@ -4,6 +4,8 @@
 
 [中文首页](../README.zh.md#links) · [English proof](../THEOREMS.md#links) · [剥离侧的两列](TWIN-STREAM.md#result) · [三个索引](../scripts/link_index.py) · [复验](../scripts/check_link_index.py)
 
+[固定新生预算的后续索引](FACET-ROWS.md#upper)允许解大小增长，按实际点名数列出完整变化。
+
 <a name="result"></a>
 
 ## 1. 三种查询代价
