@@ -10,6 +10,7 @@ defaultTargets = [
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
   "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
   "TagTwin", "TagCopy", "TagSharp", "TagLookup", "TagLift", "TagCount", "TagPartner",
+  "DemandCycle", "StarWindow",
   "PathPeel", "PathGain", "ProbeSnapshot",
   "FrozenOrder", "FrozenSpectrum", "FrozenPattern",
   "FrozenDense", "FrozenFlag",
@@ -1255,4 +1256,12 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ProbeSnapshot"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "DemandCycle"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarWindow"
 srcDir = "Lean/Incidence"

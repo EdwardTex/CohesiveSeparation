@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**七类核什么时候可以常数时间判定？** [完整参数表](docs/CORE-CHANNELS.md#result) · [单步与并行](docs/CORE-CHANNELS.md#one) · [多需求的全配额证明](docs/CORE-CHANNELS.md#profiles) · [时序局部剥离](docs/CORE-CHANNELS.md#time)。
+
 **七类图共用哪一个下界？** [路径关联定理](docs/PATH-MATRIX.md#proof)把可达性归约到 [Core](docs/PATH-MATRIX.md#core)、[Truss](docs/PATH-MATRIX.md#peel) 与 [Clique](docs/PATH-MATRIX.md#birth)。指定模型的无条件摊还下界为 $\Omega(\log N/\log\log N)$，更强的 OMv 条件指数另列。
 
 **同时冻结所有对象阶后，还能读出什么？** [常数时间分界](docs/PATH-PEEL.md#result)把顶点、边和更高阶放在同一张面关联图。固定预算下，一次显式插入可在 [AC⁰](docs/KNOWN-GAP.md#static) 判定，多步在线却可编码[有色前驱](docs/PATH-PEEL.md#snapshot)。[跨模型范围与未决问题](docs/PATH-PEEL.md#scope)。

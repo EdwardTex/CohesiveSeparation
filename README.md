@@ -4,6 +4,8 @@
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
+**[Our theorem · Peer thresholds for seven Core families](#channels)**　Why can $B-1$ peers settle an ordinary Core promotion immediately while directed Core still encodes a global computation? [Static, dynamic and parallel bounds](docs/CORE-CHANNELS.md#one)
+
 **[Our unifying theorem · One path incidence matrix, three online lower bounds](#oracle)**　A broken path can be detected via a Core promotion, Truss membership or excess maximal clique births. Reductions across seven graph types give an unconditional amortized $\Omega(\log N/\log\log N)$ lower bound. [Models and parameters](docs/PATH-MATRIX.md#result)
 
 **[Our theorem · Can freezing all higher ranks replace freezing edges?](#path)**　With one twin, even freezing vertices and all ranks from triangles up leaves an unconditional amortized $\Omega(\log\log N)$ lower bound for detecting multiple maximal clique births. Freezing complete edge levels for any fixed witness size $s\ge3$ gives worst-case $O(1)$. The threshold changes again for [at least three births](#flag).
@@ -27,7 +29,7 @@
 
 ## Our results and proofs
 
-**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
 **How to read these contributions.** We identify results derived in this project and credit established tools such as double counting, set packing and shadow bounds separately. Priority in the literature remains to be checked. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
@@ -37,6 +39,28 @@
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [Twins](#clones) · [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="channels"></a>
+
+### When can one peer lookup maintain Core across seven graph types?
+
+**Our theorem.** Insert one record and mark one of its points. Entries are the minimum numbers of other peers for worst-case constant time. All quotas are fixed and positive with maximum $B$. Peers have identical post-insertion record stars including attributes and never co-occur. Supply one representative when peers are promised. The global flag detects any old promotion, charging only histories without promotions. Membership allows any target at any time.
+
+| Core input | Global flag | Membership | Main proof |
+|---|---:|---:|---|
+| Undirected, $B\ge3$ | $B-1$ | $B$ | [Endpoint support](docs/CORE-CHANNELS.md#scalar) |
+| Directed, in- and outdegree | $B$ | $B$ | [One-way dependencies](docs/CORE-CHANNELS.md#typed) |
+| Bipartite, $2\le a\le B$, $B\ge3$ | $B-1$ | $B$ | [Unequal quotas](docs/CORE-CHANNELS.md#ports) |
+| At least three parts, one quota per other part | $B$ | $B$ | [Part transfer](docs/CORE-CHANNELS.md#typed) |
+| Temporal event Core, $B\ge2$, radius at least one | $B-1$ | $B$ | [Local survival](docs/CORE-CHANNELS.md#time) · [Level two](docs/CORE-CHANNELS.md#two) |
+| Signed, positive and negative degree minima | $B$ | $B$ | [Signs](docs/CORE-CHANNELS.md#typed) · [Alternating paths](docs/CORE-CHANNELS.md#static) |
+| Uniform induced degree, fixed rank at least three, $B\ge2$ | $B-1$ | $B$ | [Hyperedge switch](docs/CORE-CHANNELS.md#ports) |
+
+**Why the gap of one?** With a single degree requirement the marked point and $B-1$ peers can support all endpoints together. A second demand lets a gate receive input in one channel and forward it in another. The last unit of support closes a feedback loop. Temporal events admit a separate local peeling test at each endpoint and two count comparisons for detecting promotions.
+
+**Three complexities.** One fewer peer gives an [unconditional amortized lower bound](docs/CORE-CHANNELS.md#online) in the deterministic exact model. The [one-step matrix](docs/CORE-CHANNELS.md#one) distinguishes raw inputs from supplied old tables. At the threshold, directed, signed and multipartite Core admit AC⁰ tests with a table, while the raw problems remain NL-complete or P-complete. [Full old profiles](docs/CORE-CHANNELS.md#profiles) · [NC¹ window circuits](docs/CORE-CHANNELS.md#parallel)
+
+[中文证明](docs/CORE-CHANNELS.md#result) · [English proof](THEOREMS.md#channels) · [Lean and evidence](docs/CORE-CHANNELS.md#scope) · [Hosts](scripts/demand_cycle.py) · [Window index](scripts/star_window.py) · [Typed tests](scripts/check_demand_cycle.py) · [Degree tests](scripts/check_scalar_ports.py) · [Event tests](scripts/check_star_window.py)
 
 <a name="oracle"></a>
 
@@ -50,7 +74,7 @@
 | Truss | A row–column cell gains full support or a set of logical edges survives | [Global and designated bits](docs/PATH-MATRIX.md#peel) · [Thresholds for five models](#stream) |
 | Clique | Maximal births exceed a fixed budget | [Seven reductions](docs/PATH-MATRIX.md#birth) · [Peer counts](#links) · [Additional freezes](docs/PATH-MATRIX.md#freeze) |
 
-**Unconditional amortized lower bound of $\Omega(\log N/\log\log N)$.** This applies below the peer thresholds for [maximal births](#links) and [peeling](#stream). Use deterministic exact word RAM, polynomial preprocessing and space, with $N$ bounding vertices plus records. For membership add update and query costs. Fixed-rank induced-degree Hypercore also has matching peer thresholds $B-1$ for global and $B$ for membership at $B\ge3$. See the [model assumptions and lower bounds](docs/PATH-MATRIX.md#core) for other Core extensions. The next result treats the stronger promise of simultaneous freezing at arbitrarily high ranks.
+**Unconditional amortized lower bound of $\Omega(\log N/\log\log N)$.** This applies below the peer thresholds for [maximal births](#links) and [peeling](#stream). Use deterministic exact word RAM, polynomial preprocessing and space, with $N$ bounding vertices plus records. For membership add update and query costs. The [seven Core transfers](docs/PATH-MATRIX.md#core) and [exact peer thresholds](#channels) specify the model assumptions. The next result treats the stronger promise of simultaneous freezing at arbitrarily high ranks.
 
 [中文定理](docs/PATH-MATRIX.md#result) · [English proof](THEOREMS.md#oracle) · [Negative histories](docs/PATH-MATRIX.md#proof) · [Reachability paper](https://arxiv.org/pdf/1010.3783#page=4) · [Lean interface](Lean/Incidence/ProbeSnapshot.lean) · [Checks](scripts/check_path_matrix.py) · [Scope](docs/PATH-MATRIX.md#scope)
 
@@ -521,6 +545,7 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Demand reduction and temporal stars** | [DemandCycle](Lean/Incidence/DemandCycle.lean) · [StarWindow](Lean/Incidence/StarWindow.lean) · [Scope](docs/CORE-CHANNELS.md#scope) |
 | **Path peeling, strict gains and amortized snapshots** | [PathPeel](Lean/Incidence/PathPeel.lean) · [PathGain](Lean/Incidence/PathGain.lean) · [ProbeSnapshot](Lean/Incidence/ProbeSnapshot.lean) |
 | **Clique counts and simultaneous freezing** | [FrozenOrder](Lean/Incidence/FrozenOrder.lean) · [FrozenPattern](Lean/Incidence/FrozenPattern.lean) · [FrozenSpectrum](Lean/Incidence/FrozenSpectrum.lean) |
 | **Frozen levels and uniqueness of births** | [FrozenDense](Lean/Incidence/FrozenDense.lean) · [FrozenFlag](Lean/Incidence/FrozenFlag.lean) |
@@ -599,13 +624,13 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
-| Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) · [Two query thresholds](docs/CLONES.md#core) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) · [All old levels](docs/PINS.md#tables) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
-| Directed | [(1,1) NL-complete](docs/GAP.md#three) · [In/out (3,3) P-complete](ATLAS.md#directed) | [Unit target LB](docs/GAP.md#cost) · [Frozen LB](ATLAS.md#directed) · [Path lower bound](docs/PATH-MATRIX.md#core) | [NL case in NC²](docs/GAP.md#three) · [P barrier](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] |
-| Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) · [Twin columns](docs/CLONES.md#raw) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] |
-| Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Any nonunit positive profile in ≥3 parts P-complete](docs/QUOTA.md#vertex) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) · [Path lower bound](docs/PATH-MATRIX.md#core) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] |
-| Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) · [unit-rate windows](docs/SLIDE-CORE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE-CORE.md#cost) · [Path lower bound](docs/PATH-MATRIX.md#core) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
-| Signed | [Positive/negative minima (3,1) P-complete](ATLAS.md#signed) | [Frozen LB](ATLAS.md#signed) · [Path lower bound](docs/PATH-MATRIX.md#core) | [P barrier](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
-| Uniform hypergraph | [Induced degree ≥2 P-complete](docs/UNIFORM.md#core) · [rank isolation](docs/RANK-ISOLATION.md#host) | [Frozen LB with one birth](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Path lower bound](docs/PATH-MATRIX.md#core) | [P barrier](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [circuit problem][cvp] |
+| Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) · [Two query thresholds](docs/CLONES.md#core) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#scalar) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) · [All old levels](docs/PINS.md#tables) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
+| Directed | [Unit pair NL-complete, other positive pairs P-complete](docs/CORE-CHANNELS.md#static) | [Unit target LB](docs/GAP.md#cost) · [Frozen LB](ATLAS.md#directed) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) | [Unit pair in NC², P barrier otherwise](docs/CORE-CHANNELS.md#static) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] |
+| Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) · [Twin columns](docs/CLONES.md#raw) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#ports) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] |
+| Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Any nonunit positive profile in ≥3 parts P-complete](docs/QUOTA.md#vertex) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] |
+| Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) · [unit-rate windows](docs/SLIDE-CORE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE-CORE.md#cost) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#time) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) · [One edit](docs/CORE-CHANNELS.md#parallel) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
+| Signed | [Unit pair NL-complete, other positive pairs P-complete](docs/CORE-CHANNELS.md#static) | [Frozen LB](ATLAS.md#signed) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) | [Unit pair in NC², P barrier otherwise](docs/CORE-CHANNELS.md#static) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
+| Uniform hypergraph | [Induced degree ≥2 P-complete](docs/UNIFORM.md#core) · [rank isolation](docs/RANK-ISOLATION.md#host) | [Frozen LB with one birth](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#ports) | [P barrier](docs/UNIFORM.md#results) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Peeling/GateFamily.lean) · [circuit problem][cvp] |
 
 <a name="truss"></a>
 
@@ -678,6 +703,9 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_clones.py
+python3 -B scripts/check_demand_cycle.py
+python3 -B scripts/check_scalar_ports.py
+python3 -B scripts/check_star_window.py
 python3 -B scripts/check_path_matrix.py
 python3 -B scripts/check_path_index.py
 python3 -B scripts/check_frozen_order.py
@@ -728,7 +756,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [360 modules](lakefile.toml) · [1898 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [362 modules](lakefile.toml) · [1919 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

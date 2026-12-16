@@ -25,6 +25,8 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import DemandCycle
+import StarWindow
 import PathPeel
 import PathGain
 import ProbeSnapshot
@@ -2165,3 +2167,24 @@ import SilentBitruss
 #print axioms KnownGap.gap
 #print axioms KnownGap.witness
 #print axioms KnownGap.unique
+#print axioms DemandCycle.minusOne
+#print axioms DemandCycle.discount
+#print axioms DemandCycle.mono
+#print axioms DemandCycle.greatest
+#print axioms DemandCycle.fixed
+#print axioms DemandCycle.reduce
+#print axioms DemandCycle.project
+#print axioms DemandCycle.unary
+#print axioms DemandCycle.channel
+#print axioms DemandCycle.switch
+#print axioms DemandCycle.silent
+#print axioms DemandCycle.agree
+#print axioms DemandCycle.keep
+#print axioms DemandCycle.lookup
+#print axioms StarWindow.closed
+#print axioms StarWindow.restrict
+#print axioms StarWindow.starClosed
+#print axioms StarWindow.transport
+#print axioms StarWindow.lift
+#print axioms StarWindow.detect
+#print axioms StarWindow.patch

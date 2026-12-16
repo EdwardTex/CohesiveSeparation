@@ -12,6 +12,8 @@
 
 [Sarıyüce et al., *Nucleus Decompositions for Identifying Hierarchy of Dense Subgraphs*](https://sariyuce.com/papers/tweb17.pdf) defines support through cliques of two different sizes. [Shi et al., parallel nucleus decomposition](https://www.vldb.org/pvldb/vol15/p583-shi.pdf) studies work and span. Our [facet budget theorem](INCIDENCE.md#theorem) and [reductions](PORTS.md) concern updates and the number of maximal solutions. They use threshold membership without a connectivity request. The papers supply the earlier model. They do not serve as proofs of the new bounds.
 
+[七类核的单步与并行分类](CORE-CHANNELS.md#one)使用[单调电路求值](https://doi.org/10.1145/1008354.1008356)、[有向可达性](TEMPORAL.md#reachability)和[时序事件模型](https://arxiv.org/pdf/2309.11843#page=4)。下表的静态蝴蝶网络下界经[负例快照](PATH-MATRIX.md#proof)用于在线证明。
+
 ## Decision and online bounds · 判定与在线界
 
 | External source | Role · 用途 | Repository proof |

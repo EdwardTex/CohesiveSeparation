@@ -64,6 +64,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/CORE-CHANNELS.md#{name}' for name in
+                 ('result', 'one', 'scalar', 'ports', 'typed', 'static', 'profiles', 'online',
+                  'time', 'parallel', 'two', 'scope')} <= set(all_links)
+                and {'#channels', 'THEOREMS.md#channels', 'scripts/check_demand_cycle.py',
+                     'scripts/check_star_window.py', 'scripts/check_scalar_ports.py',
+                     'scripts/demand_cycle.py', 'scripts/star_window.py'} <= set(all_links)
+                and {'Lean/Incidence/DemandCycle.lean', 'Lean/Incidence/StarWindow.lean'} <= evidence,
+                f'{path} missing Core channel evidence')
         require({f'docs/PATH-MATRIX.md#{name}' for name in
                  ('result', 'proof', 'peel', 'core', 'birth', 'freeze', 'scope')} <= set(all_links)
                 and {'#oracle', 'THEOREMS.md#oracle', 'scripts/check_path_matrix.py'} <= set(all_links),
@@ -360,6 +368,16 @@ def main():
         if end in ('cut', 'links'):
             expected.append(['1', '2'])
         require(counts == expected, f'{name}#{start} invalid frozen birth thresholds')
+    for name, start, end in [('docs/CORE-CHANNELS.md', 'result', 'one'),
+                             ('README.md', 'channels', 'oracle'), ('README.zh.md', 'channels', 'oracle')]:
+        body = (ROOT/name).read_text()
+        section = body.split(f'<a name="{start}"></a>', 1)[1].split(f'<a name="{end}"></a>', 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith('| ')][1:]
+        require(len(rows) == 7, f'{name} needs seven Core threshold rows')
+        for i, (row, proof) in enumerate(zip(rows, ('scalar', 'typed', 'ports', 'typed', 'time', 'typed', 'ports'))):
+            flag = '$B-1$' if i in (0, 2, 4, 6) else '$B$'
+            require([x.strip() for x in row.split('|')[2:4]] == [flag, '$B$'] and
+                    f'#{proof})' in row, f'{name} invalid Core thresholds or proof in {row}')
     online = stream_bounds(ROOT / 'docs/TWIN-STREAM.md')
     require(len(online) == 5 and all(stream_bounds(ROOT / name) == online
             for name in ('README.md', 'README.zh.md')), 'Online thresholds differ from the proof')
@@ -371,7 +389,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

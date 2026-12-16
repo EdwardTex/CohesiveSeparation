@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Core thresholds · 七类核 | [Physical gates](../docs/CORE-CHANNELS.md#typed) · [Event stars](../docs/CORE-CHANNELS.md#time) | [Degree switches](check_scalar_ports.py) · [Hosts](demand_cycle.py) · [Full profiles](check_demand_cycle.py) · [Window index](star_window.py) · [Window tests](check_star_window.py) |
 | Path matrix · 统一在线下界 | [Negative histories](../docs/PATH-MATRIX.md#proof) | [Reachability, transfers and readouts](check_path_matrix.py) |
 | Path criterion · 全阶冻结 | [Predecessor reduction](../docs/PATH-PEEL.md#signal) | [Host and index](path_index.py) · [Tree and support certificates](check_path_index.py) |
 | Higher clique supports · 多阶冻结 | [Counting and deletion order](../docs/FROZEN-ORDER.md#cut) | [Index](frozen_flag.py) · [Patterns, histories and simultaneous tests](check_frozen_order.py) |
