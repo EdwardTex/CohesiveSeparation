@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**总数与分项。** [第三点与事件的门槛](docs/TOTAL-QUOTA.md#result)在冻结底图上可相差角色数倍。[极小向量](docs/TOTAL-QUOTA.md#cap)给出可计算的事件截断界，[接线条件](docs/TOTAL-QUOTA.md#event)说明何时它也是在线下界。[先行工作](docs/PRIORITY.md#total-quota)
+
 **重叠需求。** [原图一条旧位的归约](docs/COVER-FAMILY.md#probe)包含任意同邻样本。[商图匹配](docs/COVER-FAMILY.md#matching)判定单位配额给表全局的例外。[优先权边界](docs/PRIORITY.md#cover-family)
 
 **同一张需求图的两种读数。** [多配额分类](docs/ROLE-PRODUCT.md#result)给出冻结底图上的[异或例外](docs/ROLE-PRODUCT.md#xor)。[电路归约](docs/ROLE-PRODUCT.md#circuit)与[先行工作](docs/PRIORITY.md#role-product)分别说明困难侧和优先权范围。

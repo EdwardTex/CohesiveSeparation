@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -118,17 +118,33 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 **Search limits.** Searches covered `P-complete truss single change bounded output`, `truss multiple triangle types support constraints`, `coloured truss diverse triangle types`, `generalized cores forbidden matchings Boolean peeling` and `monotone Boolean functions maximal false points`. The sources inspected did not establish the same theorem under the fixed-graph edit, old-bit promise and common quota. Further checks should include database query sensitivity, monotone constraint propagation and work on coloured hypergraph peeling. The [earlier abstract-only checks](#framework) remain partial. Priority is unconfirmed.
 
 
+<a name="total-quota"></a>
+
+## 8. 总数键能否改变精确复杂度门槛？
+
+**2026-12-16。** [中文定理](TOTAL-QUOTA.md#result) · [English proof](../THEOREMS.md#total-quota)。比较单位是同一输入承诺、同一输出、同一计费下的定理。按证明步骤记录核查结果。
+
+| 阶段 | 已核对的工作 | 对主张的影响 |
+|---|---|---|
+| 给分项增加总项 | Luo 等的 [SynCore，定义 3.2](https://www.vldb.org/pvldb/vol18/p1412-gao.pdf#page=3)在共同层集要求逐层点度，另要求投影图点度。Behrouz 等的 [FirmTruss](https://www.vldb.org/pvldb/vol16/p505-behrouz.pdf#page=4)要求多层三角支撑 | 总体约束与局部约束并用已有先例。这里逐条记录收支撑，允许同一第三点提供不同类型的事件，底图完全冻结 |
+| 改变总项的去重方式 | [Hu 等，定义 1–4](https://jszy.whu.edu.cn/_resources/group1/M00/00/ED/wKgCBWbG78CABPc0AB2i6f4T6gM524.pdf#page=3)按合格的点三元组，[Oettershagen 等](https://arxiv.org/pdf/2309.11843#page=4)保留时间边事件身份。[符号与多配额对照](#role-product) | 两种计数对象都有先例。$T\le K$ 且互斥时的事件侧直接沿用[已有仓库证明](ROLE-PRODUCT.md#result)。**候选贡献**限于相同角色规则下的[第三点构造](TOTAL-QUOTA.md#point)与[非冗余事件构造](TOTAL-QUOTA.md#event)给出不同的精确同邻门槛 |
+| 由闭式推广到重叠角色 | [Dickson 引理与有限基](https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/LS-arxiv15.pdf#page=5)给向上封闭集的有限表示。[Mazuran 等的 Datalog 扩展](https://web.cs.ucla.edu/~zaniolo/papers/datalogFS.pdf#page=1)已有递归规则中的不同赋值计数。[Threshold Queries in Theory and in the Wild](https://chercheurs.lille.inria.fr/staworko/papers/staworko-vldb22.pdf#page=6)研究按分组保留有界数量的查询答案 | 有限基与阈值截断是既有工具。**候选贡献**是[两份可嵌入条件](TOTAL-QUOTA.md#cap)足以把局部最大重数实现为真实三角图中的并行和在线边界。条件失败时不从截断失败推断困难性 |
+| 把替换论证用于 Clique | [Maximal Cliques as a Normal Form in the Algebra of Graphs，定理 3](https://www.mdpi.com/2227-7390/14/18/3352)给出非空模块的极大团代换式 | **直接推论。** 普通图的非邻接同邻点形成独立模块，内部极大团恰为各单点。把该模块从一个代表扩为多份，包含它的解逐份展开，其余不变。[一般可行面](CLONES.md#facets)仍要验证扩张存在新鲜替代。这项对照只涉及极大团的展开，不含层号冻结极值或维护下界 |
+| 由局部缺口到在线下界 | [Couto 与 Fernandes，定理 21](https://arxiv.org/pdf/2509.13584#page=37)已有显式维护归约。[路径矩阵与条件下界来源](#online) | 电路、反馈、回滚与外部下界都沿用。新接线需保持每步只添加第二种类型、给足同邻样本、阴性前缀无旧位变化。[具体计费](TOTAL-QUOTA.md#online)与[形式化范围](TOTAL-QUOTA.md#scope) |
+
+**Search limits.** Searches included `multilayer truss multiple thresholds triangle support`, `temporal triangles distinct vertices event instances`, `signed truss balanced unbalanced support constraints`, `multiset cover minimal feasible vectors`, `Dickson lemma finite basis`, `threshold queries count distinct`, `recursive aggregates datalog monotonic count distinct`, `twins truss decomposition` and `modular decomposition maximal clique enumeration`. The sources checked establish related definitions and techniques. The checked sources did not establish the same pair of thresholds for this fixed-graph promise. This leaves priority open, particularly for recursive database aggregates, coloured peeling, sensitivity under vertex duplication and subsequent multilayer maintenance results. The earlier abstract-only checks remain partial.
+
 <a name="process"></a>
 
-## 8. 复查记录与下一轮
+## 9. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) |
-| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) |
-| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) |
+| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) |
 
 [导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献的对照节，另查本轮候选标记与检索边界。论文是否直接蕴含命题仍需核对原文。
 

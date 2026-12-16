@@ -56,6 +56,11 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'total-quota':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'TOTAL-QUOTA.md#{key}' for key in ('cap', 'point', 'event')} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing prior work comparison for total quotas')
             if match[1] == 'cover-family':
                 require('候选贡献' in section and 'Search limits' in section and
                         {'COVER-FAMILY.md#matching', 'COVER-FAMILY.md#probe'} <=
@@ -81,6 +86,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/TOTAL-QUOTA.md#{label}' for label in
+                 ('result', 'upper', 'cap', 'point', 'event', 'online', 'scope')}
+                <= set(all_links) and {'#total-quota', 'THEOREMS.md#total-quota',
+                    'docs/PRIORITY.md#total-quota', 'scripts/total_quota.py',
+                    'scripts/check_total_quota.py'} <= set(all_links)
+                and {f'Lean/Incidence/{mod}.lean' for mod in
+                     ('RecipeCap', 'TotalBand', 'TotalBridge')} <= set(all_links),
+                f'{path} missing total quota proofs')
         require({f'docs/COVER-FAMILY.md#{label}' for label in
                  ('result', 'matching', 'probe', 'switch', 'exhaust', 'star', 'online', 'scope')}
                 <= set(all_links) and {'#cover-family', 'THEOREMS.md#cover-family',
@@ -475,6 +488,17 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/TOTAL-QUOTA.md', 'THEOREMS.md'):
+        start, end = ('result', 'upper') if name.startswith('docs/') else ('total-quota', 'cover-family')
+        section = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        section = section.split(f'<a name="{end}"></a>', 1)[0]
+        if name == 'THEOREMS.md':
+            require(r'L_{\rm vertex}=T,\qquad L_{\rm event}=M+\max(0,T-K)' in section,
+                    f'{name} incorrect total thresholds')
+        else:
+            rows = [s.split('|')[2].strip() for s in section.splitlines() if s.startswith('| ')][1:3]
+            require(rows == ['$T$', r'$M+\max(0,T-K)$'], f'{name} incorrect total thresholds')
+        require('$T>M$' in section and 'AC⁰' in section, f'{name} missing total quota regime')
     for stem, stop, other in [('ROLE-PRODUCT', 'graph', 'event-index'),
                               ('COVER-FAMILY', 'matching', 'role-product')]:
         for name in ('README.md', 'README.zh.md', f'docs/{stem}.md', 'THEOREMS.md'):
@@ -553,7 +577,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

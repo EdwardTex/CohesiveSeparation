@@ -19,6 +19,9 @@ defaultTargets = [
   "CoverFamily",
   "CoverStar",
   "CoverMatching",
+  "RecipeCap",
+  "TotalBand",
+  "TotalBridge",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1455,4 +1458,16 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "CoverMatching"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RecipeCap"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TotalBand"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TotalBridge"
 srcDir = "Lean/Incidence"

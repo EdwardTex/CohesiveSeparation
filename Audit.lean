@@ -56,6 +56,9 @@ import CoverProbe
 import CoverFamily
 import CoverStar
 import CoverMatching
+import RecipeCap
+import TotalBand
+import TotalBridge
 import EventStream
 import ParityStar
 import RoleParity
@@ -2469,3 +2472,26 @@ import SilentBitruss
 
 #print axioms CoverMatching.clause
 #print axioms CoverMatching.criterion
+
+#print axioms RecipeCap.massLe
+#print axioms RecipeCap.gap
+#print axioms RecipeCap.basis
+#print axioms RecipeCap.preserve
+#print axioms RecipeCap.criterion
+#print axioms RecipeCap.tight
+#print axioms RecipeCap.requireAll
+#print axioms RecipeCap.exterior
+
+#print axioms TotalBand.minimum
+#print axioms TotalBand.replace
+#print axioms TotalBand.unchanged
+#print axioms TotalBand.increase
+#print axioms TotalBand.sharp
+#print axioms TotalBand.exactLimit
+#print axioms TotalBand.slack
+
+#print axioms TotalBridge.pointBudget
+#print axioms TotalBridge.pointBase
+#print axioms TotalBridge.reaches
+#print axioms TotalBridge.forces
+#print axioms TotalBridge.possible

@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Total quotas · 总配额 | [Proof](../docs/TOTAL-QUOTA.md#result) · [Review](../docs/PRIORITY.md#total-quota) | [Host](total_quota.py) · [python3 -B scripts/check_total_quota.py](check_total_quota.py) |
 | Overlapping roles · 重叠配额 | [Proof](../docs/COVER-FAMILY.md#result) · [Review](../docs/PRIORITY.md#cover-family) | [Host](cover_family.py) · [python3 -B scripts/check_cover_family.py](check_cover_family.py) |
 | Multiple quotas · 多配额 | [Proof](../docs/ROLE-PRODUCT.md#result) · [Review](../docs/PRIORITY.md#role-product) | [Host](role_product.py) · [python3 -B scripts/check_role_product.py](check_role_product.py) |
 | Event history · 事件历史 | [Index proof](../docs/EVENT-INDEX.md#algorithm) · [Review](../docs/PRIORITY.md#index) | [Index](event_index.py) · [Physical and stream checks](check_event_index.py) |

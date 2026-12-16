@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Total quotas · 总配额 | [RecipeCap](Incidence/RecipeCap.lean) · [TotalBand](Incidence/TotalBand.lean) · [TotalBridge](Incidence/TotalBridge.lean) | [Minimal bags, clipping and dependencies · 极小向量、截断和依赖](../docs/TOTAL-QUOTA.md#scope) |
 | Overlapping roles · 重叠配额 | [CoverPad](Incidence/CoverPad.lean) · [CoverProbe](Incidence/CoverProbe.lean) · [CoverFamily](Incidence/CoverFamily.lean) · [CoverMatching](Incidence/CoverMatching.lean) · [CoverStar](Incidence/CoverStar.lean) | [Single probe, matching and local test · 单探针、匹配和局部判定](../docs/COVER-FAMILY.md#scope) |
 | Multiple quotas · 多配额 | [RoleBridge](Incidence/RoleBridge.lean) · [RoleParity](Incidence/RoleParity.lean) · [ParityStar](Incidence/ParityStar.lean) | [Strict steps, XOR obstruction and star test · 严格步、异或与局部判据](../docs/ROLE-PRODUCT.md#scope) |
 | Event history · 事件历史 | [EventRollback](Incidence/EventRollback.lean) · [EventHistory](Incidence/EventHistory.lean) · [EventBand](Incidence/EventBand.lean) · [EventStream](Incidence/EventStream.lean) | [回退、唯一键、临界值、任意长度轨迹](../docs/EVENT-INDEX.md#scope) |
