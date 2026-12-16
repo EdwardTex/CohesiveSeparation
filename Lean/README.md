@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Prescribed parts · 分部代价 | [Pentagons](Incidence/FacePentagons.lean) | [指数分离](../docs/FACE-PROFILE.md#separation) |
+| Support profiles · 支撑剖面 | [Shortage](Incidence/FaceShortage.lean) · [ProfileCore](Incidence/FaceProfileCore.lean) · [Isolated](Incidence/FaceIsolated.lean) · [Onset](Incidence/FaceOnset.lean) | [剖面与证明范围](../docs/FACE-PROFILE.md#audit) |
 | Ordinary and uniform · 普通与均匀 | [Band](Incidence/FaceBand.lean) · [EighteenWidth](Incidence/FaceEighteenWidth.lean) | [18 的证明](../docs/FACE-LEVELS.md#uniform) |
 | Ordered triples · 有序三元组 | [Middle](Incidence/FaceMiddle.lean) · [TwentyOne](Incidence/FaceTwentyOne.lean) · [Paley](Incidence/FacePaley.lean) | [21 的证明](../docs/FACE-LEVELS.md#middle) |
 | Three ranks · 三阶支撑 | [Integer](Incidence/FaceInteger.lean) · [Series](Incidence/FaceSeries.lean) · [ThreeLevels](Incidence/FaceThreeLevels.lean) | [乘积与证据边界](../docs/FACE-LEVELS.md#audit) |

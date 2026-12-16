@@ -12,6 +12,10 @@
 
 **固定支撑，比较局部冲突宽度。** 对宽度至多 $w$ 的无分部均匀超团，$2\le w\le p,\ 2\le k\le R_w(q)$ 时，[增长率](docs/FACE-PERIOD.md#result)为 $w^{1/(w-1)}$。普通团和传递锦标赛分别适用宽度二与三的公式。取 $r=7,s=10,k=6$，一步晋升的精确分界依次为 **256、81**。[结构证明](docs/FACE-PERIOD.md#tight) · [Lean](Lean/Incidence/FacePeriod.lean) · [三个复杂度轴](docs/FACE-PERIOD.md#cost)
 
+**同一任务，分部代价指数增长。** 对所有 $q\ge3,\ d\ge q-2,\ k=5\cdot2^{q-2}$，有给定 $s$ 部划分与没有分部限制的最小新生数之比至少为 $(6/5)^{q-2}$。[五圈乘积](docs/FACE-PROFILE.md#separation) · [Lean](Lean/Incidence/FacePentagons.lean)
+
+**同一支撑比例下，增加阶差会怎样？** [支撑剖面](docs/FACE-PROFILE.md#test)把普通图的最终系数化为有界阶优化。$q=3,k=10$ 与 $q=4,k=30$ 的支撑比例都是 $10/27$，但相同且充分大的外部阶 $m$ 下，极大团最少新生数分别为 $25\cdot3^{m-4}$ 和 $30\cdot3^{m-4}$。[双五圈分离](docs/FACE-PROFILE.md#cycles) · [三轴结论与图型限制](docs/FACE-PROFILE.md#audit)
+
 **没有预设分部的普通图也会稳定。** 固定 $q=s-r,k$，任意支撑下最少新生数最终每阶乘 $c=\lceil k^{1/q}\rceil$。[冲突图证明](docs/FACE-GROWTH.md#groups)给出[固定阶优化](docs/FACE-GROWTH.md#kernel)。[阶差二的闭式](docs/FACE-GROWTH.md#two)与多部图仅在支撑五分开，普通图为 $5\cdot3^{r-2}$，多部图最终为 $6\cdot3^{r-2}$。[模型迁移和证据范围](docs/FACE-GROWTH.md#audit) · [复验](scripts/check_face_growth.py)
 
 **支撑只依赖一个外点时的取整公式。** 无分部限制，$r=p+1,\ m=1+s-r,\ p\ge w\ge m+1$。取最小 $n$ 使 $\binom{n-1}{m-1}\ge k$，则门槛为 $\lceil nk/m\rceil$。[换点证明](docs/FACE-BALANCE.md#exchange) · [降宽条件](docs/FACE-BALANCE.md#two)

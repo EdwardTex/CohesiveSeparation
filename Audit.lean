@@ -20,6 +20,11 @@ import FaceMiddle
 import FaceTwentyOne
 import FacePaley
 import FaceSeries
+import FaceShortage
+import FaceIsolated
+import FaceProfileCore
+import FacePentagons
+import FaceOnset
 import FaceEventual
 import FaceTernary
 import FaceTight
@@ -314,6 +319,7 @@ import SilentBitruss
 #print axioms FacePrivate.keeps
 #print axioms FacePrivate.privateGroup
 #print axioms FacePrivate.transpose
+#print axioms FacePrivate.countExcept
 #print axioms FacePrivate.count
 #print axioms FacePrivate.scarce
 #print axioms FaceScarce.high
@@ -526,6 +532,39 @@ import SilentBitruss
 #print axioms FaceDirectedRate.bound
 #print axioms FaceDirectedRate.external
 #print axioms FaceDirectedRate.promotion
+#print axioms FaceShortage.cap
+#print axioms FaceShortage.base
+#print axioms FaceShortage.points
+#print axioms FaceShortage.scarce
+#print axioms FaceIsolated.low
+#print axioms FaceIsolated.cover
+#print axioms FaceIsolated.restore
+#print axioms FaceIsolated.spend
+#print axioms FaceIsolated.find
+#print axioms FaceProfileCore.sameScale
+#print axioms FaceProfileCore.pad
+#print axioms FaceProfileCore.large
+#print axioms FaceProfileCore.points
+#print axioms FaceProfileCore.scarce
+#print axioms FaceProfileCore.nextCount
+#print axioms FaceProfileCore.charge
+#print axioms FaceProfileCore.cheap
+#print axioms FaceProfileCore.reduce
+#print axioms FacePentagons.scale
+#print axioms FacePentagons.pentagon
+#print axioms FacePentagons.append
+#print axioms FacePentagons.cycles
+#print axioms FacePentagons.free
+#print axioms FacePentagons.build
+#print axioms FacePentagons.upper
+#print axioms FacePentagons.part
+#print axioms FacePentagons.ratio
+#print axioms FaceOnset.grow
+#print axioms FaceOnset.active
+#print axioms FaceOnset.gain
+#print axioms FaceOnset.twice
+#print axioms FaceOnset.rise
+#print axioms FaceOnset.onset
 #print axioms FaceEventual.extra
 #print axioms FaceEventual.climb
 #print axioms FaceEventual.steady

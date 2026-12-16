@@ -70,18 +70,18 @@ theorem transpose (D : List V) (R U : SetOf V) (P : Family V) :
     rw [r,eq]; by_cases t : U y <;> simp [t,num,MoonBound.inside]
   rw [← funext a,FaceMass.flip,funext c]
 
-theorem count (g : Ground D)
+theorem countExcept {A : SetOf V} (g : Ground D)
     (hit : ∀ y, U y → ∃ x, closed P R y x)
-    (a : ∀ x, R x → num D (onlyAt P U R x) ≤ b)
+    (a : ∀ x, R x → num D (fun y => onlyAt P U R x y ∧ ¬A y) ≤ b)
     (deg : ∀ x, R x → num D (closed P U x) ≤ c) :
-    num D U * 2 ≤ num D R*c + num D R*b := by
+    num D U * 2 ≤ num D R*c + num D R*b + num D A := by
   let B := fun y => U y ∧ num D (closed P R y) ≤ 1
-  have s : num D B ≤ num D R*b := by
-    apply Mass.massCover D (MoonBound.inside D R) B (onlyAt P U R) _
+  have s : num D (rest B A) ≤ num D R*b := by
+    apply Mass.massCover D (MoonBound.inside D R) (rest B A) (fun x y => onlyAt P U R x y ∧ ¬A y) _
       (fun x i => Nat.le_trans (Mass.mono _ (fun _ _ j => j.2)) (a _ (Mass.mem.mp i).2))
-    rintro y _ ⟨i,v⟩
+    rintro y _ ⟨⟨i,v⟩,no⟩
     obtain ⟨x,h⟩ := hit _ i
-    refine ⟨_,Mass.mem.mpr ⟨g.all _,h.1⟩,i,?_⟩
+    refine ⟨_,Mass.mem.mpr ⟨g.all _,h.1⟩,⟨i,?_⟩,no⟩
     intro z t j
     by_cases e : z=x
     · exact e
@@ -97,7 +97,11 @@ theorem count (g : Ground D)
     · simpa [p] using deg x p
     simp [p]
   rw [transpose] at t
-  apply Nat.le_trans _ (Nat.add_le_add t s)
+  have w : num D B ≤ num D R*b + num D A := Nat.le_trans
+    (Mass.union D (fun y _ i => Classical.or_iff_not_imp_right.mpr fun n => ⟨i,n⟩))
+    (Nat.add_le_add s (Nat.le_refl _))
+  rw [Nat.add_assoc]
+  apply Nat.le_trans _ (Nat.add_le_add t w)
   rw [← indicator D B,← sumAdd,← indicator D U,← scale]
   apply FaceMass.compare
   intro x
@@ -108,6 +112,15 @@ theorem count (g : Ground D)
     · simp only [if_pos h,if_pos (show B x from ⟨h,z⟩)]; omega
     simp [B,h,z]; omega
   simp [h]
+
+theorem count (g : Ground D)
+    (hit : ∀ y, U y → ∃ x, closed P R y x)
+    (a : ∀ x, R x → num D (onlyAt P U R x) ≤ b)
+    (deg : ∀ x, R x → num D (closed P U x) ≤ c) :
+    num D U * 2 ≤ num D R*c + num D R*b := by
+  have z := countExcept (A:=FaceBlocks.nil _) g hit (b:=b)
+    (fun x i => Nat.le_trans (Mass.mono D (fun _ _ t => t.1)) (a _ i)) deg
+  rwa [FaceBlocks.zero,Nat.add_zero] at z
 
 theorem scarce (g : Ground D) (cl : ColorLayer.pairwise P)
     (ok : ∀ T, C T → maximal P T) (l : fixed D C X m) (w : C W)

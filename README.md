@@ -28,13 +28,28 @@
 - **Transfer a computation.** Even with cycles and duplicate witnesses, [membership in an explicit monotone system](THEOREMS.md#universal) reduces to one four-part Truss update with one maximal birth and zero losses. At bounded thresholds, size is linear in the explicit support table. Constructing that table from raw records has a separate cost.
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
-[First promotion](#births) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+[First promotion](#births) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
 
 <a name="births"></a>
 
 ### How many maximal cliques must appear before an old object can survive?
 
 **First promotion model.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Write $\beta_d$ when varying $d$. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+
+<a name="profile"></a>
+
+**Our theorem · Prescribed parts can raise the promotion threshold exponentially.** Insert one edge at identical object rank, witness rank and support. Take $q\ge3,\ d\ge q-2,\ k=5\cdot2^{q-2}$. The minimum number of maximal births in a prescribed $s$-partite graph divided by the ordinary minimum is at least **$(6/5)^{q-2}$**. At $r=5,s=10,k=40$, ordinary graphs can promote an old object with 625 births. The partite model needs at least 1,080. With zero losses and at most 625 births, one-step promotion is P-complete in the first model and constantly false in the second. [Pentagon product proof](docs/FACE-PROFILE.md#separation) · [Lean](Lean/Incidence/FacePentagons.lean)
+
+**Our theorem · Exact ordinary thresholds at gap three.** Insert one edge at gap $q=3$ with the same clique size cap in both models. The table counts maximal births needed to promote an old object. The ordinary column holds for every $d\ge1$, the partite column for sufficiently large $d$.
+
+| Support | Ordinary graph | Exactly $s$ parts |
+|---|---:|---:|
+| [9](docs/FACE-PROFILE.md#cycles) | $25\cdot3^{d-1}$ | $27\cdot3^{d-1}$ |
+| [10](docs/FACE-KERNEL.md#formula) | $25\cdot3^{d-1}$ | $36\cdot3^{d-1}$ |
+
+**Why 25?** In the common neighborhood of the edited endpoints, join two pentagons by all cross edges. A maximal clique chooses one edge per pentagon, giving $5\times5$ possibilities. At $d=1$ each outside point has ten extensions. Below 25 births old promotion is impossible. At exactly 25 designated promotion is [P-complete](docs/FACE-PROFILE.md#audit).
+
+**How far does the same proof reach?** Set $c=\lceil k^{1/q}\rceil$ and take the largest integer $0\le a<q$ with $(c-1)^a c^{q-a}\ge k$. The eventual ordinary threshold divided by $c^{d+q}$ can be computed on at most $\max(0,3a-1)$ positions. Increasing the gap by one while multiplying support by $c$ never decreases this constant. Once the gap reaches the position bound it stays fixed. The proof transfers to [balanced, synchronous and width-two uniform models](docs/FACE-PROFILE.md#audit). [中文证明](docs/FACE-PROFILE.md#result) · [English proof](THEOREMS.md#profile) · [Physical edits](scripts/check_face_profile.py)
 
 <a name="levels"></a>
 
@@ -346,6 +361,8 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Support profiles and the bounded search.** | [FaceShortage](Lean/Incidence/FaceShortage.lean) · [FaceProfileCore](Lean/Incidence/FaceProfileCore.lean) · [§3](docs/FACE-PROFILE.md#reduce) |
+| **Isolated components and polynomial onset.** | [FaceIsolated](Lean/Incidence/FaceIsolated.lean) · [FaceOnset](Lean/Incidence/FaceOnset.lean) · [§4](docs/FACE-PROFILE.md#onset) |
 | **Width two and three.** Exact powers for ordinary cliques and the 18-birth minimum. | [FaceEighteenWidth](Lean/Incidence/FaceEighteenWidth.lean) · [FaceBand](Lean/Incidence/FaceBand.lean) · [Proof](docs/FACE-LEVELS.md#uniform) |
 | **Middle vertex lemma.** From an arc insertion to 21 births and a matching local tournament. | [FaceMiddle](Lean/Incidence/FaceMiddle.lean) · [FaceTwentyOne](Lean/Incidence/FaceTwentyOne.lean) · [FacePaley](Lean/Incidence/FacePaley.lean) · [Proof](docs/FACE-LEVELS.md#middle) |
 | **Directed growth.** Integral parity bound, ordered products and the three local profiles. | [FaceInteger](Lean/Incidence/FaceInteger.lean) · [FaceSeries](Lean/Incidence/FaceSeries.lean) · [FaceThreeLevels](Lean/Incidence/FaceThreeLevels.lean) · [Proof](docs/FACE-LEVELS.md#audit) |
@@ -484,6 +501,7 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
+python3 -B scripts/check_face_profile.py
 python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
 python3 -B scripts/check_face_jump.py
@@ -521,7 +539,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [303 modules](lakefile.toml) · [1535 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [308 modules](lakefile.toml) · [1569 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

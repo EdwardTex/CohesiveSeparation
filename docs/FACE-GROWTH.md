@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#growth) · [English proof](../THEOREMS.md#growth) · [多部稳定定理](FACE-KERNEL.md#result) · [均匀超图的平衡构造](FACE-BALANCE.md#result) · [Lean](#audit) · [复验](../scripts/check_face_growth.py)
 
+**后续加强。** [支撑剖面定理](FACE-PROFILE.md#result)把充分起点降为 $q,c$ 的多项式，并将求值所需的位置数降至至多 $\max(0,3h-1)$，这里 $h$ 是新证明的支撑区间下标。它还给出[第三段在 $c=3$ 时的闭式](FACE-PROFILE.md#cycles)。本页保留原证明及其符号。
+
 <a name="result"></a>
 
 ## 1. 结论与模型

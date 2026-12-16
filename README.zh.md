@@ -28,13 +28,28 @@
 - **怎样搬运计算？** 即使有循环依赖和重复见证，[显式单调支撑系统的成员判定](THEOREMS.md#universal)也能归约到四部图的一次 Truss 更新，只新生一个极大团，零失效。固定有界阈值时，规模对显式支撑表线性。从原始记录生成这张表的代价另计。
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
-[首次晋升](#births) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+[首次晋升](#births) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
 
 <a name="births"></a>
 
 ### 多少个极大团新生，才能改变一个旧对象的存活状态？
 
 **首次晋升模型。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。随 $d$ 变化时记为 $\beta_d$。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+
+<a name="profile"></a>
+
+**原创定理 · 预设分部能把晋升门槛提高指数倍。** 同样插一条边，保持对象阶、见证阶、支撑数一致。取 $q\ge3,\ d\ge q-2,\ k=5\cdot2^{q-2}$。有指定 $s$ 部划分的图与普通图相比，最少新生极大团数之比至少为 **$(6/5)^{q-2}$**。例如 $r=5,s=10,k=40$ 时，普通图新生 625 个极大团就能让旧对象晋升，分部图至少需要 1,080 个。在零失效、至多新生 625 个的预算内，前者的一步晋升判定已是 P 完全，后者恒为否。[五圈乘积证明](docs/FACE-PROFILE.md#separation) · [Lean](Lean/Incidence/FacePentagons.lean)
+
+**原创定理 · 阶差三时普通图的两个精确门槛。** 固定阶差 $q=3$，每次插一条边。两类图允许的最大团阶相同。表中是旧对象首次晋升所需的新生极大团数，普通图一列对每个 $d\ge1$ 成立，多部图一列对充分大的 $d$ 成立。
+
+| 支撑 | 普通图 | 恰有 $s$ 部的图 |
+|---|---:|---:|
+| [9](docs/FACE-PROFILE.md#cycles) | $25\cdot3^{d-1}$ | $27\cdot3^{d-1}$ |
+| [10](docs/FACE-KERNEL.md#formula) | $25\cdot3^{d-1}$ | $36\cdot3^{d-1}$ |
+
+**为什么是 25？** 在插边两端的公共邻域中，取两个五圈并连满圈间边。每圈选一条边，共有 $5\times5$ 个极大团。在 $d=1$ 时，每个外点有 10 个扩展。低于 25 时旧对象不可能晋升，恰好 25 时指定晋升判定已是 [P 完全](docs/FACE-PROFILE.md#audit)。
+
+**同一个证明能跨越多少阶差？** 设 $c=\lceil k^{1/q}\rceil$，令 $a$ 为满足 $(c-1)^a c^{q-a}\ge k$ 的最大整数，$0\le a<q$。普通图门槛除以 $c^{d+q}$ 后的最终常数，只需在至多 $\max(0,3a-1)$ 个位置上求解。阶差每加一，支撑乘 $c$，这个常数单调不减，阶差达到该位置上限后恒定。证明还适用于[平衡团、同步团和宽度二的超团](docs/FACE-PROFILE.md#audit)。[中文证明](docs/FACE-PROFILE.md#result) · [English proof](THEOREMS.md#profile) · [实体插入](scripts/check_face_profile.py)
 
 <a name="levels"></a>
 
@@ -346,6 +361,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **支撑剖面与有界阶缩减。** | [FaceShortage](Lean/Incidence/FaceShortage.lean) · [FaceProfileCore](Lean/Incidence/FaceProfileCore.lean) · [§3](docs/FACE-PROFILE.md#reduce) |
+| **独立分量与多项式稳定起点。** | [FaceIsolated](Lean/Incidence/FaceIsolated.lean) · [FaceOnset](Lean/Incidence/FaceOnset.lean) · [§4](docs/FACE-PROFILE.md#onset) |
 | **宽度二与三。** 普通团的完全幂公式和三均匀超团的 18 新生下界。 | [FaceEighteenWidth](Lean/Incidence/FaceEighteenWidth.lean) · [FaceBand](Lean/Incidence/FaceBand.lean) · [证明](docs/FACE-LEVELS.md#uniform) |
 | **中点引理。** 从补弧晋升到 21 新生下界及匹配的局部锦标赛。 | [FaceMiddle](Lean/Incidence/FaceMiddle.lean) · [FaceTwentyOne](Lean/Incidence/FaceTwentyOne.lean) · [FacePaley](Lean/Incidence/FacePaley.lean) · [证明](docs/FACE-LEVELS.md#middle) |
 | **定向增长率。** 整数奇偶下界、有序乘积与三个支撑条件。 | [FaceInteger](Lean/Incidence/FaceInteger.lean) · [FaceSeries](Lean/Incidence/FaceSeries.lean) · [FaceThreeLevels](Lean/Incidence/FaceThreeLevels.lean) · [证明](docs/FACE-LEVELS.md#audit) |
@@ -484,6 +501,7 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
+python3 -B scripts/check_face_profile.py
 python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
 python3 -B scripts/check_face_jump.py
@@ -521,7 +539,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [303 个模块](lakefile.toml) · [1535 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [308 个模块](lakefile.toml) · [1569 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

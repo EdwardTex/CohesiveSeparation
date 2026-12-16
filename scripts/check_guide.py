@@ -88,6 +88,14 @@ def check(path):
                      'docs/FACE-PERIOD.md#cost', 'scripts/check_face_period.py'} <= set(all_links),
                 f'{path} missing growth by width or odd-depth proof')
         require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Shortage', 'Isolated', 'ProfileCore', 'Onset')} <= evidence
+                and {'docs/FACE-PROFILE.md#cycles', 'docs/FACE-PROFILE.md#reduce',
+                     'docs/FACE-PROFILE.md#onset'} <= evidence
+                and {'#profile', 'THEOREMS.md#profile', 'Lean/Incidence/FacePentagons.lean',
+                     'docs/FACE-PROFILE.md#separation', 'docs/FACE-PROFILE.md#result',
+                     'docs/FACE-PROFILE.md#audit', 'scripts/check_face_profile.py'} <= set(all_links),
+                f'{path} missing bounded profile reduction or two-pentagon example')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Balance', 'One', 'LocalDensity', 'TwoExtra', 'Conflict', 'Private',
                   'Scarce', 'FacetGrowth', 'Select', 'Touch', 'Residue', 'Eventual')} <= evidence
                 and {'docs/FACE-GROWTH.md#scarce', 'docs/FACE-GROWTH.md#groups',

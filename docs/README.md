@@ -8,6 +8,8 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Can parts change the threshold exponentially? 分部会引起指数差距吗？ | [五圈乘积](FACE-PROFILE.md#separation) | [Lean](../Lean/Incidence/FacePentagons.lean) · [复验](../scripts/check_face_profile.py) |
+| Which gaps share a constant? 哪些阶差共用常数？ | [支撑剖面](FACE-PROFILE.md#test) · [多项式起点](FACE-PROFILE.md#onset) | [双五圈分离](FACE-PROFILE.md#cycles) · [English](../THEOREMS.md#profile) |
 | One arc, three ranks · 一条弧如何同时达到三个门槛？ | [宽度三的计数](FACE-LEVELS.md#uniform) · [中点引理](FACE-LEVELS.md#middle) | [有序乘积](FACE-LEVELS.md#rate) · [English](../THEOREMS.md#levels) |
 | Why do equal widths separate? 同宽度为何指数分离？ | [替换下界](FACE-SWAPS.md#lower) · [取等结构](FACE-SWAPS.md#rigid) | [方向限制](FACE-SWAPS.md#directed) · [English](../THEOREMS.md#swaps) |
 | Must ordinary graphs stabilize? 普通图何时也有固定增长倍数？ | [冲突组](FACE-GROWTH.md#groups) · [有限优化](FACE-GROWTH.md#kernel) | [阶差二](FACE-GROWTH.md#two) · [English](../THEOREMS.md#growth) |

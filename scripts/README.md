@@ -35,6 +35,7 @@ done
 | Three ranks · 三个对象阶 | [Middle vertex](../docs/FACE-LEVELS.md#middle) · [Growth](../docs/FACE-LEVELS.md#rate) | [Check the regular tournaments, all nine cells and two ordered blocks](check_face_series.py) |
 | Adjacent ranks · 相邻阶替换 | [Equality](../docs/FACE-SWAPS.md#rigid) · [Orientation](../docs/FACE-SWAPS.md#directed) | [Recover groups, enumerate five-point orientations and reconstruct three edits](check_face_swaps.py) |
 | Growth by width · 宽度与增长率 | [Odd depth](../docs/FACE-PERIOD.md#induction) · [Models](../docs/FACE-PERIOD.md#cost) | [Enumerate links, compare block capacities and reconstruct both edits](check_face_period.py) |
+| Support profiles · 支撑剖面 | [Reduction](../docs/FACE-PROFILE.md#reduce) · [Two pentagons](../docs/FACE-PROFILE.md#cycles) | [Enumerate the third range, check pentagon products and rebuild seven edits](check_face_profile.py) |
 | Ordinary graph growth and balancing · 普通图增长与单点平衡 | [Groups](../docs/FACE-GROWTH.md#groups) · [Exchange](../docs/FACE-BALANCE.md#exchange) | [Enumerate conflicts, test rank extensions and reconstruct two graph edits](check_face_growth.py) |
 | Packing · 集合填充 | [Compression](../docs/FACE-PACKING.md#packing) · [Orientations](../docs/FACE-PACKING.md#models) | [Exhaust active families, optimize omissions and reconstruct promotions](check_face_packing.py) |
 | Support four · 支撑四 | [Directions and short gaps](../docs/FACE-FOUR.md#gap) | [Tournaments and pair edits](check_face_jump.py) |

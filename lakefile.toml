@@ -8,7 +8,7 @@ defaultTargets = [
   "FaceMean", "FaceWeight", "FaceReturns", "FaceVolume",
   "FaceSwaps", "FaceLayers", "FaceSlot", "FaceRoute",
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
-  "FaceBand", "FaceThreeLevels",
+  "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
   "FaceEighteenWidth", "FaceInteger", "FaceRidge", "FaceDirectedRate",
   "FaceMiddle", "FaceTwentyOne", "FacePaley", "FaceSeries",
   "FaceEventual",
@@ -1017,3 +1017,23 @@ srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "SlideClock"
 srcDir = "Lean/Temporal"
+
+[[lean_lib]]
+name = "FaceShortage"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceIsolated"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceOnset"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceProfileCore"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FacePentagons"
+srcDir = "Lean/Incidence"
