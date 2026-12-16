@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -180,15 +180,32 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Searches included `arc consistency fixed constraint graph P-complete cycle`, `graph simulation fixed pattern complexity`, `acyclic database schemes consistency`, `colorful core fair clique`, `incremental graph simulation bounded`, `t-hierarchical testing` and `insert-only dynamic query evaluation`. The cited work supplies major ingredients. An exact precedence check remains open for fixed-variable CSP propagation, homomorphism-preserved approximations, and preloaded incremental joins with a duplication promise. No claim of first discovery follows from these searches.
 
+<a name="port-states"></a>
+
+## 12. 两端配额、剩余需求图与固定大小团
+
+**2026-12-16。** [中文证明](PORT-STATES.md#result) · [English proof](../THEOREMS.md#port-states)。核查范围为任意固定反向端口表、每对至多一条记录、最大可行集合中的指定成员，以及一次插入后的全局与指定晋升。类型本身允许重访，只有同一端口内要求不同邻点。
+
+| 核查时点 | 对照文献 | 对候选命题的影响 |
+|---|---|---|
+| 提出按父边扣减 | Coja-Oghlan 等[引理 3.1](https://arxiv.org/pdf/1503.09030#page=7)在局部有限图上证明普通核的沿边消息极限与核相同。[多类型 Warning Propagation](https://arxiv.org/pdf/2111.15577#page=1)研究更广的随机图模型。Fan 等的[计数图模式](https://homepages.inf.ed.ac.uk/wenfei/papers/sigmod16-QGPR.pdf#page=16)也以模拟关系作候选过滤 | 排除父边、扣掉一份、消息重建和模型中的计数均有先例。把同一思路写成[端口删补引理](PORT-STATES.md#upper)作为基础，不单列首创 |
+| 检查同类见证的去重 | [Triple simulation 定义 2](https://arxiv.org/pdf/1804.04260#page=5)要求不同的实际孩子和父点，并取最大匹配关系 | 局部选择不同邻点已有直接先例。该定义还要求每个模式点有像。这里固定每个数据点的类型和端口，允许某些类型完全死亡，读一个数据点或一次晋升。尚需核查哪些固定模式可直接编码任意反向端口配额 |
+| 发现纯返回例外 | [并行二部核第 5 节](https://jshun.csail.mit.edu/bicore.pdf#page=9)研究二部核非空判定的 P 完全性。Couto 与 Fernandes [命题 5、6](https://arxiv.org/pdf/2509.13584#page=18)处理方向和二部的动态困难性。仓库已有[低阈值判定](BIPARTITE.md#low)和[高阈值反馈](BIPARTITE.md#core) | 单自反和两岸返回都能沿用已知方法。候选贡献是分量内部按**剩余权重**判分支，再区分只能返回与可转向。线性分量可能在 L 内求解，不能一概用有向路径作下界 |
+| 接通混合线路 | [Kasif 与 Delcher 的分类表](https://sites.bu.edu/phenogeno/files/2014/10/local-consistency-ai-journal-1.pdf#page=18)及[单位模板核查](#mutual)。[Lutz 与 Sabellek](https://ijcai.org/proceedings/2017/164)也讨论逻辑查询的分类和线性 Datalog 改写 | 递归查询分类和按环走线本身已有背景。此处保留固定成对记录、反向配额、最大解和旧位条件。候选贡献是[转向处共享、返回处分开](PORT-STATES.md#gates)给任意固定表的四行判据，包括无向类型路径上用返回实现分支的情形 |
+| 反查跨结构推论 | [无环数据库模式](https://research.ibm.com/publications/on-the-desirability-of-acyclic-database-schemes)、[已有三角形保护投影](QUOTA-FLOW.md#ports)与[奇偶性下界](https://johanhastad.se/largesmalldepth.pdf#page=2) | [固定大小团表示](PORT-STATES.md#clique)是四分类与位置树展开的推论。原始类型图无环本身不够。二元约束转相容图、常数大小枚举和保护块都不单列首创 |
+| 在线条件形成后 | [空库插入模型](https://arxiv.org/pdf/2312.09331#page=6)、[静态蝴蝶网络下界](https://arxiv.org/pdf/1010.3783#page=4)和[已有路径矩阵论证](PATH-MATRIX.md#proof) | 明确区分从空图起算与预处理后计时。[两种开关](PORT-STATES.md#online)是达到最大配额门槛的充分判据。任意混合表的全部正同邻数仍需分类 |
+
+**Search limits.** Searches included `fixed constraint graph arc consistency P-complete`, `multitype k-core warning propagation`, `heterogeneous core vertex thresholds`, `parallel bi-core decomposition`, `graph simulation counting quantifiers`, `graded simulation degree constraints`, `graph pattern matching label repetition constraints` and `linear Datalog trichotomy`. The comparisons establish several overlaps. They do not certify priority for the joint classification. Check further work on graded fixed points with inverse roles, boundedness for counting queries, and non-backtracking walks with multiplicities before a manuscript claim.
+
 <a name="process"></a>
 
-## 12. 复查记录与下一轮
+## 13. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) |
 | 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) |
 | 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) |
 

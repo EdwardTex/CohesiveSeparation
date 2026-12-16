@@ -35,6 +35,8 @@ Records → Feasible faces → Add one element → Maximal solutions
 
 ### Main results of this project
 
+**[Candidate theorem · Four cases from one record rule](#port-states)**　Remember the incoming port and discount one parent. The resulting graph classifies static membership and one insertion, and detects exactly when fixed-size clique tests suffice. [Prior work and limits](docs/PRIORITY.md#port-states)
+
 **[Candidate theorem · A common online boundary for Core, typed Truss and full cliques](#mutual)**　The number of independent cycles separates three parallel cases. Two smaller patterns already obstruct constant-time maintenance, even for every homomorphism-preserved test between clique participation and survival. [Prior work and scope](docs/PRIORITY.md#mutual)
 
 **[Candidate theorem · Three thresholds from one type graph](#quota-flow)**　For one-way neighbour quotas, the types on cycles, reachable from cycles, and with incoming requests give three exact cuts. [Prior work and scope](docs/PRIORITY.md#quota-flow)
@@ -79,7 +81,7 @@ Records → Feasible faces → Add one element → Maximal solutions
 
 ## Our results and proofs
 
-**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [transfer both readings across ranks](#rank-transfer) → [compare peer tags and roles](#tag-channels) → [classify compatibility tables](#time-keys) → [classify receiver dependencies](#rooted) → [freeze the entire untyped graph](#pair-classes) → [preserve every untyped edge online](#frozen-product) → [count full event triples](#event-product) → [index repeated events](#event-index) → [classify multiple quotas](#role-product) → [allow overlapping roles](#cover-family) → [compare total counts](#total-quota) → [separate parallel and online thresholds](#peer-layers) → [compute three cuts from type arrows](#quota-flow) → [allow mutual support](#mutual) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [transfer both readings across ranks](#rank-transfer) → [compare peer tags and roles](#tag-channels) → [classify compatibility tables](#time-keys) → [classify receiver dependencies](#rooted) → [freeze the entire untyped graph](#pair-classes) → [preserve every untyped edge online](#frozen-product) → [count full event triples](#event-product) → [index repeated events](#event-index) → [classify multiple quotas](#role-product) → [allow overlapping roles](#cover-family) → [compare total counts](#total-quota) → [separate parallel and online thresholds](#peer-layers) → [compute three cuts from type arrows](#quota-flow) → [allow mutual support](#mutual) → [allow asymmetric integer quotas](#port-states) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
 **How to read these contributions.** Project results identify the source of our proofs. Candidate contributions have a [specific comparison with prior work](docs/PRIORITY.md). Other claims have not yet been assessed individually. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
@@ -89,6 +91,23 @@ Records → Feasible faces → Add one element → Maximal solutions
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [Twins](#clones) · [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="port-states"></a>
+
+### Four cases for one graph of remaining demands
+
+A record uses port $i$ at one end and $\bar i$ at the other. Each port requires its own number of distinct live neighbours. After arrival through $i$, a request on $\bar i$ can count the parent once. [Draw the remaining demands](docs/PORT-STATES.md#result) as weighted arrows between ports. A turn uses a different port. In cyclic strongly connected components, count only internal slots. Take the first applicable row.
+
+| Class | Static membership and both promotion questions after one insertion |
+|---|---|
+| P-complete | [Some state needs at least two internal slots](docs/PORT-STATES.md#gates) |
+| NL-complete | [An internal turn exists](docs/PORT-STATES.md#upper) |
+| L-complete | [A cycle remains, with returns only](docs/PORT-STATES.md#upper) |
+| AC⁰ | [No cycle. Fixed-size clique tests suffice exactly here](docs/PORT-STATES.md#clique) |
+
+One [three-type path](docs/PORT-STATES.md#example) realizes AC⁰, NL and P as a single quota rises. The table allows correct old bits and imposes no peer promise. [Online bounds](docs/PORT-STATES.md#online) distinguish starting empty from timing after preprocessing. [Typed triangles, butterflies and hyperedges](docs/PORT-STATES.md#transfer) · [English proof](THEOREMS.md#port-states) · [Review](docs/PRIORITY.md#port-states)
+
+[Lean messages](Lean/Incidence/PortMessages.lean) · [Depth](Lean/Incidence/PortDepth.lean) · [Components](Lean/Incidence/PortShape.lean) · [Position tree](Lean/Incidence/PortWitness.lean) · [Classifier](scripts/port_states.py) · [Checks](scripts/check_port_states.py) · [Scope](docs/PORT-STATES.md#scope)
 
 <a name="mutual"></a>
 
@@ -928,6 +947,8 @@ The matrices below track **seven graph types, three families and three complexit
 
 ## 1. Core
 
+The [four-case rule](#port-states) covers fixed two-ended port quotas, including asymmetric type matrices. [Proof and examples](docs/PORT-STATES.md#example)
+
 A vertex survives when enough neighbors survive. Directed and multipartite variants impose several requirements. In the temporal rows, the objects are events.
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
@@ -935,7 +956,7 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 | Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) · [Two query thresholds](docs/CLONES.md#core) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#scalar) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) · [All old levels](docs/PINS.md#tables) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
 | Directed | [Unit pair NL-complete, other positive pairs P-complete](docs/CORE-CHANNELS.md#static) · [One-way quotas](docs/QUOTA-FLOW.md#result) | [Unit target LB](docs/GAP.md#cost) · [Frozen LB](ATLAS.md#directed) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) · [One-way quotas](docs/QUOTA-FLOW.md#forest) | [Unit pair in NC², P barrier otherwise](docs/CORE-CHANNELS.md#static) · [One edit](docs/CORE-CHANNELS.md#one) · [One-way quotas](docs/QUOTA-FLOW.md#upper) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] · [Scope](docs/PRIORITY.md#quota-flow) |
 | Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) · [Oriented pairs](docs/QUOTA-FLOW.md#circuit) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) · [Twin columns](docs/CLONES.md#raw) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#ports) · [Oriented pairs](docs/QUOTA-FLOW.md#lower) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) · [Oriented pairs](docs/QUOTA-FLOW.md#result) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] · [Scope](docs/PRIORITY.md#quota-flow) |
-| Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Any nonunit positive profile in ≥3 parts P-complete](docs/QUOTA.md#vertex) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) · [Mutual support](docs/MUTUAL.md#result) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) · [Shared cuts](docs/MUTUAL.md#online) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) · [Cycle rank](docs/MUTUAL.md#gates) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] · [Prior work](docs/PRIORITY.md#mutual) |
+| Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Any nonunit positive profile in ≥3 parts P-complete](docs/QUOTA.md#vertex) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) · [Mutual support](docs/MUTUAL.md#result) · [Asymmetric matrix](docs/PORT-STATES.md#result) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) · [Shared cuts](docs/MUTUAL.md#online) · [Maximum quota switches](docs/PORT-STATES.md#online) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) · [Cycle rank](docs/MUTUAL.md#gates) · [Four cases](docs/PORT-STATES.md#upper) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] · [Prior work](docs/PRIORITY.md#mutual) · [Ports](docs/PRIORITY.md#port-states) |
 | Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) · [unit-rate windows](docs/SLIDE-CORE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE-CORE.md#cost) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#time) · [All radii with one birth](docs/TIME-KEYS.md#online) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) · [One edit](docs/CORE-CHANNELS.md#parallel) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
 | Signed | [Unit pair NL-complete, other positive pairs P-complete](docs/CORE-CHANNELS.md#static) | [Frozen LB](ATLAS.md#signed) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) | [Unit pair in NC², P barrier otherwise](docs/CORE-CHANNELS.md#static) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
 | Uniform hypergraph | [Induced degree ≥2 P-complete](docs/UNIFORM.md#core) · [rank isolation](docs/RANK-ISOLATION.md#host) · [One-way anchors](docs/QUOTA-FLOW.md#rank) | [Frozen LB with one birth](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#ports) · [One-way anchors](docs/QUOTA-FLOW.md#rank) | [P barrier](docs/UNIFORM.md#results) · [One edit](docs/CORE-CHANNELS.md#one) · [One-way anchors](docs/QUOTA-FLOW.md#rank) | [Lean](Lean/Peeling/GateFamily.lean) · [circuit problem][cvp] |
@@ -943,6 +964,8 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 <a name="truss"></a>
 
 ## 2. Truss
+
+For marked triangles and butterflies, [both ends can receive support from one record](docs/PORT-STATES.md#transfer).
 
 A surviving edge needs enough complete motifs among the surviving edges. Thresholds count support directly. For a triangle truss, support 3 corresponds to 5 under the plus-two convention.
 
@@ -961,6 +984,8 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 <a name="clique"></a>
 
 ## 3. Clique
+
+A [fixed multipartite clique representation](docs/PORT-STATES.md#clique) is possible for every root type exactly when the port state graph is acyclic.
 
 Static existence asks for a clique of a given size. The size is part of the input in the NP-completeness column. The parallel column fixes it. The dynamic column separates small-pattern existence from the [maximal-solution birth budget](#links).
 
@@ -1071,7 +1096,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [417 modules](lakefile.toml) · [2215 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [421 modules](lakefile.toml) · [2238 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

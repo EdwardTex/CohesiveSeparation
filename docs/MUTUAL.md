@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#mutual) · [English proof](../THEOREMS.md#mutual) · [逐项首创性核查](PRIORITY.md#mutual) · [程序](../scripts/mutual_support.py) · [复验](../scripts/check_mutual_support.py)
 
+[后续分类](PORT-STATES.md#result)允许非对称整数配额，解释哪些返回仍须保留父点身份。
+
 <a name="result"></a>
 
 ## 1. 一张类型图上的三种读法

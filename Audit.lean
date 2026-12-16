@@ -68,6 +68,10 @@ import QuotaUpdate
 import QuotaForest
 import QuotaPorts
 import QuotaGate
+import PortMessages
+import PortDepth
+import PortShape
+import PortWitness
 import MutualSupport
 import MutualEdit
 import MutualGap
@@ -2595,3 +2599,30 @@ import SilentBitruss
 #print axioms MutualMatrix.spread
 #print axioms MutualMatrix.hit
 #print axioms MutualMatrix.lookup
+
+#print axioms PortMessages.discard
+#print axioms PortMessages.restore
+#print axioms PortMessages.expand
+#print axioms PortMessages.send
+#print axioms PortMessages.liftChild
+#print axioms PortMessages.reconstruct
+
+#print axioms PortDepth.mono
+#print axioms PortDepth.fold
+#print axioms PortDepth.sound
+#print axioms PortDepth.empty
+#print axioms PortDepth.exactAt
+#print axioms PortDepth.bounded
+
+#print axioms PortShape.reverseWeight
+#print axioms PortShape.orbit
+#print axioms PortShape.returns
+#print axioms PortShape.shape
+#print axioms PortShape.two
+#print axioms PortShape.separate
+#print axioms PortShape.branch
+
+#print axioms PortWitness.next
+#print axioms PortWitness.extract
+#print axioms PortWitness.build
+#print axioms PortWitness.positions

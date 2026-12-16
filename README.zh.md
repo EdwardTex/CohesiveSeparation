@@ -35,6 +35,8 @@
 
 ### 本项目的主要定理
 
+**[原创定理候选 · 一条记录的四种复杂度](#port-states)**　记住来路，扣掉父点提供的一份。剩下的需求图同时分类静态成员和一次插入，还能判断何时能精确改写成固定大小的团查询。[既有定理与候选增量](docs/PRIORITY.md#port-states)
+
 **[原创定理候选 · Core、带类型 Truss 和全类型团的共同在线分界](#mutual)**　独立环数区分三种并行复杂度。在线维护只需看两个更小的结构，门槛适用于团参与和存活之间所有保同态的判据。[已有结果与候选增量](docs/PRIORITY.md#mutual)
 
 **[原创定理候选 · 一张类型图读出三道门槛](#quota-flow)**　单向邻居配额下，环上类型、从环可达的类型和入度正的类型分别决定三道精确门槛。[首创性核查和范围](docs/PRIORITY.md#quota-flow)
@@ -79,7 +81,7 @@
 
 ## 原创研究与证明
 
-**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [用同一矩阵编码路径](#oracle) → [比较七类核](#channels) → [升秩并保留两种读数](#rank-transfer) → [比较同邻点的标签和角色](#tag-channels) → [按兼容表分类](#time-keys) → [分类接收者依赖](#rooted) → [冻结整个无类型图](#pair-classes) → [全程保持底图不变](#frozen-product) → [逐事件计数](#event-product) → [重数索引](#event-index) → [分类多配额规则](#role-product) → [处理重叠需求](#cover-family) → [比较总数键](#total-quota) → [分开并行与在线门槛](#peer-layers) → [从类型箭头计算三个界](#quota-flow) → [让两端同时获得支撑](#mutual) → [冻结高阶对象](#path) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列结果给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
+**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [用同一矩阵编码路径](#oracle) → [比较七类核](#channels) → [升秩并保留两种读数](#rank-transfer) → [比较同邻点的标签和角色](#tag-channels) → [按兼容表分类](#time-keys) → [分类接收者依赖](#rooted) → [冻结整个无类型图](#pair-classes) → [全程保持底图不变](#frozen-product) → [逐事件计数](#event-product) → [重数索引](#event-index) → [分类多配额规则](#role-product) → [处理重叠需求](#cover-family) → [比较总数键](#total-quota) → [分开并行与在线门槛](#peer-layers) → [从类型箭头计算三个界](#quota-flow) → [让两端同时获得支撑](#mutual) → [允许非对称整数配额](#port-states) → [冻结高阶对象](#path) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列结果给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
 **如何读贡献标注。** 项目定理表示证明收录于本仓库。候选贡献附有[逐项文献对照](docs/PRIORITY.md)，其余条目的优先权未逐项审定。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
 
@@ -89,6 +91,23 @@
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+
+<a name="port-states"></a>
+
+### 一张剩余需求图，四种复杂度
+
+一条记录两端分别用端口 $i$ 和 $\bar i$，各端口按不同存活邻点计数。经 $i$ 到达时，$\bar i$ 这一项可以先算上父点的一份。把[剩余配额画成端口间的带权箭头](docs/PORT-STATES.md#result)。向其他端口前进叫转向。只在有环强连通分量内部计算名额，从上往下取第一条适用行。
+
+| 复杂度 | 静态成员、插一条记录后全局或指定晋升的判据 |
+|---|---|
+| P 完全 | [某个状态需要至少两个内部名额](docs/PORT-STATES.md#gates) |
+| NL 完全 | [分量内部有转向](docs/PORT-STATES.md#upper) |
+| L 完全 | [仍有环，环内只能返回](docs/PORT-STATES.md#upper) |
+| AC⁰ | [无环，恰好可以改写成固定大小的团查询](docs/PORT-STATES.md#clique) |
+
+同一条[三类型路径](docs/PORT-STATES.md#example)只提高一项配额，就能依次出现 AC⁰、NL 完全和 P 完全。单步允许给正确旧位，不要求同邻点。[在线界](docs/PORT-STATES.md#online)区分从空图起算和预处理后计时。[带类型的三角形、蝴蝶与超边](docs/PORT-STATES.md#transfer) · [English proof](THEOREMS.md#port-states) · [首创性核查](docs/PRIORITY.md#port-states)
+
+[Lean 消息](Lean/Incidence/PortMessages.lean) · [深度](Lean/Incidence/PortDepth.lean) · [分量](Lean/Incidence/PortShape.lean) · [位置树](Lean/Incidence/PortWitness.lean) · [分类器](scripts/port_states.py) · [复验](scripts/check_port_states.py) · [范围](docs/PORT-STATES.md#scope)
 
 <a name="mutual"></a>
 
@@ -928,6 +947,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 ## 1. 核 Core
 
+[四分类](#port-states)适用于固定的双端配额，允许类型矩阵不对称。[证明与例子](docs/PORT-STATES.md#example)
+
 顶点能否留下取决于有多少邻居也能留下。有向图和多部图同时检查多项要求。时序行把每次接触作为独立的剥离对象。
 
 | 图型 | 静态成员判定 | 动态维护 | 并行 | Lean 与文献 |
@@ -935,7 +956,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 无向 | [2 为 L 完全](docs/BIPARTITE.md#low) · [3 为 P 完全](ATLAS.md#core-hardness) | [2 多对数](docs/BIPARTITE.md#low) · [3 零变下界](docs/ONLINE.md#hosts) · [两种判定分界](docs/CLONES.md#core) · [同邻点在线界](docs/TWIN-STREAM.md#gates) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#scalar) | [2 在 NC²](docs/BIPARTITE.md#low) · [3 有 P 障碍](ATLAS.md#core-hardness) · [完整旧层号](docs/PINS.md#tables) · [单步判定](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
 | 有向 | [双单位配额 NL 完全，其他正配额 P 完全](docs/CORE-CHANNELS.md#static) · [单向配额](docs/QUOTA-FLOW.md#result) | [全 1 目标下界](docs/GAP.md#cost) · [零变下界](ATLAS.md#directed) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) · [单向配额](docs/QUOTA-FLOW.md#forest) | [全 1 在 NC²，其他正配额有 P 障碍](docs/CORE-CHANNELS.md#static) · [单步判定](docs/CORE-CHANNELS.md#one) · [单向配额](docs/QUOTA-FLOW.md#upper) | [Lean](Lean/Directed/DirectedFreeze.lean) · [出发问题][cf] · [归属](docs/PRIORITY.md#quota-flow) |
 | 二部 | [一岸为 1 在 AC⁰，(2,2) 为 L 完全](docs/BIPARTITE.md#low) · [其余正阈值对 P 完全](docs/BIPARTITE.md#core) · [定向点对](docs/QUOTA-FLOW.md#circuit) | [(2,2) 多对数](docs/BIPARTITE.md#low) · [高阈值对零变下界](docs/BIPARTITE.md#core) · [同邻列](docs/CLONES.md#raw) · [同邻点在线界](docs/TWIN-STREAM.md#gates) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#ports) · [定向点对](docs/QUOTA-FLOW.md#lower) | [低阈值在 NC²](docs/BIPARTITE.md#low) · [高阈值有 P 障碍](docs/BIPARTITE.md#core) · [单步判定](docs/CORE-CHANNELS.md#one) · [定向点对](docs/QUOTA-FLOW.md#result) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [命题 6][cf] · [归属](docs/PRIORITY.md#quota-flow) |
-| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) · [双向单位需求](docs/MUTUAL.md#result) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) · [共同门槛](docs/MUTUAL.md#online) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) · [单步判定](docs/CORE-CHANNELS.md#one) · [独立环数](docs/MUTUAL.md#gates) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] · [归属](docs/PRIORITY.md#mutual) |
+| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) · [双向单位需求](docs/MUTUAL.md#result) · [非对称矩阵](docs/PORT-STATES.md#result) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) · [共同门槛](docs/MUTUAL.md#online) · [最大配额开关](docs/PORT-STATES.md#online) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) · [单步判定](docs/CORE-CHANNELS.md#one) · [独立环数](docs/MUTUAL.md#gates) · [四分类](docs/PORT-STATES.md#upper) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] · [归属](docs/PRIORITY.md#mutual) · [双端](docs/PRIORITY.md#port-states) |
 | 时序 | [半径 ≥1 时第 2 层 NL 完全](docs/TEMPORAL.md#reachability) · [≥3 为 P 完全](docs/TEMPORAL.md#core) · [单位速率滑窗](docs/SLIDE-CORE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE-CORE.md#cost) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#time) · [全半径与一次新生](docs/TIME-KEYS.md#online) | [2 在 NC²](docs/TEMPORAL.md#reachability) · [≥3 有 P 障碍](docs/TEMPORAL.md#core) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) · [单步判定](docs/CORE-CHANNELS.md#parallel) | [Lean](Lean/Temporal/TimeWire.lean) · [事件模型][events] |
 | 符号 | [双单位配额 NL 完全，其他正配额 P 完全](docs/CORE-CHANNELS.md#static) | [零变下界](ATLAS.md#signed) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#typed) | [全 1 在 NC²，其他正配额有 P 障碍](docs/CORE-CHANNELS.md#static) · [单步判定](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [另见负度上限][caps] |
 | 均匀超图 | [诱导超边度 ≥2 为 P 完全](docs/UNIFORM.md#core) · [跨阶隔离](docs/RANK-ISOLATION.md#host) · [单向锚点](docs/QUOTA-FLOW.md#rank) | [仅新生一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#ports) · [单向锚点](docs/QUOTA-FLOW.md#rank) | [P 障碍](docs/UNIFORM.md#results) · [单步判定](docs/CORE-CHANNELS.md#one) · [单向锚点](docs/QUOTA-FLOW.md#rank) | [Lean](Lean/Peeling/GateFamily.lean) · [电路问题][cvp] |
@@ -943,6 +964,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 <a name="truss"></a>
 
 ## 2. 边支撑 Truss
+
+在带指定角色的三角形与蝴蝶中，[一条记录可同时支撑两端](docs/PORT-STATES.md#transfer)。
 
 一条边存活需要足够多的完整局部结构，参与支撑的其他边也必须存活。表中直接用支撑数作阈值。例如三角形支撑 3 对应加二惯例中的 5-Truss。
 
@@ -961,6 +984,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 <a name="clique"></a>
 
 ## 3. 团 Clique
+
+所有根类型均可用[固定大小的多部团表示](docs/PORT-STATES.md#clique)，当且仅当端口状态图无环。
 
 静态列问是否存在达到目标大小的团，大小是输入的一部分。并行列固定目标大小。动态列分别标出小结构存在性和[极大解新生预算](#links)的证据。
 
@@ -1071,7 +1096,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [417 个模块](lakefile.toml) · [2215 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [421 个模块](lakefile.toml) · [2238 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

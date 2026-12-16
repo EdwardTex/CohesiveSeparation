@@ -31,6 +31,10 @@ defaultTargets = [
   "QuotaForest",
   "QuotaPorts",
   "QuotaGate",
+  "PortMessages",
+  "PortDepth",
+  "PortShape",
+  "PortWitness",
   "MutualSupport",
   "MutualEdit",
   "MutualGap",
@@ -1535,4 +1539,20 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "MutualMatrix"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PortMessages"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PortDepth"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PortShape"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PortWitness"
 srcDir = "Lean/Incidence"

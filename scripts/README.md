@@ -18,8 +18,20 @@ for test in scripts/check_*.py; do
 done
 ```
 
+For the three-type path in the [four-case theorem](../docs/PORT-STATES.md#example), the following prints AC0, NL and P. The classifier handles general ports with `Rule(src, rev, k)`. The three arrays give source types, reverse indices and quotas. `Rule.matrix` creates a port for each ordered pair of types.
+
+```sh
+PYTHONPATH=scripts python3 -B - <<'PYTHON'
+from port_states import Rule
+for p in (1, 2, 3):
+    rule = Rule.matrix([[0, p, 0], [1, 0, 1], [0, 2, 0]])
+    print(rule.classify())
+PYTHON
+```
+
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Two-ended records · 双端配额 | [Proof](../docs/PORT-STATES.md#result) · [Review](../docs/PRIORITY.md#port-states) | [Classifier](port_states.py) · [python3 -B scripts/check_port_states.py](check_port_states.py) |
 | Mutual support · 双向单位需求 | [Proof](../docs/MUTUAL.md#result) · [Review](../docs/PRIORITY.md#mutual) | [Algorithms](mutual_support.py) · [python3 -B scripts/check_mutual_support.py](check_mutual_support.py) |
 | One-way quotas · 单向配额 | [Proof](../docs/QUOTA-FLOW.md#result) · [Review](../docs/PRIORITY.md#quota-flow) | [Analyzer and index](quota_flow.py) · [python3 -B scripts/check_quota_flow.py](check_quota_flow.py) |
 | Parallel and online · 两道门槛 | [Proof](../docs/PEER-LAYERS.md#result) · [Review](../docs/PRIORITY.md#peer-layers) | [Host and analyzer](peer_layers.py) · [python3 -B scripts/check_peer_layers.py](check_peer_layers.py) |
