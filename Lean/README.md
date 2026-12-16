@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Typed records · 兼容表 | [EventLink](Incidence/EventLink.lean) · [KeyChain](Incidence/KeyChain.lean) · [SlotClock](Temporal/SlotClock.lean) · [PortWalk](Temporal/PortWalk.lean) · [RoleTile](Temporal/RoleTile.lean) | [判据与形式化范围](../docs/TIME-KEYS.md#scope) |
 | Tags and roles · 标签与方向 | [TagOrbit](Incidence/TagOrbit.lean) · [TagCone](Incidence/TagCone.lean) · [TagWalk](Incidence/TagWalk.lean) · [TagWire](Incidence/TagWire.lean) · [RoleCone](Incidence/RoleCone.lean) | [标签与路径](../docs/TAG-CHANNELS.md#scope) · [方向](../docs/ROLE-CONE.md#scope) |
 | Rank transfer · 跨秩投影 | [FrozenSlots](Incidence/FrozenSlots.lean) · [AnchorSpectrum](Incidence/AnchorSpectrum.lean) | [混用引理](../docs/FROZEN-RANK.md#trace) · [联合判定](../docs/FROZEN-RANK.md#lift) · [范围](../docs/FROZEN-RANK.md#scope) |
 | Core thresholds · 七类核 | [DemandCycle](Incidence/DemandCycle.lean) · [StarWindow](Incidence/StarWindow.lean) | [精确扣减](../docs/CORE-CHANNELS.md#typed) · [时间窗](../docs/CORE-CHANNELS.md#time) · [审计范围](../docs/CORE-CHANNELS.md#scope) |

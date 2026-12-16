@@ -39,6 +39,11 @@ import TagCone
 import TagWalk
 import TagWire
 import RoleCone
+import KeyChain
+import SlotClock
+import RoleTile
+import PortWalk
+import EventLink
 import FrozenSlots
 import FrozenDense
 import FrozenFlag
@@ -2233,3 +2238,34 @@ import SilentBitruss
 #print axioms RoleCone.expand
 #print axioms RoleCone.localCore
 #print axioms RoleCone.blocked
+
+#print axioms EventLink.restrict
+#print axioms EventLink.expand
+#print axioms EventLink.localCore
+#print axioms EventLink.contact
+
+#print axioms PortWalk.fork
+#print axioms PortWalk.both
+#print axioms PortWalk.internal
+#print axioms PortWalk.exactRoot
+#print axioms PortWalk.chain
+#print axioms PortWalk.exitArc
+#print axioms PortWalk.reachability
+
+#print axioms RoleTile.uniqueColor
+#print axioms RoleTile.boundary
+#print axioms RoleTile.parity
+#print axioms RoleTile.signedRow
+
+#print axioms SlotClock.fan
+#print axioms SlotClock.select
+#print axioms SlotClock.distinct
+#print axioms SlotClock.threshold
+#print axioms SlotClock.noWindow
+
+#print axioms KeyChain.common
+#print axioms KeyChain.join
+#print axioms KeyChain.comparable
+#print axioms KeyChain.fork
+#print axioms KeyChain.compress
+#print axioms KeyChain.recover

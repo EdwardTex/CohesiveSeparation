@@ -64,6 +64,19 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/TIME-KEYS.md#{label}' for label in
+                 ('result', 'link', 'chain', 'fork', 'clock', 'matrix', 'roles', 'online', 'scope')}
+                <= set(all_links) and {'#time-keys', 'THEOREMS.md#time-keys',
+                    'scripts/time_keys.py', 'scripts/check_time_keys.py'} <= set(all_links)
+                and {'Lean/Incidence/EventLink.lean', 'Lean/Incidence/KeyChain.lean',
+                     'Lean/Temporal/SlotClock.lean', 'Lean/Temporal/PortWalk.lean',
+                     'Lean/Temporal/RoleTile.lean'} <= evidence,
+                f'{path} missing type classification proofs')
+        types = spotlight.split('<a name="time-keys"></a>', 1)[1].split('<a name="tag-channels"></a>', 1)[0]
+        results = [row.split('|')[2] for row in types.splitlines() if row.startswith('| ')][1:]
+        require([re.findall(r'NL|L|AC⁰|P', cell) for cell in results]
+                == [['L'], ['L'], ['NL'], ['L', 'NL'], ['AC⁰', 'P']],
+                f'{path} invalid triangle compatibility classifications')
         require({f'docs/TAG-CHANNELS.md#{name}' for name in
                  ('result', 'copy', 'anchor', 'cone', 'gates', 'stream', 'higher', 'low', 'remote', 'scope')}
                 <= set(all_links) and {f'docs/ROLE-CONE.md#{name}' for name in
@@ -423,7 +436,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

@@ -1,5 +1,7 @@
 # 原生 D-Truss 的任意正环流配额
 
+[三元兼容表与局部 Core](TIME-KEYS.md#result) · [时间跨度分界](TIME-KEYS.md#clock) · [双角色](TIME-KEYS.md#roles) · [全半径冻结与区间团](TIME-KEYS.md#online)
+
 [中文首页](../README.zh.md#tag-channels) · [English](../THEOREMS.md#role-cone) · [两类键的区别](TAG-CHANNELS.md#result) · [Lean](../Lean/Incidence/RoleCone.lean) · [实体图复算](../scripts/check_role_cone.py)
 
 <a name="result"></a>

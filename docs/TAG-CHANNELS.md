@@ -1,5 +1,7 @@
 # 同邻点的数量、标签和角色怎样一起决定复杂度
 
+[三元兼容表与局部 Core](TIME-KEYS.md#result) · [时间跨度分界](TIME-KEYS.md#clock) · [双角色](TIME-KEYS.md#roles) · [全半径冻结与区间团](TIME-KEYS.md#online)
+
 [首页](../README.zh.md#tag-channels) · [English proof](../THEOREMS.md#tag-channels) · [原生环流需求](ROLE-CONE.md#result) · [模型](KEYED.md#model) · [程序](../scripts/tag_channels.py) · [实体复验](../scripts/check_tag_channels.py)
 
 <a name="result"></a>

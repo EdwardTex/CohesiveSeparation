@@ -6,6 +6,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Compatibility tables · 三元兼容判据**　[Project proof](../THEOREMS.md#time-keys) · [中文证明](TIME-KEYS.md#result). External ingredients include [ORD](https://www.sciencedirect.com/science/article/pii/S0022000097914859), [undirected connectivity](https://omereingold.wordpress.com/wp-content/uploads/2014/10/sl.pdf), [NL closure under complement](https://www.cs.tau.ac.il/~safra/Complexity/pdf/NLcoNL.pdf#page=1) and the [reachability lower bound](https://arxiv.org/pdf/1010.3783#page=4). 兼容表分类、时间构造及联合冻结由本项目推导，原稿 PDF 只覆盖早期冻结分离。
+
 ## Common framework · 统一理论的文献起点
 
 [Nevo, *Remarks on Missing Faces and Generalized Lower Bounds on Face Numbers*](https://pi.math.cornell.edu/~eranevo/homepage/MissingFaces6e.pdf#page=2) introduces the join of simplex boundaries used in this extremal problem. [Goff, Klee and Novik, *Balanced complexes and complexes without large missing faces*, Theorem 3.1 and Lemma 3.2](https://arxiv.org/pdf/0907.1669#page=5) prove the corresponding face bound under a top homology condition. Our [rank profile](RANK-ISOLATION.md#profile) uses a local support assumption, bounds all new faces of one physical edit, and connects the bound to computational hardness.

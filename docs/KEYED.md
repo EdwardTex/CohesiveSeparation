@@ -1,5 +1,7 @@
 # 把带去重的支撑系统归约到一次插边
 
+[三元兼容表与局部 Core](TIME-KEYS.md#result) · [时间跨度分界](TIME-KEYS.md#clock) · [双角色](TIME-KEYS.md#roles) · [全半径冻结与区间团](TIME-KEYS.md#online)
+
 [扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)
 
 [English statement](../THEOREMS.md#universal) · [中文首页](../README.zh.md) · [实体图证明](ONE-BIRTH.md#host) · [Lean](../Lean/Incidence/Keyed.lean) · [可执行归约](../scripts/check_keyed.py)

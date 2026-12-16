@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**类型能否编码方向？** 先把三角形 Truss [投影为局部 Core](docs/TIME-KEYS.md#link)，再由[三元兼容表](docs/TIME-KEYS.md#result)判定支撑二、有同邻和旧表时的全局复杂度。[时间跨度分界](docs/TIME-KEYS.md#clock)与[剥离和区间团的同步分离](docs/TIME-KEYS.md#online)给出同一模型的并行和动态后果。
+
 **一个代表能保留哪些读数？** [同邻样本判据](docs/TAG-CHANNELS.md#result)把每项的键数与配额比较。[支撑二的低层例外](docs/TAG-CHANNELS.md#low)分开全局和指定查询。[D-Truss 的角色投影](docs/ROLE-CONE.md#projection)给出任意正环流配额及完整旧表的分类。
 
 **一条超边如何同时承载两种读数？** [从普通边升秩](docs/FROZEN-RANK.md#lift)保留一次编辑、同邻类、极大新生解和各阶联合判定。比较[预算一的分界](docs/FROZEN-RANK.md#result)和[任意见证阶差的剥离门槛](docs/FROZEN-RANK.md#peel)。

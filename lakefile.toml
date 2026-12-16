@@ -2,6 +2,8 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "KeyChain",
+  "EventLink",
   "TagOrbit", "TagCone", "TagWalk", "TagWire", "RoleCone",
   "AnchorSpectrum",
   "FrozenSlots",
@@ -71,6 +73,9 @@ defaultTargets = [
   "ProfileAxis", "ProfileLogic", "ProfileCode", "ProfileFront", "ProfileSAT", "PartCore",
   "PartProfile", "PartBlock", "PartCircuit", "PartCone", "PartOnline", "PartProbe", "PartSize",
   # Temporal
+  "SlotClock",
+  "RoleTile",
+  "PortWalk",
   "SlideClock",
   "TileCircuit", "TileColors", "TileFrontier", "TileGeometry", "TilePeel", "TimeGaps",
   "TimeOnline", "TimePad", "TimeTiles", "TimeWire", "SpanDelta", "SpanSAT",
@@ -1295,4 +1300,24 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "RoleCone"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EventLink"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PortWalk"
+srcDir = "Lean/Temporal"
+
+[[lean_lib]]
+name = "RoleTile"
+srcDir = "Lean/Temporal"
+
+[[lean_lib]]
+name = "SlotClock"
+srcDir = "Lean/Temporal"
+
+[[lean_lib]]
+name = "KeyChain"
 srcDir = "Lean/Incidence"
