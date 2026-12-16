@@ -8,6 +8,8 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Three counts · 三份计数 | [编码](THREE-PROFILES.md#code) · [端点](THREE-PROFILES.md#support) | [结论](THREE-PROFILES.md#result) · [核查](PRIORITY.md#three-profiles) |
+| Directed · 弧预算 | [下界](ARC-BUDGET.md#merge) · [上界](ARC-BUDGET.md#degree) | [结论](ARC-BUDGET.md#result) · [核查](PRIORITY.md#arc-budget) |
 | Record overlap · 超边交叠 | [下界](TRACE-BUDGET.md#cells) · [上界](TRACE-BUDGET.md#layout) | [精确区间](TRACE-BUDGET.md#result) · [核查](PRIORITY.md#trace-budget) |
 | One record per input · 逐位一条 | [符号](SINGLE-INPUT.md#signed) · [双日期](SINGLE-INPUT.md#time) · [二部](SINGLE-INPUT.md#quota) | [判定与在线](SINGLE-INPUT.md#patterns) · [核查](PRIORITY.md#single-input) |
 | Shared input cost · 总边数 | [上界](HIGH-CORE.md#lift) · [下界](HIGH-CORE.md#merge) | [事件转移](HIGH-CORE.md#time) · [核查](PRIORITY.md#high-core) |

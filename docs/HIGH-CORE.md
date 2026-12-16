@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#high-core) · [English proof](../THEOREMS.md#high-core) · [首创性核查](PRIORITY.md#high-core) · [构造](../scripts/high_core.py) · [有限证明和实体复算](../scripts/check_high_core.py)
 
+[有向图的预算取决于宿主规模](ARC-BUDGET.md#result) · [多部图的三份精确计数](THREE-PROFILES.md#result)
+
 [均匀超图中的交叠判据](TRACE-BUDGET.md#result)在秩二恢复下表后两种端点预算，并给出一般秩的精确范围。
 
 <a name="result"></a>

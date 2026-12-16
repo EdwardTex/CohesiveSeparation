@@ -87,6 +87,11 @@ defaultTargets = [
   "TraceCount",
   "TraceGate",
   "TraceTest",
+  "QuotaBirth",
+  "QuotaOrder",
+  "ArcMerge",
+  "ArcChunk",
+  "ArcOffset",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1955,6 +1960,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "TraceTest"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuotaBirth"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuotaOrder"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ArcMerge"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ArcChunk"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ArcOffset"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

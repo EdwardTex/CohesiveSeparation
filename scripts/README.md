@@ -72,6 +72,8 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Three counts · 三份计数 | [Proof](../docs/THREE-PROFILES.md#result) · [Review](../docs/PRIORITY.md#three-profiles) | [Construction](three_profiles.py) · [python3 -B scripts/check_three_profiles.py](check_three_profiles.py) |
+| Directed · 弧预算 | [Proof](../docs/ARC-BUDGET.md#result) · [Review](../docs/PRIORITY.md#arc-budget) | [python3 -B scripts/check_arc_budget.py](check_arc_budget.py) |
 | Overlap · 超边交叠 | [Proof](../docs/TRACE-BUDGET.md#result) · [Review](../docs/PRIORITY.md#trace-budget) | [Construction](trace_budget.py) · [python3 -B scripts/check_trace_budget.py](check_trace_budget.py) |
 | One record · 逐位一条 | [Proof](../docs/SINGLE-INPUT.md#result) · [Review](../docs/PRIORITY.md#single-input) | [Signed and temporal](single_input.py) · [python3 -B scripts/check_single_input.py](check_single_input.py) · [Bipartite](one_cell.py) · [python3 -B scripts/check_one_cell.py](check_one_cell.py) |
 | Input cost · 总边数 | [Proof](../docs/HIGH-CORE.md#result) · [Review](../docs/PRIORITY.md#high-core) | [Construction](high_core.py) · [python3 -B scripts/check_high_core.py](check_high_core.py) |

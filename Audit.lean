@@ -124,6 +124,11 @@ import TraceCell
 import TraceCount
 import TraceGate
 import TraceTest
+import QuotaBirth
+import QuotaOrder
+import ArcMerge
+import ArcChunk
+import ArcOffset
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3152,6 +3157,26 @@ import SilentBitruss
 #print axioms TraceTest.pair
 #print axioms TraceTest.recover
 #print axioms TraceTest.capacity
+
+#print axioms QuotaBirth.encode
+#print axioms QuotaBirth.delta
+#print axioms QuotaBirth.unique
+#print axioms QuotaBirth.guard
+
+#print axioms QuotaOrder.top
+#print axioms QuotaOrder.birth
+#print axioms QuotaOrder.retain
+
+#print axioms ArcMerge.side
+#print axioms ArcMerge.merge
+
+#print axioms ArcChunk.fresh
+#print axioms ArcChunk.bracket
+
+#print axioms ArcOffset.isolate
+#print axioms ArcOffset.shield
+#print axioms ArcOffset.offset
+#print axioms ArcOffset.cofactor
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

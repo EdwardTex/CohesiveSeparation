@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [三份精确计数](#three-profiles) · [有向弧预算](#arc-budget) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至超边交叠条件和精确输入预算。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至多部联合计数和有向宿主规模下界。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -588,9 +588,40 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** 检索 “dual shatter function hypercore k-core edge insertion clique”, “Kautz-Singleton cover-free families k-core graph updates peeling”, “hyperclique simplex support induced hypergraph core sensitivity monotone circuits”, “hypergraph core maintenance induced degree”, “simplicial truss decomposition”。已核相邻工作的定义与构造。检索未排除布尔网络实现、逆核数问题或集合系统文献中不同表述的等价命题。以上均为候选贡献，不作首创断言。
 
+<a name="three-profiles"></a>
+
+## 37. 同一批输入的三份精确计数
+
+**候选贡献。** [定理](THREE-PROFILES.md#result)的限定是同一显式多部宿主、一位一条共享星边、所有子批次、三个独立验证器、两张正配额表分别仅一个旧对象可变，且增量与极大元新生均保计数、原极大元不失效。单独的阈值向量、SAT 计数和保计数的团归约都已有依据。
+
+| 最近来源 | 与当前命题的关系 |
+|---|---|
+| Galimberti 等，[Multilayer Core Decomposition，`3](https://fgullo.github.io/files/papers/CIKM17_MLCores.pdf#page=3) · Behrouz 等，[FirmTruss，定义 5–6](https://www.vldb.org/pvldb/vol16/p505-behrouz.pdf#page=4) | 多层配额和跨层三角形支撑已有研究。本题按邻居部、第三点部区分各坐标，端点所在部免查。需另证[端点测试](THREE-PROFILES.md#support)。 |
+| Sun 等，[`5.3](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=19) · [本仓库单表定理](DIMENSION.md) | 关联图维护已有先例。仓库已有满足赋值与核变化的一一对应，旧 Truss 全域增量为两倍。新构造用[未定码额外坐标](THREE-PROFILES.md#code)避免失效，并用[度隔离](THREE-PROFILES.md#core)让三者共存。 |
+| [保计数 CNF](https://cs.stanford.edu/people/trevisan/cs254-12/lecture05.pdf#page=2) · [#CLIQ 的双射构造，第 4 步](https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/sharpclique.pdf) | [首真位置](THREE-PROFILES.md#choices)确保一个团对应一个赋值。只把联合实现列为候选。[计数和批次分类](THREE-PROFILES.md#cost)是推论。[核验范围](THREE-PROFILES.md#scope) |
+
+**Search limits.** Searched for multipartite and multilayer cores, Pareto coreness, colorful trusses, number of cores, parsimonious SAT to clique and simultaneous core/truss maintenance. These sources do not by themselves establish the common-host count identity. A search under database provenance, skyline changes and counting in constraint systems remains useful.
+
+<a name="arc-budget"></a>
+
+## 38. 有向单弧包数量与宿主规模
+
+**候选贡献。** [对数级节约](ARC-BUDGET.md#result)要求一张图对所有批次实现指定函数，允许任意端点的下界与同起点构造相配。这里度量的是物理输入弧数与宿主大小的权衡。没有把运行时间下界、D-core 或 D-truss 的定义列为新发现。
+
+| 最近来源 | 与当前命题的关系 |
+|---|---|
+| Liao 等，[skyline coreness](https://www.vldb.org/pvldb/vol15/p1546-liao.pdf#page=3) · [Accelerating D-core Maintenance over Dynamic Directed Graphs](https://doi.org/10.1109/ICDE65448.2025.00058) | 不可比的入出度对和动态维护已有研究。这里用[配额反链](ARC-BUDGET.md#degree)分别实现限制电路。反向用[预先固定的测试函数](ARC-BUDGET.md#tests)和[分块合并](ARC-BUDGET.md#merge)限制一对配额能容纳的选择数。 |
+| Luo 等，[Efficient Parallel D-core Decomposition at Scale](https://www.vldb.org/pvldb/vol17/p2654-luo.pdf#page=1) | 原问题求给定图的非空核。这里的 $K$ 是对一张宿主的**所有子批次**都能检测旧表变化的最小固定配额集合大小。它没有给出一般并行算法的工作量下界。 |
+| Tian 等，[定义 1–3](https://www.vldb.org/pvldb/vol16/p2199-tian.pdf#page=3) · [七点 Paley 锦标赛](https://mathworld.wolfram.com/Tournament.html) | 沿用环流第三点模型和已知小锦标赛。只需直接检查七点图上的计数。[支撑隔离](ARC-BUDGET.md#support)要逐配额保持旧弧状态。 |
+| Couto 与 Fernandes，[动态核和支撑](https://arxiv.org/pdf/2509.13584#page=35) · [仓库无向版](TRACE-BUDGET.md#result) | 沿用剥离电路与反馈的思路。无向层号对齐不能直接处理入出度反链。[复杂度转移及验证范围](ARC-BUDGET.md#cost)只适用于所列模型。 |
+
+**Search limits.** Searched for directed skyline coreness, D-core and D-truss maintenance, transitive tournaments, monotone circuit representations and simultaneous clique/core/truss reductions. These checks leave open related lower bounds under other names, particularly monotone projections and encodings of graph queries. No exact leading constant or unconditional priority claim is made.
+
 <a name="process"></a>
 
-## 37. 复查记录与下一轮
+## 39. 复查记录与下一轮
+
+**本次复查。** [多部图](#three-profiles)的核心问题是三项计数能否在同一张图上分别保真。[有向图](#arc-budget)还需跟进按配额选择查询的工作。若发现相同模型的已发表覆盖界，应先比较固定配额、可自适应配额及索引接口，再调整归属。
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
