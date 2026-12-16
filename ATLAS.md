@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**交叠与精确输入预算。** [普通图与均匀超图](docs/TRACE-BUDGET.md#result) · [批次与在线](docs/TRACE-BUDGET.md#cost) · [首创性核查](docs/PRIORITY.md#trace-budget)
+
 **逐位一条记录。** [符号](docs/SINGLE-INPUT.md#signed) · [双日期](docs/SINGLE-INPUT.md#time) · [二部](docs/SINGLE-INPUT.md#quota) · [批次和在线界](docs/SINGLE-INPUT.md#patterns) · [文献核查](docs/PRIORITY.md#single-input)
 
 **共用输入边。** [高层预算](docs/HIGH-CORE.md#result) · [事件与在线下界](docs/HIGH-CORE.md#time) · [文献核查](docs/PRIORITY.md#high-core)

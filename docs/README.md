@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Record overlap · 超边交叠 | [下界](TRACE-BUDGET.md#cells) · [上界](TRACE-BUDGET.md#layout) | [精确区间](TRACE-BUDGET.md#result) · [核查](PRIORITY.md#trace-budget) |
 | One record per input · 逐位一条 | [符号](SINGLE-INPUT.md#signed) · [双日期](SINGLE-INPUT.md#time) · [二部](SINGLE-INPUT.md#quota) | [判定与在线](SINGLE-INPUT.md#patterns) · [核查](PRIORITY.md#single-input) |
 | Shared input cost · 总边数 | [上界](HIGH-CORE.md#lift) · [下界](HIGH-CORE.md#merge) | [事件转移](HIGH-CORE.md#time) · [核查](PRIORITY.md#high-core) |
 | Full prior tables · 旧表是否冻结 | [两条边](STAR-PAIR.md#result) · [下界](STAR-PAIR.md#barrier) | [八种组合](STAR-PAIR.md#patterns) · [在线](STAR-PAIR.md#online) · [核查](PRIORITY.md#star-pair) |

@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Record overlap · 超边交叠**　[English proof](../THEOREMS.md#trace-budget) · [中文证明](TRACE-BUDGET.md#result) · [Matoušek, dual shatter function](https://link.springer.com/content/pdf/10.1007/s00454-003-2859-z.pdf#page=2) · [Kautz–Singleton](https://cse.buffalo.edu/faculty/atri/courses/coding-theory/book/prev-ver/web-coding-book-Oct3-2023.pdf#page=422) · [核查](PRIORITY.md#trace-budget)
+
 **One record per input · 逐位一条记录**　[English proof](../THEOREMS.md#single-input) · [中文证明](SINGLE-INPUT.md#result) · [Sun et al., maintenance equivalence](https://doi.org/10.1145/3786618) · [§3.2](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=6) · [Lemma 3 and Algorithm 11](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=19) · [文献对照](PRIORITY.md#single-input)
 
 **Total edge budget · 总边数**　[English proof](../THEOREMS.md#high-core) · [中文证明](HIGH-CORE.md#result) · [Li and Yu, Thm. 3.1](https://arxiv.org/pdf/1207.4567#page=3) · [文献对照](PRIORITY.md#high-core)

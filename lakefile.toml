@@ -82,6 +82,11 @@ defaultTargets = [
   "SoloQuota",
   "SoloWindow",
   "SoloBoard",
+  "TraceUnion",
+  "TraceCell",
+  "TraceCount",
+  "TraceGate",
+  "TraceTest",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1930,6 +1935,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "SoloBoard"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TraceUnion"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TraceCell"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TraceCount"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TraceGate"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TraceTest"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

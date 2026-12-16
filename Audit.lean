@@ -119,6 +119,11 @@ import StarObserved
 import SoloQuota
 import SoloWindow
 import SoloBoard
+import TraceUnion
+import TraceCell
+import TraceCount
+import TraceGate
+import TraceTest
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3119,6 +3124,34 @@ import SilentBitruss
 #print axioms SoloBoard.parallel
 #print axioms SoloBoard.contact
 #print axioms SoloBoard.offDiagonal
+
+#print axioms TraceUnion.exclude
+#print axioms TraceUnion.avoid
+#print axioms TraceUnion.must
+#print axioms TraceUnion.drop
+#print axioms TraceUnion.higher
+#print axioms TraceUnion.align
+#print axioms TraceUnion.replace
+#print axioms TraceUnion.force
+
+#print axioms TraceCell.deficit
+#print axioms TraceCell.pattern
+#print axioms TraceCell.common
+
+#print axioms TraceCount.distinguish
+#print axioms TraceCount.count
+#print axioms TraceCount.bound
+#print axioms TraceCount.budget
+
+#print axioms TraceGate.read
+#print axioms TraceGate.active
+#print axioms TraceGate.silent
+#print axioms TraceGate.link
+#print axioms TraceGate.chain
+
+#print axioms TraceTest.pair
+#print axioms TraceTest.recover
+#print axioms TraceTest.capacity
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至符号、双日期及二部图的联合表示。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至超边交叠条件和精确输入预算。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -571,9 +571,26 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** 查询 “maintenance equivalence bi-core bi-truss k-nucleus”, “signed core positive negative thresholds balanced truss balanced clique”, “temporal graph core truss clique simultaneous maintenance frozen labels”, “biclique non-incidence reduction clique complement”。已核对 Sun 等作者稿对应的转换、引理和更新算法。仍需排查以其他术语表述的同图模拟及电路表示文献。若有相同的单记录联合表示，按直接覆盖或带限制推论重新归类。当前无学术首创性定论。
 
+<a name="trace-budget"></a>
+
+## 36. 已指定与未指定单记录输入的容量
+
+**候选贡献。** [两个量词](TRACE-BUDGET.md#result)分别问给定形状能否通用，以及先给三个函数后最少需要多少条可选记录。拟主张的是超团共现与旧核缺度共同强制每个非空关联模式、该模式条件反向足够，以及由此得到的精确预算区间。单独的集合计数、剥离定义、编码和限制函数恒等式都有既有基础。
+
+| 最近来源 | 与当前命题的关系 |
+|---|---|
+| Mancastroppa 等，[Hyper-cores，预印本第 2 页](https://arxiv.org/pdf/2301.04235#page=2) · [期刊](https://www.nature.com/articles/s41467-023-41887-2) | 该定义允许缩边并规定最小保留边大小。在 $r$ 均匀输入上把这个下限取 $r$，正是本文的诱导度。核模型沿用已有定义。[层号对齐与替换](TRACE-BUDGET.md#merge)扩展了仓库的[图版本](HIGH-CORE.md#merge)。 |
+| Matoušek, [Bounded VC-Dimension Implies a Fractional Helly Theorem，第 2 页](https://link.springer.com/content/pdf/10.1007/s00454-003-2859-z.pdf#page=2) | 对偶打散函数、Venn 区域和等价类计数已有定义。本文仅要求非空下标模式，并且必须在指定根外。[从缺度见证推导这些模式](TRACE-BUDGET.md#cells)是需另查的环节。 |
+| [编码教材 `22.4.1，Kautz–Singleton 构造](https://cse.buffalo.edu/faculty/atri/courses/coding-theory/book/prev-ver/web-coding-book-Oct3-2023.pdf#page=422) · [Inan 等](https://arxiv.org/abs/1808.01457) | 多项式码与覆盖自由性已有。这里用二次多项式的截短求值。[分块测试](TRACE-BUDGET.md#codes)另保证一整块避开事后选择的输入，且本块正、负测试不会误触其他块。 |
+| [Couto 与 Fernandes，输出反馈](https://arxiv.org/pdf/2509.13584#page=35) · Sun 等，[团包含图及更新](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=19) | 使用既有反馈方法和仓库环网。[按交叠模式接入限制电路](TRACE-BUDGET.md#layout)、[隔离诱导度层](TRACE-BUDGET.md#degree)需要让所有编辑保持原始秩和共同根。已知维护转换单独不能给出这样的输入预算。 |
+| [STruD，定义 3–4](https://www.isi.it/wp-content/uploads/2024/01/strud-truss-decomposition-of-simplicial-complexes_3442381.3450073.pdf) · Qin 等，[超三角形定义 1](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2) | 单纯复形上的支撑与交集三角形是两类已有见证。[路径接入](TRACE-BUDGET.md#simplex)计算完整单纯形支撑变化，另用[先前保护](UNIFORM-SEAL.md)冻结交集支撑。没有把两种剥离等同。 |
+| [静态可达性](https://arxiv.org/pdf/1010.3783#page=4) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) | [批次与在线推论](TRACE-BUDGET.md#cost)增加固定秩、共根和额外冻结限制，沿用既有模拟。[形式化与复验范围](TRACE-BUDGET.md#scope)列出其余纸面依赖。 |
+
+**Search limits.** 检索 “dual shatter function hypercore k-core edge insertion clique”, “Kautz-Singleton cover-free families k-core graph updates peeling”, “hyperclique simplex support induced hypergraph core sensitivity monotone circuits”, “hypergraph core maintenance induced degree”, “simplicial truss decomposition”。已核相邻工作的定义与构造。检索未排除布尔网络实现、逆核数问题或集合系统文献中不同表述的等价命题。以上均为候选贡献，不作首创断言。
+
 <a name="process"></a>
 
-## 36. 复查记录与下一轮
+## 37. 复查记录与下一轮
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 

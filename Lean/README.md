@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Overlap · 超边交叠 | [TraceUnion](Incidence/TraceUnion.lean) · [TraceCell](Incidence/TraceCell.lean) · [TraceCount](Incidence/TraceCount.lean) · [TraceTest](Incidence/TraceTest.lean) · [TraceGate](Incidence/TraceGate.lean) | [可行集、测试合并、计数和限制函数](../docs/TRACE-BUDGET.md#scope) |
 | One record · 逐位一条 | [SoloQuota](Incidence/SoloQuota.lean) · [SoloWindow](Incidence/SoloWindow.lean) · [SoloBoard](Incidence/SoloBoard.lean) | [旧集保护、配额、半径和模算术](../docs/SINGLE-INPUT.md#scope) |
 | Input cost · 总边数 | [StarLevel](Incidence/StarLevel.lean) · [StarSplice](Incidence/StarSplice.lean) · [StarFork](Incidence/StarFork.lean) · [StarObserved](Incidence/StarObserved.lean) · [StarShare](Incidence/StarShare.lean) | [层号对齐、邻居替换、事件与限制函数](../docs/HIGH-CORE.md#scope) |
 | Full prior tables · 完整旧表 | [StarBarrier](Incidence/StarBarrier.lean) · [StarFeedback](Incidence/StarFeedback.lean) · [StarSwitch](Incidence/StarSwitch.lean) · [StarPattern](Incidence/StarPattern.lean) | [补团、交换、反馈、支撑和量词](../docs/STAR-PAIR.md#scope) |

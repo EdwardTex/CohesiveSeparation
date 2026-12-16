@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+TRACE_SECTIONS = ('result', 'merge', 'cells', 'codes', 'layout', 'degree', 'simplex', 'cost', 'scope')
 SOLO_SECTIONS = ('result', 'signed', 'time', 'selector', 'wing', 'quota', 'patterns', 'scope')
 HIGH_SECTIONS = ('result', 'lift', 'two', 'align', 'merge', 'family', 'time', 'scope')
 STAR_PAIR_SECTIONS = ('result', 'barrier', 'rings', 'truss', 'selector', 'patterns', 'online', 'scope')
@@ -73,6 +74,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'trace-budget':
+                require({f'TRACE-BUDGET.md#{k}' for k in TRACE_SECTIONS} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '2301.04235',
+                                's00454-003-2859-z.pdf#page=2', 'Oct3-2023.pdf#page=422')),
+                        f'{path} missing incidence pattern comparisons')
             if match[1] == 'single-input':
                 require({f'SINGLE-INPUT.md#{k}' for k in SOLO_SECTIONS} <=
                         set(links(ROOT/'docs/PRIORITY.md', section, {}))
@@ -320,6 +327,15 @@ def check(path):
                 (r'C=1', r'K\le4', r'D\le2', r'D\le3', 'docs/FAN.md#rule')) and
                 all(k in budgets[1] for k in (r'C\ge2', r'K\ge5', 'D=0', 'docs/FAN.md#result')),
                 f'{path} missing rank-five completion and loss budgets')
+        require({f'docs/TRACE-BUDGET.md#{k}' for k in TRACE_SECTIONS} <= set(all_links)
+                and {'#trace-budget', 'THEOREMS.md#trace-budget', 'docs/PRIORITY.md#trace-budget',
+                     'scripts/trace_budget.py', 'scripts/check_trace_budget.py'} <= set(all_links)
+                and {f'Lean/Incidence/Trace{mod}.lean' for mod in
+                     ('Union', 'Cell', 'Count', 'Test', 'Gate')} <= set(all_links),
+                f'{path} missing input pattern proofs')
+        panel = body.split('<a name="trace-budget"></a>', 1)[1].split('<a name="single-input"></a>', 1)[0]
+        require(all(s in panel for s in ('2q+1', '(2b+4)^3', '2m-b', '2m-3', '2m-4')),
+                f'{path} missing input pattern size conditions')
         require({f'docs/SINGLE-INPUT.md#{k}' for k in SOLO_SECTIONS} <= set(all_links)
                 and {'#single-input', 'THEOREMS.md#single-input', 'docs/PRIORITY.md#single-input',
                      'scripts/single_input.py', 'scripts/check_single_input.py',
@@ -1268,7 +1284,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':
