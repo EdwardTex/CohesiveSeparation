@@ -35,6 +35,8 @@
 
 ### 本项目的主要定理
 
+**[原创定理候选 · 同一张图，三个答案可以独立指定](#causes)**　任选一批共中心负边插入。一个点的 Core 成员位、一条边的 Truss 成员位可分别计算任意给定的两个单调电路，同时平衡团存在位可实现任意由验证器给出的单调 NP 判据。[首创性核查](docs/PRIORITY.md#causes)
+
 **[原创定理候选 · 极大面失效数决定联合剥离的难度](#fan)**　五阶一次插入可以完成任意多个单纯形。保持旧单纯形参与位且给旧联合表时，至多四个旧极大面失效，全局晋升判定仍在 AC⁰。允许五个失效就已 P 完全。[首创性核查](docs/PRIORITY.md#fan)
 
 <a name="six"></a>
@@ -141,6 +143,25 @@
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+
+<a name="causes"></a>
+
+### 从单次变化到同一批编辑的每个子集
+
+**[原创表示定理候选](docs/CAUSES.md#shared)**　在同一张全局平衡符号图上，取正度至少一、负度至少三，平衡三角支撑三，团总大小目标 $k\ge7$。让三个开关各控制一个读数，八个子集就能得到八种答案组合。独立性限于这三个指定输出。[首创性核查](docs/PRIORITY.md#causes)
+
+**多少条编辑缺一不可？** 记极小正例的最大大小为 $d$。给定宿主和编辑列表，判断 $d\le b$。[七种图型](docs/CAUSES.md#models)共用下面的[复杂度分类](docs/CAUSES.md#result)，各格均为对应类的完全问题。
+
+| 查询 | $b=1$ | 固定 $b\ge2$ | 输入型 $b$ |
+|---|---|---|---|
+| [Core 或 Truss 成员位](docs/CAUSES.md#peeling) | P | coNP | coNP |
+| [可变大小 Clique 存在位](docs/CAUSES.md#oracle) | $\Theta_2^P$ | $\Theta_2^P$ | $\Pi_2^P$ |
+
+若给全部正确小批次答案，第二行在固定 $b$ 时为 coNP 完全。用这张表做[在线维护](docs/CAUSES.md#online)，承诺 $d\le1$ 时每次常数时间。放宽到 $d\le2$，OMv 排除按可选记录数 $m$ 计的摊还 $O(m^{1-\epsilon})$，即使只要求全假历史快。固定大小的团另有 AC⁰ 识别上界。
+
+[英文证明](THEOREMS.md#causes) · [单边选择](docs/CAUSES.md#selector) · [形式化范围](docs/CAUSES.md#scope) · [实体构造](scripts/causes.py) · [同图复验](scripts/check_causes.py) · [跨图复验](scripts/check_cause_models.py)
+
+Lean 4 · [CauseTable](Lean/Incidence/CauseTable.lean) · [CauseKeyed](Lean/Incidence/CauseKeyed.lean) · [CauseOracle](Lean/Incidence/CauseOracle.lean) · [CauseHub](Lean/Incidence/CauseHub.lean) · [CauseClique](Lean/Incidence/CauseClique.lean)
 
 <a name="fan"></a>
 
@@ -1326,6 +1347,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 顶点能否留下取决于有多少邻居也能留下。有向图和多部图同时检查多项要求。时序行把每次接触作为独立的剥离对象。
 
+[七类批次模型](docs/CAUSES.md#models) · [小证书判定](docs/CAUSES.md#peeling) · [在线代价](docs/CAUSES.md#online)
+
 | 图型 | 静态成员判定 | 动态维护 | 并行 | Lean 与文献 |
 |---|---|---|---|---|
 | 无向 | [2 为 L 完全](docs/BIPARTITE.md#low) · [3 为 P 完全](ATLAS.md#core-hardness) | [2 多对数](docs/BIPARTITE.md#low) · [3 零变下界](docs/ONLINE.md#hosts) · [两种判定分界](docs/CLONES.md#core) · [同邻点在线界](docs/TWIN-STREAM.md#gates) · [路径下界](docs/PATH-MATRIX.md#core) · [同邻点门槛](docs/CORE-CHANNELS.md#scalar) · [一同邻与非自适应查询](docs/TREE-PROBES.md#lower) · [全阶冻结](docs/RIDGE-STREAM.md#freeze) · [三新生冻结](docs/FORK.md#freeze) · [冻结奇偶](docs/WINDOWS.md#cone) | [2 在 NC²](docs/BIPARTITE.md#low) · [3 有 P 障碍](ATLAS.md#core-hardness) · [完整旧层号](docs/PINS.md#tables) · [单步判定](docs/CORE-CHANNELS.md#one) · [支撑奇偶](docs/WINDOWS.md#parallel) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] · [树查询归属](docs/PRIORITY.md#tree-probes) · [预装计费归属](docs/PRIORITY.md#ridge-stream) · [历史容量归属](docs/PRIORITY.md#fork) · [诱导测试归属](docs/PRIORITY.md#windows) |
@@ -1343,6 +1366,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 在带指定角色的三角形与蝴蝶中，[一条记录可同时支撑两端](docs/PORT-STATES.md#transfer)。
 
 一条边存活需要足够多的完整局部结构，参与支撑的其他边也必须存活。表中直接用支撑数作阈值。例如三角形支撑 3 对应加二惯例中的 5-Truss。
+
+[七类批次模型](docs/CAUSES.md#models) · [小证书判定](docs/CAUSES.md#peeling) · [在线代价](docs/CAUSES.md#online)
 
 | 图型 | 静态成员判定 | 动态维护 | 并行 | Lean 与文献 |
 |---|---|---|---|---|
@@ -1363,6 +1388,8 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 所有根类型均可用[固定大小的多部团表示](docs/PORT-STATES.md#clique)，当且仅当端口状态图无环。
 
 静态列问是否存在达到目标大小的团，大小是输入的一部分。并行列固定目标大小。动态列分别标出小结构存在性和[极大解新生预算](#links)的证据。
+
+[七类批次模型](docs/CAUSES.md#models) · [小证书判定](docs/CAUSES.md#oracle) · [在线代价](docs/CAUSES.md#online)
 
 | 图型 | 静态存在性 | 动态存在与计数 | 并行存在性 | 归约起点与相关工作 |
 |---|---|---|---|---|
@@ -1471,7 +1498,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [523 个模块](lakefile.toml) · [2672 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [528 个模块](lakefile.toml) · [2696 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

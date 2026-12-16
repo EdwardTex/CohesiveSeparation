@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至任意多个单纯形同时完成时的失效数门槛。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至同图三路实现与小批次判定。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -501,9 +501,27 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 **Search limits.** 追加检索 incremental maximal clique subsumed enumeration、dynamic nucleus decomposition multiple cliques edge insertion、hypergraph joint peeling hyper-triangle simplex support、truss boundedness maintenance。所查来源中未定位到这组输入承诺与失效门槛。仍需排查多关系剥离和增量约束传播中的等价表述。仅按正文模型陈述，不将一般的单调性或最大固定点原理列作贡献。
 
 
+<a name="causes"></a>
+
+## 32. 同一批物理插入能同时实现哪些函数？
+
+**候选贡献。** 最值得复查的是[同图定理](CAUSES.md#shared)。同一张全局平衡符号图上，每位只插一条共中心负边，三个指定读数在每个子集同时给出两个任意单调电路和一个带存在量词的单调函数。另列[七图型分别转移](CAUSES.md#models)和[小批次识别分类](CAUSES.md#result)。后两项有相当部分由已有归约组合而来，逐项保留来源。
+
+| 已有工作 | 与本次结论的关系 |
+|---|---|
+| [Cheney 等综述，第 9 页](https://homepages.inf.ed.ac.uk/jcheney/publications/provdbsurvey.pdf#page=9) | 数据库溯源已有极小见证族和等价查询下的不变性。这里初图固定，只有可选记录参与极小化。保留全部子批次答案即可保留极小见证的逻辑沿用这一观点。 |
+| [Goldsmith 等命题 3](https://downloads.webis.de/publications/papers/goldsmith_2008.pdf#page=5) · [定理 18](https://downloads.webis.de/publications/papers/goldsmith_2008.pdf#page=14) · [定理 19](https://downloads.webis.de/publications/papers/goldsmith_2008.pdf#page=15) | 冲突对加满足赋值的精确计数、单调公式的计数困难和给定列表遗漏问题都已有研究。[剥离的计数和枚举障碍](CAUSES.md#peeling)是实体保持极小集后得到的推论。极小真集、正证书和单调 DNF 的等价不主张首创。 |
+| [K-Core Maximization，第 2 页](https://www.ijcai.org/proceedings/2019/0676.pdf#page=2) · [Couto 与 Fernandes，定理 21](https://arxiv.org/pdf/2509.13584#page=37) | 边预算内扩大核、动态维护的反馈困难均有先例。本次固定整个编辑列表，问每个正例是否含有小正例。三路读取须避免选择图的边干扰负度和辐条支撑。 |
+| [平衡团定义 1、2](https://lijunchang.github.io/pdf/icde22-msbc-tr.pdf#page=3) · [经典 SAT 到 Clique](https://opendsa.cs.vt.edu/ODSA/StandaloneModules/20221201151101/html/threeSAT_to_clique.html) | 采用平衡符号和总大小，不附加阵营人数下限。文字相容性是标准工具。[单边选择](CAUSES.md#selector)、二部哨兵和同图隔离分别处理重复引用、矩形容量、共享开关。 |
+| [并行 NP 查询](https://arxiv.org/pdf/1909.12211#page=7) · [多项式层次](https://theory.cs.princeton.edu/complexity/book.pdf#page=110) | 按准确肯定数消除伪猜测是一般方法。待复核[固定门槛、给正确小表和输入型门槛](CAUSES.md#oracle)对可变目标 Clique 的完整分类，尤其是其他名称下的极小证书大小判定。 |
+| [Henzinger 等定理 2.7](https://arxiv.org/pdf/1511.06773#page=14) | 矩阵与向量对、写日志回退是已有工具。[在线推论](CAUSES.md#online)统一按可插记录数计，限制宽度二，允许给全对表并仅要求全假历史速度。[形式化边界](CAUSES.md#scope)另列。 |
+
+**Search limits.** 检索 monotone formula prime implicants size、longest prime implicant、succinct abduction minimal witnesses、k-core maximization edge addition、signed graphs simultaneous k-core truss balanced clique circuit、database provenance minimal witnesses、largest minimal solution abduction 等。上述来源中未定位到相同三路共用星形编辑的表示命题。仍需核查数据库溯源、单调投影、极小解释和受限更新模型中的等价表述。未穷尽会议、学位论文及预印本，不能把未命中作为首创证据。
+
+
 <a name="process"></a>
 
-## 32. 复查记录与下一轮
+## 33. 复查记录与下一轮
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 

@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| One edit list, three answers · 同图三路 | [同时实现](CAUSES.md#shared) · [七类图](CAUSES.md#models) | [小表](CAUSES.md#result) · [在线](CAUSES.md#online) · [核查](PRIORITY.md#causes) |
 | Which peer labels suffice? 标签与方向 | [逐项判据](TAG-CHANNELS.md#result) · [远端指定查询](TAG-CHANNELS.md#remote) | [任意正环流配额](ROLE-CONE.md#result) · [完整旧表](ROLE-CONE.md#table) |
 | Which rank matters? 冻结哪一阶？ | [两种读数](FROZEN-RANK.md#result) · [升秩](FROZEN-RANK.md#lift) | [索引](FROZEN-RANK.md#index) · [任意阶差的剥离界](FROZEN-RANK.md#peel) |
 | Seven Core thresholds · 七类核 | [同邻点](CORE-CHANNELS.md#result) · [静态与并行](CORE-CHANNELS.md#one) | [多需求](CORE-CHANNELS.md#typed) · [时序](CORE-CHANNELS.md#time) · [English](../THEOREMS.md#channels) |

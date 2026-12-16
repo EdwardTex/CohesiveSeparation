@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Shared edits · 同一批编辑 | [Proof](../docs/CAUSES.md#result) · [Review](../docs/PRIORITY.md#causes) | [Construction](causes.py) · [python3 -B scripts/check_causes.py](check_causes.py) · [python3 -B scripts/check_cause_models.py](check_cause_models.py) |
 | Multiple completions · 失效门槛 | [Proof](../docs/FAN.md#result) · [Review](../docs/PRIORITY.md#fan) | [Decision](fan.py) · [Transfer](five_certificate.py) · [python3 -B scripts/check_fan.py](check_fan.py) |
 | Rank boundary · 六阶补全 | [Proof](../docs/SIX.md#result) · [Review](../docs/PRIORITY.md#six) | [Construction](quiet.py) · [python3 -B scripts/check_six.py](check_six.py) |
 | Five-uniform readouts · 五阶判据 | [Proof](../docs/FIVE.md#result) · [Review](../docs/PRIORITY.md#five) | [Construction](five.py) · [Trace certificate](five_certificate.py) · [python3 -B scripts/check_five.py](check_five.py) |

@@ -35,6 +35,8 @@ Records → Feasible faces → Add one element → Maximal solutions
 
 ### Main results of this project
 
+**[Candidate theorem · Three independent answers on one signed graph](#causes)**　Insert any subset of a single star of negative edges. A vertex’s Core membership and an edge’s Truss membership can compute two independently chosen monotone circuits. Balanced Clique existence can simultaneously compute any monotone NP predicate given by a verifier. [Priority review](docs/PRIORITY.md#causes)
+
 **[Candidate theorem · When Clique losses change the complexity of peeling](#fan)**　At rank five, a single insertion may complete arbitrarily many simplices. With old simplex participation frozen and the old joint table supplied, detecting any promotion stays in AC⁰ through four maximal losses. Five suffice for P-completeness. [Priority review](docs/PRIORITY.md#fan)
 
 <a name="six"></a>
@@ -141,6 +143,25 @@ The [online bound](docs/SIX.md#cost) excludes amortized $O(N^{1/2-\epsilon})$ im
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [Twins](#clones) · [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="causes"></a>
+
+### From a single change to every subset of the edits
+
+**[Candidate representation theorem](docs/CAUSES.md#shared)**　Use one globally balanced signed graph, lower degree quotas of one positive and three negative neighbors, balanced triangle support three and total clique target $k\ge7$. Give each of three switches its own output. The eight subsets give all eight answer triples. Independence covers the designated bits. [Priority review](docs/PRIORITY.md#causes)
+
+**How many edits are indispensable?** Let $d$ be the largest size of a minimal true batch. The [seven models](docs/CAUSES.md#models) share the following [classification](docs/CAUSES.md#result) for deciding $d\le b$ from the host and edit list. Entries give completeness classes.
+
+| Query | $b=1$ | Fixed $b\ge2$ | Input $b$ |
+|---|---|---|---|
+| [Core or Truss membership](docs/CAUSES.md#peeling) | P | coNP | coNP |
+| [Clique existence, variable target](docs/CAUSES.md#oracle) | $\Theta_2^P$ | $\Theta_2^P$ | $\Pi_2^P$ |
+
+With correct small-batch answers supplied, the second row becomes coNP-complete for fixed $b$. For [online maintenance](docs/CAUSES.md#online) with that table and a width promise, $d\le1$ gives constant time. At $d\le2$ OMv excludes amortized $O(m^{1-\epsilon})$ even on false histories for $m$ optional records. Fixed-target Clique has a separate AC⁰ recognition bound.
+
+[English proof](THEOREMS.md#causes) · [Single-edge selector](docs/CAUSES.md#selector) · [Formal scope](docs/CAUSES.md#scope) · [Construction](scripts/causes.py) · [Shared graph tests](scripts/check_causes.py) · [Transfers](scripts/check_cause_models.py)
+
+Lean 4 · [CauseTable](Lean/Incidence/CauseTable.lean) · [CauseKeyed](Lean/Incidence/CauseKeyed.lean) · [CauseOracle](Lean/Incidence/CauseOracle.lean) · [CauseHub](Lean/Incidence/CauseHub.lean) · [CauseClique](Lean/Incidence/CauseClique.lean)
 
 <a name="fan"></a>
 
@@ -1326,6 +1347,8 @@ The [four-case rule](#port-states) covers fixed two-ended port quotas, including
 
 A vertex survives when enough neighbors survive. Directed and multipartite variants impose several requirements. In the temporal rows, the objects are events.
 
+[Seven batch models](docs/CAUSES.md#models) · [Recognizing small certificates](docs/CAUSES.md#peeling) · [Online cost](docs/CAUSES.md#online)
+
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
 | Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) · [Two query thresholds](docs/CLONES.md#core) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#scalar) · [One peer, fixed reads](docs/TREE-PROBES.md#lower) · [All ranks frozen](docs/RIDGE-STREAM.md#freeze) · [Frozen at three births](docs/FORK.md#freeze) · [Frozen parity](docs/WINDOWS.md#cone) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) · [All old levels](docs/PINS.md#tables) · [One edit](docs/CORE-CHANNELS.md#one) · [Support parity](docs/WINDOWS.md#parallel) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] · [Tree query review](docs/PRIORITY.md#tree-probes) · [Preload review](docs/PRIORITY.md#ridge-stream) · [History bound](docs/PRIORITY.md#fork) · [Induced tests](docs/PRIORITY.md#windows) |
@@ -1343,6 +1366,8 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 For marked triangles and butterflies, [both ends can receive support from one record](docs/PORT-STATES.md#transfer).
 
 A surviving edge needs enough complete motifs among the surviving edges. Thresholds count support directly. For a triangle truss, support 3 corresponds to 5 under the plus-two convention.
+
+[Seven batch models](docs/CAUSES.md#models) · [Recognizing small certificates](docs/CAUSES.md#peeling) · [Online cost](docs/CAUSES.md#online)
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
@@ -1363,6 +1388,8 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 A [fixed multipartite clique representation](docs/PORT-STATES.md#clique) is possible for every root type exactly when the port state graph is acyclic.
 
 Static existence asks for a clique of a given size. The size is part of the input in the NP-completeness column. The parallel column fixes it. The dynamic column separates small-pattern existence from the [maximal-solution birth budget](#links).
+
+[Seven batch models](docs/CAUSES.md#models) · [Recognizing small certificates](docs/CAUSES.md#oracle) · [Online cost](docs/CAUSES.md#online)
 
 | Graph | Static existence | Dynamic existence and counting | Parallel existence | Proof inputs and related work |
 |---|---|---|---|---|
@@ -1471,7 +1498,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [523 modules](lakefile.toml) · [2672 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [528 modules](lakefile.toml) · [2696 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

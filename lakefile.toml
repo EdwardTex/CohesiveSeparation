@@ -65,6 +65,11 @@ defaultTargets = [
   "FanRead",
   "FanLoss",
   "FanGate",
+  "CauseTable",
+  "CauseOracle",
+  "CauseKeyed",
+  "CauseHub",
+  "CauseClique",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1845,6 +1850,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "FanGate"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CauseTable"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CauseOracle"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CauseKeyed"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CauseHub"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CauseClique"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

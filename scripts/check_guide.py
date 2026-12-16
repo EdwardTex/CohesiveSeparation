@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+CAUSE_SECTIONS = ('result', 'models', 'selector', 'shared', 'peeling', 'oracle', 'online', 'scope')
 FAN_SECTIONS = ('result', 'geometry', 'rule', 'strip', 'trace', 'gate', 'cost')
 SIX_SECTIONS = ('result', 'site', 'freeze', 'cost', 'scope')
 FIVE_SECTIONS = ('result', 'rule', 'transfer', 'trace', 'blocks', 'freeze', 'cost', 'scope')
@@ -69,6 +70,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'causes':
+                require({f'CAUSES.md#{k}' for k in CAUSE_SECTIONS} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits',
+                                'goldsmith_2008.pdf#page=5', 'icde22-msbc-tr.pdf#page=3')),
+                        f'{path} missing simultaneous representation comparisons')
             if match[1] == 'fan':
                 require({'https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2',
                          'https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4',
@@ -291,6 +298,13 @@ def check(path):
                 (r'C=1', r'K\le4', r'D\le2', r'D\le3', 'docs/FAN.md#rule')) and
                 all(k in budgets[1] for k in (r'C\ge2', r'K\ge5', 'D=0', 'docs/FAN.md#result')),
                 f'{path} missing rank-five completion and loss budgets')
+        require({f'docs/CAUSES.md#{k}' for k in CAUSE_SECTIONS} <= set(all_links)
+                and {'#causes', 'THEOREMS.md#causes', 'docs/PRIORITY.md#causes',
+                     'scripts/causes.py', 'scripts/check_causes.py',
+                     'scripts/check_cause_models.py'} <= set(all_links)
+                and {f'Lean/Incidence/Cause{mod}.lean' for mod in
+                     ('Table', 'Keyed', 'Oracle', 'Hub', 'Clique')} <= set(all_links),
+                f'{path} missing simultaneous representation links')
         require({f'docs/FAN.md#{k}' for k in FAN_SECTIONS} <= set(all_links)
                 and {'#fan', 'THEOREMS.md#fan', 'docs/PRIORITY.md#fan',
                      'scripts/fan.py', 'scripts/check_fan.py'} <= set(all_links)
@@ -884,6 +898,13 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/CAUSES.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="causes"></a>', 1)[1].split('<a name="fan"></a>', 1)[0]
+        require(all(k in body for k in (r'\Theta_2^P', r'\Pi_2^P', 'coNP', 'OMv',
+                                        r'm^{1-\epsilon}', 'AC⁰')),
+                f'{name} missing batch recognition or online conditions')
     for name in ('README.md', 'README.zh.md', 'docs/FAN.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -1182,7 +1203,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

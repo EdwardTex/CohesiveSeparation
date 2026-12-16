@@ -102,6 +102,11 @@ import FanPrune
 import FanRead
 import FanLoss
 import FanGate
+import CauseTable
+import CauseOracle
+import CauseKeyed
+import CauseHub
+import CauseClique
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -2986,6 +2991,35 @@ import SilentBitruss
 #print axioms FanGate.edit
 #print axioms FanGate.closed
 #print axioms FanGate.live
+
+#print axioms CauseTable.least
+#print axioms CauseTable.width
+#print axioms CauseTable.exact
+#print axioms CauseTable.one
+#print axioms CauseTable.pair
+
+#print axioms CauseOracle.size
+#print axioms CauseOracle.positive
+#print axioms CauseOracle.small
+#print axioms CauseOracle.cover
+#print axioms CauseOracle.census
+#print axioms CauseOracle.gap
+
+#print axioms CauseKeyed.positive
+#print axioms CauseKeyed.aggregate
+#print axioms CauseKeyed.viaPos
+#print axioms CauseKeyed.verifier
+#print axioms CauseKeyed.transfer
+
+#print axioms CauseHub.needBoth
+#print axioms CauseHub.project
+#print axioms CauseHub.lift
+#print axioms CauseHub.spoke
+#print axioms CauseHub.signed
+
+#print axioms CauseClique.assignment
+#print axioms CauseClique.bigger
+#print axioms CauseClique.tight
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev
