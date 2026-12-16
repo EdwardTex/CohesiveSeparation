@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -86,16 +86,34 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Scope.** The proposed contribution is the matching threshold with fixed untyped graph, universal full-event support, post-edit multiplicity floor and the two stated charging conventions. The comparison with Liu, Liu and Zhang is preliminary. The mechanism at equality uses one historical bit per requested key. We have no information-theoretic lower bound on auxiliary storage.
 
+<a name="role-product"></a>
+
+## 6. 多配额与异或例外
+
+**2026-12-16，同步核查。** [中文定理](ROLE-PRODUCT.md#result) · [English proof](../THEOREMS.md#role-product)。候选命题固定了接收规则、输入承诺和输出接口，不能从题名相似与否判断首创性。
+
+| 核查环节 | 最近的定义或证明 | 本轮结论 |
+|---|---|---|
+| 建模，多个正配额 | [Tian 等，定义 1–3](https://www.vldb.org/pvldb/vol16/p2199-tian.pdf#page=3)沿用 D-truss 的环、流两项第三点支撑。[Behrouz 等，定义 5–6](https://www.vldb.org/pvldb/vol16/p505-behrouz.pdf#page=4)的 FirmTruss 检查达标层的数量 | **已有模型。** 不把多配额、层支撑或第三点去重列为新意。无序记录上的位置表不能直接覆盖一切有向规则 |
+| 发现异或例外后，反查符号约束 | [Wu 等，CIKM 2020](https://doi.org/10.1145/3340531.3417457)要求平衡支撑有下限、非平衡支撑有上限。核至[摘要](https://papertalk.org/papertalks/23838)与[后续论文的比较](https://sariyuce.com/papers/kais25.pdf#page=7) | 这里两项都是正下限，满足并封闭。符号奇偶编码已知。**候选贡献**是[两类局部开关穷尽到任意有限字母表的异或商](ROLE-PRODUCT.md#xor)及给旧位时的查询分类 |
+| 归约，电路与反馈 | [Couto 与 Fernandes 的普通 Truss 归约](https://arxiv.org/pdf/2509.13584#page=15)及[反馈下界](https://arxiv.org/pdf/2509.13584#page=37)，另见[第 3 节的计费来源](#online) | 沿用已知问题和工具。**候选贡献**是[任意互斥配额的严格入口和实体开关](ROLE-PRODUCT.md#switch)，同一底图仅加第二类型，允许各项独立换键，两种[在线读数](ROLE-PRODUCT.md#online)都有匹配门槛 |
+| 反查约束语言的分类 | [Allender 等，第 1–2 页](https://people.cs.umass.edu/~immerman/pub/cspJCSS.pdf#page=2)分类布尔约束语言的可满足性。[Hermann 与 Richoux，第 1 页](https://www.lix.polytechnique.fr/~hermann/publications/walcom2009.pdf#page=1)讨论单调约束可满足性 | 本轮异或约束作用于**固定接收表**。变量是存活位，读的是三角形实现的最大不动点在一次编辑前后的差。上述可满足性分类本身没有给出这一读数的归约 |
+| 与仓库既有命题比较 | [双角色](TIME-KEYS.md#matrix)允许新点对。[固定底图单配额](PAIR-CLASSES.md#result)没有同时强制两项的约束 | 交换上界和布线思想沿用。新点对没有旧占位类型，不能原样推出本轮单步复杂度。单配额分类也不能逐项合并，因为见证必须在同一可行集内 |
+
+**Search limits.** Existing work covers multiple support thresholds, signed balance and circuit feedback. The claims under review concern the exclusive receiver table, insertion of a second type with every untyped edge fixed, and the distinction between two supplied-bit queries. Searches included `directed cycle flow truss maintenance`, `multilayer truss multiple triangle support`, `signed truss balanced unbalanced both thresholds`, `XOR triangle support P-complete truss` and `dynamic truss multigraph repeated edge insertion OMv`. A matching theorem was not located in the sources above. The additional searches `arc consistency P-complete classification` and `Boolean constraint propagation XOR dynamic incremental` led to the two constraint-language comparisons above. Further checks should cover monotone fixed points under restricted updates, and the full text of the signed paper. Priority remains unconfirmed.
+
 <a name="process"></a>
 
-## 6. 复查记录与下一轮
+## 7. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) |
-| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) |
-| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [审计范围](EVENT-PRODUCT.md#scope) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) |
+| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) |
+
+[导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献的对照节，另查本轮候选标记与检索边界。论文是否直接蕴含命题仍需核对原文。
 
 若已有命题直接覆盖，保留复现和形式化，把首创性表述撤掉。优先追踪单调递归查询、重复层记录和仅插入更新的交叉工作，并把其他尚未分项核对的矩阵命题逐批纳入。

@@ -52,6 +52,9 @@ import EventRollback
 import EventHistory
 import EventBand
 import EventStream
+import ParityStar
+import RoleParity
+import RoleBridge
 import PairShadow
 import PairClass
 import PairLift
@@ -2413,3 +2416,25 @@ import SilentBitruss
 #print axioms EventStream.trace
 #print axioms EventStream.lookup
 #print axioms EventStream.decision
+
+#print axioms RoleBridge.cut
+#print axioms RoleBridge.free
+#print axioms RoleBridge.entrance
+#print axioms RoleBridge.middle
+#print axioms RoleBridge.control
+#print axioms RoleBridge.partitions
+#print axioms RoleBridge.residual
+
+#print axioms RoleParity.diff
+#print axioms RoleParity.cut
+#print axioms RoleParity.both
+#print axioms RoleParity.reverseContact
+#print axioms RoleParity.complete
+#print axioms RoleParity.transfer
+#print axioms RoleParity.common
+#print axioms RoleParity.parity
+
+#print axioms ParityStar.raw
+#print axioms ParityStar.fill
+#print axioms ParityStar.undo
+#print axioms ParityStar.rise

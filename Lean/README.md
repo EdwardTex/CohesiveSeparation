@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Multiple quotas · 多配额 | [RoleBridge](Incidence/RoleBridge.lean) · [RoleParity](Incidence/RoleParity.lean) · [ParityStar](Incidence/ParityStar.lean) | [Strict steps, XOR obstruction and star test · 严格步、异或与局部判据](../docs/ROLE-PRODUCT.md#scope) |
 | Event history · 事件历史 | [EventRollback](Incidence/EventRollback.lean) · [EventHistory](Incidence/EventHistory.lean) · [EventBand](Incidence/EventBand.lean) · [EventStream](Incidence/EventStream.lean) | [回退、唯一键、临界值、任意长度轨迹](../docs/EVENT-INDEX.md#scope) |
 | Full event triples · 事件三元组 | [EventStar](Incidence/EventStar.lean) · [EventGate](Incidence/EventGate.lean) | [全局判据、局部配额和整组强制](../docs/EVENT-PRODUCT.md#scope) |
 | Fixed graph histories · 全程冻结 | [UnitSwitch](Incidence/UnitSwitch.lean) · [SplitHub](Incidence/SplitHub.lean) · [FrozenSwitch](Incidence/FrozenSwitch.lean) | [单位配额、整格强制与复制开关](../docs/FROZEN-PRODUCT.md#scope) |

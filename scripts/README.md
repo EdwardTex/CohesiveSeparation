@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Multiple quotas · 多配额 | [Proof](../docs/ROLE-PRODUCT.md#result) · [Review](../docs/PRIORITY.md#role-product) | [Host](role_product.py) · [python3 -B scripts/check_role_product.py](check_role_product.py) |
 | Event history · 事件历史 | [Index proof](../docs/EVENT-INDEX.md#algorithm) · [Review](../docs/PRIORITY.md#index) | [Index](event_index.py) · [Physical and stream checks](check_event_index.py) |
 | Full event triples · 事件三元组 | [Thresholds](../docs/EVENT-PRODUCT.md#result) · [Review](../docs/PRIORITY.md#events) | [Physical hosts](event_product.py) · [Exhaustive edits, circuits and streams](check_event_product.py) |
 | Fixed graph histories · 全程冻结 | [Thresholds](../docs/FROZEN-PRODUCT.md#result) · [Review](../docs/PRIORITY.md#online) | [Physical hosts](frozen_product.py) · [Prefix and probe tests](check_frozen_product.py) |

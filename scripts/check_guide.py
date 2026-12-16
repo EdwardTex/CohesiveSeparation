@@ -47,6 +47,18 @@ def check(path):
     all_links = links(path, body, refs)
     matrix = []
     if path.parent == ROOT and path.name in ('README.md', 'README.zh.md'):
+        review = (ROOT/'docs/PRIORITY.md').read_text()
+        # Evidence navigation only. A URL cannot establish scholarly priority.
+        for line in body.splitlines():
+            if not re.match(r'\*\*\[(?:Candidate |原创[^\]]*候选)', line):
+                continue
+            match = re.search(r'docs/PRIORITY.md#([a-z-]+)', line)
+            require(match, f'{path} candidate without a literature comparison: {line}')
+            section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
+            require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'role-product':
+                require('候选贡献' in section and 'Search limits' in section and
+                        'ROLE-PRODUCT.md#xor' in section, f'{path} missing XOR review scope')
         contributions = body.split('<a name="contributions"></a>', 1)
         require(len(contributions) == 2, f'{path} missing contributions')
         spotlight = contributions[1].split('<a name="core"></a>', 1)[0]
@@ -64,6 +76,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/ROLE-PRODUCT.md#{label}' for label in
+                 ('result', 'graph', 'switch', 'xor', 'circuit', 'online', 'lift', 'scope')}
+                <= set(all_links) and {'#role-product', 'THEOREMS.md#role-product',
+                    'docs/PRIORITY.md#role-product', 'scripts/role_product.py',
+                    'scripts/check_role_product.py'} <= set(all_links)
+                and {f'Lean/Incidence/{mod}.lean' for mod in
+                     ('RoleBridge', 'RoleParity', 'ParityStar')} <= evidence,
+                f'{path} missing exclusive quota proofs')
         require({f'docs/EVENT-INDEX.md#{label}' for label in
                  ('result', 'link', 'query', 'trace', 'key', 'algorithm', 'lower', 'scope')}
                 <= set(all_links) and {'#event-index', 'THEOREMS.md#event-index',
@@ -442,6 +462,16 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/ROLE-PRODUCT.md', 'THEOREMS.md'):
+        model = name.startswith('docs/')
+        start, end = ('result', 'graph') if model else ('role-product', 'event-index')
+        body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        rows = [row.split('|') for row in body.split(f'<a name="{end}"></a>', 1)[0].splitlines()
+                if row.startswith('| ')][1:]
+        first = 2 if name.startswith('README') else 3
+        classes = [[v.strip().split()[0].split('-')[0] for v in row[first:first+2]] for row in rows]
+        require(classes == [['AC⁰', 'AC⁰'], ['AC⁰', 'P'], ['P', 'P']],
+                f'{name} inconsistent exclusive quota classification')
     for name in ('README.md', 'README.zh.md', 'docs/EVENT-INDEX.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -506,7 +536,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

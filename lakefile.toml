@@ -11,6 +11,9 @@ defaultTargets = [
   "EventHistory",
   "EventBand",
   "EventStream",
+  "ParityStar",
+  "RoleParity",
+  "RoleBridge",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1415,4 +1418,16 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "EventStream"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RoleBridge"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RoleParity"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ParityStar"
 srcDir = "Lean/Incidence"
