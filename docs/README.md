@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Which rank matters? 冻结哪一阶？ | [两种读数](FROZEN-RANK.md#result) · [升秩](FROZEN-RANK.md#lift) | [索引](FROZEN-RANK.md#index) · [任意阶差的剥离界](FROZEN-RANK.md#peel) |
 | Seven Core thresholds · 七类核 | [同邻点](CORE-CHANNELS.md#result) · [静态与并行](CORE-CHANNELS.md#one) | [多需求](CORE-CHANNELS.md#typed) · [时序](CORE-CHANNELS.md#time) · [English](../THEOREMS.md#channels) |
 | One lower bound for three families? 三种结构共用一个下界？ | [路径矩阵](PATH-MATRIX.md#result) · [负例](PATH-MATRIX.md#proof) | [Core](PATH-MATRIX.md#core) · [Truss](PATH-MATRIX.md#peel) · [Clique](PATH-MATRIX.md#birth) · [English](../THEOREMS.md#oracle) |
 | Can all higher ranks replace edges? 冻结高阶能替代边吗？ | [分界](PATH-PEEL.md#result) · [路径](PATH-PEEL.md#tree) | [静态快照归约](PATH-PEEL.md#snapshot) · [English proof](../THEOREMS.md#path) |

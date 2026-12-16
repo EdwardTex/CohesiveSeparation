@@ -1,5 +1,7 @@
 # 极大解在线计数的分界取决于能否同时选入副本
 
+[固定秩记录的冻结分界](FROZEN-RANK.md#result) · [任意固定见证阶差的剥离门槛](FROZEN-RANK.md#peel)
+
 [中文首页](../README.zh.md#links) · [English proof](../THEOREMS.md#links) · [剥离侧的两列](TWIN-STREAM.md#result) · [三个索引](../scripts/link_index.py) · [复验](../scripts/check_link_index.py)
 
 <a name="result"></a>

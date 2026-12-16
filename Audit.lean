@@ -33,6 +33,8 @@ import ProbeSnapshot
 import FrozenOrder
 import FrozenPattern
 import FrozenSpectrum
+import AnchorSpectrum
+import FrozenSlots
 import FrozenDense
 import FrozenFlag
 import LinkCopy
@@ -2188,3 +2190,15 @@ import SilentBitruss
 #print axioms StarWindow.lift
 #print axioms StarWindow.detect
 #print axioms StarWindow.patch
+
+#print axioms FrozenSlots.step
+#print axioms FrozenSlots.compose
+#print axioms FrozenSlots.separate
+#print axioms FrozenSlots.previous
+#print axioms FrozenSlots.capacity
+#print axioms FrozenSlots.surplus
+
+#print axioms AnchorSpectrum.background
+#print axioms AnchorSpectrum.restrict
+#print axioms AnchorSpectrum.liftSet
+#print axioms AnchorSpectrum.project

@@ -2,7 +2,24 @@
 
 **English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
+## One face incidence graph, three complexity questions
+
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
+
+| Readout | Objects | What counts |
+|---|---|---|
+| Core | Vertices | Surviving incident edges or hyperedges |
+| Truss | Edges or hyperedges | Surviving incident triangles or simplices |
+| Higher ranks $(r,s)$ | Feasible sets of size $r$ | Size-$s$ supersets whose every size-$r$ subset survives |
+| Clique family | Feasible sets | Maximal sets, births and losses |
+
+[Our frozen Core and Truss manuscript](paper/main.pdf) asks how much the maximal clique family can change while old labels stay fixed. We also ask the converse. If few maximal cliques change, how hard is it to detect a change in peeling?
+
+**What must a reduction preserve?** When the incidence graph is explicit, we charge for generating its witnesses. A dynamic reduction must account for each edit. A parallel reduction needs a bound on construction depth. The [proof roadmap](docs/INCIDENCE.md#plan) identifies established correspondences and open questions.
+
+### Main results of this project
+
+**[Our unifying theorem · From edges to records of any fixed rank](#rank-transfer)**　How many peers make a peeling query or a maximal birth test constant-time? [One reduction preserves both readings](docs/FROZEN-RANK.md#lift)
 
 **[Our theorem · Peer thresholds for seven Core families](#channels)**　Why can $B-1$ peers settle an ordinary Core promotion immediately while directed Core still encodes a global computation? [Static, dynamic and parallel bounds](docs/CORE-CHANNELS.md#one)
 
@@ -14,22 +31,13 @@
 
 **[Our unifying theorem](#lift)**　For ordinary cliques, transitive tournaments and uniform hypercliques, the first promotion threshold equals the minimum cost of one static support test. [Lean proof](Lean/Incidence/FaceBudget.lean) · [One arc attains three thresholds](#levels) · [When one lookup suffices](#tags)
 
-| Readout | Objects | What counts |
-|---|---|---|
-| Core | Vertices | Surviving incident edges |
-| Truss | Edges | Surviving incident triangles |
-| Higher ranks $(r,s)$ | Feasible sets of size $r$ | Size-$s$ supersets whose every size-$r$ subset survives |
-| Clique family | Feasible sets | Maximal sets, births and losses |
-
 **Three proof questions.** Which support changes can reach an old object? [The boundary theorem](docs/KEYED.md#boundary) limits where to look. With no losses, how many births can first change an old membership bit? [The rank-gap theorem](docs/GAP.md#result) gives the sharp threshold for unit demands and the decision complexity there. How much work is needed to list the changes themselves? [The extension theorem](#net-route) traces them through the same graph.
-
-[Our frozen Core and Truss manuscript](paper/main.pdf) asks how much the maximal clique family can change while old labels stay fixed. We also ask the converse. If few maximal cliques change, how hard is it to detect a change in peeling?
 
 <a name="contributions"></a>
 
 ## Our results and proofs
 
-**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [transfer both readings across ranks](#rank-transfer) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
 **How to read these contributions.** We identify results derived in this project and credit established tools such as double counting, set packing and shadow bounds separately. Priority in the literature remains to be checked. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
@@ -39,6 +47,22 @@
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [Twins](#clones) · [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="rank-transfer"></a>
+
+### Which frozen labels make maximal births easy to detect?
+
+Insert a missing $p$-set into a simple uniform hypergraph. Mark one endpoint. A peer has the same incident records after removing the centre. Supply one representative when peers are promised. In the [online model](docs/FROZEN-RANK.md#result), the numbers below are the **minimum other peers for worst-case constant time**. Fix $p\ge2$, $q\ge1$ and $h\ge1$. Let $D$ count new maximal cliques. A complete $(p,p+h)$ level gives every threshold for peeling records by their surviving size-$(p+h)$ clique extensions.
+
+| Frozen old labels | $D>1$ | $D>q$, fixed $q\ge2$ | Proof |
+|---|---:|---:|---|
+| None required, even allowing every other rank and intersection triples to be frozen | 2 | 2 | [Rank lift](docs/FROZEN-RANK.md#lift) · [Guards](docs/FROZEN-RANK.md#guards) |
+| Complete $(p,p+h)$ levels for any one fixed gap | **1** | 2 | [Index](docs/FROZEN-RANK.md#index) · [Lower bound](docs/FROZEN-RANK.md#lower) |
+
+**What changes across tasks?** With one fewer peer the birth test costs amortized $\Omega(\log\log N)$ even with zero losses. For [peeling at support $B\ge2$](docs/FROZEN-RANK.md#peel), the online threshold is **$B$ peers** for both membership and detecting any old promotion on negative histories. For $B\ge3$, a single promotion test with the old table changes from P-complete to uniform AC⁰ at this same threshold. The [single explicit birth test](docs/KNOWN-GAP.md#static) already lies in uniform AC⁰.
+
+[English proof](THEOREMS.md#rank-transfer) · [中文证明](docs/FROZEN-RANK.md#result) · [Graph case](docs/PATH-PEEL.md#result) · [Two counting bounds](docs/FROZEN-RANK.md#dense) · [Why the index is complete](docs/FROZEN-RANK.md#grow) · [Implementation](scripts/frozen_rank.py) · [Checks](scripts/check_frozen_rank.py) · [Predecessor paper](https://arxiv.org/pdf/cs/0603043#page=4) · [Reachability paper](https://arxiv.org/pdf/1010.3783#page=4)
+
 
 <a name="channels"></a>
 
@@ -545,6 +569,7 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Rank projection and frozen records** | [FrozenSlots](Lean/Incidence/FrozenSlots.lean) · [AnchorSpectrum](Lean/Incidence/AnchorSpectrum.lean) · [Scope](docs/FROZEN-RANK.md#scope) |
 | **Demand reduction and temporal stars** | [DemandCycle](Lean/Incidence/DemandCycle.lean) · [StarWindow](Lean/Incidence/StarWindow.lean) · [Scope](docs/CORE-CHANNELS.md#scope) |
 | **Path peeling, strict gains and amortized snapshots** | [PathPeel](Lean/Incidence/PathPeel.lean) · [PathGain](Lean/Incidence/PathGain.lean) · [ProbeSnapshot](Lean/Incidence/ProbeSnapshot.lean) |
 | **Clique counts and simultaneous freezing** | [FrozenOrder](Lean/Incidence/FrozenOrder.lean) · [FrozenPattern](Lean/Incidence/FrozenPattern.lean) · [FrozenSpectrum](Lean/Incidence/FrozenSpectrum.lean) |
@@ -646,7 +671,7 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 | Multipartite | [Any gap and positive quotas](docs/QUOTA.md#result) · [Any gap at unit demands](docs/GAP.md#result) · [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Quota LB](docs/QUOTA.md#cost) · [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) · [unit-rate windows](docs/SLIDE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE.md#cost) · [Mixed edits](docs/CLONES.md#read) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [P barrier](docs/TEMPORAL.md#truss) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) · [equal counts](docs/EXCHANGE.md#signed) · [batches](docs/BATCH-CAP.md#result) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [P barrier](docs/HUB-TRANSFER.md#other) · [old table](docs/EXCHANGE.md#test) · [batch AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
-| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Copy bounds](docs/CLONES.md#models) · [Online twins](docs/TWIN-STREAM.md#star) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [Both P barriers](docs/UNIFORM.md#results) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) · [Intersection thresholds](docs/PINS.md#intersection) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
+| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 · [Keyed support ≥3](docs/TAGGED.md#hard) · [Fixed witness gaps](docs/FROZEN-RANK.md#peel) | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Copy bounds](docs/CLONES.md#models) · [Online twins](docs/TWIN-STREAM.md#star) · [Path lower bound](docs/PATH-MATRIX.md#peel) · [Membership threshold](docs/FROZEN-RANK.md#peel) | [Both P barriers](docs/UNIFORM.md#results) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) · [Intersection thresholds](docs/PINS.md#intersection) · [Old-table threshold](docs/FROZEN-RANK.md#peel) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
 
@@ -664,7 +689,7 @@ Static existence asks for a clique of a given size. The size is part of the inpu
 | Multipartite | [Variable parts NP-complete](ATLAS.md#clique-transfer) | [Three-part triangle](ATLAS.md#clique-transfer) · [Birth threshold under full freezing](docs/TWIN-STREAM.md#birth) · [Birth budget](docs/LINK-INDEX.md#height) · [Frozen lower bound](docs/FROZEN-FLAG.md#lower) · [Variable parts](docs/FROZEN-ORDER.md#models) · [All-rank lower bound](docs/PATH-PEEL.md#scope) · [Path lower bound](docs/PATH-MATRIX.md#birth) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
 | Temporal | [Interval intersection](ATLAS.md#intersection) and [window frequency](docs/TEMPORAL.md#clique) NP-complete | [Triangle](ATLAS.md#clique-transfer) · [Birth budget](docs/LINK-INDEX.md#models) · [Window projection](docs/FROZEN-FLAG.md#models) · [Higher orders](docs/FROZEN-ORDER.md#models) · [All-rank lower bound](docs/PATH-PEEL.md#scope) · [Path lower bound](docs/PATH-MATRIX.md#birth) | [Fixed size and frequency in AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [window model][window] |
 | Signed | [Balanced clique NP-complete](ATLAS.md#clique-transfer) | [Balanced triangle](ATLAS.md#clique-transfer) · [Birth budget](docs/LINK-INDEX.md#models) · [Balanced thresholds](docs/FROZEN-FLAG.md#models) · [Higher orders](docs/FROZEN-ORDER.md#models) · [All-rank lower bound](docs/PATH-PEEL.md#scope) · [Path lower bound](docs/PATH-MATRIX.md#birth) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
-| Uniform hypergraph | [Fixed rank r ≥ 3 NP-complete](ATLAS.md#hyperclique) | [r+1 vertices](ATLAS.md#hyperclique) · [Birth budget](docs/LINK-INDEX.md#rows) · [Path lower bound](docs/PATH-MATRIX.md#birth) | [Fixed size in AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [three frozen labels](docs/UNIFORM-SEAL.md#exponential) |
+| Uniform hypergraph | [Fixed rank r ≥ 3 NP-complete](ATLAS.md#hyperclique) | [r+1 vertices](ATLAS.md#hyperclique) · [Birth budget](docs/LINK-INDEX.md#rows) · [Path lower bound](docs/PATH-MATRIX.md#birth) · [Frozen record rank](docs/FROZEN-RANK.md#result) | [Fixed size in AC⁰](ATLAS.md#fixed-size) · [One birth test](docs/KNOWN-GAP.md#static) | [Karp][karp] · [three frozen labels](docs/UNIFORM-SEAL.md#exponential) |
 
 <a name="enumeration"></a>
 
@@ -703,6 +728,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_clones.py
+python3 -B scripts/check_frozen_rank.py
 python3 -B scripts/check_demand_cycle.py
 python3 -B scripts/check_scalar_ports.py
 python3 -B scripts/check_star_window.py
@@ -756,7 +782,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [362 modules](lakefile.toml) · [1919 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [364 modules](lakefile.toml) · [1929 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

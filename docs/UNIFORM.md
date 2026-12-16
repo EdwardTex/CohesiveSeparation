@@ -1,5 +1,7 @@
 # 同一张均匀超图上的三种剥离与极大超团
 
+[固定秩记录的冻结分界](FROZEN-RANK.md#result) · [任意固定见证阶差的剥离门槛](FROZEN-RANK.md#peel)
+
 [矩阵](../ATLAS.md) · [三重冻结与枚举](UNIFORM-SEAL.md) · [在线计费](ONLINE.md) · [核验程序](../scripts/check_uniform.py)
 
 [交集支撑的同邻点分界](PINS.md#intersection)比较完整旧表下的全局与指定判定。

@@ -1,5 +1,7 @@
 # 冻结哪些团支撑可以加速极大团判定？
 
+[固定秩记录的冻结分界](FROZEN-RANK.md#result) · [任意固定见证阶差的剥离门槛](FROZEN-RANK.md#peel)
+
 [中文首页](../README.zh.md#order) · [English proof](../THEOREMS.md#order) · [三角形起点](FROZEN-FLAG.md#result) · [索引](../scripts/frozen_flag.py) · [复验](../scripts/check_frozen_order.py)
 
 <a name="result"></a>

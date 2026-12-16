@@ -2,6 +2,8 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "AnchorSpectrum",
+  "FrozenSlots",
   "FaceBalance", "FaceOne", "FaceLocalDensity",
   "FaceTwoExtra", "FaceConflict", "FacePrivate", "FaceScarce",
   "FaceFacetGrowth", "FaceSelect", "FaceTouch", "FaceResidue",
@@ -1264,4 +1266,12 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "StarWindow"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FrozenSlots"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "AnchorSpectrum"
 srcDir = "Lean/Incidence"

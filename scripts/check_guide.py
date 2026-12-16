@@ -64,6 +64,12 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/FROZEN-RANK.md#{name}' for name in
+                 ('result', 'index', 'dense', 'grow', 'lift', 'guards', 'lower', 'peel', 'scope')}
+                <= set(all_links) and {'#rank-transfer', 'THEOREMS.md#rank-transfer',
+                'scripts/frozen_rank.py', 'scripts/check_frozen_rank.py'} <= set(all_links)
+                and {'Lean/Incidence/FrozenSlots.lean', 'Lean/Incidence/AnchorSpectrum.lean'} <= evidence,
+                f'{path} missing rank projection evidence')
         require({f'docs/CORE-CHANNELS.md#{name}' for name in
                  ('result', 'one', 'scalar', 'ports', 'typed', 'static', 'profiles', 'online',
                   'time', 'parallel', 'two', 'scope')} <= set(all_links)
@@ -355,7 +361,10 @@ def main():
         section = body.split(f'<a name="{first}"></a>',1)[1].split(f'<a name="{last}"></a>',1)[0]
         thresholds = [line.split('|')[2].strip() for line in section.splitlines() if line.startswith('| ')][1:]
         require(thresholds == ['1', '2', '2', '2', r'$\infty$'], f'{name} invalid birth-index thresholds')
-    for name, start, end in [('docs/PATH-PEEL.md', 'result', 'tree'),
+    for name, start, end in [('docs/FROZEN-RANK.md', 'result', 'trace'),
+                             ('README.md', 'rank-transfer', 'channels'),
+                             ('README.zh.md', 'rank-transfer', 'channels'),
+                             ('docs/PATH-PEEL.md', 'result', 'tree'),
                              ('README.md', 'path', 'order'), ('README.zh.md', 'path', 'order'),
                              ('docs/FROZEN-FLAG.md', 'result', 'trace'),
                              ('docs/FROZEN-ORDER.md', 'result', 'cut'),
