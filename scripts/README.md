@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| One-way quotas · 单向配额 | [Proof](../docs/QUOTA-FLOW.md#result) · [Review](../docs/PRIORITY.md#quota-flow) | [Analyzer and index](quota_flow.py) · [python3 -B scripts/check_quota_flow.py](check_quota_flow.py) |
 | Parallel and online · 两道门槛 | [Proof](../docs/PEER-LAYERS.md#result) · [Review](../docs/PRIORITY.md#peer-layers) | [Host and analyzer](peer_layers.py) · [python3 -B scripts/check_peer_layers.py](check_peer_layers.py) |
 | Total quotas · 总配额 | [Proof](../docs/TOTAL-QUOTA.md#result) · [Review](../docs/PRIORITY.md#total-quota) | [Host](total_quota.py) · [python3 -B scripts/check_total_quota.py](check_total_quota.py) |
 | Overlapping roles · 重叠配额 | [Proof](../docs/COVER-FAMILY.md#result) · [Review](../docs/PRIORITY.md#cover-family) | [Host](cover_family.py) · [python3 -B scripts/check_cover_family.py](check_cover_family.py) |

@@ -56,6 +56,11 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'quota-flow':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'QUOTA-FLOW.md#{key}' for key in ('circuit', 'forest', 'ports')} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing review of type quota results')
             if match[1] == 'peer-layers':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'PEER-LAYERS.md#{key}' for key in ('graph', 'bound', 'matrix', 'parallel')} <=
@@ -91,6 +96,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/QUOTA-FLOW.md#{label}' for label in
+                 ('result', 'example', 'upper', 'circuit', 'online', 'forest', 'lower', 'ports', 'rank', 'scope')}
+                <= set(all_links) and {'#quota-flow', 'THEOREMS.md#quota-flow',
+                    'docs/PRIORITY.md#quota-flow', 'scripts/quota_flow.py',
+                    'scripts/check_quota_flow.py'} <= set(all_links)
+                and {f'Lean/Incidence/Quota{mod}.lean' for mod in
+                     ('Cuts', 'Update', 'Forest', 'Ports', 'Gate')} <= set(all_links),
+                f'{path} missing quota classification evidence')
         require({f'docs/PEER-LAYERS.md#{label}' for label in
                  ('result', 'graph', 'bound', 'family', 'parallel', 'matrix', 'cost', 'scope')}
                 <= set(all_links) and {'#peer-layers', 'THEOREMS.md#peer-layers',
@@ -501,6 +514,20 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/QUOTA-FLOW.md', 'THEOREMS.md'):
+        start, end = ('result', 'example') if name.startswith('docs/') else ('quota-flow', 'peer-layers')
+        body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        section = body.split(f'<a name="{end}"></a>', 1)[0]
+        rows = [s.split('|') for s in section.splitlines() if s.startswith('| ')][1:4]
+        if name.startswith('README'):
+            require([r[1].strip() for r in rows] == ['$g$', '$d$', '$m$'],
+                    f'{name} inconsistent quota thresholds')
+        else:
+            require([[c.strip() for c in r[2:5]] for r in rows] ==
+                    [['$d_2>0$', '$d_2=0<d$', '$d=0$'],
+                     ['$t<g_2$', r'$g_2\le t<g$', r'$g\le t$'],
+                     ['$t<d_2$', r'$d_2\le t<d$', r'$d\le t$']],
+                    f'{name} inconsistent one-way trichotomies')
     for name in ('README.md', 'README.zh.md', 'docs/PEER-LAYERS.md', 'THEOREMS.md'):
         start, end = ('result', 'graph') if name.startswith('docs/') else ('peer-layers', 'total-quota')
         body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
@@ -601,7 +628,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

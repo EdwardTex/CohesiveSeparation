@@ -63,6 +63,11 @@ import PeerSupport
 import PeerLayers
 import PeerQuota
 import PeerMatrix
+import QuotaCuts
+import QuotaUpdate
+import QuotaForest
+import QuotaPorts
+import QuotaGate
 import EventStream
 import ParityStar
 import RoleParity
@@ -2527,3 +2532,41 @@ import SilentBitruss
 #print axioms PeerMatrix.someChild
 #print axioms PeerMatrix.product
 #print axioms PeerMatrix.first
+
+#print axioms QuotaCuts.extend
+#print axioms QuotaCuts.endpoint
+#print axioms QuotaCuts.starts
+#print axioms QuotaCuts.narrow
+#print axioms QuotaCuts.hierarchy
+#print axioms QuotaCuts.witness
+#print axioms QuotaCuts.twoSteps
+#print axioms QuotaCuts.routed
+#print axioms QuotaCuts.upstream
+#print axioms QuotaCuts.least
+
+#print axioms QuotaUpdate.grow
+#print axioms QuotaUpdate.global
+#print axioms QuotaUpdate.unchanged
+#print axioms QuotaUpdate.direct
+#print axioms QuotaUpdate.exterior
+#print axioms QuotaUpdate.readPeer
+
+#print axioms QuotaForest.correct
+#print axioms QuotaForest.rootOnly
+#print axioms QuotaForest.unique
+#print axioms QuotaForest.activate
+#print axioms QuotaForest.direct
+#print axioms QuotaForest.timestamp
+#print axioms QuotaForest.suffix
+
+#print axioms QuotaPorts.project
+#print axioms QuotaPorts.lift
+#print axioms QuotaPorts.ports
+#print axioms QuotaPorts.auxiliaries
+#print axioms QuotaPorts.changes
+
+#print axioms QuotaGate.returns
+#print axioms QuotaGate.force
+#print axioms QuotaGate.build
+#print axioms QuotaGate.anyGate
+#print axioms QuotaGate.lookup

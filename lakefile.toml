@@ -26,6 +26,11 @@ defaultTargets = [
   "PeerLayers",
   "PeerQuota",
   "PeerMatrix",
+  "QuotaCuts",
+  "QuotaUpdate",
+  "QuotaForest",
+  "QuotaPorts",
+  "QuotaGate",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1490,4 +1495,24 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "PeerMatrix"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuotaCuts"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuotaUpdate"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuotaForest"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuotaPorts"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuotaGate"
 srcDir = "Lean/Incidence"

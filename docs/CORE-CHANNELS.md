@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#channels) · [English proof](../THEOREMS.md#channels) · [路径矩阵](PATH-MATRIX.md#proof) · [完整旧表的定义](PINS.md#result) · [实现与审计](#scope)
 
+[单向类型配额表](QUOTA-FLOW.md#result)另给出任意固定非负矩阵的分类，每条弧只向一个端点支付。下文的有向入出度配额允许两端各收一项。
+
 <a name="result"></a>
 
 ## 1. 七类输入的常数时间门槛

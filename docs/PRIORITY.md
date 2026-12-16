@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -149,15 +149,30 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Searches covered `nonrecursive Datalog AC0 data complexity`, `dynamic conjunctive queries static relation OMv`, `sensitivity single modification incremental query maintenance`, `unconditional dynamic conjunctive queries cell probe lower bounds`, `parallel core truss maintenance P-complete`, `coloured triangle support graph twins` and `Håstad parity AC0`. Prior work already supplies the query pattern, constant-depth unfolding, circuit lower bound and matrix machinery. The checked sources did not give the two independently prescribed thresholds under this particular typed-star promise. A broader check should include dynamic descriptive complexity, graph substitution and parameterized sensitivity oracles. This is a priority candidate, with no claim that parallel simplicity alongside online hardness is new in general.
 
+<a name="quota-flow"></a>
+
+## 10. 从一张单向需求表求三个门槛
+
+**2026-12-16。** [中文证明](QUOTA-FLOW.md#result) · [English proof](../THEOREMS.md#quota-flow)。操作只放宽一个接收者的局部条件。每个类型对一项固定非负配额，按不同出邻点计。
+
+| 核查阶段 | 最近已核材料 | 判断 |
+|---|---|---|
+| 定义顶点按类型读取邻居 | [广义核](https://arxiv.org/pdf/cs/0202039#page=2)允许单调局部属性。Cerinšek 与 Batagelj 的[定义 3.1](https://arxiv.org/pdf/1505.01817#page=4)使用两岸各自的点集函数。按层约束也有[多层核](https://iris.unito.it/retrieve/e27ce434-6e2a-2581-e053-d805fe0acbaa/3369872.pdf#page=2) | 将各项是否足额取合取就是单调点属性。模型、线性剥离和多配额本身均不主张首创 |
+| 单向弧和强连通分量 | Couto 与 Fernandes 的[命题 5](https://arxiv.org/pdf/2509.13584#page=18)给有向 $(k,\ell)$ 核的电路归约，包括一个阈值为零的情形。仓库[多需求接线](CORE-CHANNELS.md#typed)、[单后继上界](ROOTED.md#reduce)和[分层恢复](PEER-LAYERS.md#graph)也已具备相关工具 | 单类型、单向的门电路已有先例。**候选贡献**是[任意矩阵的五个权重](QUOTA-FLOW.md#result)同时分类原图、给表全局和指定问题，特别是[环外配额仍可控制环内反馈](QUOTA-FLOW.md#circuit)。AC⁰ 排除沿用[奇偶性](#peer-layers) |
+| 保持任意历史的成员查询 | 仓库[名字复合](TWIN-STREAM.md#copy)能复制某个固定解，直接复制没有覆盖源类型读取的高配额。[已有矩阵下界来源](#online) | **候选贡献**是[带起始下标的共享子表](QUOTA-FLOW.md#forest)，配合[两步路径下界](QUOTA-FLOW.md#lower)得到正入度类型的最大行权重。全局计负历史，成员计全部历史且查询点可变。这里没有给出固定单探针的同等一般下界 |
+| 跨结构编码 | [普通 Bitruss](https://conferences.computer.org/icde/2020/pdfs/ICDE2020-5acyuqhpJ6L9P042wmjY1p/290300a661/290300a661.pdf#page=1)计蝴蝶，[有符号 Bitruss](https://www.vldb.org/pvldb/vol17/p332-chung.pdf#page=2)区分平衡性。仓库已有[锥图归约](CLONES.md#cone) | 用公共点或固定角组织支撑有先例。[这里的转移](QUOTA-FLOW.md#ports)限于单向接收、固定角色和保护边的编码，保留一次激活、所有正确旧位及完整同邻星。[固定秩版本](QUOTA-FLOW.md#rank)为直接推论。不能把这项结果标给普通双向核、普通三角形或蝴蝶分解 |
+
+**Search limits.** Queries included `generalized two-mode cores`, `per type minimum degree multitype k-core`, `colorful core neighbor quotas`, `dynamic directed core P-complete`, `linear Datalog data complexity NL`, `graph twins dynamic vertex activation counts` and `signed bipartite butterfly support`. The inspected papers cover broader local functions or related fixed problems. They did not yield the three cut formulas with this edit, peer and timing convention. Additional priority checks should cover incremental threshold propagation, dynamic set intersection under duplication promises and directed degree-matrix constraints. This is a candidate, with the abstract projection separated from the host constructions.
+
 <a name="process"></a>
 
-## 10. 复查记录与下一轮
+## 11. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) |
 | 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) |
 | 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) |
 
