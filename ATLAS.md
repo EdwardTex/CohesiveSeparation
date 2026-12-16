@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**同一批输入。** [四路实现与记录数](docs/MENU-SHIFT.md#four) · [有向与时序每位一条](docs/MENU-SHIFT.md#degree) · [查新](docs/PRIORITY.md#menu-shift)
+
 **限轮查询。** [七类宿主与包长](docs/BATCH-GAME.md#result) · [按轮强制顺序](docs/BATCH-GAME.md#slots) · [先例](docs/PRIORITY.md#batch-game)
 
 **团的精确恢复。** [复杂度分类](docs/EXACT-PROBES.md#result) · [并行总预算](docs/EXACT-PROBES.md#rounds) · [查新](docs/PRIORITY.md#exact-probes)

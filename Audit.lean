@@ -143,6 +143,11 @@ import BatchTiming
 import BatchGame
 import BatchRails
 import BatchVisible
+import MenuShift
+import MenuGuard
+import MenuCode
+import MenuContact
+import MenuWeight
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3260,6 +3265,33 @@ import SilentBitruss
 #print axioms BatchVisible.necessary
 #print axioms BatchVisible.walk
 #print axioms BatchVisible.criterion
+
+#print axioms MenuShift.leaf
+#print axioms MenuShift.remove
+#print axioms MenuShift.budget
+#print axioms MenuShift.restrict
+#print axioms MenuShift.inside
+#print axioms MenuShift.lift
+#print axioms MenuShift.exactCost
+
+#print axioms MenuGuard.quiet
+#print axioms MenuGuard.change
+#print axioms MenuGuard.bounds
+#print axioms MenuGuard.symbols
+#print axioms MenuGuard.overlap
+#print axioms MenuGuard.localLift
+#print axioms MenuGuard.word
+
+#print axioms MenuCode.recover
+#print axioms MenuCode.criterion
+#print axioms MenuCode.xorSafe
+
+#print axioms MenuContact.companions
+#print axioms MenuContact.offset
+#print axioms MenuContact.noCross
+
+#print axioms MenuWeight.indistinguishable
+#print axioms MenuWeight.dichotomy
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

@@ -1,5 +1,7 @@
 # 同一张均匀超图上的三种剥离与极大超团
 
+[同一输入上的核、两套支撑和超团](MENU-SHIFT.md#four) · [交集支撑按层读出](MENU-SHIFT.md#contact)
+
 [交叠模式决定三个查询能共用哪些输入](TRACE-BUDGET.md#result) · [可同时冻结交集支撑](TRACE-BUDGET.md#simplex)
 
 [固定秩记录的冻结分界](FROZEN-RANK.md#result) · [任意固定见证阶差的剥离门槛](FROZEN-RANK.md#peel)

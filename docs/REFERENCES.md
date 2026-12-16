@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Shared inputs · 共用记录**　[English proof](../THEOREMS.md#menu-shift) · [中文证明](MENU-SHIFT.md#result) · [Frameproof codes](https://epubs.siam.org/doi/10.1137/S0895480101384633) · [Hyper-triangles](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2) · [查新](PRIORITY.md#menu-shift)
+
 **Rounds · 限轮查询**　[English proof](../THEOREMS.md#batch-game) · [中文证明](BATCH-GAME.md#result) · [Question/answer games](https://doi.org/10.1016/j.tcs.2008.08.034) · [Graph views](https://www.pure.ed.ac.uk/ws/portalfiles/portal/17625884/Fan_Wang_ET_AL_2014_Answering_Graph_Pattern_Queries_Using_Views.pdf#page=1) · [查新](PRIORITY.md#batch-game)
 
 **Exact recovery · 精确恢复**　[English proof](../THEOREMS.md#exact-probes) · [中文证明](EXACT-PROBES.md#result) · [Discernibility](https://iip.tongji.edu.cn/2009INS_MDQ.pdf#page=7) · [Monotone queries](https://arxiv.org/pdf/2301.00136#page=4) · [Tree search](https://arxiv.org/pdf/1104.5098#page=7) · [Circuit-DT](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=4) · [查新](PRIORITY.md#exact-probes)
