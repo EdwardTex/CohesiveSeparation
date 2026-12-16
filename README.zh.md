@@ -4,6 +4,8 @@
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
+**[原创统一定理](#lift)**　普通团、传递锦标赛、均匀超团的首次晋升门槛，都等于一个静态支撑测试的最小代价。[Lean 证明](Lean/Incidence/FaceBudget.lean) · [同一条弧达到三个门槛](#levels)
+
 | 读数 | 对象 | 数什么 |
 |---|---|---|
 | Core | 顶点 | 留下的关联边 |
@@ -19,7 +21,7 @@
 
 ## 原创研究与证明
 
-**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
+**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
 **如何读“原创”。** 这里标出本项目独立推导的定理与证明。双计数、集合填充和影子不等式等已有工具单独说明。学术首创性仍需文献查重。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
 
@@ -28,13 +30,21 @@
 - **怎样搬运计算？** 即使有循环依赖和重复见证，[显式单调支撑系统的成员判定](THEOREMS.md#universal)也能归约到四部图的一次 Truss 更新，只新生一个极大团，零失效。固定有界阈值时，规模对显式支撑表线性。从原始记录生成这张表的代价另计。
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
-[首次晋升](#births) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+[首次晋升](#births) · [局部与全图等价](#lift) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
 
 <a name="births"></a>
 
 ### 多少个极大团新生，才能改变一个旧对象的存活状态？
 
 **首次晋升模型。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。随 $d$ 变化时记为 $\beta_d$。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+
+<a name="lift"></a>
+
+**原创统一定理 · 一个静态测试决定一次真实晋升的最小代价。** 从含编辑记录的面中去掉该记录，所有余集组成链接。令 $m=s-p$。把候选链接中的每个 $m$ 元面写成一行。能否选出非空一批行，使每个出现过的 $d$ 元集至少出现 $k$ 次？在通过测试的链接中，最少的极大面数恰为 $\beta$，短面也计。任一通过测试的 $n$ 点链接都能构造出至多 $n+pk$ 点的新宿主，一次插入让旧对象晋升，**零失效，且不增加新生预算**。
+
+普通团、传递锦标赛、均匀超团共用这个证明，差别在于哪些链接合法。固定 $d,m,k$，有 **三均匀超团门槛 ≤ 传递锦标赛门槛 ≤ 普通团门槛**。[下表](#levels)给出两侧都严格、只右侧严格和全部取等的实例。该定理比较可能达到的预算。给定宿主上的判定复杂度另见[归约与适用范围](docs/FACE-LIFT.md#scope)。
+
+[中文证明](docs/FACE-LIFT.md#result) · [English proof](THEOREMS.md#lift) · [Lean 跨模型比较](Lean/Incidence/FaceBudget.lean) · [两份快照复验](scripts/check_face_lift.py)
 
 <a name="profile"></a>
 
@@ -61,7 +71,7 @@
 | [每个出现的单点](docs/FACE-LEVELS.md#uniform) | $(1,2,9)$ | 21 | **21** | 27 |
 | [空集](docs/FACE-LEVELS.md#host) | $(0,3,21)$ | 21 | **21** | 21 |
 
-在 13 个点上补一条弧，能同时达到定向列的三个门槛，且零失效。点对支撑三时，最优外部锦标赛在用过的点上同构唯一。三均匀超图达到 18 的结构是四点取二、三点取一。[English proof](THEOREMS.md#levels) · [中文证明](docs/FACE-LEVELS.md#result) · [Lean](Lean/Incidence/FaceThreeLevels.lean) · [九格实体插入](scripts/check_face_series.py)
+在 13 个点上补一条弧，能同时达到定向列的三个门槛，且零失效。点对支撑三时，最优外部锦标赛在用过的点上同构唯一。三均匀超图达到 18 的结构是四点取二、三点取一。[English proof](THEOREMS.md#levels) · [中文证明](docs/FACE-LEVELS.md#result) · [Lean](Lean/Incidence/FaceThreeLevels.lean) · [共用实例](Lean/Incidence/FaceJoint.lean) · [九格实体插入](scripts/check_face_series.py)
 
 **怎样从新生数读出复杂度？** 表中数字按输出变化计。低于门槛，旧对象一定无法晋升。达到门槛且零失效时，下面的归约对九格分别成立。三个有向门槛共用一个取等实例，困难性证明则逐格进行。
 
@@ -355,12 +365,15 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **任意阶差的全 1 需求。** Lean 覆盖下降、最高阶读数、星投影和顶点规则。实体构造与复杂度归约为纸笔证明。 | [PartGap](Lean/Multipartite/PartGap.lean) · [GapQuota](Lean/Multipartite/GapQuota.lean) · [GapStar](Lean/Multipartite/GapStar.lean) · [GapCore](Lean/Multipartite/GapCore.lean) · [接线](docs/GAP.md#wire) · [复算](scripts/check_part_gap.py) · [Core](scripts/check_gap_core.py) · [求解器](scripts/check_gap_budget.py) |
 | **任意阶差的同时冻结。** Lean 已证明极小实例中的阈值下降、压缩与展开、接口保护和真实局部超图上的冻结。预算比较及外部接线为纸笔证明。 | [严格增长](docs/FACE-COPIES.md#drop) · [共享替身](docs/FACE-COPIES.md#compression) · [接口](docs/FACE-COPIES.md#port) · [Lean 关联图](Lean/Incidence/FaceCopies.lean) · [Lean 超图](Lean/Incidence/FaceReplica.lean) · [复算](scripts/check_face_copies.py) · [English](THEOREMS.md#copies) |
 | **跨阶隔离。** Lean 已证明过滤、从极小性提取接口、一般秩的最高项下界、三角形对应及给定删除次序的冻结定理。其余系数、匹配构造和复杂度为纸笔证明。 | [过滤](docs/RANK-ISOLATION.md#shadow) · [Lean](Lean/Incidence/FaceShadow.lean) · [计数](docs/RANK-ISOLATION.md#profile) · [Lean](Lean/Incidence/FaceProduct.lean) · [隔离](docs/RANK-ISOLATION.md#freeze) · [Lean](Lean/Incidence/FaceGuard.lean) · [实体复算](scripts/check_face_shadow.py) |
-| **首次晋升的复杂度。** 顶层见证的局部最小值同时决定冻结和计算困难。Lean 覆盖抽取、分支计数与换点，实体构造及计时为纸笔证明。 | [计数](docs/FACE-BRANCH.md#count) · [接线](docs/FACE-BRANCH.md#host) · [代价](docs/FACE-BRANCH.md#cost) · [覆盖数](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [乘积复算](scripts/check_face_branch.py) · [接口复算](scripts/check_face_port.py) |
+| **首次晋升的复杂度。** 顶层见证的局部最小值同时决定冻结和计算困难。Lean 覆盖抽取、分支计数与换点，电路接线及计时为纸笔证明。 | [计数](docs/FACE-BRANCH.md#count) · [接线](docs/FACE-BRANCH.md#host) · [代价](docs/FACE-BRANCH.md#cost) · [覆盖数](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [乘积复算](scripts/check_face_branch.py) · [接口复算](scripts/check_face_port.py) |
 | **同一冻结承诺下的查询分离。** 两点独立覆盖，每边至多两个三角形，每步至多失效一团。只对全冻结历程计时，第二层变化位最坏 O(1)，任一层号变化位仍有 OMv 条件平方根障碍。 | [算法与下界](docs/HUB-ONLINE.md#history) · [Lean](Lean/Peeling/HubHistory.lean) · [检验](scripts/check_hub_history.py) |
 | **两个结构参数。** 三点覆盖承载循环计算。每个固定支撑 $k\ge3$，最小可行覆盖数 $k$ 已能达到 P 完全。 | [两点公式](docs/HUBS.md#easy) · [Lean](Lean/Peeling/HubTruss.lean) · [三点图](docs/HUBS.md#host) · [Lean](Lean/Peeling/ThreeHub.lean) · [高阈值](docs/HUBS.md#higher) · [测试](scripts/check_hub_lifts.py) |
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **从局部证书到真实晋升。最大稳定族与旧对象的支撑上限。** | [FaceThin](Lean/Incidence/FaceThin.lean) · [FaceAdjoin](Lean/Incidence/FaceAdjoin.lean) · [FaceInsert](Lean/Incidence/FaceInsert.lean) · [推导](docs/FACE-LIFT.md#star) |
+| **均匀记录、补弧与跨模型门槛。** | [FaceGlobal](Lean/Incidence/FaceGlobal.lean) · [FaceOriented](Lean/Incidence/FaceOriented.lean) · [FaceBudget](Lean/Incidence/FaceBudget.lean) · [推导](docs/FACE-LIFT.md#models) |
+| **同一条弧达到三个最优值，另外六格逐格达到。** | [FaceJoint](Lean/Incidence/FaceJoint.lean) · [推导](docs/FACE-LIFT.md#host) |
 | **支撑剖面与有界阶缩减。** | [FaceShortage](Lean/Incidence/FaceShortage.lean) · [FaceProfileCore](Lean/Incidence/FaceProfileCore.lean) · [§3](docs/FACE-PROFILE.md#reduce) |
 | **独立分量与多项式稳定起点。** | [FaceIsolated](Lean/Incidence/FaceIsolated.lean) · [FaceOnset](Lean/Incidence/FaceOnset.lean) · [§4](docs/FACE-PROFILE.md#onset) |
 | **宽度二与三。** 普通团的完全幂公式和三均匀超团的 18 新生下界。 | [FaceEighteenWidth](Lean/Incidence/FaceEighteenWidth.lean) · [FaceBand](Lean/Incidence/FaceBand.lean) · [证明](docs/FACE-LEVELS.md#uniform) |
@@ -501,6 +514,7 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
+python3 -B scripts/check_face_lift.py
 python3 -B scripts/check_face_profile.py
 python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
@@ -539,7 +553,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [308 个模块](lakefile.toml) · [1569 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [315 个模块](lakefile.toml) · [1646 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

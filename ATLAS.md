@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**一个静态测试给出三类图的动态门槛。** 固定 $d=r-p\ge0,\ m=s-p>d,\ k\ge2$。最小新生数等于[通过局部支撑测试的最少极大面数](docs/FACE-LIFT.md#result)，允许失效也无法更省。[Lean 跨模型比较](Lean/Incidence/FaceBudget.lean)证明三均匀超团门槛 ≤ 传递锦标赛门槛 ≤ 普通团门槛。[指定判定的复杂度](docs/FACE-LIFT.md#scope)依赖独立归约。
+
 **固定支撑和最大面阶。** 此时改问旧对象能否进入第 $k$ 层。[普通图](docs/FACE-CUBE.md#result)在 $r-2\ge5,\ 2\le k\le 2^{s-r}$ 时最少需要 $2^{r-2+\lceil\log_2 k\rceil}$ 个新生面。[多部图](docs/FACE-KERNEL.md#result)固定 $p,s-r,k$ 后，最小值最终每阶乘 $\lceil k^{1/(s-r)}\rceil$。这些值直接代入[三个复杂度维度的分界](docs/RANK-ISOLATION.md#theorem)。
 
 **三个外点，三种支撑。** 固定 $s=p+3$，取 $(r-p,k)=(2,3),(1,9),(0,21)$。三均匀超团的[精确预算](docs/FACE-LEVELS.md#uniform)依次为 18、21、21，普通团为 27、27、21。[同一次补弧](docs/FACE-LEVELS.md#host)能以 21 个新生和零失效同时达到传递锦标赛的三个门槛。[中点引理](docs/FACE-LEVELS.md#middle) · [Lean 三行定理](Lean/Incidence/FaceThreeLevels.lean) · [九格复验](scripts/check_face_series.py)

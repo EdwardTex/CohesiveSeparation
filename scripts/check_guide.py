@@ -65,6 +65,12 @@ def check(path):
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
         require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Thin', 'Adjoin', 'Insert', 'Global', 'Oriented', 'Budget', 'Joint')} <= evidence
+                and {f'docs/FACE-LIFT.md#{section}' for section in ('star', 'host', 'models')} <= evidence
+                and {'#lift', 'THEOREMS.md#lift', 'docs/FACE-LIFT.md#result',
+                     'docs/FACE-LIFT.md#scope', 'scripts/check_face_lift.py'} <= set(all_links),
+                f'{path} missing the local-to-global theorem or physical update checks')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('EighteenWidth', 'Band', 'Middle', 'TwentyOne', 'Paley',
                   'Integer', 'Series', 'ThreeLevels')} <= evidence
                 and {f'docs/FACE-LEVELS.md#{section}' for section in

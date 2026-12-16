@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Local to global · 从局部到全图 | [Thin](Incidence/FaceThin.lean) · [Adjoin](Incidence/FaceAdjoin.lean) · [Insert](Incidence/FaceInsert.lean) | [支撑与投影](../docs/FACE-LIFT.md#host) |
+| Physical edits · 真实插入 | [Global](Incidence/FaceGlobal.lean) · [Oriented](Incidence/FaceOriented.lean) · [Budget](Incidence/FaceBudget.lean) · [Joint](Incidence/FaceJoint.lean) | [跨模型比较](../docs/FACE-LIFT.md#models) |
 | Prescribed parts · 分部代价 | [Pentagons](Incidence/FacePentagons.lean) | [指数分离](../docs/FACE-PROFILE.md#separation) |
 | Support profiles · 支撑剖面 | [Shortage](Incidence/FaceShortage.lean) · [ProfileCore](Incidence/FaceProfileCore.lean) · [Isolated](Incidence/FaceIsolated.lean) · [Onset](Incidence/FaceOnset.lean) | [剖面与证明范围](../docs/FACE-PROFILE.md#audit) |
 | Ordinary and uniform · 普通与均匀 | [Band](Incidence/FaceBand.lean) · [EighteenWidth](Incidence/FaceEighteenWidth.lean) | [18 的证明](../docs/FACE-LEVELS.md#uniform) |

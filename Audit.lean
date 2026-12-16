@@ -25,6 +25,13 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import FaceThin
+import FaceAdjoin
+import FaceInsert
+import FaceGlobal
+import FaceOriented
+import FaceJoint
+import FaceBudget
 import FaceEventual
 import FaceTernary
 import FaceTight
@@ -565,6 +572,83 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms FaceThin.greatestRows
+#print axioms FaceThin.rows
+#print axioms FaceThin.nonempty
+#print axioms FaceThin.least
+#print axioms FaceThin.weak
+#print axioms FaceThin.chooseStar
+#print axioms FaceAdjoin.grd
+#print axioms FaceAdjoin.unique
+#print axioms FaceAdjoin.empty
+#print axioms FaceAdjoin.through
+#print axioms FaceAdjoin.bareSub
+#print axioms FaceAdjoin.inj
+#print axioms FaceAdjoin.marks
+#print axioms FaceAdjoin.blanks
+#print axioms FaceAdjoin.marked
+#print axioms FaceAdjoin.her
+#print axioms FaceAdjoin.width
+#print axioms FaceAdjoin.cap
+#print axioms FaceAdjoin.full
+#print axioms FaceAdjoin.maximalMark
+#print axioms FaceAdjoin.count
+#print axioms FaceAdjoin.start
+#print axioms FaceAdjoin.keep
+#print axioms FaceInsert.choices
+#print axioms FaceInsert.promoteRows
+#print axioms FaceInsert.slice
+#print axioms FaceInsert.back
+#print axioms FaceInsert.budget
+#print axioms FaceInsert.before
+#print axioms FaceInsert.initial
+#print axioms FaceInsert.raise
+#print axioms FaceInsert.chooseSize
+#print axioms FaceGlobal.graphs
+#print axioms FaceGlobal.change
+#print axioms FaceGlobal.bound
+#print axioms FaceGlobal.births
+#print axioms FaceGlobal.noLoss
+#print axioms FaceGlobal.admissible
+#print axioms FaceGlobal.uniformOld
+#print axioms FaceGlobal.record
+#print axioms FaceGlobal.length
+#print axioms FaceGlobal.next
+#print axioms FaceGlobal.firstClass
+#print axioms FaceGlobal.fromLink
+#print axioms FaceGlobal.promote
+#print axioms FaceGlobal.equivalence
+#print axioms FaceGlobal.exact
+#print axioms FaceOriented.base
+#print axioms FaceOriented.pin
+#print axioms FaceOriented.split
+#print axioms FaceOriented.closed
+#print axioms FaceOriented.isolate
+#print axioms FaceOriented.arc
+#print axioms FaceOriented.width
+#print axioms FaceOriented.record
+#print axioms FaceOriented.promote
+#print axioms FaceOriented.reverse
+#print axioms FaceOriented.equivalence
+#print axioms FaceOriented.upper
+#print axioms FaceJoint.rows
+#print axioms FaceJoint.checked
+#print axioms FaceJoint.target
+#print axioms FaceJoint.jointRank
+#print axioms FaceJoint.family
+#print axioms FaceJoint.shared
+#print axioms FaceJoint.ordinary
+#print axioms FaceJoint.uniform
+#print axioms FaceJoint.pentagons
+#print axioms FaceBudget.forget
+#print axioms FaceBudget.necessary
+#print axioms FaceBudget.sufficient
+#print axioms FaceBudget.transfer
+#print axioms FaceBudget.orient
+#print axioms FaceBudget.graph
+#print axioms FaceBudget.oriented
+#print axioms FaceBudget.sandwich
+#print axioms FaceBudget.exact
 #print axioms FaceEventual.extra
 #print axioms FaceEventual.climb
 #print axioms FaceEventual.steady

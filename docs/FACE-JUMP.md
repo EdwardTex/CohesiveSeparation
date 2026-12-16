@@ -96,6 +96,6 @@ $$n=2d+k,\qquad c(n)=\lceil n/2\rceil+\mathbf 1_{n\bmod 4=2}.$$
 
 ## 7. 形式化范围与剩余问题
 
-[FaceExact](../Lean/Incidence/FaceExact.lean) 的 Lower 从任意满足条件的局部证书计数，gain 可直接用于旧对象晋升。Exact 同时给出满足全局大小上限的均匀记录实例、局部证书及新生数上界。wide、jump、exceptional 分别处理两条取等条件和奇数宽度的补项。two 核验 $k=2,q\ge1,w\ge2$ 的局部精确值，three 核验 $k=3,q\ge2,w\ge3$ 的局部精确值，包含例外减一。有限块由 Lean 内核验算。接线、零失效实现和复杂度归约有纸笔证明。
+[FaceExact](../Lean/Incidence/FaceExact.lean) 的 Lower 从任意满足条件的局部证书计数，gain 可直接用于旧对象晋升。Exact 同时给出满足全局大小上限的均匀记录实例、局部证书及新生数上界。wide、jump、exceptional 分别处理两条取等条件和奇数宽度的补项。two 核验 $k=2,q\ge1,w\ge2$ 的局部精确值，three 核验 $k=3,q\ge2,w\ge3$ 的局部精确值，包含例外减一。有限块由 Lean 内核验算。[FaceBudget.exact](../Lean/Incidence/FaceBudget.lean)将这些局部精确值转成全图零失效晋升，且允许失效也无法更省。电路接线和复杂度归约有纸笔证明。
 
 [复验脚本](../scripts/check_face_jump.py)枚举 4、6 个顶点的简单图，独立核对圈族与七行、十一行构造，并从三元记录重建 $r=4,s=7,k=4$ 的一次真实晋升。对于 $k\ge4$，下一步要缩小 $2w<n$ 时的差距，以及确定奇数边界上达到 $n+1$ 的最短行长。例如 $d=3,k=4,w=5$ 时，本文给出 $q\ge7$ 的精确值 11，更短行长需另证。受分部、方向或历史时刻约束的输入，还需要逐一证明这些列能否实现。

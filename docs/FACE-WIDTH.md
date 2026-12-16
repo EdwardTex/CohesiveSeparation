@@ -96,4 +96,4 @@ $$X\text{ 成面}\quad\Longleftrightarrow\quad X\setminus A\in F.$$
 
 * [FaceLink](../Lean/Incidence/FaceLink.lean) 与 [FaceRecode](../Lean/Incidence/FaceRecode.lean) 在给定有限域和可用锚点的条件下证明链接、支撑、极大面数、阶上限及最小可编码秩。
 * [FaceThree](../Lean/Incidence/FaceThree.lean) 与 [FaceWidth](../Lean/Incidence/FaceWidth.lean) 证明从晋升到一般秩下界及只限制局部链接的版本。[FaceWidthPort](../Lean/Incidence/FaceWidthPort.lean) 在支撑三预算下证明接口与高阶排除。
-* [FaceExact](../Lean/Incidence/FaceExact.lean) 给出支撑二、支撑三及[更高支撑的两个取等区间](FACE-JUMP.md#audit)的局部精确值和均匀记录构造。一般换秩最优值比较、实体接线与复杂度归约有纸笔证明。[有限复验](../scripts/check_face_width.py)遍历四个外点上的 167 个含空集的遗传族，测试秩 2 至 5，核对 613 次成功编码与 55 次低于所需秩的失败，再独立重建第 1 节三个完整实例。
+* [FaceExact](../Lean/Incidence/FaceExact.lean) 给出支撑二、支撑三及[更高支撑的两个取等区间](FACE-JUMP.md#audit)的局部精确值和均匀记录构造。[FaceBudget.transfer 和 exact](../Lean/Incidence/FaceBudget.lean)已证明任意合法记录阶之间的最优预算等价和零失效晋升，详见[统一证明](FACE-LIFT.md#models)。电路接线与复杂度归约有纸笔证明。[有限复验](../scripts/check_face_width.py)遍历四个外点上的 167 个含空集的遗传族，测试秩 2 至 5，核对 613 次成功编码与 55 次低于所需秩的失败，再独立重建第 1 节三个完整实例。

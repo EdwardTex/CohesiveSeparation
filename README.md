@@ -4,6 +4,8 @@
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
+**[Our unifying theorem](#lift)**　For ordinary cliques, transitive tournaments and uniform hypercliques, the first promotion threshold equals the minimum cost of one static support test. [Lean proof](Lean/Incidence/FaceBudget.lean) · [One arc attains three thresholds](#levels)
+
 | Readout | Objects | What counts |
 |---|---|---|
 | Core | Vertices | Surviving incident edges |
@@ -19,7 +21,7 @@
 
 ## Our results and proofs
 
-**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
 **How to read these contributions.** We identify results derived in this project and credit established tools such as double counting, set packing and shadow bounds separately. Priority in the literature remains to be checked. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
@@ -28,13 +30,21 @@
 - **Transfer a computation.** Even with cycles and duplicate witnesses, [membership in an explicit monotone system](THEOREMS.md#universal) reduces to one four-part Truss update with one maximal birth and zero losses. At bounded thresholds, size is linear in the explicit support table. Constructing that table from raw records has a separate cost.
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
-[First promotion](#births) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+[First promotion](#births) · [Local to global](#lift) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
 
 <a name="births"></a>
 
 ### How many maximal cliques must appear before an old object can survive?
 
 **First promotion model.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Write $\beta_d$ when varying $d$. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+
+<a name="lift"></a>
+
+**Our unifying theorem · One static test determines the minimum cost of a real promotion.** Remove the edited record from each face containing it. The remainders form the link. Put $m=s-p$ and write the $m$-faces of a candidate link as rows. Can we keep a nonempty set of rows so that each occurring $d$-set occurs at least $k$ times? Among passing links, the fewest maximal faces, including short ones, is exactly $\beta$. Any passing link on $n$ points yields a new host on at most $n+pk$ points where one insertion promotes an old object **with no losses and no increase in the birth budget**.
+
+Ordinary cliques, transitive tournaments and uniform hypercliques share this proof. They differ in which links are allowed. At fixed $d,m,k$, the **3-uniform minimum ≤ transitive minimum ≤ ordinary minimum**. The [table below](#levels) shows two strict inequalities, one strict inequality and equality throughout. This theorem compares attainable budgets. For the decision problem on a given host see [reductions and scope](docs/FACE-LIFT.md#scope).
+
+[中文证明](docs/FACE-LIFT.md#result) · [English proof](THEOREMS.md#lift) · [Lean comparison](Lean/Incidence/FaceBudget.lean) · [Snapshot checks](scripts/check_face_lift.py)
 
 <a name="profile"></a>
 
@@ -61,7 +71,7 @@
 | [Each point](docs/FACE-LEVELS.md#uniform) | $(1,2,9)$ | 21 | **21** | 27 |
 | [Empty set](docs/FACE-LEVELS.md#host) | $(0,3,21)$ | 21 | **21** | 21 |
 
-A single arc insertion on 13 vertices reaches all three directed minima with zero losses. For pair support three, the optimal tournament on used points is unique up to relabelling. The 18-birth uniform optimum selects two of four points and one of three. [Proof](THEOREMS.md#levels) · [中文证明](docs/FACE-LEVELS.md#result) · [Lean](Lean/Incidence/FaceThreeLevels.lean) · [All nine edits](scripts/check_face_series.py)
+A single arc insertion on 13 vertices reaches all three directed minima with zero losses. For pair support three, the optimal tournament on used points is unique up to relabelling. The 18-birth uniform optimum selects two of four points and one of three. [Proof](THEOREMS.md#levels) · [中文证明](docs/FACE-LEVELS.md#result) · [Lean](Lean/Incidence/FaceThreeLevels.lean) · [Shared edit](Lean/Incidence/FaceJoint.lean) · [All nine edits](scripts/check_face_series.py)
 
 **How do these counts translate into complexity?** The table measures output changes. Below the minimum, no old object can enter the surviving set. At the minimum with zero losses, the following results hold separately for each cell. The three directed minima share one example, while the hardness proofs use separate reductions.
 
@@ -355,12 +365,15 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Unit demands at any gap.** Lean covers descent, the top readout, star projection and vertex rules. Physical hosts and complexity reductions have paper proofs. | [PartGap](Lean/Multipartite/PartGap.lean) · [GapQuota](Lean/Multipartite/GapQuota.lean) · [GapStar](Lean/Multipartite/GapStar.lean) · [GapCore](Lean/Multipartite/GapCore.lean) · [Wires](docs/GAP.md#wire) · [Tests](scripts/check_part_gap.py) · [Core](scripts/check_gap_core.py) · [Solver](scripts/check_gap_budget.py) |
 | **Freezing across arbitrary rank gaps.** Lean proves the threshold drop at minimal sites, compression and expansion, port protection and freezing on the physical local hypergraph. Budget comparisons and external wiring are paper proofs. | [Growth](docs/FACE-COPIES.md#drop) · [Shared replacements](docs/FACE-COPIES.md#compression) · [Port](docs/FACE-COPIES.md#port) · [Lean incidence](Lean/Incidence/FaceCopies.lean) · [Lean hypergraph](Lean/Incidence/FaceReplica.lean) · [Tests](scripts/check_face_copies.py) · [English](THEOREMS.md#copies) |
 | **Rank isolation.** Lean covers filtering, the interface from minimality, the unrestricted top coefficient lower bound, the triangle correspondence and freezing given an elimination order. The other coefficients, matching hosts and complexity arguments are paper proofs. | [Filtering](docs/RANK-ISOLATION.md#shadow) · [Lean](Lean/Incidence/FaceShadow.lean) · [Counting](docs/RANK-ISOLATION.md#profile) · [Lean](Lean/Incidence/FaceProduct.lean) · [Isolation](docs/RANK-ISOLATION.md#freeze) · [Lean](Lean/Incidence/FaceGuard.lean) · [Physical tests](scripts/check_face_shadow.py) |
-| **Complexity at the first promotion.** A local optimum controls freezing and hardness for maximal witnesses. Lean covers extraction, branching and exchange. Graph realization and timing are paper proofs. | [Counting](docs/FACE-BRANCH.md#count) · [Construction](docs/FACE-BRANCH.md#host) · [Costs](docs/FACE-BRANCH.md#cost) · [Cover size](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [Products](scripts/check_face_branch.py) · [Interfaces](scripts/check_face_port.py) |
+| **Complexity at the first promotion.** A local optimum controls freezing and hardness for maximal witnesses. Lean covers extraction, branching and exchange. Circuit wiring and timing are paper proofs. | [Counting](docs/FACE-BRANCH.md#count) · [Construction](docs/FACE-BRANCH.md#host) · [Costs](docs/FACE-BRANCH.md#cost) · [Cover size](docs/FACE-BRANCH.md#width) · [Lean](Lean/Incidence/FaceBranch.lean) · [Products](scripts/check_face_branch.py) · [Interfaces](scripts/check_face_port.py) |
 | **Two flags on fully frozen histories.** With two independent covering vertices, at most two triangles per edge and at most one loss, the level-two flag takes worst-case O(1). The full-label flag still has a conditional square-root barrier under OMv. | [Algorithm and lower bound](docs/HUB-ONLINE.md#history) · [Lean](Lean/Peeling/HubHistory.lean) · [Tests](scripts/check_hub_history.py) |
 | **Two structural parameters.** Three covering vertices suffice for cyclic computation. At every fixed support $k\ge3$, the minimum feasible cover size $k$ already allows P-completeness. | [Two vertices](docs/HUBS.md#easy) · [Lean](Lean/Peeling/HubTruss.lean) · [Three vertices](docs/HUBS.md#host) · [Lean](Lean/Peeling/ThreeHub.lean) · [Higher levels](docs/HUBS.md#higher) · [Tests](scripts/check_hub_lifts.py) |
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **From a local certificate to a real promotion. Greatest stable family and pre-edit bound.** | [FaceThin](Lean/Incidence/FaceThin.lean) · [FaceAdjoin](Lean/Incidence/FaceAdjoin.lean) · [FaceInsert](Lean/Incidence/FaceInsert.lean) · [Proof](docs/FACE-LIFT.md#star) |
+| **Uniform records, arc insertion and transfer across models.** | [FaceGlobal](Lean/Incidence/FaceGlobal.lean) · [FaceOriented](Lean/Incidence/FaceOriented.lean) · [FaceBudget](Lean/Incidence/FaceBudget.lean) · [Proof](docs/FACE-LIFT.md#models) |
+| **One arc attains three optima. Six separate uniform realizations.** | [FaceJoint](Lean/Incidence/FaceJoint.lean) · [Proof](docs/FACE-LIFT.md#host) |
 | **Support profiles and the bounded search.** | [FaceShortage](Lean/Incidence/FaceShortage.lean) · [FaceProfileCore](Lean/Incidence/FaceProfileCore.lean) · [§3](docs/FACE-PROFILE.md#reduce) |
 | **Isolated components and polynomial onset.** | [FaceIsolated](Lean/Incidence/FaceIsolated.lean) · [FaceOnset](Lean/Incidence/FaceOnset.lean) · [§4](docs/FACE-PROFILE.md#onset) |
 | **Width two and three.** Exact powers for ordinary cliques and the 18-birth minimum. | [FaceEighteenWidth](Lean/Incidence/FaceEighteenWidth.lean) · [FaceBand](Lean/Incidence/FaceBand.lean) · [Proof](docs/FACE-LEVELS.md#uniform) |
@@ -501,6 +514,7 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
+python3 -B scripts/check_face_lift.py
 python3 -B scripts/check_face_profile.py
 python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
@@ -539,7 +553,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [308 modules](lakefile.toml) · [1569 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [315 modules](lakefile.toml) · [1646 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

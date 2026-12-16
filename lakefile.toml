@@ -9,6 +9,7 @@ defaultTargets = [
   "FaceSwaps", "FaceLayers", "FaceSlot", "FaceRoute",
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
   "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
+  "FaceThin", "FaceAdjoin", "FaceInsert", "FaceGlobal", "FaceOriented", "FaceJoint", "FaceBudget",
   "FaceEighteenWidth", "FaceInteger", "FaceRidge", "FaceDirectedRate",
   "FaceMiddle", "FaceTwentyOne", "FacePaley", "FaceSeries",
   "FaceEventual",
@@ -1036,4 +1037,32 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "FacePentagons"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceThin"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceAdjoin"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceInsert"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceGlobal"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceOriented"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceJoint"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FaceBudget"
 srcDir = "Lean/Incidence"
