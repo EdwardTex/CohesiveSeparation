@@ -74,6 +74,11 @@ defaultTargets = [
   "StarFeedback",
   "StarSwitch",
   "StarPattern",
+  "StarLevel",
+  "StarSplice",
+  "StarShare",
+  "StarFork",
+  "StarObserved",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1890,6 +1895,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "StarPattern"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarLevel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarSplice"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarShare"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarFork"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarObserved"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

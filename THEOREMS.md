@@ -2,6 +2,67 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="high-core"></a>
+
+## Exact total input cost when Core promotions can occur at any level
+
+[Chinese proof](docs/HIGH-CORE.md#result) · [Priority review](docs/PRIORITY.md#high-core) · [Construction](scripts/high_core.py) · [Finite certificate and tests](scripts/check_high_core.py)
+
+Use the [two-table model](#star-pair). Each input owns a nonempty bundle of initially absent edges, disjoint across inputs. Count their total size. The host, probes and clique target $k\ge5$ may depend on the circuit and verifier descriptions, and must work for every input subset. Both change bits compare full tables with the initial ones. We ask for the smallest budget sufficient for every pair of monotone circuits initially false and every monotone existential verifier as below.
+
+**Candidate theorem.** For $m\ge14$ inputs the exact worst-case budget is $2m-1$ if all optional edges share a center, and $2m-2$ for unrestricted endpoints. This holds both for simple undirected graphs and for single-timestamp simple event graphs comparing only initial events. The lower bounds allow arbitrary finite hosts and arbitrary promotion levels. The upper bounds work from one and two inputs respectively. One edge suffices at $m=1$. No minimality of the cutoff 14 is asserted.
+
+### Upper bounds
+
+Keep the [Truss network and selector](docs/STAR-PAIR.md#selector) with switches $xy_i$. Their maximum core number is $2D$ with $D=\max(4,n-2)$ for $n$ selector vertices. Replace the Core network with a feedback ring network shifted to level $K=2D+2$. For each independent color class of the fully enabled network attach its vertices to the same $K-3$ vertices of one shore of a fresh complete bipartite block of shore sizes $K$. This adds no triangles. The original minimum degree two guarantees level $K-1$ everywhere in the network. At level $K$ each network vertex needs three internal neighbors. At level $K+1$ it needs four. The ordinary columns have degree at most three before padding. Once removed, only isolated rows or a triangle remain, and then only the bipartite padding, which cannot sustain $K+1$. The outside deletion order above $2D$ still works with the shared vertices retained. Thus only the Core network can change from $K-1$ to $K$, and the exterior Truss and clique answers are unaffected.
+
+For a star, identify the permanent input rows of the Core circuit into $x$ as before. Use $y_1$ as its first switch column and private columns for the rest. The only shared edge is the first switch. This saves one edge.
+
+For unrestricted endpoints share the first two switches $xy,xz$ with the true choices of the first two inputs $a,b$. The selector already supplies $yz$. The remaining Core switches have private endpoints and are each used by all four restricted circuits. Write $p,q,r,s$ for the Core function with the first two inputs fixed to $00,01,10,11$. Build an output gate requiring $s$ and a gate for $q\lor r$. Every gate requests the output as feedback. Use $x,y,z$ as three external contact rows with no ordinary padding column. Allocate one separate ring column per indicated gate contact. The output contacts all three rows. Additional contacts are $q\lor r,p$ at $x$, $q$ at $y$ and $r$ at $z$.
+
+With all true gates present the three internal degrees are
+
+$$
+ 1+[q\lor r]+p+a+b,\qquad 2+q+a,\qquad 2+r+b .
+$$
+
+Requiring all three to reach three and requiring $s$ gives exactly the desired cofactor, by monotonicity. Any feasible gate set is bounded by the true gates after removing feedback, and a true output permits all true gates. With no gates the three vertices cannot sustain one another. No column touches two external rows. The only triangle among these contacts is already in the selector. The unpadded minimum degree is at least two. Ordinary rows and columns and separately colored special rows use constantly many blocks. Total sizes for circuit and reference length $L$ are $O(L+n^3)$ vertices and $O(nL+n^4)$ edges.
+
+### Lower bounds
+
+Use the same three target functions against every host. Truss is always unchanged. The clique bit asks for at least two enabled inputs. Consequently any pair of singleton bundles must lie together in a clique whenever just those two inputs are on. Every cross pair between their endpoints is permanent. Three pairwise intersecting singleton edges must form a star since the third side of a triangle would be missing with just two enabled.
+
+At each level $d$, allow any upward-closed observation on a feasible vertex set of minimum degree $d$. For vertex labels require a vertex originally below $d$. For event labels require both endpoints of some initial edge originally below $d$ as an event. Consider a minimal positive set of bundles. Each witnessing vertex set contains both endpoints of every singleton bundle in that set. For vertex observations the witnessing level must equal one plus the smaller initial endpoint core number. Withholding that one edge preserves initial labels and costs at most one unit of minimum degree. If both endpoints were already at the witnessing level, the original core could supply them.
+
+More generally, suppose two minimal positive sets share a singleton $i$ and their union minus $i$ is negative. Their witnessing levels must coincide. Otherwise the higher witness after dropping the edge still meets the lower threshold. Union it with the lower witness to supply the two endpoints. This preserves the lower observation, a contradiction. This argument also applies when unchanged old event labels do not determine the vertex table.
+
+Choose the Core function so that on suitable distinct indices it has three minimal positives
+
+$$
+ I=\{i,h,a\},\quad J=\{j,c,d\},\quad L=\{i,j,b\}
+$$
+
+and three negatives $D_1=\{h,a,j,b\}, D_2=\{c,d,i,b\}, D_3=\{h,a,c,d\}$. Suppose $i,j$ are singletons. Let $S,T,U$ witness $I,J,L$. All levels agree by $D_1,D_2$. Every endpoint of edge $j$ outside edge $i$ belongs to $S$. Otherwise it is a new neighbor in $U$ for both endpoints of $i$ after removing $i$ from $I\cup L$. Both regain their required degree, contradicting $D_1$. Symmetrically $T$ contains all nonshared endpoints of $i$.
+
+For disjoint edges, $S\cup T$ now works on $D_3$ since each pair of endpoints has support from the opposite witness. For edges meeting at $x$ this argument covers the leaves. If a further edge at $x$ internal to $S$ from bundle $h$ is available, it replaces the lost neighbor at $x$ in $T$. That edge was missing in $J$. In a star any essential bundle $h$ supplies such an edge. Thus at most one singleton is possible. Without the star restriction first exclude every disjoint pair. Three singletons would then have a common center, and one can serve as $h$. Thus at most two are possible. Counting at least two edges for every remaining bundle proves both bounds.
+
+### A single family against every assignment of bundles
+
+Take all triples of distinct indices whose sum modulo $m$ belongs to a fixed set $M$ as minimal positives. This takes $O(m^2)$ circuit size. For $m\ge69$ take the [Golomb ruler](https://mathworld.wolfram.com/GolombRuler.html) $M=\{0,1,4,9,15,22,32,34\}$. Distinct positive differences do not collide with negative ones modulo $m$. For a nonzero shift, at most one mark shifts to a mark.
+
+Fix any distinct $i,j,h$. Choose $s\in M$ and set $a=s-i-h$. Exclude collisions with the three indices, $s+j-i\in M$, and $s=2i+j$, costing at most five marks. Choose $t\in M$ and set $b=t-i-j$. Exclude collisions with the four indices and membership in $M$ of $t+h-i,t+a-i,t+s-2i-j$. These shifts are nonzero, costing at most seven marks in total. This excludes every triple inside $D_1$. Choose $u\in M$ with $u+v-j$ outside $M$ for $v=i,b,h,a$. Set $d=u-j-c$. Avoid old indices for $c,d$, equality of $c,d$, and membership in $M$ of $i+b+c,i+b+d,h+a+c,h+a+d$. At most $10+2+32$ choices of $c$ fail. This excludes all triples in $D_2,D_3$.
+
+For $14\le m\le68$ the [finite verification](scripts/check_high_core.py) takes the first three marks at 14 and the first four otherwise. It certifies that every unordered pair can serve as $i,j$ in some order and every unordered triple can serve as $i,j,h$ in some order. All 52,030 pairs and 863,500 triples pass. This interval uses a computer-assisted proof.
+
+### Events and online consequences
+
+At one timestamp, counting each event at both endpoints including itself, its Core level equals the smaller endpoint core number. Project a feasible event set onto its endpoints and lift a feasible vertex set to all internal edges. Truss and clique answers are unchanged. The output row and a fixed ordinary column rise together when the output is true, giving a changed old event. This proves the upper bounds and transfers [all eight batch classifications](docs/STAR-PAIR.md#patterns) to the single-timestamp model. The lower bounds use the old-edge observation above.
+
+For either model, each bit individually can encode the [butterfly path incidence matrix](docs/PATH-MATRIX.md#result) in the [single-bit construction](docs/STAR-PAIR.md#online) with both other bits always false, one star insertion per update and clique target five. Write missing arcs as rows, then query previously unused columns until the first hit. The deterministic exact logarithmic-word RAM lower bound is amortized $\Omega(\log N/\log\log N)$ for host capacity $N$, even charging only false histories with polynomial preprocessing and space. See [Pătraşcu, Theorem 2](https://arxiv.org/pdf/1010.3783#page=4). The OMv bound instead uses the number of optional records.
+
+[Formal scope](docs/HIGH-CORE.md#scope) · [Levels](Lean/Incidence/StarLevel.lean) · [Upward observations](Lean/Incidence/StarObserved.lean) · [Neighbor replacement](Lean/Incidence/StarSplice.lean) · [Witness unions](Lean/Incidence/StarFork.lean) · [Cofactors and differences](Lean/Incidence/StarShare.lean). The full host construction, existence of the index family and complexity reductions remain paper or finite computational proofs.
+
+
 <a name="star-pair"></a>
 
 ## Two star edges control two complete label tables and clique existence
@@ -18,7 +79,7 @@ $$
 
 even when the two groups of edges are inserted independently on subsets $A,B$. Logical batches take $A=B$. Every changed old label moves from two to three. One fixed vertex and one fixed old edge report exactly the corresponding global changes. Every inserted edge keeps its level after insertion. This controls differences from the initial tables. More objects can change after the first positive answer. Conversely unroll the [keyed positive circuits](docs/CAUSES.md#models) for all old objects at one above their initial levels and take disjunctions. Clique existence has the required verifier.
 
-**Lower bound and exchange.** If a single insertion creates the first clique on at least $r+2$ vertices, the clique already had minimum degree $r$ before insertion. The endpoints were in the old $r$-core. Union any new feasible set with that core and remove the inserted edge. The endpoints remain supported, and nobody else loses a neighbor. Thus the entire membership table at $r$ is unchanged. A missing edge of a clique on $r+1$ shows sharpness. Set $r=3$, let $c$ and $Q$ both be OR of all inputs and let $t$ be false. Each singleton input must add at least two edges, even if no star is required. This proves worst-case optimality of $2m$ edges for representations requiring a designated 3-core bit or restricting old promotions to two through three. It leaves unrestricted higher Core promotions open.
+**Lower bound and exchange.** If a single insertion creates the first clique on at least $r+2$ vertices, the clique already had minimum degree $r$ before insertion. The endpoints were in the old $r$-core. Union any new feasible set with that core and remove the inserted edge. The endpoints remain supported, and nobody else loses a neighbor. Thus the entire membership table at $r$ is unchanged. A missing edge of a clique on $r+1$ shows sharpness. Set $r=3$, let $c$ and $Q$ both be OR of all inputs and let $t$ be false. Each singleton input must add at least two edges, even if no star is required. This proves worst-case optimality of $2m$ edges for representations requiring a designated 3-core bit or restricting old promotions to two through three. See [the unrestricted budget](#high-core) for higher Core promotions.
 
 For single-edge star inputs each leaf pivotal for $Q$ in any context belongs permanently to the $r$-core, since its witnessing clique minus the center exists initially. Any two such leaves are interchangeable at that layer. With other edits fixed, union a feasible set after one insertion with the prior core. Switch to the other edge. Both leaves already have support and the center trades one neighbor for a distinct previously absent neighbor. Reverse the argument. Membership therefore depends only on the number of enabled pivotal leaves with other inputs fixed. Once $r$ are enabled, the center itself survives and further additions among these leaves are ineffective. [Direct Lean proof](Lean/Incidence/StarBarrier.lean)
 

@@ -134,6 +134,11 @@ def ladder(asks, switches, k, mode='feedback', *, make_switch=None):
 
 
 def incidence(asks, switches, a, b):
+    """Return the standard network without externally controlled rows."""
+    return contact_network(asks, switches, a, b, ())[:4]
+
+
+def contact_network(asks, switches, a, b, contacts):
     """Rows must have degree a, columns degree b. Use b >= 3."""
     assert a >= 2 and b >= 3
     board = Board()
@@ -144,6 +149,11 @@ def incidence(asks, switches, a, b):
             ports[i].append(guard)
             for j in options:
                 ports[j].extend([guard, guard])
+
+    external = board.fresh(len(contacts))
+    for x, gates in zip(external, contacts):
+        for gate in gates:
+            ports[gate].append(x)
 
     def stable():
         rows = board.fresh(b)
@@ -166,7 +176,7 @@ def incidence(asks, switches, a, b):
                 keys[i] = stable(), y
                 board.cells.add(keys[i])
             board.block([belt, ring[j], x, *[stable() for _ in range(b-3)]], [v])
-    for x in sorted(base):
+    for x in sorted(base-set(external)):
         for _ in range(a-2):
             board.block([x, *[stable() for _ in range(b-1)]], [next(board.ids)])
-    return board.cells, [keys[i] for i in switches], marks, base
+    return board.cells, [keys[i] for i in switches], marks, base, external

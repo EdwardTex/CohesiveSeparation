@@ -1,5 +1,7 @@
 # 时序结构的三个分界
 
+[同刻事件的精确输入边数、八种批次判定及在线下界](HIGH-CORE.md#time)
+
 [三元兼容表与局部 Core](TIME-KEYS.md#result) · [时间跨度分界](TIME-KEYS.md#clock) · [双角色](TIME-KEYS.md#roles) · [全半径冻结与区间团](TIME-KEYS.md#online)
 
 [复杂度总表](../ATLAS.md) · [在线计算模型](ONLINE.md) · [极大解枚举](ENUMERATION.md) · [Lean 审计](../Audit.lean)

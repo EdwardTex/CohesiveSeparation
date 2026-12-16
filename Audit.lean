@@ -111,6 +111,11 @@ import StarBarrier
 import StarFeedback
 import StarSwitch
 import StarPattern
+import StarLevel
+import StarSplice
+import StarShare
+import StarFork
+import StarObserved
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3056,6 +3061,44 @@ import SilentBitruss
 #print axioms StarPattern.unique
 #print axioms StarPattern.sat
 #print axioms StarPattern.quantified
+
+#print axioms StarLevel.shrink
+#print axioms StarLevel.endpoints
+#print axioms StarLevel.drop
+#print axioms StarLevel.pin
+#print axioms StarLevel.unique
+#print axioms StarLevel.same
+
+#print axioms StarSplice.pay
+#print axioms StarSplice.keep
+#print axioms StarSplice.flip
+#print axioms StarSplice.replace
+#print axioms StarSplice.reverse
+#print axioms StarSplice.forced
+#print axioms StarSplice.disjoint
+#print axioms StarSplice.center
+
+#print axioms StarShare.truth
+#print axioms StarShare.silent
+#print axioms StarShare.shift
+#print axioms StarShare.ceiling
+#print axioms StarShare.cost
+#print axioms StarShare.exactCost
+#print axioms StarShare.ruler
+#print axioms StarShare.noWrap
+
+#print axioms StarFork.exclude
+#print axioms StarFork.pull
+#print axioms StarFork.fork
+#print axioms StarFork.apart
+
+#print axioms StarObserved.essential
+#print axioms StarObserved.exclude
+#print axioms StarObserved.unequal
+#print axioms StarObserved.aligned
+#print axioms StarObserved.pair
+#print axioms StarObserved.oldUp
+#print axioms StarObserved.eventHit
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

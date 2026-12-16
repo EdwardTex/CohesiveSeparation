@@ -44,10 +44,8 @@ class StarPair:
         self.base = set()
         self.x = x = self.fresh()
         self.y = self.points(m)
-        self.core_port, w, _, cells = self.ring(core)
-        self.base.update(edge(a, b) for a, b in cells)
-        self.core_keys = [edge(x, a) for a in w]
         self.keys = [edge(x, a) for a in self.y]
+        self.core_network(core)
         q, z, nodes, cells = self.ring(truss)
         h = self.fresh()
         self.truss_port = edge(h, q)
@@ -66,6 +64,11 @@ class StarPair:
             self.high(u, b)
         self.selector(variables, clauses)
         assert not set(self.keys+self.core_keys) & self.base
+
+    def core_network(self, core):
+        self.core_port, w, _, cells = self.ring(core)
+        self.base.update(edge(a, b) for a, b in cells)
+        self.core_keys = [edge(self.x, a) for a in w]
 
     def protect_key(self, u, v, d):
         # The two blocks meet only on an independent part.

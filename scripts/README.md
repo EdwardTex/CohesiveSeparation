@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Input cost · 总边数 | [Proof](../docs/HIGH-CORE.md#result) · [Review](../docs/PRIORITY.md#high-core) | [Construction](high_core.py) · [python3 -B scripts/check_high_core.py](check_high_core.py) |
 | Full prior tables · 完整旧表 | [Proof](../docs/STAR-PAIR.md#result) · [Review](../docs/PRIORITY.md#star-pair) | [Construction](star_pair.py) · [python3 -B scripts/check_star_pair.py](check_star_pair.py) |
 | Shared edits · 同一批编辑 | [Proof](../docs/CAUSES.md#result) · [Review](../docs/PRIORITY.md#causes) | [Construction](causes.py) · [python3 -B scripts/check_causes.py](check_causes.py) · [python3 -B scripts/check_cause_models.py](check_cause_models.py) |
 | Multiple completions · 失效门槛 | [Proof](../docs/FAN.md#result) · [Review](../docs/PRIORITY.md#fan) | [Decision](fan.py) · [Transfer](five_certificate.py) · [python3 -B scripts/check_fan.py](check_fan.py) |

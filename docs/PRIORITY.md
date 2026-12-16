@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至无符号图两张完整标签表与团存在位的同步表示。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至无向图和同刻事件的最坏输入边数。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -536,9 +536,25 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 **Search limits.** 补查 core number change insertion edge、simultaneous k-core trussness clique prescribed labels、boundedness core maintenance truss、monotone circuit k-core edge insertion、clique interdiction polynomial hierarchy 等。尚未定位到同样的同步全表表示和分包最优性。仍需查图实现问题、带指定修改列表的逻辑归约、数据库视图更新及阻断问题中的同义模型。以上核查不能证明全球首创。
 
 
+<a name="high-core"></a>
+
+## 34. 三种读数共用输入时的边数
+
+**候选贡献。** [精确总数](HIGH-CORE.md#result)比较同一组函数在星形和任意端点下表示所需的最坏边数，允许核数在任意层改变。每个输入包须非空且互不重叠。下界需要保留所有输入子集。$m\ge14$ 中的有限区间靠计算机检查，未宣称最小起点。
+
+| 对照来源 | 既有部分与本次主张 |
+|---|---|
+| [Li 与 Yu，预印本定理 3.1](https://arxiv.org/pdf/1207.4567#page=3) · [K-Core Maximization，第 2 页](https://www.ijcai.org/proceedings/2019/0676.pdf#page=2) | 单边更新的层号局部性和给定边预算最大化核规模已有工作。[锁定晋升层](HIGH-CORE.md#align)的顶点版依赖已有现象。此处预算指在全部子集上同时表示指定函数的输入边数。要比较不同极小正例的见证，事件版不能直接假设顶点核数冻结。 |
+| [Couto 与 Fernandes，输出反馈](https://arxiv.org/pdf/2509.13584#page=35) · [上一阶段](STAR-PAIR.md#result) | 反馈与分区域保护沿用先前构造。新增[把电路置于高层](HIGH-CORE.md#lift)和[用三个共用点读取四个限制值](HIGH-CORE.md#two)。布尔限制函数本身属于常用方法。 |
+| [Golomb 尺与 Sidon 集](https://mathworld.wolfram.com/GolombRuler.html) | 标记差的性质已有研究。这里将其用于[统一选择七个编号](HIGH-CORE.md#family)，以[三个极小正例的合并约束](HIGH-CORE.md#merge)排除任意宿主中过多的单边输入。 |
+| [时间局部支撑定义](https://arxiv.org/pdf/2309.11843#page=3) · [静态可达性下界](https://arxiv.org/pdf/1010.3783#page=4) | [同刻事件和在线推论](HIGH-CORE.md#time)沿用已知计数及仓库已有的[路径模拟](PATH-MATRIX.md#result)。重点是两张旧表作为全局读数时的统一证明。[审计边界](HIGH-CORE.md#scope)列出有限证明与 Lean 的划分。 |
+
+**Search limits.** 查询 core number increase edge insertion、k-core manipulation incident edges target vertex、simultaneous representation monotone Boolean functions core truss clique、anchored k-core maximization、Golomb ruler 8 length 34 等。未定位到相同的总边数极值命题。仍需对照单调投影中的变量重用、网络可靠性中的耦合变量、图实现及约束增广问题。未穷尽全文数据库，未命中不能确立首创性。
+
+
 <a name="process"></a>
 
-## 34. 复查记录与下一轮
+## 35. 复查记录与下一轮
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 

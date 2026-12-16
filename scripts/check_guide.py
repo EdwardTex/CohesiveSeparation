@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+HIGH_SECTIONS = ('result', 'lift', 'two', 'align', 'merge', 'family', 'time', 'scope')
 STAR_PAIR_SECTIONS = ('result', 'barrier', 'rings', 'truss', 'selector', 'patterns', 'online', 'scope')
 CAUSE_SECTIONS = ('result', 'models', 'selector', 'shared', 'peeling', 'oracle', 'online', 'scope')
 FAN_SECTIONS = ('result', 'geometry', 'rule', 'strip', 'trace', 'gate', 'cost')
@@ -71,6 +72,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'high-core':
+                require({f'HIGH-CORE.md#{k}' for k in HIGH_SECTIONS} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits',
+                                '1207.4567#page=3', 'GolombRuler.html', '2309.11843#page=3')),
+                        f'{path} missing input budget comparisons')
             if match[1] == 'star-pair':
                 require({f'STAR-PAIR.md#{k}' for k in STAR_PAIR_SECTIONS} <=
                         set(links(ROOT/'docs/PRIORITY.md', section, {}))
@@ -305,6 +312,12 @@ def check(path):
                 (r'C=1', r'K\le4', r'D\le2', r'D\le3', 'docs/FAN.md#rule')) and
                 all(k in budgets[1] for k in (r'C\ge2', r'K\ge5', 'D=0', 'docs/FAN.md#result')),
                 f'{path} missing rank-five completion and loss budgets')
+        require({f'docs/HIGH-CORE.md#{k}' for k in HIGH_SECTIONS} <= set(all_links)
+                and {'#high-core', 'THEOREMS.md#high-core', 'docs/PRIORITY.md#high-core',
+                     'scripts/high_core.py', 'scripts/check_high_core.py'} <= set(all_links)
+                and {f'Lean/Incidence/Star{mod}.lean' for mod in
+                     ('Level', 'Splice', 'Fork', 'Observed', 'Share')} <= set(all_links),
+                f'{path} missing input budget links')
         require({f'docs/STAR-PAIR.md#{k}' for k in STAR_PAIR_SECTIONS} <= set(all_links)
                 and {'#star-pair', 'THEOREMS.md#star-pair', 'docs/PRIORITY.md#star-pair',
                      'scripts/star_pair.py', 'scripts/check_star_pair.py'} <= set(all_links)
@@ -911,6 +924,12 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/HIGH-CORE.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="high-core"></a>', 1)[1].split('<a name="star-pair"></a>', 1)[0]
+        require(all(k in body for k in (r'm\ge14', '2m-1', '2m-2', '69')),
+                f'{name} missing unrestricted edge budgets or size range')
     for name in ('README.md', 'README.zh.md', 'docs/STAR-PAIR.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -1234,7 +1253,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

@@ -8,6 +8,8 @@
 
 **与文献的关系**　[文献中的 Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) 已经统一了普通图中不同阶的团支撑。[Shi 等](https://www.vldb.org/pvldb/vol15/p583-shi.pdf)研究相应的并行算法。下面只问支撑层成员，不拆分连通分量。我们提出并在仓库中证明的是极大解新生预算与剥离之间的分界、局部充分条件和达到分界的归约。[文献对照](PRIORITY.md#framework)区分已有包含关系、单调剥离和本项目的归约。
 
+**一个输入会被多少种结构共用？** [高层预算](HIGH-CORE.md#result)让一条原始记录同时进入三个查询。[对齐引理](HIGH-CORE.md#align)允许每层对可行点集施加任意向上封闭的读数，因此顶点表与同刻事件表可以使用同一个下界。
+
 **回到完整标签。** [无向简单图](STAR-PAIR.md#result)的两个支撑系统各接一个输出反馈，再与团选择图共用同一个中心。[单边障碍](STAR-PAIR.md#barrier)限制实现所需边数，[八种判定](STAR-PAIR.md#patterns)区分给定和待选批次。
 
 **从冻结标签走向同一批编辑。** 在关联图上保留每个输入编号，再把每个极小真集连到所需编号。由此对照[同一张符号图上的三个答案](CAUSES.md#shared)和[七类宿主的识别与在线代价](CAUSES.md#result)。
