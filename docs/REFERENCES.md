@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Vertex activation · 固定图激活**　[English proof](../THEOREMS.md#couples) · [中文证明](COUPLES.md#result) · [Set intersection](https://web.eecs.umich.edu/~pettie/papers/DynamicSetIntersection.pdf#page=1) · [Erdős–Pyber](https://www.renyi.hu/~tardos/erdospyber.pdf#page=4) · [Structured OMv](https://arxiv.org/pdf/2611.39095#page=4) · [归属](PRIORITY.md#couples)
+
 **Sections · 共现重建**　[English proof](../THEOREMS.md#sections) · [中文证明](SECTIONS.md#result) · [Higher conformality](https://ftp.gwdg.de/pub/EMIS/journals/EJC/Surveys/ds17.pdf#page=15) · [Co-occurrence](https://arxiv.org/pdf/2309.00098#page=9) · [Polynomial method](https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=1) · [Sum-distinguishing labels](https://math.haifa.ac.il/raphy/papers/global-sum-dist.pdf#page=1) · [归属](PRIORITY.md#sections)
 
 **Bounded births · 第三个新解**　[English proof](../THEOREMS.md#fork) · [中文证明](FORK.md#result) · [Exposed circuits](https://arxiv.org/pdf/1812.08128#page=2) · [Induced matching exclusion](https://fanchung.ucsd.edu/mypaps/fanpap/106maxedges.pdf#page=1) · [Dynamic cliques](https://arxiv.org/pdf/1601.06311#page=7) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) · [排除项](PRIORITY.md#fork)

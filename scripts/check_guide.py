@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+COUPLE_SECTIONS = ('result', 'graph', 'repair', 'degree', 'filter', 'host', 'ice', 'load', 'random', 'scope')
 READOUT_SECTIONS = ('result', 'rank', 'score', 'cells', 'switch', 'pair', 'ice', 'scope')
 FORK_SECTIONS = ('result', 'capacity', 'seed', 'search', 'bridge', 'freeze', 'lift', 'cost', 'scope')
 
@@ -60,6 +61,14 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'couples':
+                require({'https://www.renyi.hu/~tardos/erdospyber.pdf#page=4',
+                         'https://arxiv.org/pdf/2611.39095#page=4',
+                         'https://web.eecs.umich.edu/~pettie/papers/DynamicSetIntersection.pdf#page=1',
+                         *(f'COUPLES.md#{k}' for k in COUPLE_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '匹配条件')),
+                        f'{path} missing activation or biclique comparison')
             if match[1] == 'sections':
                 require({'https://ftp.gwdg.de/pub/EMIS/journals/EJC/Surveys/ds17.pdf#page=15',
                          'https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=1',
@@ -202,6 +211,17 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/COUPLES.md#{label}' for label in COUPLE_SECTIONS} <= set(all_links)
+                and {'#couples', 'THEOREMS.md#couples', 'docs/PRIORITY.md#couples',
+                     'scripts/couple_host.py', 'scripts/couple_index.py',
+                     'scripts/check_couples.py'} <= set(all_links)
+                and {f'Lean/Incidence/Couple{mod}.lean' for mod in
+                     ('Graph', 'Decode', 'Repair', 'Trace', 'Host', 'Ice', 'Load', 'Batch')}
+                <= set(all_links), f'{path} missing activation proof')
+        require(all('docs/COUPLES.md#scope' in r[3] for r in cells)
+                and 'docs/COUPLES.md#filter' in cells[6][3]
+                and 'docs/PRIORITY.md#couples' in cells[6][5],
+                f'{path} missing activation in the matrix')
         require({f'docs/SECTIONS.md#{label}' for label in READOUT_SECTIONS} <= set(all_links)
                 and {'#sections', 'THEOREMS.md#sections', 'docs/PRIORITY.md#sections',
                      'scripts/section_host.py', 'scripts/section_index.py',
@@ -712,6 +732,15 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/COUPLES.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="couples"></a>', 1)[1].split('<a name="sections"></a>', 1)[0]
+        require(all(k in body for k in ('p=3,K=4,d=1', 'c_p', 'h^{p-2}', 'AC⁰', 'OMv', 'OR')),
+                f'{name} missing vertex activation conditions')
+        if not name.startswith('README'):
+            require(all(k in body for k in ('TC⁰', r'N^{1/p-\epsilon}', r'2^{-p^2}', 'k=2')),
+                    f'{name} missing matching or host proof parameters')
     for name in ('README.md', 'README.zh.md', 'docs/SECTIONS.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -947,7 +976,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

@@ -84,6 +84,14 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import CoupleGraph
+import CoupleDecode
+import CoupleTrace
+import CoupleRepair
+import CoupleHost
+import CoupleIce
+import CoupleLoad
+import CoupleBatch
 import SectionRead
 import SectionRank
 import SectionCell
@@ -2836,6 +2844,40 @@ import SilentBitruss
 #print axioms ContactPacking.pack
 #print axioms ContactPacking.round
 #print axioms ContactPacking.level
+
+#print axioms CoupleGraph.symm
+#print axioms CoupleGraph.hit
+#print axioms CoupleGraph.third
+#print axioms CoupleGraph.exactEdge
+#print axioms CoupleGraph.linearThree
+
+#print axioms CoupleDecode.holes
+#print axioms CoupleDecode.equalLink
+#print axioms CoupleDecode.budget
+
+#print axioms CoupleTrace.split
+#print axioms CoupleTrace.exclusive
+#print axioms CoupleTrace.count
+
+#print axioms CoupleRepair.mixed
+#print axioms CoupleRepair.smaller
+#print axioms CoupleRepair.exponent
+
+#print axioms CoupleHost.spanning
+#print axioms CoupleHost.classify
+#print axioms CoupleHost.rigid
+
+#print axioms CoupleIce.freeze
+
+#print axioms CoupleLoad.cover
+#print axioms CoupleLoad.answer
+#print axioms CoupleLoad.area
+#print axioms CoupleLoad.project
+
+#print axioms CoupleBatch.packing
+#print axioms CoupleBatch.misses
+#print axioms CoupleBatch.shortlist
+#print axioms CoupleBatch.schedule
 
 #print axioms SectionRead.recover
 #print axioms SectionRead.find

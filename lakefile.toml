@@ -47,6 +47,14 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "CoupleGraph",
+  "CoupleDecode",
+  "CoupleTrace",
+  "CoupleRepair",
+  "CoupleHost",
+  "CoupleIce",
+  "CoupleLoad",
+  "CoupleBatch",
   "SectionRead",
   "SectionRank",
   "SectionCell",
@@ -1727,6 +1735,38 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ContactPacking"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleGraph"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleDecode"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleTrace"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleRepair"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleHost"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleIce"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleLoad"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoupleBatch"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]
