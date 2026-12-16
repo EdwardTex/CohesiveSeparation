@@ -64,6 +64,13 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({'Lean/Incidence/FrozenDense.lean', 'Lean/Incidence/FrozenFlag.lean',
+                 'docs/FROZEN-FLAG.md#lower', 'docs/FROZEN-FLAG.md#dense',
+                 'docs/FROZEN-FLAG.md#index'} <= evidence
+                and {'#flag', 'THEOREMS.md#flag', 'scripts/frozen_flag.py',
+                     'scripts/check_frozen_flag.py', 'docs/FROZEN-FLAG.md#models',
+                     'docs/FROZEN-FLAG.md#audit'} <= set(all_links),
+                f'{path} missing frozen birth proofs')
         require({f'Lean/Incidence/Link{name}.lean' for name in
                  ('Copy', 'Rows', 'Kernel', 'Query', 'Lift', 'Peel', 'Fibre', 'Matrix')} <= evidence
                 and {f'docs/LINK-INDEX.md#{s}' for s in
@@ -320,6 +327,13 @@ def main():
         section = body.split(f'<a name="{first}"></a>',1)[1].split(f'<a name="{last}"></a>',1)[0]
         thresholds = [line.split('|')[2].strip() for line in section.splitlines() if line.startswith('| ')][1:]
         require(thresholds == ['1', '2', '2', '2', r'$\infty$'], f'{name} invalid birth-index thresholds')
+    for name, start, end in [('docs/FROZEN-FLAG.md', 'result', 'trace'),
+                             ('README.md', 'flag', 'links'), ('README.zh.md', 'flag', 'links')]:
+        body = (ROOT/name).read_text()
+        section = body.split(f'<a name="{start}"></a>', 1)[1].split(f'<a name="{end}"></a>', 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith('| ')][1:]
+        counts = [[c.strip(' *') for c in row.split('|')[2:4]] for row in rows]
+        require(counts == [['2', '2'], ['1', '2']], f'{name} invalid frozen birth thresholds')
     online = stream_bounds(ROOT / 'docs/TWIN-STREAM.md')
     require(len(online) == 5 and all(stream_bounds(ROOT / name) == online
             for name in ('README.md', 'README.zh.md')), 'Online thresholds differ from the proof')

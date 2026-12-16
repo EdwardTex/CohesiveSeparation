@@ -4,6 +4,8 @@
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
+**[原创分界 · 预算一与预算二](#flag)**　只给一个同邻点，冻结 Truss 后能在常数时间判断是否新生多个极大团。把问题改成是否新生至少三个，冻结 Core 和 Truss 仍有 OMv 条件下界。
+
 **[原创分离 · 全部层号冻结时，计数仍然难](#links)**　[三部图的增长阈值](docs/TWIN-STREAM.md#birth)和[普通图的固定阈值](docs/LINK-INDEX.md#freeze)都能在零失效下编码在线布尔积。解的大小和同邻点数决定了哪种查询可以常数时间完成。
 
 **[原创在线定理 · 同邻点的两道门槛](#stream)**　同样一次插入，为什么判断有无晋升可以只查一张表，而查某个指定对象仍会遇到在线计算下界？
@@ -38,11 +40,28 @@
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
 
+<a name="flag"></a>
+
+### 冻结哪一层，才会改变极大团的在线复杂度？
+
+**原创定理。** 在[面关联图](docs/INCIDENCE.md#model)上，沿扩张弧数本次插边新生的极大团，沿三角形支撑弧读 Truss 层号。即使团大小无界，冻结后者也能把前者的**唯一性判断**压缩到查一位和至多两个计数。两种层号都冻结时，[新生数和失效数仍可同时任意大](docs/FROZEN-FLAG.md#many)。
+
+下表给出普通图上每步回答“新生数 $D>q$ 吗”达到最坏 $O(1)$ 所需的最少其他同邻点。每步插入一条边，承诺插后标记端点有这些同邻点，并给出其中一个代表。允许多项式预处理。
+
+| 每步保持不变的旧层号 | $q=1$ | 固定 $q\ge2$ | 证明 |
+|---|---:|---:|---|
+| 无要求或仅 Core | 2 | 2 | [矩阵下界](docs/FROZEN-FLAG.md#lower) · [两副本算法](docs/LINK-INDEX.md#peel) |
+| Truss，可同时冻结 Core | **1** | **2** | [两种禁形](docs/FROZEN-FLAG.md#dense) · [常数查询](docs/FROZEN-FLAG.md#index) · [预算二起的下界](docs/LINK-INDEX.md#freeze) |
+
+上界无条件。少一个同邻点时，即使零失效，[OMv 猜想][omv]也排除摊还 $O(N^{1/2-\epsilon})$ 更新，$N$ 界住点数加记录数，$\epsilon>0$ 固定。固定快照上的[并行 AC⁰ 判定](docs/KNOWN-GAP.md#static)两个预算都能做。在线分界还适用于[平衡团、多部团和指定投影](docs/FROZEN-FLAG.md#models)。
+
+[中文证明](docs/FROZEN-FLAG.md#result) · [English proof](THEOREMS.md#flag) · [索引](scripts/frozen_flag.py) · [复验](scripts/check_frozen_flag.py) · [Lean 覆盖范围](docs/FROZEN-FLAG.md#audit)
+
 <a name="links"></a>
 
 ### 判断新生数是否超限，何时只需常数时间？
 
-**原创极大面定理。** 插入一条记录后，极大解新生数是否超过固定的 $q\ge1$？沿[同一张面关联图的扩张弧](docs/LINK-INDEX.md#link)，给出显式快照时有[固定预算 AC⁰ 判定](docs/KNOWN-GAP.md#static)，连续插入时则得到下列分界。允许一次多项式预处理，每一步都计时。有同邻承诺时附一个代表。
+**原创极大面定理。** 插入一条记录后，极大解新生数是否超过固定的 $q\ge1$？沿[同一张面关联图的扩张弧](docs/LINK-INDEX.md#link)，给出显式快照时有[固定预算 AC⁰ 判定](docs/KNOWN-GAP.md#static)，连续插入且无冻结承诺时得到下列分界。允许一次多项式预处理，每一步都计时。有同邻承诺时附一个代表。
 
 | 极大解 | 常数时间所需的其他同邻点数 | 证明 |
 |---|---:|---|
@@ -460,6 +479,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **冻结层号与新生唯一性** | [FrozenDense](Lean/Incidence/FrozenDense.lean) · [FrozenFlag](Lean/Incidence/FrozenFlag.lean) |
 | **链接与闭邻域编码** | [LinkCopy](Lean/Incidence/LinkCopy.lean) · [LinkRows](Lean/Incidence/LinkRows.lean) · [LinkKernel](Lean/Incidence/LinkKernel.lean) · [LinkQuery](Lean/Incidence/LinkQuery.lean) |
 | **极大面、剥离、调度与矩阵** | [LinkLift](Lean/Incidence/LinkLift.lean) · [LinkPeel](Lean/Incidence/LinkPeel.lean) · [LinkFibre](Lean/Incidence/LinkFibre.lean) · [LinkMatrix](Lean/Incidence/LinkMatrix.lean) |
 | **连续复制、矩阵与局部投影。** | [TwinCache](Lean/Incidence/TwinCache.lean) · [WingHistory](Lean/Incidence/WingHistory.lean) · [TwinThreshold](Lean/Incidence/TwinThreshold.lean) · [StarHistory](Lean/Incidence/StarHistory.lean) · [TwinProduct](Lean/Incidence/TwinProduct.lean) · [TwinLocal](Lean/Incidence/TwinLocal.lean) · [TwinBirth](Lean/Incidence/TwinBirth.lean) |
@@ -569,12 +589,12 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态存在性 | 动态存在与计数 | 并行存在性 | 归约起点与相关工作 |
 |---|---|---|---|---|
-| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] |
-| 有向 | [双向团、诱导传递锦标赛均 NP 完全](ATLAS.md#clique-transfer) | [三点](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [枚举](docs/ENUMERATION.md#delay) |
+| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) · [冻结分界](docs/FROZEN-FLAG.md#result) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] |
+| 有向 | [双向团、诱导传递锦标赛均 NP 完全](ATLAS.md#clique-transfer) | [三点](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [双向投影](docs/FROZEN-FLAG.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [枚举](docs/ENUMERATION.md#delay) |
 | 二部 | [(p,q) 二部团 NP 完全](ATLAS.md#biclique) | [四圈](ATLAS.md#biclique) · [新生预算](docs/LINK-INDEX.md#rectangle) | [固定双岸大小在 AC⁰](ATLAS.md#fixed-size) | [平衡二部团][bi] · [动态维护][mb] |
-| 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
-| 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] |
-| 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
+| 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) · [冻结下界](docs/FROZEN-FLAG.md#lower) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
+| 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [窗口投影](docs/FROZEN-FLAG.md#models) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] |
+| 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [平衡团分界](docs/FROZEN-FLAG.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
 | 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) |
 
 <a name="enumeration"></a>
@@ -614,6 +634,7 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_clones.py
+python3 -B scripts/check_frozen_flag.py
 python3 -B scripts/check_link_index.py
 python3 -B scripts/check_twin_stream.py
 python3 -B scripts/check_pins.py
@@ -660,7 +681,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [352 个模块](lakefile.toml) · [1836 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [354 个模块](lakefile.toml) · [1856 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

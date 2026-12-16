@@ -10,6 +10,7 @@ defaultTargets = [
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
   "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
   "TagTwin", "TagCopy", "TagSharp", "TagLookup", "TagLift", "TagCount", "TagPartner",
+  "FrozenDense", "FrozenFlag",
   "LinkCopy", "LinkRows", "LinkLift", "LinkKernel", "LinkQuery",
   "LinkPeel", "LinkMatrix", "LinkFibre",
   "TwinBirth", "TwinLocal", "TwinProduct", "TwinCache", "WingHistory", "TwinThreshold", "StarHistory",
@@ -1220,4 +1221,12 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "LinkFibre"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FrozenDense"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FrozenFlag"
 srcDir = "Lean/Incidence"

@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Frozen levels · 冻结与预算一 | [FrozenDense](Incidence/FrozenDense.lean) · [FrozenFlag](Incidence/FrozenFlag.lean) | [两种支撑证书](../docs/FROZEN-FLAG.md#dense) · [审计范围](../docs/FROZEN-FLAG.md#audit) |
 | Birth budgets · 在线计数 | [LinkCopy](Incidence/LinkCopy.lean) · [LinkRows](Incidence/LinkRows.lean) · [LinkKernel](Incidence/LinkKernel.lean) · [LinkQuery](Incidence/LinkQuery.lean) · [LinkLift](Incidence/LinkLift.lean) · [LinkPeel](Incidence/LinkPeel.lean) · [LinkFibre](Incidence/LinkFibre.lean) · [LinkMatrix](Incidence/LinkMatrix.lean) | [31 个审计声明与形式化范围](../docs/LINK-INDEX.md#audit) |
 | Online twins · 连续复制 | [Cache](Incidence/TwinCache.lean) · [Wings](Incidence/WingHistory.lean) · [Pairs](Incidence/TwinThreshold.lean) · [Stars](Incidence/StarHistory.lean) · [Matrix](Incidence/TwinProduct.lean) · [Projection](Incidence/TwinLocal.lean) · [Births](Incidence/TwinBirth.lean) | [22 个声明与纸笔部分](../docs/TWIN-STREAM.md#audit) |
 | Old decompositions · 完整旧分解 | [PinRead](Incidence/PinRead.lean) · [TwinWing](Incidence/TwinWing.lean) · [Raw](Incidence/TwinWingRaw.lean) · [LostIndex](Incidence/LostIndex.lean) · [TwinSink](Incidence/TwinSink.lean) | [全局与指定](../docs/PINS.md#result) |

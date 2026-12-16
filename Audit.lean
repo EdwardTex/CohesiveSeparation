@@ -25,6 +25,8 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import FrozenDense
+import FrozenFlag
 import LinkCopy
 import LinkRows
 import LinkKernel
@@ -609,6 +611,26 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms FrozenDense.avoid
+#print axioms FrozenDense.cover
+#print axioms FrozenDense.force
+#print axioms FrozenDense.three
+#print axioms FrozenDense.two
+#print axioms FrozenFlag.parallelStep
+#print axioms FrozenFlag.step
+#print axioms FrozenFlag.compose
+#print axioms FrozenFlag.pin
+#print axioms FrozenFlag.outside
+#print axioms FrozenFlag.paid
+#print axioms FrozenFlag.source
+#print axioms FrozenFlag.survive
+#print axioms FrozenFlag.retain
+#print axioms FrozenFlag.meet
+#print axioms FrozenFlag.locate
+#print axioms FrozenFlag.query
+#print axioms FrozenFlag.cost
+#print axioms FrozenFlag.tableExists
+#print axioms FrozenFlag.realize
 #print axioms LinkCopy.compose
 #print axioms LinkCopy.copied
 #print axioms LinkCopy.incompatible

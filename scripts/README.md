@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Budget one · 冻结与预算一 | [Two obstructions](../docs/FROZEN-FLAG.md#dense) | [Ordinary and signed indices](frozen_flag.py) · [Histories and lower bounds](check_frozen_flag.py) |
 | Birth budgets · 在线计数 | [Seven models](../docs/LINK-INDEX.md#models) | [Three indices](link_index.py) · [Regression](check_link_index.py) · [Heavy pairs](triangle_flag.py) |
 | Online twins · 连续复制 | [Queries and assumptions](../docs/TWIN-STREAM.md#result) | [Indices](twin_stream.py) · [Streams, matrix, frozen births, switches, neighbourhoods](check_twin_stream.py) |
 | Full old tables · 全部旧层号 | [Queries and reductions](../docs/PINS.md#result) | [Bitruss, intersection, directed grids](check_pins.py) · [Old levels and leakage](check_clones.py) |

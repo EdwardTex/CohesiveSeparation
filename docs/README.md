@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| What changes at budget one? 冻结哪一层才能加速？ | [单端传递](FROZEN-FLAG.md#trace) · [两种禁形](FROZEN-FLAG.md#dense) | [常数索引](FROZEN-FLAG.md#index) · [下界](FROZEN-FLAG.md#lower) · [English](../THEOREMS.md#flag) |
 | Are there more than q births? 新生数是否超限？ | [链接](LINK-INDEX.md#link) · [极大面表剥离](LINK-INDEX.md#peel) | [常数延迟](LINK-INDEX.md#height) · [完整冻结](LINK-INDEX.md#freeze) · [English](../THEOREMS.md#links) |
 | What survives repeated edits? 连续更新需要多少副本？ | [点名合成](TWIN-STREAM.md#copy) · [两道门槛](TWIN-STREAM.md#result) | [矩阵构造](TWIN-STREAM.md#matrix) · [全冻结与新生数](TWIN-STREAM.md#birth) · [English](../THEOREMS.md#stream) |
 | Do other levels reveal the answer? 其他旧层会泄露答案吗？ | [完整旧表](PINS.md#result) · [蝴蝶](PINS.md#wing) · [交集](PINS.md#intersection) | [双需求](PINS.md#directed) · [English](../THEOREMS.md#pins) |
