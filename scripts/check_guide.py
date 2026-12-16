@@ -56,6 +56,11 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'peer-layers':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'PEER-LAYERS.md#{key}' for key in ('graph', 'bound', 'matrix', 'parallel')} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing review of parallel and online claims')
             if match[1] == 'total-quota':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'TOTAL-QUOTA.md#{key}' for key in ('cap', 'point', 'event')} <=
@@ -86,6 +91,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/PEER-LAYERS.md#{label}' for label in
+                 ('result', 'graph', 'bound', 'family', 'parallel', 'matrix', 'cost', 'scope')}
+                <= set(all_links) and {'#peer-layers', 'THEOREMS.md#peer-layers',
+                    'docs/PRIORITY.md#peer-layers', 'scripts/peer_layers.py',
+                    'scripts/check_peer_layers.py'} <= set(all_links)
+                and {f'Lean/Incidence/Peer{mod}.lean' for mod in
+                     ('Support', 'Layers', 'Quota', 'Matrix')} <= set(all_links),
+                f'{path} missing parallel and online proofs')
         require({f'docs/TOTAL-QUOTA.md#{label}' for label in
                  ('result', 'upper', 'cap', 'point', 'event', 'online', 'scope')}
                 <= set(all_links) and {'#total-quota', 'THEOREMS.md#total-quota',
@@ -488,6 +501,17 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/PEER-LAYERS.md', 'THEOREMS.md'):
+        start, end = ('result', 'graph') if name.startswith('docs/') else ('peer-layers', 'total-quota')
+        body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        section = body.split(f'<a name="{end}"></a>', 1)[0]
+        rows = [s.split('|') for s in section.splitlines() if s.startswith('| ')][1:4]
+        col = 2 if name.startswith('README') else 3
+        require([row[1].strip() for row in rows] == ['$t<p$', r'$p\le t<q$', r'$q\le t$']
+                and 'AC⁰' in rows[0][col] and rows[0][col].strip().startswith('P')
+                and all('AC⁰' in row[col] for row in rows[1:])
+                and all(r'$\Omega(\log N/\log\log N)$' in row[col+1] for row in rows[:2])
+                and '$O(1)$' in rows[2][col+1], f'{name} inconsistent peer layers')
     for name in ('README.md', 'README.zh.md', 'docs/TOTAL-QUOTA.md', 'THEOREMS.md'):
         start, end = ('result', 'upper') if name.startswith('docs/') else ('total-quota', 'cover-family')
         section = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
@@ -577,7 +601,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

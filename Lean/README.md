@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Parallel and online · 两道门槛 | [PeerSupport](Incidence/PeerSupport.lean) · [PeerLayers](Incidence/PeerLayers.lean) · [PeerQuota](Incidence/PeerQuota.lean) · [PeerMatrix](Incidence/PeerMatrix.lean) | [Dependencies, recovery and first hit · 依赖、恢复与首次命中](../docs/PEER-LAYERS.md#scope) |
 | Total quotas · 总配额 | [RecipeCap](Incidence/RecipeCap.lean) · [TotalBand](Incidence/TotalBand.lean) · [TotalBridge](Incidence/TotalBridge.lean) | [Minimal bags, clipping and dependencies · 极小向量、截断和依赖](../docs/TOTAL-QUOTA.md#scope) |
 | Overlapping roles · 重叠配额 | [CoverPad](Incidence/CoverPad.lean) · [CoverProbe](Incidence/CoverProbe.lean) · [CoverFamily](Incidence/CoverFamily.lean) · [CoverMatching](Incidence/CoverMatching.lean) · [CoverStar](Incidence/CoverStar.lean) | [Single probe, matching and local test · 单探针、匹配和局部判定](../docs/COVER-FAMILY.md#scope) |
 | Multiple quotas · 多配额 | [RoleBridge](Incidence/RoleBridge.lean) · [RoleParity](Incidence/RoleParity.lean) · [ParityStar](Incidence/ParityStar.lean) | [Strict steps, XOR obstruction and star test · 严格步、异或与局部判据](../docs/ROLE-PRODUCT.md#scope) |

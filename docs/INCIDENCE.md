@@ -134,6 +134,8 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 
 <a name="exterior"></a>
 
+**为什么同一张图需要分开标注并行与在线门槛？** 给定旧解时，只需复制[从环可达的类型](PEER-LAYERS.md#graph)，其余层可同时展开。在线要控制总工作量，三层就能[编码一个矩阵的首次命中](PEER-LAYERS.md#matrix)。[三部图实例](PEER-LAYERS.md#family)给出两门槛任意大的差距。下一步要判定在不同 motif 上，哪种无环部分可以免于扫描，以及给表深度的界何时精确。
+
 **同一局部判据，三种读数。** 固定外部接收者，把见证按配方分组。取每个可行向量下的极小可行向量，令 $\lambda$ 为这些极小向量中最大的单坐标。删去标记星后，若每个减少的坐标还剩至少 $\lambda$ 份，局部条件就保留。剥离时，在插后最大解的外部限制上同时验证所有对象，得到旧图可行集。[Lean 的 `RecipeCap.exterior`](../Lean/Incidence/RecipeCap.lean)接收逐坐标替代承诺。[有限基与真实图下界之间还差什么](TOTAL-QUOTA.md#cap)
 
 | 接收者 | 局部判据 | 用到的额外条件 |
@@ -202,7 +204,7 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 | 固定对象型，多项需求 | [三条精确分界](SHARP.md)覆盖任意均匀秩，[困难侧](ATTAIN.md)允许多项正需求和给定旧表 | [一次和两次变化判定已分开](ATTAIN.md#query)。若 U<V，确定全冻结流上的在线时间，处理分项增长且每项仅增加一个点的指定查询 |
 | 多种对象型或输入受限 | [二部图](BISTREAM.md)要求岸内完全，逐部支撑还因部对而异 | [逐部向量隔离](PART-BUDGET.md#result)已处理任意正 Truss 向量。[高阶分类](PART-LINK.md#result)已确定乘积取等条件和有限计算门槛。[跨多阶缺额](GAP-SHORT.md#star)已覆盖全 1 无全色面。[非单位配额](QUOTA.md#result)已有有限算法。下一步求普通图奇偶环族的最优值。 |
 | 有向、多部、符号 | [有向投影](../ATLAS.md#directed)、[多部阈值](POSITIVE.md)、[单边](RESIGN.md)与[批量改号](BATCH-CAP.md#upper)已有构造 | [带键投影](TAG-CHANNELS.md#anchor)与[环流分类](ROLE-CONE.md#result)分别保持真实插入。下一步比较任意角色配额与外部标签同时存在时的必要条件 |
-| 类型与重复支撑 | [兼容表分类](TIME-KEYS.md#chain)统一时序与符号的局部核，[一次新生](TIME-KEYS.md#online)连接动态分离 | [全收重数门槛](EVENT-INDEX.md#result)和[互斥多配额分类](ROLE-PRODUCT.md#result)已分开证明。[重叠角色](COVER-FAMILY.md#result)已处理无单配方成功的统一配额，[不等配额中的总数键](TOTAL-QUOTA.md#result)分开了第三点和事件。下一步查[两份无法嵌入时](TOTAL-QUOTA.md#cap)极小向量界是否可达、可单配方成功的接收者和强制高重数 |
+| 类型与重复支撑 | [兼容表分类](TIME-KEYS.md#chain)统一时序与符号的局部核，[一次新生](TIME-KEYS.md#online)连接动态分离 | [全收重数门槛](EVENT-INDEX.md#result)和[互斥多配额分类](ROLE-PRODUCT.md#result)已分开证明。[重叠角色](COVER-FAMILY.md#result)已处理无单配方成功的统一配额，[不等配额中的总数键](TOTAL-QUOTA.md#result)分开了第三点和事件。[语义分层](PEER-LAYERS.md#graph)给出两个不同的充分界。下一步查一般表的精确判据、可单配方成功的接收者和强制高重数 |
 | 时间与非包含型见证 | [事件与区间](TEMPORAL.md)、[交集三角形](UNIFORM.md#intersection)需要保留时间或相交关系 | [定长滑窗](SLIDE.md#result)已给出同一聚合面图、不同层号。下一步处理有限速率和增长半径的折中 |
 | 从冻结反推极大解 | [无向精确极值](../paper/main.pdf)、[超图三重冻结](UNIFORM-SEAL.md)、[混合编辑枚举](NET.md) | 对同一组阶数给出冻结下新生与失效的极值、单侧枚举延迟与计数归约 |
 

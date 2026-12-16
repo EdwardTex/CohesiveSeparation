@@ -2,6 +2,56 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="peer-layers"></a>
+
+## Can the parallel and online thresholds be chosen independently?
+
+[中文证明](docs/PEER-LAYERS.md#result) · [Priority check](docs/PRIORITY.md#peer-layers) · [Construction](scripts/peer_layers.py) · [Verification](scripts/check_peer_layers.py)
+
+**Candidate theorem.** For every fixed $1\le p\le q$ there is one fixed table of overlapping triangle quotas with the following properties. Use [the total-quota model](#total-quota), all keys counting complete events. Inserting a second type on one existing pair leaves the untyped graph, all its Core and Truss levels and its maximal cliques fixed. The marked endpoint has at least $t$ other nonadjacent peers with identical typed stars after the edit. Supply a representative when $t>0$.
+
+| Peers | Static membership and both raw promotion bits | Both promotion bits with correct old membership | Both online interfaces |
+|---|---|---|---|
+| $t<p$ | P-complete | P-complete and outside nonuniform AC⁰ | $\Omega(\log N/\log\log N)$ |
+| $p\le t<q$ | P-complete | Uniform AC⁰ | $\Omega(\log N/\log\log N)$ |
+| $q\le t$ | P-complete | Uniform AC⁰ | Worst-case $O(1)$ |
+
+The bits ask about any old promotion and a designated old promotion. P-completeness uses logspace many-one reductions. Circuits take relational incidence bits over an ordered vertex domain. The online lower bound is amortized $\Omega(\log N/\log\log N)$. Global reporting must always be correct, with time measured on all-negative histories. Membership includes all histories and charges updates plus queries. The supplied and online lower bounds hold on three-part graphs with at most two types per pair.
+
+**Semantic dependencies.** At receiver $a$, compute the coordinatewise minimal accepted vectors of recipe counts. Write $\lambda_a$ for their largest coordinate. Add $a\to b,a\to c$ only if some minimal vector uses the unordered pair $\{b,c\}$. A used coordinate can change the local predicate in isolation by clearing it in a minimal vector. All unused coordinates together can be dropped since any accepted vector dominates a minimal one. [Lean](Lean/Incidence/PeerSupport.lean)
+
+Repeatedly remove types with no incoming arcs. The remainder $B$ consists of every type reachable from a directed cycle, including the cycles. Such paths persist, and following predecessors in the remainder must eventually repeat. It is closed under outgoing arcs. Define
+
+$$P_\star=\max_{a\in B}\lambda_a,\qquad Q_\star=\max_{a\in U}\lambda_a.$$
+
+For $t\ge P_\star$, restrict the greatest post-edit solution to records in $B$ avoiding the marked endpoint. Each such record has a minimal certificate using only types in $B$. If a used coordinate loses events through that endpoint, symmetry gives at least $t$ exterior copies of the corresponding recipe. Thus the whole restriction was feasible before insertion. Monotonicity gives equality outside and the representative supplies the new star. Evaluate the removed types in reverse removal order. Testing finitely many fixed-size sets of distinct events uses constant depth per layer. There are constantly many layers. [Lean restriction and reconstruction](Lean/Incidence/PeerLayers.lean) For $t\ge Q_\star$, [name composition and live counts](docs/TWIN-STREAM.md#copy) give constant time for both online interfaces. These are sufficient bounds for a general table.
+
+The [analyzer](scripts/peer_layers.py) groups recipes with equal masks, recursively chooses an unpaid role and tries each mask paying it. Any minimal target admits such a path since some unused occurrence must pay this role. At acceptance each used mask must contribute to a tight role for minimality. All copies of a mask can concentrate on any one corresponding recipe, giving both the cap and all dependencies.
+
+**Two limitations.** If a receiver can meet the role quotas using fewer than $T$ events, filling to $T$ with any chosen recipe gives an exact-size minimal bag. That receiver depends on everyone, including itself. Thus $P_\star=Q_\star$ whenever the total is locally nonredundant anywhere. This concerns the two bounds. Their optimality requires further arguments.
+
+When $T$ exceeds every role quota and no single recipe pays all roles, writing $b$ for the number of types in $B$ gives
+
+$$Q_\star+1\le T\le P_\star\,b(b+1)/2.$$
+
+With at least $T$ identical occurrences there must be another recipe to pay a missed role. Removing one repeated occurrence preserves acceptance, contradicting minimality. Conversely a minimal bag at a retained type has total size at least $T$ using only the $b(b+1)/2$ internal recipes with at most $P_\star$ copies each.
+
+**Attainment.** Fix $q<T\le2q$ and take $b\ge2$ such that $s=b(b+1)/2$ satisfies $sp\ge T$. Use base types $0,\ldots,b-1$ and three further types $D,E,F$. Each base recipe $r$ has a role $J_r$ of quota $p$. Two more roles $R,S$ each have quota $q$. At base receivers every event pays both large roles, and each base recipe pays its own small role too. At the remaining receivers the respective first recipes are $00,D0,E0$. A first recipe pays $R$ and every small role. Recipe $11$ pays $S$ alone. Other recipes there pay only the total.
+
+Base receivers reduce to needing $p$ of each base recipe. The last three types each require $q$ of each of two recipes. Thus $B$ is precisely the base, followed by layers $D,E,F$. The total is redundant everywhere. Removing it preserves the separation. We have $P_\star=p,Q_\star=q$, with equality throughout the size bound when $q=sp-1,T=sp$. [Lean normalization](Lean/Incidence/PeerQuota.lean)
+
+**Below the parallel threshold.** Static and raw hardness follow from [the single-probe proof](#cover-family). For supplied hardness use only base types. Reserve one occurrence of a selected recipe, supplying all other needs by private [tripartite guards](docs/ROLE-PRODUCT.md#graph). Type 0 missing 11 is state $A$, type 1 missing 00 is state $H$. Alternate $A,H,A$ on a sliding chain of triangles with permanent sides 1 and 0 respectively. The return recipe is always 01, so an active wire needs its target. A three-colour sequence repeating along the chain aligns with any prescribed endpoint pair up to reversal by appending enough two-step cycles. OR makes separate requests. AND shares one triangle with two $H$ children, then requests the actual children through separate wires. True inputs request the root, false inputs have no supply.
+
+The root requests a private $A$ on $uv$ missing all $p$ copies of 11. On the path $u,v,w$ put $u,w$ in the same part. Use $p$ independent centres $x$ with identical stars, including all guard contacts. Each $ux$ has a protected 0 and a 1 supported whenever present by the same base rule. Omit only the marked 1 until insertion. Each $vx$ has type 1 missing one 11 and $xw$ is permanent 1. Edge $vw$ is an $H$ requesting the output. Only $vw,xw$ can fill the deficit at $vx$. They give no 00 back to $vw$. Hence $uv$ needs every switch and the output. Separate long wires and guards along single edges create no additional cross contacts. With the switch closed all gates are dead by topological order. The old solution consists of guards and freely supported types. When opened, any live root implies a true output. Selecting all true gates, the root and their wires proves sufficiency. A false output yields no old promotions. Constant-size blocks give the logspace reduction from [monotone circuit value](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138).
+
+For a direct projection from parity, maintain prefix even and odd bits. Update odd by $(\mathrm{odd}\land\neg z)\lor(\mathrm{even}\land z)$ and swap the roles for even. Treat $z,\neg z$ as input constants. Reserve private vertex names for each input request to the root, including its guards. Enable that whole request only for a true literal. The unused vertices stay isolated. Every relation bit and old membership bit is a literal or constant. Both promotion tests thus exclude even nonuniform AC⁰ by [Håstad's bound](https://johanhastad.se/largesmalldepth.pdf#page=2).
+
+**Below the online threshold.** For matrix $M$, put rows $u_i$ in part one, columns $v_j$ and $w$ in part two, and $y$ and all centres in part three. Each one has a $D$ at $u_iv_j$. Use $q$ independent centres per row and per column. Each row centre has permanent 0 to every column and old 1 plus new 0 to its row. Each column centre has permanent 1 to every row and old 0 plus new 1 to its column. Every group lacks its marked new type until selected. All base records are independently supported when present. Only the appropriate group contributes 00 or 11 to a cell, and the substitutes give 01. A cell survives exactly at a selected one.
+
+Place $E$ on each $u_iy$ and $F$ on $yw$. Protect $v_jy,u_iw$ as 0. Supply each $E,F$ privately with $q$ copies of 11 and $q-1$ copies of its first recipe. Support higher types in the guards recursively down to base types. Each $E$ needs a live cell on its row, and $F$ needs one live row. The return contacts $E0$ at $D$ and $F0$ at $E$ do not pay their missing roles. Thus the first old promotion and the first activation of the fixed $F$ both detect the first selected one. [Lean counting proof](Lean/Incidence/PeerMatrix.lean)
+
+There are $O(n^2)$ vertices and records for an $n$-square matrix. Apply the [path matrix](docs/PATH-MATRIX.md#proof) and [static butterfly bound](https://arxiv.org/pdf/1010.3783#page=4) in exact deterministic logarithmic-word RAM with polynomial space and preprocessing and capacity $N$ bounding vertices and records. [OuMv Thm. 2.7](https://arxiv.org/pdf/1511.06773#page=14) and [rollback](docs/TWIN-STREAM.md#cost) also exclude amortized $O(N^{1/2-\epsilon})$ global updates under OMv, or the same updates together with one final $O(N^{1-\epsilon})$ fixed membership query. Each pair uses at most $2n$ insertions. Fixed unordered date types and the [anchored fixed-rank encoding](docs/ROLE-PRODUCT.md#lift) preserve the reduction. Graph realization and complexity arguments remain written proofs. [Scope and tests](docs/PEER-LAYERS.md#scope)
+
 <a name="total-quota"></a>
 
 ## What changes when we count distinct third vertices instead of events?
@@ -53,7 +103,7 @@ Now $A$ needs all centres and the incoming chain. Every constrained arm forces $
 
 For an $n$-square Boolean matrix the root requests rows through switches, rows request incident columns and columns request the root through switches. A fixed old root survives exactly at a selected one. Before the first hit there are no old promotions. Private switches give $O(n^2)$ records and vertices. Use exact deterministic word RAM with logarithmic words, capacity $N$ bounding vertices and records, polynomial space and preprocessing. The [path matrix](docs/PATH-MATRIX.md#proof) and [reachability bound](https://arxiv.org/pdf/1010.3783#page=3) give the stated bound for global updates or membership updates plus queries. [OuMv Thm. 2.7](https://arxiv.org/pdf/1511.06773#page=14) and [timeout with rollback](docs/TWIN-STREAM.md#cost) exclude amortized $O(N^{1/2-\epsilon})$ global updates under OMv, or that update bound together with one final $O(N^{1-\epsilon})$ fixed membership query, for fixed $\epsilon>0$.
 
-Use one colour on centres, three on the outer path and sufficiently long wires for the [four-part and fixed-rank lifts](docs/ROLE-PRODUCT.md#lift). In the latter, primary faces use the stated rule and auxiliary faces have independent quotas including the total with enough copies. Only these encodings are asserted. Graph realization, lifts and reductions are written proofs. For overlapping roles without the two-occurrence test the clipping bound alone need not certify hardness. [Verification scope](docs/TOTAL-QUOTA.md#scope)
+Use one colour on centres, three on the outer path and sufficiently long wires for the [four-part and fixed-rank lifts](docs/ROLE-PRODUCT.md#lift). In the latter, primary faces use the stated rule and auxiliary faces have independent quotas including the total with enough copies. Only these encodings are asserted. Graph realization, lifts and reductions are written proofs. When two occurrences need not fit, [the layered family](#peer-layers) shows an arbitrarily loose single-step bound with a tight online bound. [Verification scope](docs/TOTAL-QUOTA.md#scope)
 
 <a name="cover-family"></a>
 

@@ -59,6 +59,10 @@ import CoverMatching
 import RecipeCap
 import TotalBand
 import TotalBridge
+import PeerSupport
+import PeerLayers
+import PeerQuota
+import PeerMatrix
 import EventStream
 import ParityStar
 import RoleParity
@@ -2495,3 +2499,31 @@ import SilentBitruss
 #print axioms TotalBridge.reaches
 #print axioms TotalBridge.forces
 #print axioms TotalBridge.possible
+
+#print axioms PeerSupport.transfer
+#print axioms PeerSupport.depends
+#print axioms PeerSupport.pivotal
+#print axioms PeerSupport.strictTotal
+#print axioms PeerSupport.packing
+#print axioms PeerSupport.restrictMass
+#print axioms PeerSupport.budget
+#print axioms PeerSupport.single
+#print axioms PeerSupport.unchanged
+#print axioms PeerSupport.capTotal
+
+#print axioms PeerLayers.layers
+#print axioms PeerLayers.restrictBase
+#print axioms PeerLayers.seedCopy
+#print axioms PeerLayers.forcedZero
+
+#print axioms PeerQuota.volume
+#print axioms PeerQuota.normalize
+#print axioms PeerQuota.two
+#print axioms PeerQuota.least
+#print axioms PeerQuota.exactCap
+#print axioms PeerQuota.packingGap
+
+#print axioms PeerMatrix.switch
+#print axioms PeerMatrix.someChild
+#print axioms PeerMatrix.product
+#print axioms PeerMatrix.first

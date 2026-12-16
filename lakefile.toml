@@ -22,6 +22,10 @@ defaultTargets = [
   "RecipeCap",
   "TotalBand",
   "TotalBridge",
+  "PeerSupport",
+  "PeerLayers",
+  "PeerQuota",
+  "PeerMatrix",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1470,4 +1474,20 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "TotalBridge"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeerSupport"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeerLayers"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeerQuota"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PeerMatrix"
 srcDir = "Lean/Incidence"

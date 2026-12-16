@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Parallel vs. online · 两道门槛**　[English proof](../THEOREMS.md#peer-layers) · [中文证明](PEER-LAYERS.md#result) · [优先权](PRIORITY.md#peer-layers) · [Parity](https://johanhastad.se/largesmalldepth.pdf#page=2) · [Dynamic queries](https://arxiv.org/pdf/2404.16224#page=14) · [Butterfly lower bound](https://arxiv.org/pdf/1010.3783#page=4)
+
 **Clique substitution · 极大团代换**　[Theorem 3](https://www.mdpi.com/2227-7390/14/18/3352) · [Independent modules](CLONES.md#facets) · [Scope](PRIORITY.md#total-quota)
 
 **Total quotas · 总配额**　[English proof](../THEOREMS.md#total-quota) · [中文证明](TOTAL-QUOTA.md#result) · [Priority](PRIORITY.md#total-quota) · [SynCore](https://www.vldb.org/pvldb/vol18/p1412-gao.pdf#page=3) · [Threshold queries](https://chercheurs.lille.inria.fr/staworko/papers/staworko-vldb22.pdf#page=6) · [Datalog recursion](https://web.cs.ucla.edu/~zaniolo/papers/datalogFS.pdf#page=1)

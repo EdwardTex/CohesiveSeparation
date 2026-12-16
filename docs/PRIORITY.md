@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -134,15 +134,30 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Searches included `multilayer truss multiple thresholds triangle support`, `temporal triangles distinct vertices event instances`, `signed truss balanced unbalanced support constraints`, `multiset cover minimal feasible vectors`, `Dickson lemma finite basis`, `threshold queries count distinct`, `recursive aggregates datalog monotonic count distinct`, `twins truss decomposition` and `modular decomposition maximal clique enumeration`. The sources checked establish related definitions and techniques. The checked sources did not establish the same pair of thresholds for this fixed-graph promise. This leaves priority open, particularly for recursive database aggregates, coloured peeling, sensitivity under vertex duplication and subsequent multilayer maintenance results. The earlier abstract-only checks remain partial.
 
+<a name="peer-layers"></a>
+
+## 9. 给表单步与连续历史能否有两个任意指定的门槛？
+
+**2026-12-16。** [中文定理](PEER-LAYERS.md#result) · [English proof](../THEOREMS.md#peer-layers)。本节比较固定有限接收表、按完整事件计数、一次只在已有点对加第二种类型的模型。
+
+| 推进步骤 | 已核对的结果 | 保留或撤回的主张 |
+|---|---|---|
+| 去掉对局部判定无影响的配方，展开无环部分 | [极小向量是标准表示](#total-quota)。Bry 等在 [第 8.7 节](https://www.pms.ifi.lmu.de/publikationen/PMS-FB/PMS-FB-2007-7/PMS-FB-2007-7-foundations-query-answering.pdf#page=124)讨论非递归规则按拓扑序求值及 AC⁰ 数据复杂度 | 分层、删源点和固定深度展开都是已有工具。[语义依赖图](PEER-LAYERS.md#graph)用极小向量识别实际需要复制的部分，再界定它所需的同邻数。只把联合界与达到它的构造列为候选 |
+| 给表困难性与排除常深 | Couto 与 Fernandes 的 [Truss 电路及反馈](#online)和 [Håstad 的奇偶性下界](https://johanhastad.se/largesmalldepth.pdf#page=2) | P 完全性本身没有给出这里需要的 AC⁰ 下界。[三部接线](PEER-LAYERS.md#parallel)让每一个输入位和正确旧位都是常量或文字，验证投影需要额外检查。奇偶性工具和电路模拟不主张首创 |
+| 常深单步仍能编码矩阵查询 | [Berkholz 等，定理 1.2](https://arxiv.org/pdf/1702.06370#page=2)已有动态合取查询困难性。[Kara 等，命题 39 的推导](https://arxiv.org/pdf/2404.16224#page=14)在预处理前编码静态矩阵，另外两关系动态变化 | 固定公式低深度与动态维护困难并存已有先例。这里只复用行、矩阵、列的查询形式。[三层构造](PEER-LAYERS.md#matrix)还保持三部底图、切换对和正确旧位，负例没有旧晋升。多项式预处理下的无条件量级另用[蝴蝶网络快照](PATH-MATRIX.md#proof) |
+| 两个任意门槛及其类型数代价 | 本仓库的[单位匹配例外](COVER-FAMILY.md#matching)只区分给表全局与指定，给表指定在门槛以下仍 P 完全。[总数键定理](TOTAL-QUOTA.md#result)比较两个不同计数规则 | **候选贡献**是在**同一张表、同一键制**上同时指定两个给表问题的 AC⁰ 门槛 $p$ 与两个在线接口的常数时间门槛 $q$，任意 $1\le p\le q$ 都可达到，并给出[两项充分界间的紧约束](PEER-LAYERS.md#bound)。构造中总项冗余。没有证明一般规则上的精确分类 |
+
+**Search limits.** Searches covered `nonrecursive Datalog AC0 data complexity`, `dynamic conjunctive queries static relation OMv`, `sensitivity single modification incremental query maintenance`, `unconditional dynamic conjunctive queries cell probe lower bounds`, `parallel core truss maintenance P-complete`, `coloured triangle support graph twins` and `Håstad parity AC0`. Prior work already supplies the query pattern, constant-depth unfolding, circuit lower bound and matrix machinery. The checked sources did not give the two independently prescribed thresholds under this particular typed-star promise. A broader check should include dynamic descriptive complexity, graph substitution and parameterized sensitivity oracles. This is a priority candidate, with no claim that parallel simplicity alongside online hardness is new in general.
+
 <a name="process"></a>
 
-## 9. 复查记录与下一轮
+## 10. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) |
 | 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) |
 | 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) |
 
