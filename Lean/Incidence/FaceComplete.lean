@@ -33,9 +33,9 @@ theorem extensions (g : Ground D) (i : sub X U) (r : num D X=d) :
   rintro A B _ ⟨h,rfl⟩ ⟨v,z⟩
   rw [← attach v,z,attach h]
 
-theorem block (g : Ground D) (le : m ≤ num D U) (hw : m+1 ≤ w)
+theorem allRanks (g : Ground D) (le : m ≤ num D U) (hw : m+1 ≤ w)
     (h : U=full V) :
-    Build w m (bin (num D U) m) (fun i => if i=d then bin (num D U-d) (m-d) else 0) := by
+    Build w m (bin (num D U) m) (fun i => bin (num D U-i) (m-i)) := by
   subst U
   obtain ⟨_,L,l,u⟩ := FaceSlice.take g (full V) m
   let R := MoonBound.inside L (layer D (full V) m)
@@ -58,13 +58,22 @@ theorem block (g : Ground D) (le : m ≤ num D U) (hw : m+1 ≤ w)
       (by rw [FaceBlocks.zero]; omega) (by omega)
     exact ⟨Y,by omega,v,fun a => by have := (fits _).mp a; omega⟩
   intro X b
+  have z := (fits _).mp b
+  have c := (extensions g (U:=full V) (X:=X) (d:=num D X) (q:=m-num D X)
+    (fun _ _ => trivial) rfl).1
+  rw [show num D X+(m-num D X)=m by omega] at c
+  exact BlockTools.mono (fun _ y => ⟨(mem _).mpr y.1,y.2⟩) c
+
+theorem block (g : Ground D) (le : m ≤ num D U) (hw : m+1 ≤ w)
+    (h : U=full V) :
+    Build w m (bin (num D U) m) (fun i => if i=d then bin (num D U-d) (m-d) else 0) := by
+  obtain ⟨_,_,_,l,s⟩ := allRanks g le hw h
+  refine ⟨_,_,_,l,s.grd,s.ne,s.rows,s.width,?_⟩
+  intro X i
+  apply BlockTools.weaken _ (s.capacity X i)
   split
-  next e =>
-    have z := (fits _).mp b
-    have c := (extensions g (U:=full V) (q:=m-d) (fun _ _ => trivial) e).1
-    rw [show d+(m-d)=m by omega] at c
-    exact BlockTools.mono (fun _ y => ⟨(mem _).mpr y.1,y.2⟩) c
-  exact ⟨Fin.elim0,fun i => Fin.elim0 i,fun i => Fin.elim0 i⟩
+  next e => rw [e]; exact Nat.le_refl _
+  exact Nat.zero_le _
 
 theorem upper (le : w ≤ p) (hw : d+q+1 ≤ w) (hk : k ≤ bin (q+a) q) :
     FaceBuild.Realized p w d (d+q) k (bin (d+q+a) (d+q)) := by

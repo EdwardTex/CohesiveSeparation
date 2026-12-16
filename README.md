@@ -1,6 +1,6 @@
 # Cohesive Subgraph Complexity Theory
 
-**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [First promotion](#births) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
+**English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Papers](#papers) · [Verification](#verify)
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
@@ -23,17 +23,36 @@
 
 **How to read these contributions.** We identify results derived in this project and credit established tools such as double counting, set packing and shadow bounds separately. Priority in the literature remains to be checked. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
-**Which proofs transfer across models?** For a single insertion, use support arcs to extract required witnesses and extension arcs to identify incompatible points. Models preserving both steps share a [counting lower bound](#jump). To prove equality we [realize the witnesses in each input model](#four). Connecting them to a computation then requires separate [static, dynamic and parallel cost arguments](docs/FACE-JUMP.md#cost). The original frozen-label separation studies the reverse direction on the same incidence graph.
+**One graph, two kinds of transfer.** In the [seven encodings](docs/KEYED.md#model), follow an object to a demand, then to a distinct key, a witness and its required objects. This gives two routes through our proofs.
+
+- **Transfer a computation.** Even with cycles and duplicate witnesses, [membership in an explicit monotone system](THEOREMS.md#universal) reduces to one four-part Truss update with one maximal birth and zero losses. At bounded thresholds, size is linear in the explicit support table. Constructing that table from raw records has a separate cost.
+- **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
+
+[First promotion](#births) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
 
 <a name="births"></a>
 
 ### How many maximal cliques must appear before an old object can survive?
 
-**Our threshold theorem.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+**First promotion model.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Write $\beta_d$ when varying $d$. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+
+<a name="swaps"></a>
+
+**Our exchange theorem · Three models separate exponentially.** Set $q=1$ and let $m=d+1$ count points outside the inserted record in a full witness. Join two active witnesses when they differ by one point. Counting these exchanges gives an exact growth rate for uniform hypercliques at **every support**. In transitive tournaments the order restricts which exchanges can coexist. Even with the same maximum conflict size of three, the two growth rates differ for every $k>2$.
+
+| Model at $k=4$ | Minimum births for $m=2t$ | At $m=4$ | Reason |
+|---|---:|---:|---|
+| 3-uniform hypercliques | $10^t$ | **100** | [Two points from each group of five](docs/FACE-SWAPS.md#rigid) |
+| Transitive tournaments | $12^t$ | **144** | [Two sources force adjacent slots](docs/FACE-SWAPS.md#directed) |
+| Ordinary cliques | $16^t$ | **256** | [One point from each group of four](docs/FACE-SWAPS.md#build) |
+
+The comparison fixes $d,q,k$. The record sizes are 3, 2 and 2. Below each minimum no old object can be promoted. At the minimum, deciding a designated promotion is **P-complete even with zero losses**. These numbers count output changes. [Static, dynamic and parallel consequences](docs/FACE-SWAPS.md#cost) · [Three physical edits](scripts/check_face_swaps.py)
+
+**General law.** Delete the edited record from all faces containing it to obtain its link. Width at most $w$ means every infeasible set contains one of size at most $w$ that is already infeasible. Put $b=w-1$. For unrestricted uniform hypercliques with $2\le w\le p$, the rate $\lim_{m\to\infty}\beta_{m-1}^{1/m}$ is $\binom{k+b-1}{b}^{1/b}$. At multiples of $b$ its $m$th power is exact. For transitive tournaments with even $k$ the rate is $k\sqrt3/2$. Lean proves both lower bounds and the local uniform construction. The equality classification, limits and complexity transfers have written proofs. [English proof](THEOREMS.md#swaps) · [中文证明](docs/FACE-SWAPS.md#result)
 
 <a name="period"></a>
 
-**Our theorem · Conflict width controls the growth rate.** Remove the edited record from faces containing it. The resulting link has width at most $w$ if every infeasible set contains an infeasible subset of size at most $w$. Write $R_w(n)=w^{\lfloor n/(w-1)\rfloor}(1+n\bmod(w-1))$. For unrestricted uniform hypercliques with this width bound, $2\le w\le p$ and $2\le k\le R_w(q)$, the minimum satisfies **$\lim_{d\to\infty}\beta_d^{1/d}=w^{1/(w-1)}$**. The same law holds for ordinary cliques at width two and transitive tournaments at width three. [Theorem](docs/FACE-PERIOD.md#result) · [English proof](THEOREMS.md#period)
+**Our theorem · A common growth rate within a support range.** Write $R_w(n)=w^{\lfloor n/(w-1)\rfloor}(1+n\bmod(w-1))$. For unrestricted uniform hypercliques with this width bound, $2\le w\le p$ and $2\le k\le R_w(q)$, the minimum satisfies **$\lim_{d\to\infty}\beta_d^{1/d}=w^{1/(w-1)}$**. The same law holds for ordinary cliques at width two and transitive tournaments at width three. [Theorem](docs/FACE-PERIOD.md#result) · [English proof](THEOREMS.md#period)
 
 **When do two more ranks triple the threshold?** At $k=R_3(q)$, both transitive tournaments and width-at-most-three uniform hypercliques ($p\ge3$) have $\beta_d=R_3(d+q)$ for every $d$ at odd gaps and for $d\ge q+6$ at even gaps. For $r=7,s=10,k=6$, **81** maximal births suffice for P-complete one-step promotion in the directed model. Ordinary cliques need **256** births for promotion to be possible. [Exact ranges and complexity](docs/FACE-PERIOD.md#cost) · [Physical checks](scripts/check_face_period.py)
 
@@ -76,7 +95,7 @@
 | $w\ge d+k$ | $d+k$ | $q\ge k-1$. [Pinning argument](docs/FACE-JUMP.md#linear) |
 | $w<d+k$ | $n$ | $q\ge d+k-2$ and $2w\ge n$, with $4\mid n$ also required if $2w=n$. [Lower bound](docs/FACE-JUMP.md#jump) · [Why squares are forced](docs/FACE-JUMP.md#parity) · [Construction](docs/FACE-JUMP.md#cycles) |
 
-**Why one more birth?** When $n=2w$ and $w=2a+3$, squares cannot partition all the rows. For $d+q\ge4+6a$, [a Fano plane and squares](docs/FACE-JUMP.md#plane) attain exactly $n+1$. Fix $(p,r,s,k)=(7,10,17,4)$. Width caps 5, 6 and 7 give minima **11, 10 and 7**. [Theorem and open ranges](docs/FACE-JUMP.md#result) · [English proof](THEOREMS.md#jump) · [Lean equivalences](Lean/Incidence/FaceExact.lean) · [Physical edit test](scripts/check_face_jump.py)
+**Why one more birth?** When $n=2w$ and $w=2a+3$, squares cannot partition all the rows. For $d+q\ge4+6a$, [a Fano plane and squares](docs/FACE-JUMP.md#plane) attain exactly $n+1$. Fix $(p,r,s,k)=(7,10,17,4)$. Width caps 5, 6 and 7 give minima **11, 10 and 7**. [Theorem and open ranges](docs/FACE-JUMP.md#result) · [Costs](docs/FACE-JUMP.md#cost) · [English proof](THEOREMS.md#jump) · [Lean equivalences](Lean/Incidence/FaceExact.lean) · [Physical edit test](scripts/check_face_jump.py)
 
 <a name="four"></a>
 
@@ -305,6 +324,10 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Exchange counting.** Lower bound from an old promotion. | [FaceMean](Lean/Incidence/FaceMean.lean) · [FaceWeight](Lean/Incidence/FaceWeight.lean) · [FaceReturns](Lean/Incidence/FaceReturns.lean) · [FaceVolume](Lean/Incidence/FaceVolume.lean) · [FaceSwaps](Lean/Incidence/FaceSwaps.lean) · [Proof](docs/FACE-SWAPS.md#lower) |
+| **Local construction.** All gaps and exact multiples. | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceLayers](Lean/Incidence/FaceLayers.lean) · [Proof](docs/FACE-SWAPS.md#build) |
+| **Directed exchanges.** Count sources after fixing points. | [FaceRoute](Lean/Incidence/FaceRoute.lean) · [FaceCharge](Lean/Incidence/FaceCharge.lean) · [FaceDouble](Lean/Incidence/FaceDouble.lean) · [FaceReveal](Lean/Incidence/FaceReveal.lean) · [Proof](docs/FACE-SWAPS.md#directed) |
+| **Transitive tournaments.** Parity and the lower bound from an arc insertion. | [FaceSlot](Lean/Incidence/FaceSlot.lean) · [FaceOrder](Lean/Incidence/FaceOrder.lean) · [FaceRidge](Lean/Incidence/FaceRidge.lean) · [FaceDirectedRate](Lean/Incidence/FaceDirectedRate.lean) · [Proof](docs/FACE-SWAPS.md#directed) |
 | **Width-three lower bounds.** From promotion to the odd-depth improvement. | [FaceTernary](Lean/Incidence/FaceTernary.lean) · [FaceTight](Lean/Incidence/FaceTight.lean) · [FaceFork](Lean/Incidence/FaceFork.lean) · [FacePeriod](Lean/Incidence/FacePeriod.lean) · [Proof](docs/FACE-PERIOD.md#induction) |
 | **All widths.** Support of the product and local uniform realization. | [FaceCapacity](Lean/Incidence/FaceCapacity.lean) · [Proof](docs/FACE-PERIOD.md#blocks) |
 | **Conflict groups.** Count active rows when no group of the required size exists. | [FaceConflict](Lean/Incidence/FaceConflict.lean) · [FacePrivate](Lean/Incidence/FacePrivate.lean) · [FaceScarce](Lean/Incidence/FaceScarce.lean) · [Proof](docs/FACE-GROWTH.md#scarce) |
@@ -433,6 +456,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
 python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
@@ -471,7 +495,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [281 modules](lakefile.toml) · [1379 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [295 modules](lakefile.toml) · [1460 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

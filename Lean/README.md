@@ -8,6 +8,10 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Exchange product · 替换乘积 | [Mean](Incidence/FaceMean.lean) · [Weight](Incidence/FaceWeight.lean) · [Returns](Incidence/FaceReturns.lean) · [Volume](Incidence/FaceVolume.lean) · [Swaps](Incidence/FaceSwaps.lean) | [一般下界](../docs/FACE-SWAPS.md#lower) |
+| All supports · 任意支撑 | [Complete](Incidence/FaceComplete.lean) · [Layers](Incidence/FaceLayers.lean) | [构造与整除](../docs/FACE-SWAPS.md#build) |
+| Directed exchanges · 定向替换 | [Route](Incidence/FaceRoute.lean) · [Charge](Incidence/FaceCharge.lean) · [Double](Incidence/FaceDouble.lean) · [Reveal](Incidence/FaceReveal.lean) | [计数](../docs/FACE-SWAPS.md#directed) |
+| Insertion order · 插入位置 | [Slot](Incidence/FaceSlot.lean) · [Order](Incidence/FaceOrder.lean) · [Ridge](Incidence/FaceRidge.lean) · [DirectedRate](Incidence/FaceDirectedRate.lean) | [补弧下界](../docs/FACE-SWAPS.md#directed) |
 | Conflict width · 冲突宽度 | [FaceCapacity](Incidence/FaceCapacity.lean) · [FaceTernary](Incidence/FaceTernary.lean) | [证明](../docs/FACE-PERIOD.md#blocks) |
 | Odd depth · 奇数阶 | [FaceTight](Incidence/FaceTight.lean) · [FaceFork](Incidence/FaceFork.lean) · [FacePeriod](Incidence/FacePeriod.lean) | [证明](../docs/FACE-PERIOD.md#induction) |
 | Conflict groups · 冲突组 | [FaceConflict](Incidence/FaceConflict.lean) · [FacePrivate](Incidence/FacePrivate.lean) · [FaceScarce](Incidence/FaceScarce.lean) | [证明](../docs/FACE-GROWTH.md#scarce) |

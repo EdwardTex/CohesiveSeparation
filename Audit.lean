@@ -1,3 +1,17 @@
+import FaceMean
+import FaceWeight
+import FaceReturns
+import FaceVolume
+import FaceSwaps
+import FaceLayers
+import FaceSlot
+import FaceRoute
+import FaceCharge
+import FaceDouble
+import FaceReveal
+import FaceOrder
+import FaceRidge
+import FaceDirectedRate
 import FaceEventual
 import FaceTernary
 import FaceTight
@@ -194,6 +208,7 @@ import SilentBitruss
 #print axioms FaceFront.full
 #print axioms FaceFront.strict
 #print axioms FaceComplete.extensions
+#print axioms FaceComplete.allRanks
 #print axioms FaceComplete.block
 #print axioms FaceComplete.upper
 #print axioms FaceSpread.sameFree
@@ -348,6 +363,86 @@ import SilentBitruss
 #print axioms FaceCapacity.mono
 #print axioms FaceCapacity.build
 #print axioms FaceCapacity.upper
+#print axioms FaceMean.ones
+#print axioms FaceMean.positive
+#print axioms FaceMean.times
+#print axioms FaceMean.power
+#print axioms FaceMean.expon
+#print axioms FaceMean.order
+#print axioms FaceMean.transpose
+#print axioms FaceMean.pick
+#print axioms FaceMean.cancelPow
+#print axioms FaceMean.tangent
+#print axioms FaceWeight.pos
+#print axioms FaceWeight.ratio
+#print axioms FaceWeight.last
+#print axioms FaceWeight.dec
+#print axioms FaceWeight.lower
+#print axioms FaceWeight.common
+#print axioms FaceWeight.grow
+#print axioms FaceWeight.mean
+#print axioms FaceWeight.localMean
+#print axioms FaceReturns.empty
+#print axioms FaceReturns.down
+#print axioms FaceReturns.step
+#print axioms FaceReturns.single
+#print axioms FaceReturns.telescope
+#print axioms FaceReturns.localStep
+#print axioms FaceReturns.unit
+#print axioms FaceReturns.balance
+#print axioms FaceVolume.volume
+#print axioms FaceVolume.bound
+#print axioms FaceSwaps.select
+#print axioms FaceSwaps.shape
+#print axioms FaceSwaps.fiber
+#print axioms FaceSwaps.flow
+#print axioms FaceSwaps.width
+#print axioms FaceSwaps.localBound
+#print axioms FaceSwaps.promotion
+#print axioms FaceLayers.small
+#print axioms FaceLayers.shift
+#print axioms FaceLayers.transfer
+#print axioms FaceLayers.outside
+#print axioms FaceLayers.two
+#print axioms FaceLayers.join
+#print axioms FaceLayers.one
+#print axioms FaceLayers.build
+#print axioms FaceLayers.upper
+#print axioms FaceLayers.exactMultiple
+#print axioms FaceSlot.pivot
+#print axioms FaceSlot.difference
+#print axioms FaceSlot.commute
+#print axioms FaceSlot.parity
+#print axioms FaceRoute.square
+#print axioms FaceRoute.sides
+#print axioms FaceRoute.increments
+#print axioms FaceRoute.token
+#print axioms FaceCharge.arithmetic
+#print axioms FaceCharge.collect
+#print axioms FaceCharge.bound
+#print axioms FaceDouble.two
+#print axioms FaceDouble.target
+#print axioms FaceDouble.sizeMoves
+#print axioms FaceDouble.less
+#print axioms FaceDouble.cost
+#print axioms FaceReveal.other
+#print axioms FaceReveal.mono
+#print axioms FaceReveal.lost
+#print axioms FaceReveal.reveal
+#print axioms FaceReveal.restrict
+#print axioms FaceReveal.charge
+#print axioms FaceOrder.restore
+#print axioms FaceOrder.sideIff
+#print axioms FaceOrder.opposite
+#print axioms FaceOrder.localScore
+#print axioms FaceRidge.delta
+#print axioms FaceRidge.regroup
+#print axioms FaceRidge.incidences
+#print axioms FaceRidge.perRidge
+#print axioms FaceDirectedRate.root
+#print axioms FaceDirectedRate.bound
+#print axioms FaceDirectedRate.external
+#print axioms FaceDirectedRate.promotion
 #print axioms FaceEventual.extra
 #print axioms FaceEventual.climb
 #print axioms FaceEventual.steady

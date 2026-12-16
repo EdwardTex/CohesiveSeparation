@@ -20,6 +20,101 @@ To wire an optimum, pin any varying outside vertex. This preserves the width bou
 
 For fixed parameters, the width test is in uniform AC⁰. Check each outside set of size at most $p$ for a forbidden subset of size at most $w$ whenever it fails. The same test accepts a complete birth list as input by checking containment in a listed facet. [Lean width criterion and local lower bounds](Lean/Incidence/FaceWidth.lean) · [Numerical budget to interface and higher-rank exclusion](Lean/Incidence/FaceWidthPort.lean). These formal results take a finite ground set and the stated hypotheses. For matching local constructions see [the width thresholds](#jump). The general comparison of optima, wiring and complexity reductions are written proofs.
 
+<a name="swaps"></a>
+
+## Adjacent ranks separate three input models exponentially
+
+[中文证明](docs/FACE-SWAPS.md#result) · [Matrix](README.md#swaps) · [Reproduction](scripts/check_face_swaps.py)
+
+Insert a missing record $E$ of size $p$. Set $r=p+d$, $s=r+1$, $m=d+1$ and cap faces at size $s$. Each surviving $r$-face requires at least $k\ge2$ distinct $s$-faces whose every $r$-subset survives. Take the greatest such set. Write $\beta_d$ for the minimum number of new maximal faces, including short ones, that permits an old object to enter this set. A full new witness uses $m$ points outside $E$.
+
+**A. Uniform hypercliques.** For simple $p$-uniform hypergraphs without part restrictions, bound the [link width](#width) by $2\le w\le p$. Put $a=k-1$, $b=w-1$, $H_a(i)=\binom{a+i}{i}$ and $m=bt+u$ with $0\le u<b$. Then
+
+$$H_a(b)^{m/b}\le\beta_d\le H_a(b)^t H_a(u).$$
+
+The growth rate $\lim_{m\to\infty}\beta_{m-1}^{1/m}$ is $H_a(b)^{1/b}$ since the ratio of the bounds is bounded independently of $m$. The lower bound is attained exactly when $b\mid m$. Equality forces independent groups of size $a+b$, each contributing $b$ points per row, on the used points. For $b\ge m$ the [binomial theorem](#packing) also gives the exact price $H_a(m)$.
+
+**B. Transitive tournaments.** Insert one arc on a previously empty pair in an oriented graph without antiparallel arcs. Count transitive vertex sets. With $c=\lceil k/2\rceil$,
+
+$$(k\sqrt3/2)^m\le\beta_d\le [c(2k-c)]^{\lfloor m/2\rfloor}k^{m\bmod 2}.$$
+
+The growth rate exists for every $k$. For even $k$ it equals $k\sqrt3/2$, with exact minimum $(3k^2/4)^{m/2}$ for even $m$.
+
+**Comparison.** For $k>2$ the width-three uniform rate $\sqrt{k(k+1)/2}$ is strictly below $k\sqrt3/2$. The directed rate is at most $\sqrt{c(2k-c)}<k$. Width two gives $k^m$ exactly for ordinary cliques and, by [filtering](docs/FACE-ANCHOR.md#cut), for balanced cliques allowing one faction and simultaneous cliques with a previously absent edited pair. Thus even two models admitting the same maximum conflict size of three can have exponentially different thresholds. At $k=4$, $m=2t$, the three minima are $10^t,12^t,16^t$. We fix $d,q,k$ across models. The first uses $p=3$ and the other two use $p=2$.
+
+### Counting exchanges on the incidence graph
+
+By [extraction](docs/FACE-BRANCH.md#local), some nonempty family $C$ of maximal link faces of size $m$ has at least $k$ rows through each occurring ridge (a set of size $m-1$). Write $M=|C|$. Each row accounts for one birth. For each row $W$ and $x\in W$, choose once and for all $a$ other rows $T$ containing $W-x$. Each such exchange has $W=T-y+x$ for a unique $y\in T$.
+
+Restrict to rows containing $X$ and let $M_X$ count them. For a retained target $T$ missing $x$, let $r_X(T,x)$ count incoming exchanges dropping $x$ from a retained source. The possible $y$ are distinct points of $T\setminus X$. Since $T+x$ is forbidden, some conflict uses $x$ and at most $b$ points of $T$. Every such $y$ must belong to that conflict. For $x\notin X$ each row containing $X+x$ keeps all its choices, so
+
+$$r_X(T,x)\le b,\qquad \sum_{T\supseteq X,\ x\notin T} r_X(T,x)=aM_{X+x}.$$
+
+**Product lemma.** In every nonempty restriction,
+
+$$V_X=\prod_{T\supseteq X,\ x\notin T} H_a(r_X(T,x))\le M_X^{aM_X}.$$
+
+Induct on $n=m-|X|$. At zero there is one row and every factor is one. Fix $x\notin X$ with $N=M_{X+x}>0$. For each positive $r=r_X(T,x)$ take $r$ copies of $(a+r)/r$. The $aN$ entries sum to at most $aN+a(M_X-N)=aM_X$. By arithmetic and geometric means,
+
+$$\prod_{T:\ r>0}((a+r)/r)^r\le(M_X/N)^{aN}.$$
+
+Each pair $(T,x)$ recurs in the $n$ children obtained by fixing one $y\in T\setminus X$. Exactly $r$ children lose one source each. The others keep all sources. Since $H_a(r)/H_a(r-1)=(a+r)/r$, this gives
+
+$$V_X^n=\left(\prod_{y\notin X:\ M_{X+y}>0}V_{X+y}\right)
+\prod_{T,x:\ r_X(T,x)>0}\left(\frac{a+r_X(T,x)}{r_X(T,x)}\right)^{r_X(T,x)}.$$
+
+Apply induction and the mean bound. All $N^{aN}$ cancel, and $\sum_{x\notin X}M_{X+x}=nM_X$ proves the lemma. Now $H_a(r)^{1/r}$ decreases strictly for positive $r$ as the geometric mean of the first $r$ terms of $1+a/i$. At the root the incoming counts sum to $amM$. Therefore $H_a(b)^{amM/b}\le V_\varnothing\le M^{aM}$, proving A's lower bound for any hereditary link of bounded width.
+
+[Integer mean](Lean/Incidence/FaceMean.lean) · [Weights](Lean/Incidence/FaceWeight.lean) · [Child identity](Lean/Incidence/FaceReturns.lean) · [Induction](Lean/Incidence/FaceVolume.lean) · [Promotion bound](Lean/Incidence/FaceSwaps.lean)
+
+### Equality determines the link on used points
+
+Suppose $M^b=H_a(b)^m$. Discard unused points. Every inequality in the induction must be tight.
+
+1. All positive root counts equal $b$. Tightness of the sum in the mean bound forces every row $T$ missing a used $x$ to have $b$ sources. Their positions $S_T(x)$ together with $x$ form a conflict by the width cap. Every feasible replacement of a point of $T$ by $x$ must therefore use one of those positions, so the resulting row is active and its reverse exchange was selected. Applying this in both directions shows that each row has exactly $a$ active exchanges per point.
+2. For any distinct $x,y$, membership of $y$ in $S_T(x)$ is constant over rows containing $y$ and missing $x$. Indeed, after fixing $y$ the counts are $b-1$ or $b$. If a row contains both points, tightness in the child mean requires all these counts to be positive and equal. Otherwise their sum is zero.
+3. Join two points when some pair of rows exchanges them. By step 2 the neighbors of $x$ in any row $T$ missing it are precisely $S_T(x)$. They form a clique with $x$, since replacing two different positions separately yields two rows differing by an exchange.
+4. In a row $W$ containing $x$, exactly $a$ neighbors of $x$ lie outside $W$ by steps 1 and 3. For any such neighbor $z$, take $T=W-x+z$. Its $b$ neighbors of $x$ are $z$ and the $b-1$ neighbors inside $W$. Thus all inside neighbors are adjacent to each other and to every outside neighbor. Two outside neighbors are adjacent by comparing the two replacement rows.
+5. Each component is consequently a clique of size $a+b$, meeting each row in $b$ points. All independent choices occur by repeated exchanges. Every $b+1$ points in a component form a conflict by step 1, and every legal subset extends to a row. This determines the entire restricted link and forces $b\mid m$.
+
+If the birth count meets the real lower bound, so does $M$. Conversely use $t$ groups of capacity $b$ and, if $u>0$, one of capacity $u$. A group of capacity $i$ allows at most $i$ of its $a+i$ points. All maximal faces fill every group, and releasing any one position leaves $a+1$ choices. This proves the upper bound and attains equality at multiples.
+
+**Any rank gap.** Put $J_{a,b}(n)=H_a(b)^{\lfloor n/b\rfloor}H_a(n\bmod b)$. For $q=s-r\ge1$ and any integer $a\ge1$ such that $J_{a,b}(q)\ge k$, the same construction gives $\beta_d\le J_{a,b}(d+q)$. After fixing any occurring $d$ points, residual capacities $i_j$ sum to $q$ and give $\prod_j H_a(i_j)$ completions. Moving a unit from a smaller positive capacity to a larger one below $b$ cannot increase this product, by the decreasing successive ratios. Its minimum is thus at least $J_{a,b}(q)$. This extends the [case with one spare point](#period). [Local counts](Lean/Incidence/FaceComplete.lean) · [Construction and exact multiples](Lean/Incidence/FaceLayers.lean)
+
+### The additional restriction imposed by orientation
+
+[Filter the endpoints](docs/FACE-ANCHOR.md#cut) to obtain an external oriented graph. Minimal conflicts are missing pairs and cyclic triples. Retain **all** active exchanges, so any target still has at most two sources dropping the same point.
+
+**Adjacent insertion positions.** Let $W=A+x$ exchange to $T=A+y$. If $T$ has a second source dropping $x$, that source is $A-z+x+y$ for some $z\in A$. Now $A+x+y$ is a tournament, since that source supplies the arc between $x,y$. Maximality prevents transitivity. A cyclic triple must contain $x,y,z$, since deleting any one of the three gives a transitive row. If $x\to y$ then $y\to z\to x$. In the order of $A$, the predecessors of $x$ are those of $y$ plus exactly $z$. Indeed any other predecessor of $x$ precedes $y$ by transitivity on $A-z+x+y$. Conversely a predecessor of $y$ precedes $z$ and hence $x$. The reverse arc interchanges the roles. Thus the two insertion positions have opposite parity. [Slots](Lean/Incidence/FaceSlot.lean) · [Order proof](Lean/Incidence/FaceOrder.lean)
+
+**Upper bound on a product of scores.** Fix $X$, a retained row $W$ and $x\in W\setminus X$. Write $A=W-x$ and let $h\ge k$ be the number of rows through $A$. Count each of those targets, including $W$, with weight two, reduced to one for each of the $e$ targets having two retained sources dropping $x$. Write $U=2h-e$ and $F=2hU$. For fixed $x$, summing $U$ over the $N=M_{X+x}$ sources charges each retained target at most twice, so $\sum_W U\le 2M_X$.
+
+For each $y\in A\setminus X$, fixing $y$ leaves $h$ unchanged and increases $U$ by some $\delta_y\ge0$. Every double target loses its other source for at least one such $y$, so $\sum_y\delta_y\ge e$. With $n=m-|X|$, keep just the constant and linear terms in the expansion to obtain
+
+$$U\prod_y(U+\delta_y)\ge U^{n-1}(U+\sum_y\delta_y)\ge U^{n-1}2h.$$
+
+Consequently $F^n\le U^2\prod_y F_{X+y}$. Multiply over retained rows and their unfixed points, writing $P_X$ for their product of $F$ values. Each child factor occurs once. Induct from the empty product at $n=0$. For each $x$ with $N>0$, multiply the child bound $(2^{n-1}N)^{2N}$ by the squared mean bound $\prod_W U^2\le (2M_X/N)^{2N}$. This leaves $(2^n M_X)^{2N}$. Summing the exponents and taking the $n$th root proves $P_X\le(2^n M_X)^{2M_X}$.
+
+[Incoming counts](Lean/Incidence/FaceDouble.lean) · [Removing duplicates](Lean/Incidence/FaceReveal.lean) · [Product inequality](Lean/Incidence/FaceRoute.lean) · [Induction](Lean/Incidence/FaceCharge.lean)
+
+**Lower bound at the root.** Group the factors by ridge $A$. Split its $h$ choices by insertion parity into classes of sizes $i,j$. Only the opposite class can give double targets. Thus $U$ is at least $h+i$ and $h+j$ respectively. Since
+
+$$\frac{i}{h+i}+\frac{j}{h+j}\le\frac23$$
+
+by $(i-j)^2\ge0$, the harmonic mean of these $h$ scores is at least $3h/2$. Their geometric mean is at least as large. The geometric mean of $F$ on each ridge is therefore at least $3h^2\ge3k^2$. We get $(3k^2)^{mM}\le P_\varnothing\le(2^m M)^{2M}$, proving B's lower bound. [Regrouping](Lean/Incidence/FaceRidge.lean) · [From an arc insertion](Lean/Incidence/FaceDirectedRate.lean)
+
+**Construction and limit.** Take $\lfloor m/2\rfloor$ [cyclic tripartite blocks](docs/FACE-PACKING.md#models) with parts of sizes $c,c,k-c$. Each maximal transitive set within one block takes two points from different parts, giving $c(2k-c)$ choices. If $m$ is odd add an independent block of $k$ points. Direct all arcs between blocks forward. Each ridge has at least $k$ completions. [One block in Lean](Lean/Incidence/FaceCyclic.lean)
+
+Write $D_m=\beta_{m-1}$. Joining two optimal external graphs in this order multiplies their maximal face counts, including short ones. Their active rows combine by Cartesian product, with each ridge supported on the side where a point was removed. By the [equivalence with external optima](docs/FACE-ANCHOR.md#host), $D_{m+n}\le D_mD_n$. Set $D_0=1$ for convenience. Fix $h\ge1$, write $m=th+u$ with $0\le u<h$, and take $m$th roots of $D_m\le D_h^tD_u$. The upper limit is at most every $D_h^{1/h}$ and the lower limit at least their infimum.
+
+### Physical promotions, computational costs and proof scope
+
+For the adjacent-rank product constructions add $p$ independent parts of $k$ points, taking at most one per part, free to combine with the external link. For uniform inputs keep the $p$-records avoiding all forbidden subsets. Padding a conflict to a record detects it on every set of size at least $p$. In the directed case order the two added parts before the external graph. Choose one point per added part to form $E$, remove the record, then restore it. All ridges of full faces have at least $k$ completions afterwards. Delete one designated point from a full face through $E$. The resulting old object originally had exactly $k-1$ full completions and is now promoted. Any old face inside a new face lacks a designated point and can extend with an alternative from that part, even for short faces. Thus no maximal face is lost. The new maximal faces are precisely $E$ joined to maximal link faces.
+
+For each fixed parameter choice, the old promotion bit is constantly false below the threshold. At equality with zero losses, separate [uniform](docs/FACE-WIDTH.md#cost) and [directed](docs/FACE-ANCHOR.md#host) reductions give [P-completeness](docs/FACE-BRANCH.md#cost) for static membership and for designated or global one-step old promotion. The latter two allow the old table and complete birth list. Uniform NC decomposition would imply P = NC. Under [OMv](docs/ONLINE.md#time), online reporting excludes amortized update time $O(N^{1/2-\varepsilon})$ for fixed $\varepsilon>0$ and input size $N$ counting vertices and records, even when timing only histories with frozen old target labels. The exponential rates above measure the required output change as ranks grow.
+
+Lean proves both lower bounds from promotion, the local uniform construction for all gaps and local exactness at multiples. The equality classification, limits, composition of directed blocks, full host constructions and complexity reductions are written proofs. [Independent checks](scripts/check_face_swaps.py) cover 447 family, width and support combinations on five points, recovering all 64 equality partitions, all 59,049 oriented graphs on five points and the three physical edits at $m=k=4$. General finite minima with a partial group, directed rates for odd support and matching lower bounds above the basic capacity at $q\ge2$ remain open here.
+
 <a name="period"></a>
 
 ## How fast does the first promotion threshold grow with conflict width?
@@ -62,7 +157,7 @@ Induct on $t$. Level zero follows from the preceding bounds. If $j=0$, pinning o
 
 Take $l=3$ and $X$ empty. The resulting $M\ge2k3^t$ for $q\le2j,\ 2\cdot3^j<3k,\ t\ge j+3$ gives the third exact row with $j=a$. [Lean proof from promotion](Lean/Incidence/FacePeriod.lean)
 
-**Scope.** Lean covers the width-three lower bounds from promotion and the local uniform upper construction. The directed construction, matching of optima, limits and [complexity transfers](docs/FACE-PERIOD.md#cost) are written proofs. For each fixed parameter choice, use the [directed](docs/FACE-ANCHOR.md#host) or [uniform](docs/FACE-WIDTH.md#cost) wiring. Below the minimum, old promotion is impossible. At equality with no losses, static membership and one-step designated or global promotion are P-complete. Uniform NC decomposition implies P = NC. The [conditional OMv update bound](docs/FACE-BRANCH.md#cost) applies even with timing restricted to histories with all old target labels frozen. [Reproduction](scripts/check_face_period.py) checks small links, overlapping conflicts and two actual edits. Beyond this range the general growth rate for $w\ge3,\ k>R_w(q)$ and the optimal constants for intermediate supports remain open.
+**Scope.** Lean covers the width-three lower bounds from promotion and the local uniform upper construction. The directed construction, matching of optima, limits and [complexity transfers](docs/FACE-PERIOD.md#cost) are written proofs. For each fixed parameter choice, use the [directed](docs/FACE-ANCHOR.md#host) or [uniform](docs/FACE-WIDTH.md#cost) wiring. Below the minimum, old promotion is impossible. At equality with no losses, static membership and one-step designated or global promotion are P-complete. Uniform NC decomposition implies P = NC. The [conditional OMv update bound](docs/FACE-BRANCH.md#cost) applies even with timing restricted to histories with all old target labels frozen. [Reproduction](scripts/check_face_period.py) checks small links, overlapping conflicts and two actual edits. Beyond [adjacent ranks](#swaps), the general growth rate for $q\ge2,\ w\ge3,\ k>R_w(q)$ and the optimal constants for intermediate supports remain open.
 
 <a name="growth"></a>
 
@@ -124,7 +219,7 @@ Conversely, omit the packing from the full layer and take the downward closure o
 
 **Which graphs can realize the optimum?** For $d=q=1$ the active rows form a graph of minimum degree at least $k$. Uniform hosts with $p\ge w\ge3$ attain $\binom{k+1}2$. Ordinary graphs give a triangle-free link, hence at least $2k$ points by disjoint neighborhoods at an edge. The complete bipartite graph with sides of size $k$ attains $k^2$. For transitive tournaments in oriented graphs, the [filtered link](docs/FACE-ANCHOR.md#cut) has no transitive triangle. Each active point has $c=\lceil k/2\rceil$ neighbors in one direction forming an independent set $A$. Repeat at a point in $A$ to obtain a disjoint independent set of size $c$. Count $ck$ edges incident to $A$, then at least $c(k-c)$ more from the second set avoiding $A$. A cyclically oriented complete tripartite graph on parts $c,c,k-c$ attains $c(2k-c)$. Place the edited endpoints first in order. [Lean promotion bound](Lean/Incidence/FaceOrientation.lean) · [Lean cyclic construction](Lean/Incidence/FaceCyclic.lean)
 
-**Consequences and limits.** Below the minimum the old promotion flag is always false. At equality the [uniform](docs/FACE-WIDTH.md#cost) and [directed](docs/FACE-ANCHOR.md#host) wiring arguments preserve zero losses. Static membership and one-step promotion are P-complete, uniform NC decomposition implies P = NC, and the [online OMv exclusion](docs/FACE-BRANCH.md#cost) uses physical input size. These reductions are written proofs. The packing test need not be efficient. Its necessity beyond the density condition is open here, as is the general adjacent-rank minimum for $2<w<d+2$. [Checks from physical records](scripts/check_face_packing.py)
+**Consequences and limits.** Below the minimum the old promotion flag is always false. At equality the [uniform](docs/FACE-WIDTH.md#cost) and [directed](docs/FACE-ANCHOR.md#host) wiring arguments preserve zero losses. Static membership and one-step promotion are P-complete, uniform NC decomposition implies P = NC, and the [online OMv exclusion](docs/FACE-BRANCH.md#cost) uses physical input size. These reductions are written proofs. The packing test need not be efficient. Its necessity beyond the density condition is open here, as is the general adjacent-rank minimum for $2<w<d+2$ when $w-1\nmid d+1$ ([exact multiples](#swaps)). [Checks from physical records](scripts/check_face_packing.py)
 
 <a name="jump"></a>
 

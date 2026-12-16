@@ -1,6 +1,6 @@
 # 凝聚子图复杂度理论
 
-[English](README.md) · **中文版**　|　[原创研究](#contributions) · [首次晋升](#births) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
+[English](README.md) · **中文版**　|　[原创研究](#contributions) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [论文](#papers) · [复验](#verify)
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
@@ -23,17 +23,36 @@
 
 **如何读“原创”。** 这里标出本项目独立推导的定理与证明。双计数、集合填充和影子不等式等已有工具单独说明。学术首创性仍需文献查重。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
 
-**哪些证明能跨图型？** 对一条记录的插入，先用面关联图的支撑弧抽取必须存活的见证，再用扩张弧找出不能共存的点。只要这两步保真，就能共用[计数下界](#jump)。要证明下界可以达到，还须在原图型中[实现见证族](#four)。最后把它接到计算问题上，逐项核对[静态、动态和并行代价](docs/FACE-JUMP.md#cost)。原稿的冻结分离研究同一张图里反方向的信息损失。
+**一张图，两条跨图型证明路线。** 在[七种编码](docs/KEYED.md#model)中，从对象出发，沿需求、计数键、见证走到见证所依赖的对象。沿这些关联可以回答两个不同的问题。
+
+- **怎样搬运计算？** 即使有循环依赖和重复见证，[显式单调支撑系统的成员判定](THEOREMS.md#universal)也能归约到四部图的一次 Truss 更新，只新生一个极大团，零失效。固定有界阈值时，规模对显式支撑表线性。从原始记录生成这张表的代价另计。
+- **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
+
+[首次晋升](#births) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
 
 <a name="births"></a>
 
 ### 多少个极大团新生，才能改变一个旧对象的存活状态？
 
-**我们的门槛定理。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+**首次晋升模型。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。随 $d$ 变化时记为 $\beta_d$。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+
+<a name="swaps"></a>
+
+**原创替换定理 · 三种图型的门槛指数分离。** 取 $q=1$，令 $m=d+1$ 表示满长见证在编辑记录之外的点数。把只差一个点的活见证相连，计数这些替换，就能求出均匀超团在**任意支撑**下的增长率。传递锦标赛的次序限制了哪些替换可以同时发生。两者都允许三点冲突，但只要 $k>2$，增长率就严格不同。
+
+| 支撑 $k=4$ 时的模型 | $m=2t$ 时最少新生数 | $m=4$ 时 | 结构原因 |
+|---|---:|---:|---|
+| 三均匀超团 | $10^t$ | **100** | [每组五点取两点](docs/FACE-SWAPS.md#rigid) |
+| 传递锦标赛 | $12^t$ | **144** | [双来源迫使插入位置相邻](docs/FACE-SWAPS.md#directed) |
+| 普通团 | $16^t$ | **256** | [每组四点取一点](docs/FACE-SWAPS.md#build) |
+
+比较时固定 $d,q,k$，三种记录的大小分别为 3、2、2。低于各自门槛，旧对象不可能晋升。恰好达到门槛，即使零失效，指定旧对象的晋升判定也已 **P 完全**。表中数字衡量极大面输出的变化量。[静态、动态与并行推论](docs/FACE-SWAPS.md#cost) · [三次实体插入复验](scripts/check_face_swaps.py)
+
+**一般公式。** 从包含编辑记录的面中去掉该记录，得到链接。若每个不可行集都含一个至多 $w$ 点的不可行子集，称宽度至多 $w$。令 $b=w-1$。对无分部限制、宽度至多 $w$ 的均匀超团，$2\le w\le p$ 时，增长率 $\lim_{m\to\infty}\beta_{m-1}^{1/m}$ 为 $\binom{k+b-1}{b}^{1/b}$。当 $b\mid m$ 时，其 $m$ 次方就是精确值。对传递锦标赛，偶数 $k$ 时增长率为 $k\sqrt3/2$。Lean 核验了两个下界和局部均匀构造。等号分类、极限和复杂度归约有纸笔证明。[English proof](THEOREMS.md#swaps) · [中文证明](docs/FACE-SWAPS.md#result)
 
 <a name="period"></a>
 
-**原创定理 · 局部冲突宽度决定增长率。** 从包含编辑记录的面中去掉该记录，得到链接。若每个不可行集都含一个至多 $w$ 点的不可行子集，称宽度至多 $w$。记 $R_w(n)=w^{\lfloor n/(w-1)\rfloor}(1+n\bmod(w-1))$。对无分部限制、链接宽度至多 $w$ 的均匀超团，取 $2\le w\le p,\ 2\le k\le R_w(q)$，有 **$\lim_{d\to\infty}\beta_d^{1/d}=w^{1/(w-1)}$**。普通团取宽度二，传递锦标赛取宽度三，也服从这个公式。[定理](docs/FACE-PERIOD.md#result) · [English proof](THEOREMS.md#period)
+**原创定理 · 一段支撑区间内的共同增长率。** 记 $R_w(n)=w^{\lfloor n/(w-1)\rfloor}(1+n\bmod(w-1))$。对无分部限制、链接宽度至多 $w$ 的均匀超团，取 $2\le w\le p,\ 2\le k\le R_w(q)$，有 **$\lim_{d\to\infty}\beta_d^{1/d}=w^{1/(w-1)}$**。普通团取宽度二，传递锦标赛取宽度三，也服从这个公式。[定理](docs/FACE-PERIOD.md#result) · [English proof](THEOREMS.md#period)
 
 **什么时候升两阶恰好乘三？** 取 $k=R_3(q)$，传递锦标赛和链接宽度至多三的均匀超团（$p\ge3$）均满足 $\beta_d=R_3(d+q)$，奇数阶差适用于所有 $d$，偶数阶差适用于 $d\ge q+6$。例如 $r=7,s=10,k=6$ 时，定向图新生 **81** 个极大面就能使一步晋升判定达到 P 完全，普通图至少要新生 **256** 个才可能晋升。[适用范围与复杂度](docs/FACE-PERIOD.md#cost) · [实体复验](scripts/check_face_period.py)
 
@@ -76,7 +95,7 @@
 | $w\ge d+k$ | $d+k$ | 当且仅当 $q\ge k-1$。[逐点计数](docs/FACE-JUMP.md#linear) |
 | $w<d+k$ | $n$ | 当且仅当 $q\ge d+k-2$ 且 $2w\ge n$，其中 $2w=n$ 时还需 $4\mid n$。[下界](docs/FACE-JUMP.md#jump) · [四圈的必要性](docs/FACE-JUMP.md#parity) · [达到构造](docs/FACE-JUMP.md#cycles) |
 
-**为什么相差一个？** 当 $n=2w$ 且 $w=2a+3$ 时，四圈无法覆盖全部行。若 $d+q\ge4+6a$，[Fano 平面与四圈](docs/FACE-JUMP.md#plane)恰好用 $n+1$ 行。固定 $(p,r,s,k)=(7,10,17,4)$，宽度上限从 5 到 6 再到 7，精确门槛依次为 **11、10、7**。[完整定理与未解区间](docs/FACE-JUMP.md#result) · [English](THEOREMS.md#jump) · [Lean 充要条件](Lean/Incidence/FaceExact.lean) · [实际编辑复验](scripts/check_face_jump.py)
+**为什么相差一个？** 当 $n=2w$ 且 $w=2a+3$ 时，四圈无法覆盖全部行。若 $d+q\ge4+6a$，[Fano 平面与四圈](docs/FACE-JUMP.md#plane)恰好用 $n+1$ 行。固定 $(p,r,s,k)=(7,10,17,4)$，宽度上限从 5 到 6 再到 7，精确门槛依次为 **11、10、7**。[完整定理与未解区间](docs/FACE-JUMP.md#result) · [三轴代价](docs/FACE-JUMP.md#cost) · [English](THEOREMS.md#jump) · [Lean 充要条件](Lean/Incidence/FaceExact.lean) · [实际编辑复验](scripts/check_face_jump.py)
 
 <a name="four"></a>
 
@@ -305,6 +324,10 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **替换计数。** 从旧对象晋升到乘积下界。 | [FaceMean](Lean/Incidence/FaceMean.lean) · [FaceWeight](Lean/Incidence/FaceWeight.lean) · [FaceReturns](Lean/Incidence/FaceReturns.lean) · [FaceVolume](Lean/Incidence/FaceVolume.lean) · [FaceSwaps](Lean/Incidence/FaceSwaps.lean) · [证明](docs/FACE-SWAPS.md#lower) |
+| **局部构造。** 任意阶差及整除时的精确值。 | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceLayers](Lean/Incidence/FaceLayers.lean) · [证明](docs/FACE-SWAPS.md#build) |
+| **定向替换。** 固定点后重算来源。 | [FaceRoute](Lean/Incidence/FaceRoute.lean) · [FaceCharge](Lean/Incidence/FaceCharge.lean) · [FaceDouble](Lean/Incidence/FaceDouble.lean) · [FaceReveal](Lean/Incidence/FaceReveal.lean) · [证明](docs/FACE-SWAPS.md#directed) |
+| **传递锦标赛。** 插入位置奇偶性与补弧晋升下界。 | [FaceSlot](Lean/Incidence/FaceSlot.lean) · [FaceOrder](Lean/Incidence/FaceOrder.lean) · [FaceRidge](Lean/Incidence/FaceRidge.lean) · [FaceDirectedRate](Lean/Incidence/FaceDirectedRate.lean) · [证明](docs/FACE-SWAPS.md#directed) |
 | **宽度三下界。** 从旧对象晋升到奇数阶的加强界。 | [FaceTernary](Lean/Incidence/FaceTernary.lean) · [FaceTight](Lean/Incidence/FaceTight.lean) · [FaceFork](Lean/Incidence/FaceFork.lean) · [FacePeriod](Lean/Incidence/FacePeriod.lean) · [证明](docs/FACE-PERIOD.md#induction) |
 | **任意宽度。** 分组乘积的支撑与局部均匀超图实现。 | [FaceCapacity](Lean/Incidence/FaceCapacity.lean) · [证明](docs/FACE-PERIOD.md#blocks) |
 | **冲突组。** 缺少完整冲突组时的外点数与活行数。 | [FaceConflict](Lean/Incidence/FaceConflict.lean) · [FacePrivate](Lean/Incidence/FacePrivate.lean) · [FaceScarce](Lean/Incidence/FaceScarce.lean) · [证明](docs/FACE-GROWTH.md#scarce) |
@@ -433,6 +456,7 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
 python3 -B scripts/check_face_growth.py
 python3 -B scripts/check_face_packing.py
@@ -471,7 +495,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [281 个模块](lakefile.toml) · [1379 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [295 个模块](lakefile.toml) · [1460 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

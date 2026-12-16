@@ -6,6 +6,8 @@
 
 **固定支撑和最大面阶。** 此时改问旧对象能否进入第 $k$ 层。[普通图](docs/FACE-CUBE.md#result)在 $r-2\ge5,\ 2\le k\le 2^{s-r}$ 时最少需要 $2^{r-2+\lceil\log_2 k\rceil}$ 个新生面。[多部图](docs/FACE-KERNEL.md#result)固定 $p,s-r,k$ 后，最小值最终每阶乘 $\lceil k^{1/(s-r)}\rceil$。这些值直接代入[三个复杂度维度的分界](docs/RANK-ISOLATION.md#theorem)。
 
+**同样允许三点冲突，增长率也会分开。** 固定 $s=r+1,\ m=r-p+1$，取 $k>2$。沿关联图的共同子面计数[单点替换](docs/FACE-SWAPS.md#lower)，三均匀超团的首次晋升门槛增长率为 $\sqrt{k(k+1)/2}$。传递锦标赛受[插入位置限制](docs/FACE-SWAPS.md#directed)，至少为 $k\sqrt3/2$，偶数 $k$ 取等。普通团为 $k$。当 $k=m=4$ 时依次恰需 **100、144、256** 个新生极大面。[三轴代价](docs/FACE-SWAPS.md#cost) · [Lean 定向下界](Lean/Incidence/FaceDirectedRate.lean) · [实体复算](scripts/check_face_swaps.py)
+
 **固定支撑，比较局部冲突宽度。** 对宽度至多 $w$ 的无分部均匀超团，$2\le w\le p,\ 2\le k\le R_w(q)$ 时，[增长率](docs/FACE-PERIOD.md#result)为 $w^{1/(w-1)}$。普通团和传递锦标赛分别适用宽度二与三的公式。取 $r=7,s=10,k=6$，一步晋升的精确分界依次为 **256、81**。[结构证明](docs/FACE-PERIOD.md#tight) · [Lean](Lean/Incidence/FacePeriod.lean) · [三个复杂度轴](docs/FACE-PERIOD.md#cost)
 
 **没有预设分部的普通图也会稳定。** 固定 $q=s-r,k$，任意支撑下最少新生数最终每阶乘 $c=\lceil k^{1/q}\rceil$。[冲突图证明](docs/FACE-GROWTH.md#groups)给出[固定阶优化](docs/FACE-GROWTH.md#kernel)。[阶差二的闭式](docs/FACE-GROWTH.md#two)与多部图仅在支撑五分开，普通图为 $5\cdot3^{r-2}$，多部图最终为 $6\cdot3^{r-2}$。[模型迁移和证据范围](docs/FACE-GROWTH.md#audit) · [复验](scripts/check_face_growth.py)
@@ -245,7 +247,7 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 ## 仍需闭合的缺口
 
-[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图](docs/FACE-GROWTH.md#result)已得到所有固定支撑的最终增长率。最早稳定起点、部分小阶精确值和 $q\ge3$ 时[两段区间](docs/FACE-GROWTH.md#closed)以外的一般闭式仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面和粘合构造，推广[二项式支撑的逐阶新增量](docs/FACE-PACKING.md#rigid)。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。[相邻阶](docs/FACE-PACKING.md#rigid)已得到 $w\ge d+2$ 的一般公式。尚需求 $2<w<d+2$ 的一般精确值，并检验[填充压缩](docs/FACE-PACKING.md#audit)能否越过密度条件。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
+[顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图](docs/FACE-GROWTH.md#result)已得到所有固定支撑的最终增长率。最早稳定起点、部分小阶精确值和 $q\ge3$ 时[两段区间](docs/FACE-GROWTH.md#closed)以外的一般闭式仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面和粘合构造，推广[二项式支撑的逐阶新增量](docs/FACE-PACKING.md#rigid)。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。[相邻阶](docs/FACE-PACKING.md#rigid)已得到 $w\ge d+2$ 的一般公式。对 $2\le w\le p$，[替换定理](docs/FACE-SWAPS.md#result)给出任意支撑下的均匀增长率及 $w-1\mid d+1$ 时的精确值。尚需求 $2<w<d+2$ 且 $w-1\nmid d+1$ 时的一般精确值、传递锦标赛奇数支撑下的增长率，并检验[填充压缩](docs/FACE-PACKING.md#audit)能否越过密度条件。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，在[单位速率定长滑窗](docs/SLIDE.md#result)基础上分类中间增长半径，分析输入速率与更新代价之间的关系。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。

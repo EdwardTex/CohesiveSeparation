@@ -65,6 +65,15 @@ def check(path):
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
         require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('Mean', 'Weight', 'Returns', 'Volume', 'Swaps', 'Complete', 'Layers',
+                  'Slot', 'Route', 'Charge', 'Double', 'Reveal', 'Order', 'Ridge', 'DirectedRate')}
+                <= evidence
+                and {f'docs/FACE-SWAPS.md#{section}' for section in
+                     ('lower', 'rigid', 'build', 'directed')} <= evidence
+                and {'#swaps', 'THEOREMS.md#swaps', 'docs/FACE-SWAPS.md#result',
+                     'docs/FACE-SWAPS.md#cost', 'scripts/check_face_swaps.py'} <= set(all_links),
+                f'{path} missing exchange proof or directed rate')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Capacity', 'Ternary', 'Tight', 'Fork', 'Period')} <= evidence
                 and {'docs/FACE-PERIOD.md#blocks', 'docs/FACE-PERIOD.md#induction'} <= evidence
                 and {'THEOREMS.md#period', 'docs/FACE-PERIOD.md#result',
