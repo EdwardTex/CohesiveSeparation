@@ -5,6 +5,8 @@ defaultTargets = [
   "SplitHub",
   "UnitSwitch",
   "FrozenSwitch",
+  "EventStar",
+  "EventGate",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1385,4 +1387,12 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "FrozenSwitch"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EventStar"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EventGate"
 srcDir = "Lean/Incidence"

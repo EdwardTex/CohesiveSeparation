@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [本轮定理](FROZEN-PRODUCT.md#result) · [English proof](../THEOREMS.md#frozen-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-16 首轮核查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -55,10 +55,32 @@ The one-change implication follows from Zhou et al. The exact extremum under sim
 
 The closest dynamic predecessor already gives circuit reductions, lower bounds and a feedback construction for ordinary trusses. Our candidate is the exact peer threshold for fixed third-vertex quotas over all productive non-universal tables, under a fixed underlying graph, one new type per update and the stated charging rules. The single-update trichotomy is a separate candidate.
 
+<a name="events"></a>
+
+## 4. 事件三元组与全程固定底图
+
+**2026-12-16，选题与证明后复查。** 先核对事件身份，再以实际用到的同窗、允许同时、重数一变二、旧位、同邻和计费限制复查。完整证明见[中文版](EVENT-PRODUCT.md#result)和[英文版](../THEOREMS.md#event-product)。
+
+| 被比较的命题 | 证据和判断 |
+|---|---|
+| 一条时间边按可用的两条事件计数 | Oettershagen, Konstantinidis and Italiano，[定义 3 及引理 2](https://arxiv.org/pdf/2309.11843#page=4) 已明确定义。一个窗口含全部日期时正是全收表。重数相乘是直接双计数，不主张为新模型。 |
+| 维护时间跨度受限的 Truss | Hu 等，[动态索引版定义 3–4](https://arxiv.org/pdf/2606.11582#page=3) 对聚合边按合格点三元组计数。同一窗口中翻倍一对不改变其三角形集合，却能改变事件计数的成员位。两篇工作的“支撑”不能互换。 |
+| 单步判定的 P 困难性 | [Couto–Fernandes 命题 4 与图 8](https://arxiv.org/pdf/2509.13584#page=15)及本仓库[三覆盖点](HUBS.md#hard)、[局部事件核](TIME-KEYS.md#link)均为先行工具。该图的双线代表一个子图。单快照困难性直接包含普通图情形。一般插入可新建点对，[事件计数的 L 完全性](TIME-KEYS.md#result)针对全局、带旧位和一个同邻点。 |
+| 同一编辑、同一支撑二、同一旧位输入的两种读出 | **候选。** 全收表只给已有对加第二种类型，[全局充要条件](EVENT-PRODUCT.md#local)甚至不需要同邻点，指定晋升[给一位同邻点仍 P 完全](EVENT-PRODUCT.md#parallel)。支撑至少三时，给 $B-1$ 位同邻点和旧位仍可让任一旧晋升读出电路值。 |
+| 固定图上的在线门槛 | **候选。** [非全收表](EVENT-PRODUCT.md#transfer)的贡献是对既有宿主证明两种键等效。[全收表](EVENT-PRODUCT.md#result)的支撑二门槛为全局 0、成员 2，支撑至少五时二者同为 $B$。普通增量下界和矩阵查询形式的来源见[前节](#online)。支撑三、四的全局值未定。 |
+
+**Search scope.** Searches included `temporal truss maintenance event triangle decomposition`, `multigraph truss decomposition parallel edges multiplicity`, `weighted triangle support product`, `P-complete weighted core truss temporal graph` and `truss maintenance twins temporal OMv`. The event definition and multiplicity identity are established or immediate. The candidate statements distinguish a second event on an existing edge, a supplied old level, the promised peers and the charged output. A broader audit of weighted multigraph variants and dynamic recursive queries remains open.
+
 <a name="process"></a>
 
-## 4. 复查记录与下一轮
+## 5. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
-后续每批结果应在**选定命题时**记录最接近的定理、参数和反例风险，在**得到证明时**按实际有效的最弱前提重新检索，并在**汇总发布时**同步更新本表、引用与首页标签。若已有命题直接覆盖，保留复现和形式化，把首创性表述撤掉。优先追踪单调递归查询、重复层记录和仅插入更新的交叉工作，并把其他尚未分项核对的矩阵命题逐批纳入。
+| 研究阶段 | 同步核查项 | 本轮记录 |
+|---|---|---|
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) |
+| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [审计范围](EVENT-PRODUCT.md#scope) |
+
+若已有命题直接覆盖，保留复现和形式化，把首创性表述撤掉。优先追踪单调递归查询、重复层记录和仅插入更新的交叉工作，并把其他尚未分项核对的矩阵命题逐批纳入。

@@ -46,6 +46,8 @@ import PairRelay
 import SplitHub
 import UnitSwitch
 import FrozenSwitch
+import EventStar
+import EventGate
 import PairShadow
 import PairClass
 import PairLift
@@ -2364,3 +2366,17 @@ import SilentBitruss
 #print axioms FrozenSwitch.strict
 #print axioms FrozenSwitch.gate
 #print axioms FrozenSwitch.missing
+
+#print axioms EventStar.raw
+#print axioms EventStar.fill
+#print axioms EventStar.undo
+#print axioms EventStar.rise
+
+#print axioms EventGate.terminal
+#print axioms EventGate.leaf
+#print axioms EventGate.ring
+#print axioms EventGate.cell
+#print axioms EventGate.force
+#print axioms EventGate.product
+#print axioms EventGate.bases
+#print axioms EventGate.lift

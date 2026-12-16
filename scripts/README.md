@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Full event triples · 事件三元组 | [Thresholds](../docs/EVENT-PRODUCT.md#result) · [Review](../docs/PRIORITY.md#events) | [Physical hosts](event_product.py) · [Exhaustive edits, circuits and streams](check_event_product.py) |
 | Fixed graph histories · 全程冻结 | [Thresholds](../docs/FROZEN-PRODUCT.md#result) · [Review](../docs/PRIORITY.md#online) | [Physical hosts](frozen_product.py) · [Prefix and probe tests](check_frozen_product.py) |
 | Selective triangles · 支撑二与冻结 | [Classification](../docs/PAIR-CLASSES.md#result) · [Frozen graph](../THEOREMS.md#pair-classes) | [Classifier](pair_classes.py) · [Physical checks](check_pair_classes.py) |
 | Receiver rules · 选择性支撑 | [Classification](../docs/ROOTED.md#result) · [One birth](../THEOREMS.md#rooted) | [Tables and hosts](rooted.py) · [Fixed points and physical checks](check_rooted.py) |

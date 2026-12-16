@@ -9,14 +9,14 @@ from pair_classes import classify
 from rooted import expand
 
 
-def peel(present, triangles, k):
+def peel(present, triangles, k, *, events=False):
     live = present
     while True:
         supplies = defaultdict(set)
         for tri, receivers in triangles:
             if all(r in live for r in tri):
                 for e, w in receivers:
-                    supplies[e].add(w)
+                    supplies[e].add(tri if events else w)
         nxt = {e for e, keys in supplies.items() if len(keys) >= k}
         if nxt == live:
             return live
@@ -43,6 +43,7 @@ def run(table, alphabet, k, matrix, transpose=False):
         present = initial | {host.edits[s] for s in active}
         hit = any((0, i) in active and (1, j) in active for i, j in matrix)
         live = peel(present, triangles, k)
+        assert live == peel(present, triangles, k, events=True), (kind, k, active)
         assert host.permanent <= live
         if k >= 2:
             assert (host.probe in live) == hit, (kind, k, active, hit)

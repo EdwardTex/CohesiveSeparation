@@ -108,7 +108,7 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 
 下面按证明依赖展开。每个新的跨模型推论都应说明一次操作要改几条原记录、是否保留同邻点、是否保留冻结承诺、读出的究竟是哪一个位。
 
-**把冻结分离放在一张图的两个读数上。** 固定所有无类型面，只改变某个面上的可选记录。扩张关系逐项不变，支撑关系却可改变。从[最低层晋升](PAIR-CLASSES.md#first)到[带固定键的局部 Core](PAIR-CLASSES.md#link)，再到[游走压缩](PAIR-CLASSES.md#walk)或[反馈电路](PAIR-CLASSES.md#feedback)，同一条证明链给出[冻结分类](PAIR-CLASSES.md#frozen)。[全程冻结的在线门槛](FROZEN-PRODUCT.md#result)已覆盖分层规则与反馈规则。下一步检验完整三元组计数和多个接收配额。
+**把冻结分离放在一张图的两个读数上。** 固定所有无类型面，只改变某个面上的可选记录。扩张关系逐项不变，支撑关系却可改变。从[最低层晋升](PAIR-CLASSES.md#first)到[带固定键的局部 Core](PAIR-CLASSES.md#link)，再到[游走压缩](PAIR-CLASSES.md#walk)或[反馈电路](PAIR-CLASSES.md#feedback)，同一条证明链给出[冻结分类](PAIR-CLASSES.md#frozen)。[全程冻结的在线门槛](FROZEN-PRODUCT.md#result)已覆盖分层规则与反馈规则。换成[完整事件三元组](EVENT-PRODUCT.md#result)时，支撑二的全收表让全局与指定成员分离。[行列 Core](EVENT-PRODUCT.md#parallel)还可在同一组中心的邻域实现，得到单步 P 完全性。
 
 **先确定贡献方向，再判断递归。** [接收者定理](ROOTED.md#result)允许同一个见证只向部分子记录贡献。单位支撑时删掉内部可自足的接收位置，在类型图上数每条规则留在本分量的依赖位置。这个数同时解释可达性与分叉计算。[只新生一个极大团](ROOTED.md#pin)时，只有能从新增见证回到其接收者的分量参与试算。
 
@@ -190,7 +190,7 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 | 固定对象型，多项需求 | [三条精确分界](SHARP.md)覆盖任意均匀秩，[困难侧](ATTAIN.md)允许多项正需求和给定旧表 | [一次和两次变化判定已分开](ATTAIN.md#query)。若 U<V，确定全冻结流上的在线时间，处理分项增长且每项仅增加一个点的指定查询 |
 | 多种对象型或输入受限 | [二部图](BISTREAM.md)要求岸内完全，逐部支撑还因部对而异 | [逐部向量隔离](PART-BUDGET.md#result)已处理任意正 Truss 向量。[高阶分类](PART-LINK.md#result)已确定乘积取等条件和有限计算门槛。[跨多阶缺额](GAP-SHORT.md#star)已覆盖全 1 无全色面。[非单位配额](QUOTA.md#result)已有有限算法。下一步求普通图奇偶环族的最优值。 |
 | 有向、多部、符号 | [有向投影](../ATLAS.md#directed)、[多部阈值](POSITIVE.md)、[单边](RESIGN.md)与[批量改号](BATCH-CAP.md#upper)已有构造 | [带键投影](TAG-CHANNELS.md#anchor)与[环流分类](ROLE-CONE.md#result)分别保持真实插入。下一步比较任意角色配额与外部标签同时存在时的必要条件 |
-| 类型与重复支撑 | [兼容表分类](TIME-KEYS.md#chain)统一时序与符号的局部核，[一次新生](TIME-KEYS.md#online)连接动态分离 | 将[固定底图的在线定理](FROZEN-PRODUCT.md#result)推广到多配额和完整三元组计数 |
+| 类型与重复支撑 | [兼容表分类](TIME-KEYS.md#chain)统一时序与符号的局部核，[一次新生](TIME-KEYS.md#online)连接动态分离 | 解决[完整事件三元组](EVENT-PRODUCT.md#grid)全收表支撑三、四的全局缺口，再推广到多配额 |
 | 时间与非包含型见证 | [事件与区间](TEMPORAL.md)、[交集三角形](UNIFORM.md#intersection)需要保留时间或相交关系 | [定长滑窗](SLIDE.md#result)已给出同一聚合面图、不同层号。下一步处理有限速率和增长半径的折中 |
 | 从冻结反推极大解 | [无向精确极值](../paper/main.pdf)、[超图三重冻结](UNIFORM-SEAL.md)、[混合编辑枚举](NET.md) | 对同一组阶数给出冻结下新生与失效的极值、单侧枚举延迟与计数归约 |
 
