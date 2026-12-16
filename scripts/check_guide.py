@@ -56,6 +56,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'sparse-stream':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'SPARSE-STREAM.md#{key}' for key in
+                         ('result', 'history', 'index', 'stars', 'trade', 'hosts', 'lower', 'scope')}
+                        <= set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing comparison for bounded edit histories')
             if match[1] == 'contact-filters':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'CONTACT-FILTERS.md#{key}' for key in
@@ -168,6 +174,18 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/SPARSE-STREAM.md#{label}' for label in
+                 ('result', 'history', 'index', 'stars', 'trade', 'hosts', 'lower', 'scope')}
+                <= set(all_links) and {'#sparse-stream', 'THEOREMS.md#sparse-stream',
+                    'docs/PRIORITY.md#sparse-stream', 'scripts/sparse_stream.py',
+                    'scripts/sparse_hosts.py', 'scripts/check_sparse_stream.py'} <= set(all_links)
+                and {f'Lean/Incidence/Sparse{mod}.lean' for mod in
+                     ('History', 'Mask', 'Stars', 'Middle', 'Ice', 'Matrix', 'Budget')}
+                <= set(all_links), f'{path} missing bounded edit evidence')
+        require(all('docs/SPARSE-STREAM.md#' in r[3]
+                    and 'docs/SPARSE-STREAM.md#trade' in r[4]
+                    and 'docs/PRIORITY.md#sparse-stream' in r[5] for r in cells),
+                f'{path} missing edit history links in the Clique matrix')
         require({f'docs/TREE-PROBES.md#{label}' for label in
                  ('result', 'upper', 'lower', 'graph', 'rows', 'scope')}
                 <= set(all_links) and {'#tree-probes', 'THEOREMS.md#tree-probes',
@@ -634,6 +652,16 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/SPARSE-STREAM.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="sparse-stream"></a>', 1)[1].split('<a name="contact-filters"></a>', 1)[0]
+        require(all(k in body for k in (r'(p\Delta)^2', 'L=0', 'Bitruss', 'OMv',
+                r'N^{1/2-\epsilon}', 'K=3', r'K\ge4', r'u+q\ge1', r'u\ge1/2', r'q\ge1')),
+                f'{name} missing history bound, freeze or online interface')
+        if not name.startswith('README'):
+            require(all(k in body for k in ('D=4n+10', 'p^{m-1}', '2n+4', '2n+2+h_j',
+                    r'N^{1-\epsilon}', 'AC⁰', 'TC⁰')), f'{name} missing proof parameters')
     for name in ('README.md', 'README.zh.md', 'docs/CONTACT-FILTERS.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -832,7 +860,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

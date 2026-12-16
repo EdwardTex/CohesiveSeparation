@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-16 更新至有限编辑历史。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -292,17 +292,34 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Searched public papers for `hypergraph truss hyper-triangle support decomposition`, `weighted h-motifs exact intersection sizes Venn`, `hypergraph decomposition intersection bounds` and `loose triangles hypergraph truss padding`. Checked definitions and the different counting tasks above. Related work on set systems with prescribed intersections, private extensions and degree regularization may use different terminology. The comparison does not certify priority or exclude independent constructions. Recheck dynamic motif maintenance and reductions preserving core profiles before submission.
 
+<a name="sparse-stream"></a>
+
+## 19. 有限编辑历史与二部团的三、四门槛
+
+**2026-12-16。** [中文命题](SPARSE-STREAM.md#result) · [English proof](../THEOREMS.md#sparse-stream)。核查从局部读数、极大解生成、历史长度和条件指数四条线进行。以下“候选贡献”均指有明确限制的命题组合。
+
+| 证明环节 | 最接近的材料 | 本轮判断 |
+|---|---|---|
+| 先定位新生与失效 | Das 等 [DynamicBC 定理 3、引理 1](https://arxiv.org/pdf/1707.08272#page=3)及[引理 2](https://arxiv.org/pdf/1707.08272#page=4)在新边邻域枚举极大二部团变化。项目已有[闭合公式](BIPARTITE.md#closures)与[停止条件](BISTREAM.md#membership) | 端点邻域局部化、删点和中间矩形对应归为已知或直接推论。本文允许空岸。[令所有非平凡阈值保持不变](SPARSE-STREAM.md#stars)导出每点至多两次编辑，进而能把全程扫描费摊给每个合法前缀 |
+| 再反查匹配的指数计数 | [Attribute Selection using Contranominal Scales 引理 1](https://arxiv.org/pdf/2106.10978#page=4)将二部诱导匹配对应到补关系的 contranominal scale。[Null Models for Formal Contexts](https://www.mdpi.com/2078-2489/11/3/135)说明此类概念数呈指数增长。另见项目[两快照编辑度](EDIT-DEGREE.md#charge) | 匹配选点与指数增长是已知工具。**候选贡献**为[回到最早入选编辑](SPARSE-STREAM.md#history)，把每一步预算变成任意当前面内编辑数的界，再用[短掩码及失效修复](SPARSE-STREAM.md#index)替代同邻代表。固定参数多项式预处理是关键 |
+| 比对条件指数与代价口径 | [Kara 等命题 4](https://arxiv.org/pdf/1804.02780#page=3)对三角形计数已有更新 $1/2$ 与读出 $1$ 的联合障碍。[Henzinger 等定理 2.7](https://arxiv.org/pdf/1511.06773#page=14)提供矩形 OuMv 工具，[Pătraşcu 定理 2](https://arxiv.org/pdf/1010.3783#page=4)提供网络路径下界 | 指数、轻重分类和回滚不主张首创。[前缀计费](SPARSE-STREAM.md#trade)给出只读时收费与立即报告的不同上界，和[一新生矩形实例](SPARSE-STREAM.md#hosts)合用才得到这里的可行域 |
+| 最后检查冻结承诺 | [Couto 与 Fernandes 命题 6](https://arxiv.org/pdf/2509.13584#page=19)以二部核为动态计算目标，项目[两新生行构造](FACET-ROWS.md#rectangle)已给局部增否下界 | **候选贡献**为[正则矩阵与不同观察接口](SPARSE-STREAM.md#hosts)在零失效、核及旧 Bitruss 层号同时冻结时实现三与四两个门槛。[抽样与承诺外处理](SPARSE-STREAM.md#lower)避免额外假设唯一命中。这里只主张条件下界，形式化范围见[审计](SPARSE-STREAM.md#scope) |
+
+**Search limits.** Searched public sources for `dynamic maximal bicliques count per vertex`, `formal concept lattice contranominal scale induced matching`, `dynamic enumeration maximal bicliques single edge insertion`, `unique witness OMv` and `conditional lower bounds maintaining triangle count`. Checked the statements above. Further checks should cover incremental concept lattice algorithms with single-incidence changes, dynamic query evaluation under integrity constraints and unpublished work on bounded-output streams. No absolute priority claim follows.
+
 <a name="process"></a>
 
-## 19. 复查记录与下一轮
+## 20. 复查记录与下一轮
+
+**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。以[本轮复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) · [三个读数](#tree-probes) · [局部参与数](#facet-rows) · [交集形状](#contact-filters) |
-| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) · [源对](MIXED-PORTS.md#online) · [查询下界](TREE-PROBES.md#lower) · [二部反例](FACET-ROWS.md#rectangle) · [接触限制](CONTACT-FILTERS.md#limit) |
-| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) · [树上审计](TREE-PROBES.md#scope) · [单新生审计](FACET-ROWS.md#scope) · [交集形状审计](CONTACT-FILTERS.md#scope) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) · [三个读数](#tree-probes) · [局部参与数](#facet-rows) · [交集形状](#contact-filters) · [局部读数](#sparse-stream) |
+| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) · [源对](MIXED-PORTS.md#online) · [查询下界](TREE-PROBES.md#lower) · [二部反例](FACET-ROWS.md#rectangle) · [接触限制](CONTACT-FILTERS.md#limit) · [隔离承诺](SPARSE-STREAM.md#lower) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) · [树上审计](TREE-PROBES.md#scope) · [单新生审计](FACET-ROWS.md#scope) · [交集形状审计](CONTACT-FILTERS.md#scope) · [历史审计](SPARSE-STREAM.md#scope) |
 
 [导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献的对照节，另查本轮候选标记与检索边界。论文是否直接蕴含命题仍需核对原文。
 

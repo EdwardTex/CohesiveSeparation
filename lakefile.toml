@@ -47,6 +47,13 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "SparseHistory",
+  "SparseMask",
+  "SparseStars",
+  "SparseMiddle",
+  "SparseIce",
+  "SparseMatrix",
+  "SparseBudget",
   "ContactTest",
   "ContactGeometry",
   "ContactScale",
@@ -1700,4 +1707,32 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ContactPacking"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SparseHistory"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SparseMask"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SparseStars"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SparseMiddle"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SparseIce"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SparseMatrix"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SparseBudget"
 srcDir = "Lean/Incidence"

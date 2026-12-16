@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Local counts · 编辑历史**　[English proof](../THEOREMS.md#sparse-stream) · [中文证明](SPARSE-STREAM.md#result) · [DynamicBC](https://arxiv.org/pdf/1707.08272#page=3) · [Contranominal scales](https://arxiv.org/pdf/2106.10978#page=4) · [Triangle queries](https://arxiv.org/pdf/1804.02780#page=3) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) · [逐项归属](PRIORITY.md#sparse-stream)
+
 **Intersection shapes · 交集形状**　[English proof](../THEOREMS.md#contact-filters) · [中文证明](CONTACT-FILTERS.md#result) · [Hypergraph truss](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=3) · [h-motifs](https://arxiv.org/pdf/2003.01853#page=3) · [Fine-grained counting](https://arxiv.org/pdf/2607.05040#page=4) · [逐项归属](PRIORITY.md#contact-filters)
 
 **Local participation · 逐点参与数**　[English proof](../THEOREMS.md#facet-rows) · [中文证明](FACET-ROWS.md#result) · [Modular substitution](https://www.mdpi.com/2227-7390/14/18/3352) · [Clique updates](https://arxiv.org/pdf/1601.06311#page=7) · [Biclique updates](https://arxiv.org/pdf/1707.08272#page=3) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) · [逐项归属](PRIORITY.md#facet-rows)

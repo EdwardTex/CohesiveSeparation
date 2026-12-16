@@ -84,6 +84,13 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import SparseHistory
+import SparseMask
+import SparseStars
+import SparseMiddle
+import SparseIce
+import SparseMatrix
+import SparseBudget
 import ContactTest
 import ContactGeometry
 import ContactScale
@@ -2809,3 +2816,38 @@ import SilentBitruss
 #print axioms ContactPacking.pack
 #print axioms ContactPacking.round
 #print axioms ContactPacking.level
+
+#print axioms SparseHistory.code
+#print axioms SparseHistory.separate
+#print axioms SparseHistory.pack
+
+#print axioms SparseMask.trace
+#print axioms SparseMask.restricted
+#print axioms SparseMask.repair
+
+#print axioms SparseStars.stop
+#print axioms SparseStars.star
+#print axioms SparseStars.permanent
+#print axioms SparseStars.extreme
+#print axioms SparseStars.distinctStar
+#print axioms SparseStars.oneMiddle
+#print axioms SparseStars.crosses
+
+#print axioms SparseMiddle.strip
+#print axioms SparseMiddle.restore
+#print axioms SparseMiddle.fan
+
+#print axioms SparseIce.high
+#print axioms SparseIce.fixed
+#print axioms SparseIce.safeLevel
+#print axioms SparseIce.enters
+
+#print axioms SparseMatrix.read
+#print axioms SparseMatrix.write
+#print axioms SparseMatrix.thin
+#print axioms SparseMatrix.aggregate
+
+#print axioms SparseBudget.prefixCost
+#print axioms SparseBudget.flushCost
+#print axioms SparseBudget.incidence
+#print axioms SparseBudget.touched

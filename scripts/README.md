@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Local counts · 编辑历史 | [Proof](../docs/SPARSE-STREAM.md#result) · [Review](../docs/PRIORITY.md#sparse-stream) | [Index](sparse_stream.py) · [Hosts](sparse_hosts.py) · [python3 -B scripts/check_sparse_stream.py](check_sparse_stream.py) |
 | Intersection shapes · 交集形状 | [Proof](../docs/CONTACT-FILTERS.md#result) · [Review](../docs/PRIORITY.md#contact-filters) | [Counts and graphs](contact_filters.py) · [python3 -B scripts/check_contact_filters.py](check_contact_filters.py) |
 | Local participation · 逐点参与数 | [Proof](../docs/FACET-ROWS.md#result) · [Review](../docs/PRIORITY.md#facet-rows) | [Index and graphs](facet_rows.py) · [python3 -B scripts/check_facet_rows.py](check_facet_rows.py) |
 | Tree queries · 树查询 | [Proof](../docs/TREE-PROBES.md#result) · [Review](../docs/PRIORITY.md#tree-probes) | [Index](tree_probes.py) · [Graph families](three_readouts.py) · [python3 -B scripts/check_tree_probes.py](check_tree_probes.py) |
