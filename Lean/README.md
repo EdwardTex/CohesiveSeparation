@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Path criterion · 路径判据 | [PathPeel](Incidence/PathPeel.lean) · [PathGain](Incidence/PathGain.lean) · [ProbeSnapshot](Incidence/ProbeSnapshot.lean) | [路径](../docs/PATH-PEEL.md#tree) · [摊还快照](../docs/PATH-PEEL.md#snapshot) · [负例与超时](../docs/PATH-MATRIX.md#scope) · [审计范围](../docs/PATH-PEEL.md#scope) |
 | Higher supports · 多阶冻结 | [FrozenOrder](Incidence/FrozenOrder.lean) · [FrozenPattern](Incidence/FrozenPattern.lean) · [FrozenSpectrum](Incidence/FrozenSpectrum.lean) | [组合计数](../docs/FROZEN-ORDER.md#cut) · [联合判定](../docs/FROZEN-ORDER.md#reserve) · [审计](../docs/FROZEN-ORDER.md#audit) |
 | Frozen levels · 冻结与预算一 | [FrozenDense](Incidence/FrozenDense.lean) · [FrozenFlag](Incidence/FrozenFlag.lean) | [两种支撑证书](../docs/FROZEN-FLAG.md#dense) · [审计范围](../docs/FROZEN-FLAG.md#audit) |
 | Birth budgets · 在线计数 | [LinkCopy](Incidence/LinkCopy.lean) · [LinkRows](Incidence/LinkRows.lean) · [LinkKernel](Incidence/LinkKernel.lean) · [LinkQuery](Incidence/LinkQuery.lean) · [LinkLift](Incidence/LinkLift.lean) · [LinkPeel](Incidence/LinkPeel.lean) · [LinkFibre](Incidence/LinkFibre.lean) · [LinkMatrix](Incidence/LinkMatrix.lean) | [31 个审计声明与形式化范围](../docs/LINK-INDEX.md#audit) |

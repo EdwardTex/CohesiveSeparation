@@ -64,6 +64,17 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/PATH-MATRIX.md#{name}' for name in
+                 ('result', 'proof', 'peel', 'core', 'birth', 'freeze', 'scope')} <= set(all_links)
+                and {'#oracle', 'THEOREMS.md#oracle', 'scripts/check_path_matrix.py'} <= set(all_links),
+                f'{path} missing path matrix evidence')
+        require({f'Lean/Incidence/{name}.lean' for name in
+                 ('PathPeel', 'PathGain', 'ProbeSnapshot')} <= evidence
+                and {f'docs/PATH-PEEL.md#{name}' for name in
+                     ('result', 'tree', 'cone', 'guard', 'signal', 'all', 'snapshot', 'zero', 'scope')}
+                <= set(all_links) and {'#path', 'THEOREMS.md#path', 'scripts/path_index.py',
+                                       'scripts/check_path_index.py'} <= set(all_links),
+                f'{path} missing all-rank evidence')
         require({f'Lean/Incidence/Frozen{name}.lean' for name in
                  ('Order', 'Pattern', 'Spectrum')} <= evidence
                 and {f'docs/FROZEN-ORDER.md#{name}' for name in
@@ -300,6 +311,9 @@ def check(path):
             for row in rows:
                 cells = row.strip('|').split('|')
                 require(len(cells) == 5, f'{path} invalid matrix row {row}')
+                section = {'core': 'core', 'truss': 'peel', 'clique': 'birth'}[family]
+                require(f'docs/PATH-MATRIX.md#{section}' in cells[2],
+                        f'{path} missing dynamic transfer in {row}')
                 for cell in cells[1:]:
                     targets = links(path, cell, refs)
                     require(targets, f'{path} missing proof or reference in {cell}')
@@ -333,7 +347,9 @@ def main():
         section = body.split(f'<a name="{first}"></a>',1)[1].split(f'<a name="{last}"></a>',1)[0]
         thresholds = [line.split('|')[2].strip() for line in section.splitlines() if line.startswith('| ')][1:]
         require(thresholds == ['1', '2', '2', '2', r'$\infty$'], f'{name} invalid birth-index thresholds')
-    for name, start, end in [('docs/FROZEN-FLAG.md', 'result', 'trace'),
+    for name, start, end in [('docs/PATH-PEEL.md', 'result', 'tree'),
+                             ('README.md', 'path', 'order'), ('README.zh.md', 'path', 'order'),
+                             ('docs/FROZEN-FLAG.md', 'result', 'trace'),
                              ('docs/FROZEN-ORDER.md', 'result', 'cut'),
                              ('README.md', 'order', 'links'), ('README.zh.md', 'order', 'links')]:
         body = (ROOT/name).read_text()
@@ -341,9 +357,9 @@ def main():
         rows = [line for line in section.splitlines() if line.startswith('| ')][1:]
         counts = [[c.strip(' *') for c in row.split('|')[2:4]] for row in rows]
         expected = [['2', '2'], ['1', '2']]
-        if name != 'docs/FROZEN-FLAG.md':
+        if end in ('cut', 'links'):
             expected.append(['1', '2'])
-        require(counts == expected, f'{name} invalid frozen birth thresholds')
+        require(counts == expected, f'{name}#{start} invalid frozen birth thresholds')
     online = stream_bounds(ROOT / 'docs/TWIN-STREAM.md')
     require(len(online) == 5 and all(stream_bounds(ROOT / name) == online
             for name in ('README.md', 'README.zh.md')), 'Online thresholds differ from the proof')

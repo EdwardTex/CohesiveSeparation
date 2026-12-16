@@ -20,6 +20,8 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Path matrix · 统一在线下界 | [Negative histories](../docs/PATH-MATRIX.md#proof) | [Reachability, transfers and readouts](check_path_matrix.py) |
+| Path criterion · 全阶冻结 | [Predecessor reduction](../docs/PATH-PEEL.md#signal) | [Host and index](path_index.py) · [Tree and support certificates](check_path_index.py) |
 | Higher clique supports · 多阶冻结 | [Counting and deletion order](../docs/FROZEN-ORDER.md#cut) | [Index](frozen_flag.py) · [Patterns, histories and simultaneous tests](check_frozen_order.py) |
 | Budget one · 冻结与预算一 | [Two obstructions](../docs/FROZEN-FLAG.md#dense) | [Ordinary and signed indices](frozen_flag.py) · [Histories and lower bounds](check_frozen_flag.py) |
 | Birth budgets · 在线计数 | [Seven models](../docs/LINK-INDEX.md#models) | [Three indices](link_index.py) · [Regression](check_link_index.py) · [Heavy pairs](triangle_flag.py) |

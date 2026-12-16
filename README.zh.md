@@ -4,15 +4,11 @@
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
-**[原创统一定理 · 从 Core 和 Truss 到多阶团支撑](#order)**　冻结任意固定阶团对边的支撑，能加速新生极大团的唯一性判定。只冻结顶点时，即使同时冻结多阶的所有联合门槛，仍有条件下界。
+**[原创统一定理 · 一张路径关联矩阵，三类在线下界](#oracle)**　同一条路径是否断开，可以通过 Core 晋升、Truss 存活或极大团新生超额读出。跨七类图的归约给出无条件摊还 $\Omega(\log N/\log\log N)$ 下界。[模型与参数](docs/PATH-MATRIX.md#result)
 
-**[原创分界 · 预算一与预算二](#flag)**　只给一个同邻点，冻结 Truss 后能在常数时间判断是否新生多个极大团。把问题改成是否新生至少三个，冻结 Core 和 Truss 仍有 OMv 条件下界。
+**[原创定理 · 冻结所有高阶对象，能替代冻结边吗？](#path)**　只给一个同邻点时，即使顶点与三角形以上各阶的旧读数全部冻结，判断是否新生多个极大团仍有无条件摊还 $\Omega(\log\log N)$ 下界。冻结任一固定 $s\ge3$ 的完整 $(2,s)$ 层号后，这一判断只需最坏 $O(1)$。同样的边界无法直接延伸到[至少三个新生团](#flag)。
 
-**[原创分离 · 全部层号冻结时，计数仍然难](#links)**　[三部图的增长阈值](docs/TWIN-STREAM.md#birth)和[普通图的固定阈值](docs/LINK-INDEX.md#freeze)都能在零失效下编码在线布尔积。解的大小和同邻点数决定了哪种查询可以常数时间完成。
-
-**[原创在线定理 · 同邻点的两道门槛](#stream)**　同样一次插入，为什么判断有无晋升可以只查一张表，而查某个指定对象仍会遇到在线计算下界？
-
-**[原创分界 · 完整旧分解和同邻点](#pins)**　同一张图上，判断有无晋升、判断指定对象晋升、计数新生极大团，分别需要多少信息？
+[固定见证阶与 OMv](#order) · [全冻结计数](#links) · [在线晋升](#stream) · [完整旧分解](#pins)
 
 **[原创统一定理](#lift)**　普通团、传递锦标赛、均匀超团的首次晋升门槛，都等于一个静态支撑测试的最小代价。[Lean 证明](Lean/Incidence/FaceBudget.lean) · [同一条弧达到三个门槛](#levels) · [如何用旧表恢复新表](#tags)
 
@@ -31,7 +27,7 @@
 
 ## 原创研究与证明
 
-**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
+**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [用同一矩阵编码路径](#oracle) → [冻结高阶对象](#path) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
 **如何读“原创”。** 这里标出本项目独立推导的定理与证明。双计数、集合填充和影子不等式等已有工具单独说明。学术首创性仍需文献查重。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
 
@@ -41,6 +37,41 @@
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+
+<a name="oracle"></a>
+
+### 一个可达性问题，三种读数
+
+**原创路径关联定理。** 在分层蝴蝶网络中，每对源汇恰有一条路径。把弧作为行、路径作为列。先用单记录插入写入缺弧集合，再一列一列问路径是否断开。下表从同一张矩阵出发，在不同的[面关联图](docs/INCIDENCE.md#model)中读出同一位答案。只要求负例快速时，选择一个剩余负例都便宜的状态，超时也能判定命中。
+
+| 读数 | 一条路径断开时发生什么 | 证明与分界 |
+|---|---|---|
+| Core | 回弧第一次闭合成环，源门存活 | [七类图的实现](docs/PATH-MATRIX.md#core) · [环门](docs/TWIN-STREAM.md#gates) |
+| Truss | 一个行列格获得完整支撑，或一组逻辑边存活 | [全局与指定对象](docs/PATH-MATRIX.md#peel) · [五种模型的精确门槛](#stream) |
+| Clique | 新生极大解数严格超过固定预算 | [七类图的归约](docs/PATH-MATRIX.md#birth) · [同邻点数](#links) · [冻结加强](docs/PATH-MATRIX.md#freeze) |
+
+**无条件摊还下界为 $\Omega(\log N/\log\log N)$。** 适用于[极大解新生](#links)和[剥离](#stream)两张表中同邻点不足的情形。确定性精确字 RAM，$N$ 界住点数与记录数，多项式预处理与空间，成员列合计更新和查询。固定秩诱导度 Hypercore 在 $B\ge3$ 时也有匹配的同邻点门槛，全局 $B-1$，成员 $B$。其他 Core 扩展的适用配额与下界见[分图型证明](docs/PATH-MATRIX.md#core)。对任意高阶对象同时冻结的更强承诺，下一节给出另一条下界。
+
+[中文定理](docs/PATH-MATRIX.md#result) · [English proof](THEOREMS.md#oracle) · [负例快照证明](docs/PATH-MATRIX.md#proof) · [可达性下界原文](https://arxiv.org/pdf/1010.3783#page=4) · [Lean 接口](Lean/Incidence/ProbeSnapshot.lean) · [复验](scripts/check_path_matrix.py) · [证明范围](docs/PATH-MATRIX.md#scope)
+
+
+<a name="path"></a>
+
+### 同一张面关联图上，冻结哪些对象能加速查询？
+
+**本项目的路径定理。** 把等高满二叉树的每个节点替换成一组非空独立点，祖先与后代之间全连。设一条根叶路径上最多有 $a$ 个内部节点含多个点。对 $d$ 团做剥离时，$d>a$ 的各阶全部保持基准层号，$d\le a$ 的各阶都能让旧对象晋升。[路径判据](docs/PATH-PEEL.md#tree)和[中心投影](docs/PATH-PEEL.md#cone)把这一分界搬到同一张图上的 Core、Truss 与高阶剥离。[独立组保护](docs/PATH-PEEL.md#guard)再固定指定的低阶读数。
+
+**应用到极大团。** 简单图逐步插边，问本步新生的极大团数是否超过固定预算 $q$。下表给出最坏 $O(1)$ 更新时间所需的最少其他同邻点数。插后标记端点与这些点的开邻域相同，有同邻承诺时给一个代表。每阶独立剥离，可同时冻结该阶所有扩张大小、所有单调联合规则下的旧成员位。
+
+| 冻结哪些旧读数 | $q=1$ | 固定 $q\ge2$ | 证明 |
+|---|---:|---:|---|
+| 不冻结，或任选边以外的阶，包括同时冻结顶点和所有 $r\ge3$ 阶 | 2 | 2 | [路径编码](docs/PATH-PEEL.md#signal) · [两个同邻点算法](docs/LINK-INDEX.md#peel) |
+| 一个固定 $s\ge3$ 的完整 $(2,s)$ 层号，可再冻结任意阶 | **1** | 2 | [边索引](docs/FROZEN-ORDER.md#index) · [无同邻点](docs/PATH-PEEL.md#zero) · [全阶冻结](docs/PATH-PEEL.md#all) |
+
+**无条件下界。** 确定性精确字 RAM，允许多项式预处理与空间，$N$ 界住点边总量。比表中少一个，哪怕没有极大团失效，每步都计时的摊还代价仍为 $\Omega(\log\log N)$。[快照归约](docs/PATH-PEEL.md#snapshot)使用[有色前驱下界](https://arxiv.org/pdf/cs/0603043#page=4)。匹配上界限于文中的两阶段树构造。显式单步问题仍在 [AC⁰](docs/KNOWN-GAP.md#static)。下一节给出固定有限个见证阶下更强的条件下界。
+
+[中文定理与证明](docs/PATH-PEEL.md#result) · [English proof](THEOREMS.md#path) · [树族索引](scripts/path_index.py) · [复验](scripts/check_path_index.py) · [跨图型范围、Lean 与开放问题](docs/PATH-PEEL.md#scope)
+
 
 <a name="order"></a>
 <a name="flag"></a>
@@ -82,7 +113,7 @@
 | 固定秩超团 | 2 | [闭邻域编码](docs/LINK-INDEX.md#rows) · [升秩归约](docs/LINK-INDEX.md#models) |
 | 闭合二部团 | $\infty$ | [同岸的副本可以共存](docs/LINK-INDEX.md#rectangle) |
 
-算法上界无条件，必要性依赖 [OMv 猜想][omv]。普通图中，一个同邻点时，对任意固定 $q\ge2$，即使[全部 Core 和 Truss 层号都冻结](docs/LINK-INDEX.md#freeze)，仍有在线条件下界。两个同邻点时，允许预算增长到多项式大小，比较只需 $O(q^2)$ 时间。
+[常数时间门槛无条件成立](docs/PATH-MATRIX.md#birth)。[OMv 猜想][omv]另给出更强的指数下界。普通图中，一个同邻点时，对任意固定 $q\ge2$，即使[全部 Core 和 Truss 层号都冻结](docs/LINK-INDEX.md#freeze)，仍有在线条件下界。两个同邻点时，允许预算增长到多项式大小，比较只需 $O(q^2)$ 时间。
 
 [中文证明](docs/LINK-INDEX.md#result) · [English proof](THEOREMS.md#links) · [索引](scripts/link_index.py) · [复验](scripts/check_link_index.py) · [形式化范围](docs/LINK-INDEX.md#audit)
 
@@ -100,7 +131,7 @@
 | [Bitruss，$B\ge2$](docs/TWIN-STREAM.md#wing) | $B-1$ | $B$ |
 | [交集型 Hypertruss，秩至少三，$B\ge2$](docs/TWIN-STREAM.md#star) | $B$ | $B+1$ |
 
-**计时条件。** 固定参数，一次多项式预处理，每步附一个同邻点。全局列只在第 $B$ 层始终没有旧对象晋升的历史计时。成员列在所有历史都能随时查任一对象。低于对应门槛时，[OMv 猜想排除](docs/TWIN-STREAM.md#cost)任意固定 $\epsilon>0$ 的摊还 $O(N^{1/2-\epsilon})$ 更新。成员下界甚至只查一个固定对象，仅在它始终未活的历史计时。$N$ 界住点与记录总数。
+**计时条件。** 固定参数，一次多项式预处理，每步附一个同邻点。全局列只在第 $B$ 层始终没有旧对象晋升的历史计时。成员列在所有历史都能随时查任一对象。[两个门槛均无条件成立](docs/PATH-MATRIX.md#peel)。低于对应门槛时，[OMv 猜想排除](docs/TWIN-STREAM.md#cost)任意固定 $\epsilon>0$ 的摊还 $O(N^{1/2-\epsilon})$ 更新。成员下界甚至只查一个固定对象，仅在它始终未活的历史计时。$N$ 界住点与记录总数。
 
 **支撑二、一个同邻点。** 给正确旧位，Truss 单步全局判定已是 [L 完全](docs/TWIN-STREAM.md#low)，在线条件下界仍然成立。三部图、平衡三角形支撑和允许同刻事件的时序图也有[相同的三角形在线门槛](docs/TWIN-STREAM.md#transfer)。
 
@@ -490,6 +521,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **路径剥离、严格增量与摊还快照** | [PathPeel](Lean/Incidence/PathPeel.lean) · [PathGain](Lean/Incidence/PathGain.lean) · [ProbeSnapshot](Lean/Incidence/ProbeSnapshot.lean) |
 | **多阶计数与联合冻结** | [FrozenOrder](Lean/Incidence/FrozenOrder.lean) · [FrozenPattern](Lean/Incidence/FrozenPattern.lean) · [FrozenSpectrum](Lean/Incidence/FrozenSpectrum.lean) |
 | **冻结层号与新生唯一性** | [FrozenDense](Lean/Incidence/FrozenDense.lean) · [FrozenFlag](Lean/Incidence/FrozenFlag.lean) |
 | **链接与闭邻域编码** | [LinkCopy](Lean/Incidence/LinkCopy.lean) · [LinkRows](Lean/Incidence/LinkRows.lean) · [LinkKernel](Lean/Incidence/LinkKernel.lean) · [LinkQuery](Lean/Incidence/LinkQuery.lean) |
@@ -567,13 +599,13 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态成员判定 | 动态维护 | 并行 | Lean 与文献 |
 |---|---|---|---|---|
-| 无向 | [2 为 L 完全](docs/BIPARTITE.md#low) · [3 为 P 完全](ATLAS.md#core-hardness) | [2 多对数](docs/BIPARTITE.md#low) · [3 零变下界](docs/ONLINE.md#hosts) · [两种判定分界](docs/CLONES.md#core) · [同邻点在线界](docs/TWIN-STREAM.md#gates) | [2 在 NC²](docs/BIPARTITE.md#low) · [3 有 P 障碍](ATLAS.md#core-hardness) · [完整旧层号](docs/PINS.md#tables) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
-| 有向 | [(1,1) NL 完全](docs/GAP.md#three) · [入出 (3,3) 为 P 完全](ATLAS.md#directed) | [全 1 目标下界](docs/GAP.md#cost) · [零变下界](ATLAS.md#directed) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [出发问题][cf] |
-| 二部 | [一岸为 1 在 AC⁰，(2,2) 为 L 完全](docs/BIPARTITE.md#low) · [其余正阈值对 P 完全](docs/BIPARTITE.md#core) | [(2,2) 多对数](docs/BIPARTITE.md#low) · [高阈值对零变下界](docs/BIPARTITE.md#core) · [同邻列](docs/CLONES.md#raw) · [同邻点在线界](docs/TWIN-STREAM.md#gates) | [低阈值在 NC²](docs/BIPARTITE.md#low) · [高阈值有 P 障碍](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [命题 6][cf] |
-| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] |
-| 时序 | [半径 ≥1 时第 2 层 NL 完全](docs/TEMPORAL.md#reachability) · [≥3 为 P 完全](docs/TEMPORAL.md#core) · [单位速率滑窗](docs/SLIDE-CORE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE-CORE.md#cost) | [2 在 NC²](docs/TEMPORAL.md#reachability) · [≥3 有 P 障碍](docs/TEMPORAL.md#core) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeWire.lean) · [事件模型][events] |
-| 符号 | [正负度双下限 (3,1) 为 P 完全](ATLAS.md#signed) | [零变下界](ATLAS.md#signed) | [P 障碍](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [另见负度上限][caps] |
-| 均匀超图 | [诱导超边度 ≥2 为 P 完全](docs/UNIFORM.md#core) · [跨阶隔离](docs/RANK-ISOLATION.md#host) | [仅新生一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [电路问题][cvp] |
+| 无向 | [2 为 L 完全](docs/BIPARTITE.md#low) · [3 为 P 完全](ATLAS.md#core-hardness) | [2 多对数](docs/BIPARTITE.md#low) · [3 零变下界](docs/ONLINE.md#hosts) · [两种判定分界](docs/CLONES.md#core) · [同邻点在线界](docs/TWIN-STREAM.md#gates) · [路径下界](docs/PATH-MATRIX.md#core) | [2 在 NC²](docs/BIPARTITE.md#low) · [3 有 P 障碍](ATLAS.md#core-hardness) · [完整旧层号](docs/PINS.md#tables) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
+| 有向 | [(1,1) NL 完全](docs/GAP.md#three) · [入出 (3,3) 为 P 完全](ATLAS.md#directed) | [全 1 目标下界](docs/GAP.md#cost) · [零变下界](ATLAS.md#directed) · [路径下界](docs/PATH-MATRIX.md#core) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](ATLAS.md#directed) | [Lean](Lean/Directed/DirectedFreeze.lean) · [出发问题][cf] |
+| 二部 | [一岸为 1 在 AC⁰，(2,2) 为 L 完全](docs/BIPARTITE.md#low) · [其余正阈值对 P 完全](docs/BIPARTITE.md#core) | [(2,2) 多对数](docs/BIPARTITE.md#low) · [高阈值对零变下界](docs/BIPARTITE.md#core) · [同邻列](docs/CLONES.md#raw) · [同邻点在线界](docs/TWIN-STREAM.md#gates) · [路径下界](docs/PATH-MATRIX.md#core) | [低阈值在 NC²](docs/BIPARTITE.md#low) · [高阈值有 P 障碍](docs/BIPARTITE.md#core) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [命题 6][cf] |
+| 多部 | [全 1 时三部 NL 完全，四部起 P 完全](docs/GAP.md#core) · [三部起非全 1 正向量均 P 完全](docs/QUOTA.md#vertex) · [三部 (1,1,2) 为 P 完全](docs/POSITIVE.md#core) | [全 1 目标下界](docs/GAP.md#cost) · [全正标签零变下界](docs/POSITIVE.md#time) · [路径下界](docs/PATH-MATRIX.md#core) | [NL 情形在 NC²](docs/GAP.md#three) · [P 障碍](docs/POSITIVE.md#core) | [Lean](Lean/Multipartite/PartCircuit.lean) · [电路问题][cvp] |
+| 时序 | [半径 ≥1 时第 2 层 NL 完全](docs/TEMPORAL.md#reachability) · [≥3 为 P 完全](docs/TEMPORAL.md#core) · [单位速率滑窗](docs/SLIDE-CORE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE-CORE.md#cost) · [路径下界](docs/PATH-MATRIX.md#core) | [2 在 NC²](docs/TEMPORAL.md#reachability) · [≥3 有 P 障碍](docs/TEMPORAL.md#core) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeWire.lean) · [事件模型][events] |
+| 符号 | [正负度双下限 (3,1) 为 P 完全](ATLAS.md#signed) | [零变下界](ATLAS.md#signed) · [路径下界](docs/PATH-MATRIX.md#core) | [P 障碍](ATLAS.md#signed) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [另见负度上限][caps] |
+| 均匀超图 | [诱导超边度 ≥2 为 P 完全](docs/UNIFORM.md#core) · [跨阶隔离](docs/RANK-ISOLATION.md#host) | [仅新生一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [路径下界](docs/PATH-MATRIX.md#core) | [P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Peeling/GateFamily.lean) · [电路问题][cvp] |
 
 <a name="truss"></a>
 
@@ -583,13 +615,13 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态成员判定 | 动态维护 | 并行 | Lean 与文献 |
 |---|---|---|---|---|
-| 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) · [按键支撑 ≥3](docs/TAGGED.md#hard) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) · [同键替代下的索引](docs/TAGGED.md#online) · [同邻点分界](docs/CLONES.md#cone) · [同邻点在线界](docs/TWIN-STREAM.md#matrix) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [支撑二单步 L 完全](docs/TWIN-STREAM.md#low) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
-| 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) · [单弧与旧表](docs/CLONES.md#flow) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) · [全部阈值对](docs/PINS.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
-| 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) · [蝴蝶替换](docs/CLONES.md#models) · [同邻点在线界](docs/TWIN-STREAM.md#wing) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) · [两种查询](docs/PINS.md#wing) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
-| 多部 | [任意阶差与正配额](docs/QUOTA.md#result) · [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [配额下界](docs/QUOTA.md#cost) · [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
-| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) · [单位速率滑窗](docs/SLIDE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE.md#cost) · [批量改动](docs/CLONES.md#read) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) | [P 障碍](docs/TEMPORAL.md#truss) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
-| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) · [批量改号](docs/BATCH-CAP.md#result) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) · [批量 AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
-| 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 · [按键支撑 ≥3](docs/TAGGED.md#hard) | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [同键替代下的索引](docs/TAGGED.md#online) · [副本数](docs/CLONES.md#models) · [同邻点在线界](docs/TWIN-STREAM.md#star) | [均有 P 障碍](docs/UNIFORM.md#results) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [交集分界](docs/PINS.md#intersection) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
+| 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) · [按键支撑 ≥3](docs/TAGGED.md#hard) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) · [同键替代下的索引](docs/TAGGED.md#online) · [同邻点分界](docs/CLONES.md#cone) · [同邻点在线界](docs/TWIN-STREAM.md#matrix) · [路径下界](docs/PATH-MATRIX.md#peel) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [支撑二单步 L 完全](docs/TWIN-STREAM.md#low) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
+| 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) · [单弧与旧表](docs/CLONES.md#flow) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) · [全部阈值对](docs/PINS.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
+| 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) · [蝴蝶替换](docs/CLONES.md#models) · [同邻点在线界](docs/TWIN-STREAM.md#wing) · [路径下界](docs/PATH-MATRIX.md#peel) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) · [两种查询](docs/PINS.md#wing) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
+| 多部 | [任意阶差与正配额](docs/QUOTA.md#result) · [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [配额下界](docs/QUOTA.md#cost) · [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
+| 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) · [单位速率滑窗](docs/SLIDE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE.md#cost) · [批量改动](docs/CLONES.md#read) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) | [P 障碍](docs/TEMPORAL.md#truss) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
+| 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) · [批量改号](docs/BATCH-CAP.md#result) · [同邻点在线界](docs/TWIN-STREAM.md#transfer) · [路径下界](docs/PATH-MATRIX.md#peel) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) · [批量 AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
+| 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 · [按键支撑 ≥3](docs/TAGGED.md#hard) | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [同键替代下的索引](docs/TAGGED.md#online) · [副本数](docs/CLONES.md#models) · [同邻点在线界](docs/TWIN-STREAM.md#star) · [路径下界](docs/PATH-MATRIX.md#peel) | [均有 P 障碍](docs/UNIFORM.md#results) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) · [交集分界](docs/PINS.md#intersection) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
 
 **同一结构，任务不同，分界也不同。** 每步至多新生三个闭合二部团且无失效时，[支撑 2 的全部成员位](docs/BISTREAM.md)可在 O(1) 时间查询，在所有合法序列上可用摊还 $O(N^{35/72}\log N)$ 时间维护。[四次新生](docs/BIPARTITE.md#switch)已足以触发条件平方根下界。如果问的是**任意层号**有无变化，两次新生就够了。见[参考实现](scripts/bitruss_stream.py)。
 
@@ -601,13 +633,13 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态存在性 | 动态存在与计数 | 并行存在性 | 归约起点与相关工作 |
 |---|---|---|---|---|
-| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) · [冻结分界](docs/FROZEN-FLAG.md#result) · [多阶冻结](docs/FROZEN-ORDER.md#result) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] |
-| 有向 | [双向团、诱导传递锦标赛均 NP 完全](ATLAS.md#clique-transfer) | [三点](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [双向投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [枚举](docs/ENUMERATION.md#delay) |
-| 二部 | [(p,q) 二部团 NP 完全](ATLAS.md#biclique) | [四圈](ATLAS.md#biclique) · [新生预算](docs/LINK-INDEX.md#rectangle) | [固定双岸大小在 AC⁰](ATLAS.md#fixed-size) | [平衡二部团][bi] · [动态维护][mb] |
-| 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) · [冻结下界](docs/FROZEN-FLAG.md#lower) · [部数可变](docs/FROZEN-ORDER.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
-| 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [窗口投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] |
-| 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [平衡团分界](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
-| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) |
+| 无向 | [团 NP 完全](ATLAS.md#clique-transfer) | [三角形](ATLAS.md#clique-transfer) · [全冻结计数](docs/CLONES.md#facets) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#peel) · [冻结分界](docs/FROZEN-FLAG.md#result) · [多阶冻结](docs/FROZEN-ORDER.md#result) · [无条件分界](docs/PATH-PEEL.md#result) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [动态维护][mc] |
+| 有向 | [双向团、诱导传递锦标赛均 NP 完全](ATLAS.md#clique-transfer) | [三点](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [双向投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [枚举](docs/ENUMERATION.md#delay) |
+| 二部 | [(p,q) 二部团 NP 完全](ATLAS.md#biclique) | [四圈](ATLAS.md#biclique) · [新生预算](docs/LINK-INDEX.md#rectangle) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定双岸大小在 AC⁰](ATLAS.md#fixed-size) | [平衡二部团][bi] · [动态维护][mb] |
+| 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) · [冻结下界](docs/FROZEN-FLAG.md#lower) · [部数可变](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] |
+| 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [窗口投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] |
+| 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [平衡团分界](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] |
+| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) · [路径下界](docs/PATH-MATRIX.md#birth) | [固定大小在 AC⁰](ATLAS.md#fixed-size) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) |
 
 <a name="enumeration"></a>
 
@@ -646,6 +678,8 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_clones.py
+python3 -B scripts/check_path_matrix.py
+python3 -B scripts/check_path_index.py
 python3 -B scripts/check_frozen_order.py
 python3 -B scripts/check_frozen_flag.py
 python3 -B scripts/check_link_index.py
@@ -694,7 +728,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [357 个模块](lakefile.toml) · [1879 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [360 个模块](lakefile.toml) · [1898 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

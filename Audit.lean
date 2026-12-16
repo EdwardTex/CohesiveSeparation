@@ -25,6 +25,9 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import PathPeel
+import PathGain
+import ProbeSnapshot
 import FrozenOrder
 import FrozenPattern
 import FrozenSpectrum
@@ -614,6 +617,25 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms PathPeel.inside
+#print axioms PathPeel.bottom
+#print axioms PathPeel.marksBound
+#print axioms PathPeel.compare
+#print axioms PathPeel.restrict
+#print axioms PathPeel.peel
+#print axioms PathPeel.uniform
+#print axioms PathGain.tipKey
+#print axioms PathGain.pair
+#print axioms PathGain.extra
+#print axioms PathGain.higher
+#print axioms ProbeSnapshot.expensive
+#print axioms ProbeSnapshot.snapshot
+#print axioms ProbeSnapshot.untouched
+#print axioms ProbeSnapshot.recover
+#print axioms ProbeSnapshot.birthTest
+#print axioms ProbeSnapshot.intact
+#print axioms ProbeSnapshot.nextColumn
+#print axioms ProbeSnapshot.timeout
 #print axioms FrozenOrder.triple
 #print axioms FrozenOrder.difference
 #print axioms FrozenOrder.first
