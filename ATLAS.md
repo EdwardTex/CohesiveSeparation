@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**重叠需求。** [原图一条旧位的归约](docs/COVER-FAMILY.md#probe)包含任意同邻样本。[商图匹配](docs/COVER-FAMILY.md#matching)判定单位配额给表全局的例外。[优先权边界](docs/PRIORITY.md#cover-family)
+
 **同一张需求图的两种读数。** [多配额分类](docs/ROLE-PRODUCT.md#result)给出冻结底图上的[异或例外](docs/ROLE-PRODUCT.md#xor)。[电路归约](docs/ROLE-PRODUCT.md#circuit)与[先行工作](docs/PRIORITY.md#role-product)分别说明困难侧和优先权范围。
 
 **从 Truss 到局部 Core 再到在线索引。** [插后至少有 $q$ 个事件](docs/EVENT-INDEX.md#result)时，全收表在 $q<B\le2q$ 的全局门槛是 $B-1$。[唯一列](docs/EVENT-INDEX.md#key)给出临界情形的查询方式。加第二条事件时，支撑三、四的全局值分别为 2、3。[核查](docs/PRIORITY.md#index)

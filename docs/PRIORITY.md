@@ -1,6 +1,6 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
 **2026-12-16 首轮核查与事件计数复查。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
@@ -102,9 +102,25 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Existing work covers multiple support thresholds, signed balance and circuit feedback. The claims under review concern the exclusive receiver table, insertion of a second type with every untyped edge fixed, and the distinction between two supplied-bit queries. Searches included `directed cycle flow truss maintenance`, `multilayer truss multiple triangle support`, `signed truss balanced unbalanced both thresholds`, `XOR triangle support P-complete truss` and `dynamic truss multigraph repeated edge insertion OMv`. A matching theorem was not located in the sources above. The additional searches `arc consistency P-complete classification` and `Boolean constraint propagation XOR dynamic incremental` led to the two constraint-language comparisons above. Further checks should cover monotone fixed points under restricted updates, and the full text of the signed paper. Priority remains unconfirmed.
 
+<a name="cover-family"></a>
+
+## 7. 同时接收多项与匹配判据
+
+**2026-12-16。** [中文定理](COVER-FAMILY.md#result) · [English proof](../THEOREMS.md#cover-family)。本轮逐步缩小优先权主张。
+
+| 证明进度 | 已有工作 | 核查结论 |
+|---|---|---|
+| 把一次旧晋升限制在指定位置 | [Couto 与 Fernandes，命题 4](https://arxiv.org/pdf/2509.13584#page=15)有普通 Truss 电路归约，[定理 21](https://arxiv.org/pdf/2509.13584#page=37)的显式维护下界用假值阶段的常数条变化。仓库[非单位锥图](ROLE-PRODUCT.md#circuit)已能隔离一条探针 | **候选贡献**是[同一严格接线](COVER-FAMILY.md#probe)覆盖所有正配额及无全收配方的重叠表，包含全单位且有任意固定多个同邻点。只约束目标层。原图困难性不直接给带预处理的维护下界 |
+| 允许同一三角形给多项 | [广义核](https://arxiv.org/pdf/cs/0202039#page=2)、[单调边支撑](https://arxiv.org/pdf/2309.11843#page=3)、[D-truss 和 FirmTruss 的多条件](#role-product)均有先例 | 取最大不动点、按项计数和同邻交换沿用已知方法。这里固定每个接收者的配方表，同时研究一条记录插入前后旧位之差 |
+| 用极大失败集改写条件 | [Ünlüyurt，综述第 191–192 页](https://www.cs.umd.edu/projects/reucaar/surveyeval.pdf#page=4)列出单调布尔函数的极大假点及对偶表示 | 这一步属于标准布尔表示。**候选贡献**是[两开关失效推出跨接收者同一族](COVER-FAMILY.md#exhaust)及其[商图匹配判据](COVER-FAMILY.md#matching)。允许自环，且仅在没有单一成功配方的条件下分类 |
+| 常深判据与连续历史 | [仓库的异或判据](ROLE-PRODUCT.md#xor)、[已有查询和计费下界](#online) | 闭邻域取并、路径矩阵、回滚思想沿用。[多项同时接收的常数时间门槛](COVER-FAMILY.md#online)只对统一配额与指定键制给匹配上下界 |
+
+**Search limits.** Searches covered `P-complete truss single change bounded output`, `truss multiple triangle types support constraints`, `coloured truss diverse triangle types`, `generalized cores forbidden matchings Boolean peeling` and `monotone Boolean functions maximal false points`. The sources inspected did not establish the same theorem under the fixed-graph edit, old-bit promise and common quota. Further checks should include database query sensitivity, monotone constraint propagation and work on coloured hypergraph peeling. The [earlier abstract-only checks](#framework) remain partial. Priority is unconfirmed.
+
+
 <a name="process"></a>
 
-## 7. 复查记录与下一轮
+## 8. 复查记录与下一轮
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 

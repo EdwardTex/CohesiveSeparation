@@ -2,6 +2,64 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="cover-family"></a>
+
+## When does one old record suffice to encode the answer?
+
+[中文证明](docs/COVER-FAMILY.md#result) · [Prior work and search limits](docs/PRIORITY.md#cover-family) · [Construction](scripts/cover_family.py) · [Checks](scripts/check_cover_family.py)
+
+**Candidate theorems.** Extend the [exclusive table](#role-product) to $R(a;b,c)\subseteq I$. One triangle can pay several roles at a receiver. Keep the same positive quotas, independent counting keys, productive alphabet $U$, fixed untyped graph and insertion of a second type on one pair. Assume $U$ is nonempty and no recipe pays all roles at any productive receiver on $U$. Untyped Core and Truss levels and the entire maximal clique family remain frozen.
+
+For **arbitrary positive quotas**, static membership and both raw promotion questions are P-complete even with any fixed sample of matching post-edit stars and prescribed label equalities. The new record always survives and **only the specified old probe can rise**. This closes the previous unit case with peers.
+
+For a **common quota** $H$ and $t$ other matching stars, count event triples or opposite vertices independently per role. The supplied columns assume the correct old target bits. P means completeness under logspace many-one reductions. AC⁰ is uniform.
+
+| Case | Both raw queries | Supplied global | Supplied designated | Both online interfaces |
+|---|---|---|---|---|
+| $t\ge H$ | P | AC⁰ | AC⁰ | Constant |
+| $t<H$, unit matching case | P | AC⁰ | P | Lower bound |
+| $t<H$, all others | P | P | P | Lower bound |
+
+If all roles share a vertex label key, replace $t\ge H$ by having either the marked label or at least $H$ distinct sample labels. Unit roles are insensitive to keys. The online model and lower bounds are as in the [exclusive case](docs/ROLE-PRODUCT.md#online).
+
+**The matching test.** For each receiver $a$ form the family $\mathcal L_a$ of distinct inclusion-minimal recipe sets $P_{a,i}$ on $U$. At quota one a set of available unordered pairs of types passes precisely if it intersects every retained set. Its maximal failing sets are the complements of these clauses. This also encodes an arbitrary fixed monotone Boolean test of recipe presence by taking complements of its maximal failures, subject to the hypothesis above.
+
+The unit matching case requires $H=1$, $U=\Sigma$ and an identical family $\mathcal L$ at every receiver. Merge types whose rows in all clauses coincide. **Every maximal failing set on the quotient must be a matching**, allowing loops that occupy their vertex. Indeed, if $P(b,c)$ but not $P(z,c)$, then $Q(a,b)$ or $Q(a,z)$ must hold for every clause $Q$ and type $a$. A violation is precisely a failed clause with two distinct neighbours at one vertex. [Lean equivalence](Lean/Incidence/CoverMatching.lean)
+
+For instance, colour a pair by $(b+c)\bmod 3$. Requiring two different colours gives three clauses, each admitting the other two colours. Each failure graph consists of a single edge and a loop on the third vertex. Requiring all three colours instead yields failures containing two colours and violates the test. For colour zero the failure edges are 00 and 12. With colours zero and one they are 00, 12, 01 and 22, so vertex 0 sees both 0 and 1. This extends the binary XOR example.
+
+**A strict circuit with one probe.** At state $(a,P)$ reserve a credit in a minimal clause $P$. For unequal quotas use the largest quota among copies of $P$. For every distinct original clause $Q$ use private recipes in $Q\setminus P$ to fill its entire quota. Supply the remaining credits in $P$ with fresh keys. This use of minimal clauses only controls constructed instances when quotas differ. Protect the other two sides with [tripartite blocks](docs/ROLE-PRODUCT.md#graph). If $P(b,c)$, step to any $(c,J)$ missing $(a,b)$ using permanent side $b$. Such a minimal clause exists by hypothesis. The step pays nothing to the successor's deficit. Use a sink strongly connected component $S$ of these strict steps. Route long private wires returning to the chosen state as in the [physical construction](docs/ROLE-PRODUCT.md#switch). OR has separate first triangles. AND uses the two sides of a single recipe triangle, each strictly requesting a child, so each gate needs just one credit. True inputs are padded. Induction and simultaneous selection of all true gates realize [monotone circuit value](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138).
+
+The old probe $xu@a$ requests the output. Its first step has permanent side $xw$ and successor $uw$, after which the wire leaves $x$. A second triangle uses permanent $uv@c$ and independently supported old $z$ and new $b$ on $xv$, chosen with $P(b,c)$ and not $P(z,c)$. Such a cut exists by symmetry and properness. Copy the full star of $x$ to all peers except that the original lacks $b$ until insertion. No copy pays the deficit at $uw$. All other contacts are permanent. After fixing the self-supporting guards, the remaining system outside the probe and the new record is independent of both. The probe reads the output before the edit and is live afterwards. The change thus reads the complement, also P-complete. [CoverProbe.single](Lean/Incidence/CoverProbe.lean) formalizes this last projection argument. The host is logspace enumerable and general membership is in P by peeling.
+
+```text
+              x
+             /|\
+            / | \
+           v  |  w
+            \ | /
+             \|/
+              u
+```
+
+The triangle on the left changes $xv$. The one on the right requests the output through $uw$. They share only the probe $xu$. Guards and copies are omitted.
+
+**Switches with old bits.** For sufficient peers use [exchange](docs/ROLE-PRODUCT.md#graph). Otherwise take a contact $(a,P)\in S$, $P(b,c)$. Put $a$ on $uv$, $c$ on $vx$, $b$ on $ux$. Exit the middle strictly in triangle $vxw$. The first switch inserts $b$ alongside an old alternative $z$ missing the cut. Choose a middle clause $J$ missing $(a,b)$. Count one return $r$ if productive $z$ pays $J$ and zero otherwise. Whenever $r<H$, pad the middle by $H-1-r$ in $J$ and fill the other classes. The middle always needs the continuation. Copy the complete star of $x$ and reserve one more front credit than there are distinct sample keys. This works for $H>1$ or a dead alternative.
+
+For the remaining unit case, let $\mathcal G$ consist of the globally minimal clauses across receivers. Suppose $Q\in\mathcal G$ misses $(a,b)$ and is absent at $c$. Put an old type having $Q$ and new $c$ on the middle itself. Restrict all its supplies to the complement $D$ of $Q$, leaving the substitute dead. Every clause at $c$ meets $D$ by global minimality. Choose a clause missing $(a,b)$ minimal after restriction to $D$. Use a recipe in its restriction for the strict exit, padding each different restricted clause outside this chosen set within $D$. All clauses equal after restriction need the exit. See [CoverPad](Lean/Incidence/CoverPad.lean). Either switch feeds the [feedback construction](docs/ROLE-PRODUCT.md#circuit), with locally known initial bits. For designated promotion alone a cut on a single triangle can start all true inputs even without a serial switch.
+
+**Why these two tests exhaust the possibilities.** Suppose both switches fail. [CoverFamily](Lean/Incidence/CoverFamily.lean) proves the following steps.
+
+1. At every contact, each $Q\in\mathcal G$ missing $(a,b)$ occurs at $c$ by failure of the second switch. Strict closure gives $(c,Q)\in S$. If it also misses $(a,z)$, then $P(z,c)$ by failure of the first switch.
+2. Call $a$ active if it has a global clause in $S$. There is at least one such type by step 1. At an active $a$ every $(a,b)$ is missed by some global clause in $S$ at $a$. If the original active clause accepts it, use step 1 with recipe $(b,a)$.
+3. For each $t$ some state at this $a$ accepts $(a,t)$. Otherwise all the missing clauses from step 2 also miss $(a,t)$. Apply the replacement in step 1 to both coordinates of an accepted pair to obtain $(t,t)$, then replace one $t$ by $a$ using the clause missing $(a,a)$. This contradicts the assumption. Entering $t$ now makes every type active.
+4. Fix a global $Q$ missing $(a,b)$. Steps 3 and 1 give $(a,Q)\in S$. If $Q(b,t)$, enter $(t,Q)$ directly. Otherwise use steps 3 and 1 at $t$ since $Q$ misses $(t,b)$. Every global clause therefore occurs at every receiver. Local minimality excludes additional clauses. Step 1 now yields the matching test for all rows.
+
+Conversely, in the matching case neither switch works. All records on a pair live together. Inserting an equivalent row changes nothing. For a different row the closed triangle neighbourhood of the edited pair is self-supporting precisely when the two other sides of its raw triangles can supply every clause to it. Every neighbour can use the two edited types by the matching condition. If the neighbourhood was entirely live, old witnesses there and new witnesses elsewhere give feasibility before the edit. Thus the raw local test and a formerly dead pair in this neighbourhood decide global rise in AC⁰. [CoverStar](Lean/Incidence/CoverStar.lean)
+
+**Online and transfer.** With a serial switch use the root, row and column feedback matrix. In the matching case give every row and column a spoke missing a common clause $P$, old $z$ and new $b$, with permanent $c$ across every matrix entry. Choose $P(b,c)$ and not $P(z,c)$. Two selected endpoints support each other and both old records. First old promotion detects the first hit. Membership can instead use independent input switches with an AND per entry and OR into one fixed probe. The [snapshot and rollback bounds](docs/COVER-FAMILY.md#online) apply at quadratic size. The [four-part and fixed-rank transfers](docs/COVER-FAMILY.md#scope) preserve the lower bounds and the unique possible old change. The physical reductions and costs remain written proofs. Unequal overlapping quotas on the supplied and online sides, and rules with complete single recipes, require further classification.
+
+
 <a name="role-product"></a>
 
 ## When does a second type encode a circuit?
@@ -22,7 +80,7 @@ Global asks if any old record becomes live. Designated asks the same for a speci
 | $F$ fails, unit XOR | P | AC⁰ | P | Lower bound |
 | $F$ fails, all others | P | P | P | Lower bound |
 
-Unit XOR means two roles, $H=1$, all types productive and $R(a;b,c)=g(a)\oplus\chi(b)\oplus\chi(c)$ for bits $g$ and a surjective binary colouring $\chi$. With no old bits both questions are P-complete if $F$ fails or $H\ge2$. The remaining raw case is open here. The table makes no unconditional separation claim between complexity classes. Polynomial time follows by iterative peeling. A uniform NC algorithm for any of the P-complete readings implies P = NC.
+Unit XOR means two roles, $H=1$, all types productive and $R(a;b,c)=g(a)\oplus\chi(b)\oplus\chi(c)$ for bits $g$ and a surjective binary colouring $\chi$. With no old bits both questions are P-complete for all samples by the [single-probe construction](#cover-family). The table makes no unconditional separation claim between complexity classes. Polynomial time follows by iterative peeling. A uniform NC algorithm for any of the P-complete readings implies P = NC.
 
 **Upper bounds.** Apply [exchange and name composition](docs/TIME-KEYS.md#matrix) independently in each role. Swapping peer stars and taking the union preserves witnesses at the moved receivers. Off the marked star, any lost key has a replacement with the same label or enough distinct replacements to meet the entire quota. Under $F$ the exterior therefore stays fixed. Read the marked star from its peer. Compare the peer's live count minus the inserted bit against the old marked count. On a negative step only the new bit and the endpoint counts need updating. Rebuild after a positive step for the global interface. For arbitrary membership queries compose the vertex copy maps back to the initial table.
 

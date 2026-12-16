@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Overlapping roles · 重叠配额 | [CoverPad](Incidence/CoverPad.lean) · [CoverProbe](Incidence/CoverProbe.lean) · [CoverFamily](Incidence/CoverFamily.lean) · [CoverMatching](Incidence/CoverMatching.lean) · [CoverStar](Incidence/CoverStar.lean) | [Single probe, matching and local test · 单探针、匹配和局部判定](../docs/COVER-FAMILY.md#scope) |
 | Multiple quotas · 多配额 | [RoleBridge](Incidence/RoleBridge.lean) · [RoleParity](Incidence/RoleParity.lean) · [ParityStar](Incidence/ParityStar.lean) | [Strict steps, XOR obstruction and star test · 严格步、异或与局部判据](../docs/ROLE-PRODUCT.md#scope) |
 | Event history · 事件历史 | [EventRollback](Incidence/EventRollback.lean) · [EventHistory](Incidence/EventHistory.lean) · [EventBand](Incidence/EventBand.lean) · [EventStream](Incidence/EventStream.lean) | [回退、唯一键、临界值、任意长度轨迹](../docs/EVENT-INDEX.md#scope) |
 | Full event triples · 事件三元组 | [EventStar](Incidence/EventStar.lean) · [EventGate](Incidence/EventGate.lean) | [全局判据、局部配额和整组强制](../docs/EVENT-PRODUCT.md#scope) |

@@ -51,6 +51,11 @@ import EventGate
 import EventRollback
 import EventHistory
 import EventBand
+import CoverPad
+import CoverProbe
+import CoverFamily
+import CoverStar
+import CoverMatching
 import EventStream
 import ParityStar
 import RoleParity
@@ -2438,3 +2443,29 @@ import SilentBitruss
 #print axioms ParityStar.fill
 #print axioms ParityStar.undo
 #print axioms ParityStar.rise
+
+#print axioms CoverPad.split
+#print axioms CoverPad.pad
+#print axioms CoverPad.middle
+#print axioms CoverPad.inert
+#print axioms CoverPad.reserve
+
+#print axioms CoverProbe.copy
+#print axioms CoverProbe.readout
+#print axioms CoverProbe.single
+
+#print axioms CoverFamily.enter
+#print axioms CoverFamily.exchange
+#print axioms CoverFamily.absent
+#print axioms CoverFamily.diagonal
+#print axioms CoverFamily.every
+#print axioms CoverFamily.shared
+#print axioms CoverFamily.common
+#print axioms CoverFamily.complement
+
+#print axioms CoverStar.undo
+#print axioms CoverStar.rise
+#print axioms CoverStar.unchanged
+
+#print axioms CoverMatching.clause
+#print axioms CoverMatching.criterion

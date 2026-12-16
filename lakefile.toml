@@ -14,6 +14,11 @@ defaultTargets = [
   "ParityStar",
   "RoleParity",
   "RoleBridge",
+  "CoverPad",
+  "CoverProbe",
+  "CoverFamily",
+  "CoverStar",
+  "CoverMatching",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1430,4 +1435,24 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ParityStar"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoverPad"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoverProbe"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoverFamily"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoverStar"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "CoverMatching"
 srcDir = "Lean/Incidence"
