@@ -47,6 +47,13 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "SectionRead",
+  "SectionRank",
+  "SectionCell",
+  "SectionCode",
+  "SectionBoundary",
+  "SectionIce",
+  "SectionSwitch",
   "ForkCover",
   "ForkBound",
   "ForkSeed",
@@ -1720,6 +1727,34 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ContactPacking"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SectionRead"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SectionRank"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SectionCell"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SectionCode"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SectionBoundary"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SectionIce"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SectionSwitch"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

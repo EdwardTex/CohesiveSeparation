@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**从原始支撑到极大解。** [静态与并行重建](docs/SECTIONS.md#rank) · [在线支撑和](docs/SECTIONS.md#score) · [计数双向归约](docs/SECTIONS.md#switch) · [各阶冻结](docs/SECTIONS.md#ice) · [文献对照](docs/PRIORITY.md#sections)
+
 **第三个新解。** [历史容量](docs/FORK.md#capacity) · [双解恢复](docs/FORK.md#seed) · [三解条件下界](docs/FORK.md#cost) · [静态、并行与各模型](docs/FORK.md#scope) · [既有特例](docs/PRIORITY.md#fork)
 
 **预处理后的在线长度。** [三种读数](docs/RIDGE-STREAM.md#result) · [混合交表](docs/RIDGE-STREAM.md#join) · [全阶冻结](docs/RIDGE-STREAM.md#freeze) · [分批下界](docs/RIDGE-STREAM.md#lower) · [学术归属](docs/PRIORITY.md#ridge-stream)

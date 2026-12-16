@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+READOUT_SECTIONS = ('result', 'rank', 'score', 'cells', 'switch', 'pair', 'ice', 'scope')
 FORK_SECTIONS = ('result', 'capacity', 'seed', 'search', 'bridge', 'freeze', 'lift', 'cost', 'scope')
 
 
@@ -59,6 +60,14 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'sections':
+                require({'https://ftp.gwdg.de/pub/EMIS/journals/EJC/Surveys/ds17.pdf#page=15',
+                         'https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=1',
+                         'https://math.haifa.ac.il/raphy/papers/global-sum-dist.pdf#page=1',
+                         *(f'SECTIONS.md#{k}' for k in READOUT_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '共形性')),
+                        f'{path} missing section or polynomial-method comparison')
             if match[1] == 'fork':
                 require({'https://arxiv.org/pdf/1812.08128#page=2',
                          'https://fanchung.ucsd.edu/mypaps/fanpap/106maxedges.pdf#page=1',
@@ -193,6 +202,17 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/SECTIONS.md#{label}' for label in READOUT_SECTIONS} <= set(all_links)
+                and {'#sections', 'THEOREMS.md#sections', 'docs/PRIORITY.md#sections',
+                     'scripts/section_host.py', 'scripts/section_index.py',
+                     'scripts/check_sections.py'} <= set(all_links)
+                and {f'Lean/Incidence/Section{mod}.lean' for mod in
+                     ('Read', 'Rank', 'Cell', 'Code', 'Boundary', 'Switch', 'Ice')}
+                <= set(all_links), f'{path} missing support-to-birth proof')
+        require(all('docs/SECTIONS.md#scope' in r[4] for r in cells)
+                and 'docs/SECTIONS.md#switch' in cells[6][3]
+                and 'docs/PRIORITY.md#sections' in cells[6][5],
+                f'{path} missing support and birth conversion in the matrix')
         require({f'docs/FORK.md#{label}' for label in FORK_SECTIONS} <= set(all_links)
                 and {'#fork', 'THEOREMS.md#fork', 'docs/PRIORITY.md#fork',
                      'scripts/fork_host.py', 'scripts/fork_index.py',
@@ -692,6 +712,15 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/SECTIONS.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="sections"></a>', 1)[1].split('<a name="fork"></a>', 1)[0]
+        require(all(k in body for k in (r'\min(p,K)', r'\min(p,K-1)', 'K=p+1,d=1',
+                'c_p', 'h^{p-2}', 'AC⁰')), f'{name} missing section or switch conditions')
+        if not name.startswith('README'):
+            require(all(k in body for k in ('TC⁰', r'\lambda^{L-1}', r'N^{1/p-\epsilon}',
+                    'd^p', 't+1', 'p+t', 'W(E)')), f'{name} missing support proof parameters')
     for name in ('README.md', 'README.zh.md', 'docs/FORK.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -918,7 +947,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

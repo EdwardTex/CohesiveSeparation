@@ -84,6 +84,13 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import SectionRead
+import SectionRank
+import SectionCell
+import SectionCode
+import SectionBoundary
+import SectionIce
+import SectionSwitch
 import ForkCover
 import ForkBound
 import ForkSeed
@@ -2829,6 +2836,39 @@ import SilentBitruss
 #print axioms ContactPacking.pack
 #print axioms ContactPacking.round
 #print axioms ContactPacking.level
+
+#print axioms SectionRead.recover
+#print axioms SectionRead.find
+#print axioms SectionRead.last
+#print axioms SectionRead.count
+
+#print axioms SectionRank.width
+#print axioms SectionRank.wide
+#print axioms SectionRank.stop
+#print axioms SectionRank.simplex
+
+#print axioms SectionCell.privateRow
+#print axioms SectionCell.distinct
+#print axioms SectionCell.overlap
+#print axioms SectionCell.ridge
+
+#print axioms SectionCode.affine
+#print axioms SectionCode.unique
+#print axioms SectionCode.choose
+#print axioms SectionCode.separate
+
+#print axioms SectionBoundary.boundary
+#print axioms SectionBoundary.old
+#print axioms SectionBoundary.facets
+#print axioms SectionBoundary.split
+
+#print axioms SectionIce.barrier
+#print axioms SectionIce.first
+
+#print axioms SectionSwitch.onto
+#print axioms SectionSwitch.tight
+#print axioms SectionSwitch.exchange
+#print axioms SectionSwitch.rigid
 
 #print axioms ForkCover.separate
 #print axioms ForkCover.cut

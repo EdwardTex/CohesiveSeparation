@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-16 更新至历史容量和第三个新解。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-16 更新至低阶重建与未加权计数归约。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -341,11 +341,29 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** 检索了 exposed circuits、linear quotients 与 codegree、gap-free hypergraphs、bounded induced matching、incremental maximal clique maintenance、OMv 与 maximal cliques 等组合。原文定位见表。尚未穷尽代数中按生成元排序得到的度数界、特殊团族的数据结构、动态诱导四环和最近会议论文的引文网络。未找到覆盖整个命题的文本仍不能确立学术优先权。
 
+<a name="sections"></a>
+
+## 22. 低阶共现、原始支撑和在线极大面读数
+
+**2026-12-16。** [读数与输入](SECTIONS.md#result) · [English proof](../THEOREMS.md#sections)。把“给定共现信息后能否恢复”“能否从编辑历史高效维护这种信息”“支撑剥离之后能否区分”分别核查。
+
+| 检查环节 | 既有依据 | 此处需要额外证明的部分 |
+|---|---|---|
+| [纯静态重建](SECTIONS.md#rank) | Dourado、Protti、Szwarcfiter [综述第 4.1 节](https://ftp.gwdg.de/pub/EMIS/journals/EJC/Surveys/ds17.pdf#page=15)定义高阶共现与共形性。[Boros 等定理 2.8](https://arxiv.org/pdf/2309.00098#page=9)讨论普通共现图。这里给出从一阶到指定阶的全部点集，保留短面。 | 从至多 $K$ 个极大面选出至多 $K$ 个障碍点是直接推论。单纯形与其边界的低阶一致同样属于基础事实。新增核查的是在[同一初图两段历史](SECTIONS.md#pair)中达到阶数界，并[同时保护各阶剥离](SECTIONS.md#ice)。 |
+| [一个整数读数](SECTIONS.md#score) | [Alon 定理 1.2](https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=1)的网格非零思想可用于所有差多项式的乘积。Axenovich、Caro、Yuster [研究边和区分标号](https://math.haifa.ac.il/raphy/papers/global-sum-dist.pdf#page=1)，对一条边求点权之和。 | 此处给原图点赋权，每个面取权重之积，再对一行中的面求和。非零原理和逐变量试值不单列贡献。需证明预装图能给出多项式个候选行，以及仅到 $K-1$ 阶时怎样用当前记录补全。 |
+| [交叠代价](SECTIONS.md#cells)与[计数互换](SECTIONS.md#switch) | [Das 等引理 1、2](https://arxiv.org/pdf/1601.06311#page=7)给普通图插边的公共邻域定位。项目已有[静态小表](KNOWN-GAP.md#static)、[历史容量](FORK.md#capacity)与[单步扩张读数](RIDGE-STREAM.md#read)。[Henzinger 等定理 2.7](https://arxiv.org/pdf/1511.06773#page=14)是条件下界来源。 | 核查的是按已知解的成员模式选最短乘积，以及在 $K=p+1,d=1$ 时双向转换 $B$ 和 $c_p$ 的加性代价。计数不含剥离，也不要求事先提供全部旧解、全部点参与数或更新后的新解表。 |
+
+**候选贡献。** 在[规定模型](SECTIONS.md#scope)内保留三个组合命题。其一是允许访问当前记录时固定加权和与变长新解标识的等价。其二是交叠敏感的恢复算法和以换点唯一性为关键的未加权计数双向归约。其三是在零失效和全阶冻结下实现静态阶数的两个边界例。高阶共形性和多项式区分工具不作首创主张。
+
+**Priority assessment.** Reconstruction from co-occurrence sections has a substantial literature. The candidates concern the extra online access, exact additive costs and frozen realizations. The two histories prove a limit on pure current sections only. The exponent gap for unrestricted rank three remains open.
+
+**Search limits.** 查过 k-section、k-conformal hypergraphs、bounded facets、reconstruction from skeletons、bounded intersections、sum-distinguishing labelings、polynomial identity testing、dynamic clique counting 与 incremental maximal cliques。尚未系统覆盖单调布尔函数学习、群测试的加权查询模型、数据库聚合编码和所有非英语文献。核查只支持候选标签。
+
 <a name="process"></a>
 
-## 22. 复查记录与下一轮
+## 23. 复查记录与下一轮
 
-**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
+**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 

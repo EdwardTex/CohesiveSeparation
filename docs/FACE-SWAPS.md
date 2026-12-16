@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#swaps) · [English proof](../THEOREMS.md#swaps) · [均匀超图下界](#lower) · [等号结构](#rigid) · [定向图](#directed) · [复杂度与核验](#cost)
 
+[在线应用](SECTIONS.md#cells)用同一链接冲突宽度限制查漏所需的扫描次数。
+
 <a name="result"></a>
 
 ## 1. 相邻阶、任意支撑数
