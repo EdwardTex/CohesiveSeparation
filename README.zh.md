@@ -4,7 +4,7 @@
 
 **同一张图里，极大团的变化能告诉我们多少剥离信息？** 把[七类输入](docs/KEYED.md#model)编码为同一种[面关联图](docs/INCIDENCE.md#model)。沿扩张关系读极大解，沿支撑关系读最大存活集。给支撑加上[需求、计数键和见证](docs/KEYED.md#model)，就可以区分方向、部、符号和时间，也能表达不同见证只计一次的规则。
 
-**[原创统一定理](#lift)**　普通团、传递锦标赛、均匀超团的首次晋升门槛，都等于一个静态支撑测试的最小代价。[Lean 证明](Lean/Incidence/FaceBudget.lean) · [同一条弧达到三个门槛](#levels)
+**[原创统一定理](#lift)**　普通团、传递锦标赛、均匀超团的首次晋升门槛，都等于一个静态支撑测试的最小代价。[Lean 证明](Lean/Incidence/FaceBudget.lean) · [同一条弧达到三个门槛](#levels) · [如何用旧表恢复新表](#tags)
 
 | 读数 | 对象 | 数什么 |
 |---|---|---|
@@ -21,7 +21,7 @@
 
 ## 原创研究与证明
 
-**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
+**证明顺序**　[七类输入如何编码](docs/KEYED.md#model) → [一次编辑影响哪些对象](docs/KEYED.md#boundary) → [需要多少个新生极大面](#births) → [实现一次晋升](#lift) → [计数键何时允许查旧表](#tags) → [怎样把局部实例接成计算](docs/RANK-ISOLATION.md#host) → [怎样列出变化](#net-route)。下列原创结果均给出本仓库的推导，文献来源另列在[论文索引](docs/REFERENCES.md)。
 
 **如何读“原创”。** 这里标出本项目独立推导的定理与证明。双计数、集合填充和影子不等式等已有工具单独说明。学术首创性仍需文献查重。各项结果分别标出 Lean 覆盖范围、纸笔归约和条件下界。
 
@@ -30,7 +30,7 @@
 - **怎样搬运计算？** 即使有循环依赖和重复见证，[显式单调支撑系统的成员判定](THEOREMS.md#universal)也能归约到四部图的一次 Truss 更新，只新生一个极大团，零失效。固定有界阈值时，规模对显式支撑表线性。从原始记录生成这张表的代价另计。
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
-[首次晋升](#births) · [局部与全图等价](#lift) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+[首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
 
 <a name="births"></a>
 
@@ -45,6 +45,20 @@
 普通团、传递锦标赛、均匀超团共用这个证明，差别在于哪些链接合法。固定 $d,m,k$，有 **三均匀超团门槛 ≤ 传递锦标赛门槛 ≤ 普通团门槛**。[下表](#levels)给出两侧都严格、只右侧严格和全部取等的实例。该定理比较可能达到的预算。给定宿主上的判定复杂度另见[归约与适用范围](docs/FACE-LIFT.md#scope)。
 
 [中文证明](docs/FACE-LIFT.md#result) · [English proof](THEOREMS.md#lift) · [Lean 跨模型比较](Lean/Incidence/FaceBudget.lean) · [两份快照复验](scripts/check_face_lift.py)
+
+<a name="tags"></a>
+
+### 一张旧表能省去多少计算？
+
+**原创定理 · 一个可替代端点就能恢复整张新表。** 每项需求分别按不同键计数。若插入后可把编辑端点 $x$ 换成另一个点，保持见证及所需的键关系，那么避开 $x$ 的对象全部冻结，含 $x$ 的对象只需查替换后的旧位。所有端点都可替代时，旧位全冻结。只差一个端点时，仍能达到[原来的最小新生数](docs/TAGGED.md#budget)。
+
+| 同一个按键计数的 Truss 实例 | 复杂度 |
+|---|---|
+| [给原图和替代点](docs/TAGGED.md#hard) | 支撑至少 3 时，静态指定成员和一步晋升仍为 P 完全。归约从二部 Core 出发。 |
+| [再给正确旧表](docs/TAGGED.md#read) | 一致 AC⁰ 恢复全部新位，包括新对象。 |
+| [连续插入，每次给出合格替代点](docs/TAGGED.md#online) | 三个旧计数求晋升数。固定阶时可用 $O(1+\Delta\log n)$ 时间维护，$\Delta$ 计新增存活对象，含新对象。 |
+
+[中文证明](docs/TAGGED.md#result) · [不同需求的替代点](docs/TAGGED.md#partner) · [English proof](THEOREMS.md#tags) · [可运行索引](scripts/tag_index.py) · [复验](scripts/check_tagged.py) · [适用范围](docs/TAGGED.md#audit)
 
 <a name="profile"></a>
 
@@ -371,6 +385,10 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **多需求与不同标签的精确乘积。** | [RowKeys](Lean/Incidence/RowKeys.lean) · [TagProduct](Lean/Incidence/TagProduct.lean) · [TagCut](Lean/Incidence/TagCut.lean) · [证明](docs/TAGGED.md#product) |
+| **真实更新与最小新生数。** | [TagHost](Lean/Incidence/TagHost.lean) · [TagBudget](Lean/Incidence/TagBudget.lean) · [TagSharp](Lean/Incidence/TagSharp.lean) · [证明](docs/TAGGED.md#budget) |
+| **替代条件、冻结与旧表读出。** | [TagTwin](Lean/Incidence/TagTwin.lean) · [TagCopy](Lean/Incidence/TagCopy.lean) · [TagLookup](Lean/Incidence/TagLookup.lean) · [证明](docs/TAGGED.md#read) |
+| **逐部读出与三个计数。复杂度归约和时间界为纸笔证明。** | [TagLift](Lean/Incidence/TagLift.lean) · [TagCount](Lean/Incidence/TagCount.lean) · [TagPartner](Lean/Incidence/TagPartner.lean) · [证明](docs/TAGGED.md#online) |
 | **从局部证书到真实晋升。最大稳定族与旧对象的支撑上限。** | [FaceThin](Lean/Incidence/FaceThin.lean) · [FaceAdjoin](Lean/Incidence/FaceAdjoin.lean) · [FaceInsert](Lean/Incidence/FaceInsert.lean) · [推导](docs/FACE-LIFT.md#star) |
 | **均匀记录、补弧与跨模型门槛。** | [FaceGlobal](Lean/Incidence/FaceGlobal.lean) · [FaceOriented](Lean/Incidence/FaceOriented.lean) · [FaceBudget](Lean/Incidence/FaceBudget.lean) · [推导](docs/FACE-LIFT.md#models) |
 | **同一条弧达到三个最优值，另外六格逐格达到。** | [FaceJoint](Lean/Incidence/FaceJoint.lean) · [推导](docs/FACE-LIFT.md#host) |
@@ -449,13 +467,13 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 图型 | 静态成员判定 | 动态维护 | 并行 | Lean 与文献 |
 |---|---|---|---|---|
-| 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] |
+| 无向 | [支撑 ≥2 为 P 完全](docs/HUBS.md#hard) · [按键支撑 ≥3](docs/TAGGED.md#hard) | [全部层号零变下界与低参数算法](docs/HUB-ONLINE.md#table) · [早期构造](docs/ONLINE.md#two) · [同键替代下的索引](docs/TAGGED.md#online) | [支撑 2 的 L 与 P 分界](docs/HUBS.md#boundary) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) | [Lean](Lean/Peeling/ThreeHub.lean) · [支撑 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [命题 4][cf] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
 | 有向 | [所有固定正阈值对 P 完全](docs/HUB-TRANSFER.md#directed) | [单弧零变下界](docs/HUB-TRANSFER.md#directed) · [七层构造](ATLAS.md#oriented) | [从 (1,1) 起有 P 障碍](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [早期提升](Lean/Directed/Layers.lean) · [D-Truss 模型][directed] |
 | 二部 | [蝴蝶 1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 为 P 完全](docs/BIPARTITE.md#ladder) | [零变下界](docs/BIPARTITE.md#switch) · [一个新生解](docs/COLOR.md#rectangles) · [第 2 层完整维护](docs/BISTREAM.md) | [1 在 AC⁰](docs/BIPARTITE.md#one) · [≥2 有 P 障碍](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | 多部 | [任意阶差与正配额](docs/QUOTA.md#result) · [任意阶差全 1](docs/GAP.md#result) · [高阶对象](docs/PART-LINK.md#result) · [四部及以上任意正向量 P 完全](docs/PART-BUDGET.md#result) · [单团](docs/ONE-BIRTH.md#static) | [配额下界](docs/QUOTA.md#cost) · [高阶流](docs/PART-LINK.md#cost) · [完整正标签零变下界](docs/PART-BUDGET.md#cost) · [单团算法](docs/ONE-BIRTH.md#online) · [三部变化位 O(√N)](docs/POSITIVE.md#flag) | [旧表判据](docs/PART-LINK.md#test) · [单团 AC⁰ 与 P 完全分界](docs/ONE-BIRTH.md#classification) · [多团给完整旧表](docs/PART-BUDGET.md#table) · [三部变化位在 AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [早期构造](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [电路问题][cvp] |
 | 时序 | [半径 ≥2、支撑 ≥2 为 P 完全](docs/TEMPORAL.md#truss) · [单位速率滑窗](docs/SLIDE.md#result) | [全半径零变下界](docs/TEMPORAL.md#time) · [改时与过期](docs/EXCHANGE.md#cost) · [固定半径 O(1)](docs/SLIDE.md#queue) · [增长半径下界](docs/SLIDE.md#cost) | [P 障碍](docs/TEMPORAL.md#truss) · [单位速率、固定半径 NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [事件模型][events] |
 | 符号 | [平衡三角形支撑 ≥2 为 P 完全](docs/HUB-TRANSFER.md#other) | [零变下界](docs/HUB-TRANSFER.md#other) · [单边改号](docs/RESIGN.md#three) · [等计数改号](docs/EXCHANGE.md#signed) · [批量改号](docs/BATCH-CAP.md#result) | [P 障碍](docs/HUB-TRANSFER.md#other) · [旧表判据](docs/EXCHANGE.md#test) · [批量 AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [出发问题][cf] |
-| 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) | [均有 P 障碍](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] |
+| 均匀超图 | [单纯形](docs/UNIFORM.md#simplex)与[交集三角形](docs/UNIFORM.md#intersection)在支撑 ≥2 时均 P 完全 · [按键支撑 ≥3](docs/TAGGED.md#hard) | [仅新生两个或一个超团时的零变下界](docs/UNIFORM.md#time) · [各阶新增量](docs/RANK-ISOLATION.md#profile) · [同键替代下的索引](docs/TAGGED.md#online) | [均有 P 障碍](docs/UNIFORM.md#results) · [有替代和旧表时 AC⁰](docs/TAGGED.md#read) | [Lean](Lean/Hypergraph/RankLift.lean) · [交集模型][hyper] · [Lean 查表](Lean/Incidence/TagLookup.lean) |
 
 **同一结构，任务不同，分界也不同。** 每步至多新生三个闭合二部团且无失效时，[支撑 2 的全部成员位](docs/BISTREAM.md)可在 O(1) 时间查询，在所有合法序列上可用摊还 $O(N^{35/72}\log N)$ 时间维护。[四次新生](docs/BIPARTITE.md#switch)已足以触发条件平方根下界。如果问的是**任意层号**有无变化，两次新生就够了。见[参考实现](scripts/bitruss_stream.py)。
 
@@ -514,6 +532,7 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
+python3 -B scripts/check_tagged.py
 python3 -B scripts/check_face_lift.py
 python3 -B scripts/check_face_profile.py
 python3 -B scripts/check_face_growth.py
@@ -553,7 +572,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [315 个模块](lakefile.toml) · [1646 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [327 个模块](lakefile.toml) · [1728 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

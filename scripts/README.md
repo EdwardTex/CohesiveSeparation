@@ -32,6 +32,7 @@ done
 | Sharp thresholds · 三条分界 | [SHARP](../docs/SHARP.md) · [ATTAIN](../docs/ATTAIN.md) | [闭星、反馈与固定秩实现](check_color_star.py) |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
+| Keyed updates · 同键替代 | [Lookup](../docs/TAGGED.md#read) · [Counts](../docs/TAGGED.md#online) | [Index](tag_index.py) · [Peeling, products, histories and circuit tests](check_tagged.py) |
 | Local to global · 从局部到全图 | [Stars and projection](../docs/FACE-LIFT.md#star) · [Records](../docs/FACE-LIFT.md#models) | [Rebuild uniform and oriented snapshots from scratch](check_face_lift.py) |
 | Three ranks · 三个对象阶 | [Middle vertex](../docs/FACE-LEVELS.md#middle) · [Growth](../docs/FACE-LEVELS.md#rate) | [Check the regular tournaments, all nine cells and two ordered blocks](check_face_series.py) |
 | Adjacent ranks · 相邻阶替换 | [Equality](../docs/FACE-SWAPS.md#rigid) · [Orientation](../docs/FACE-SWAPS.md#directed) | [Recover groups, enumerate five-point orientations and reconstruct three edits](check_face_swaps.py) |

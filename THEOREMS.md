@@ -2,6 +2,54 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="tags"></a>
+
+## One substitutable endpoint determines the entire new table
+
+[中文证明](docs/TAGGED.md#result) · [Matrix](README.md#tags) · [Index](scripts/tag_index.py) · [Checks](scripts/check_tagged.py)
+
+**Model.** A feasible $s$-set is a row. It supports all its $r$-subsets if they all survive. Demand $i$ counts distinct row keys $f_i(W)$ and has quota $k_i$. Use a fixed finite demand set with $B=\max_i k_i\ge1$. Inserting one $p$-record $E$ makes precisely those post-edit faces containing $E$ newly feasible. The key maps stay fixed. Let $L^-,L^+$ denote greatest surviving object families, with absent objects assigned zero. [Encoding and extraction](Lean/Incidence/RowKeys.lean)
+
+**Substitution test.** For each demand $i$ there must be an inclusion-preserving involution $\pi_i$ of the subsets that maps post-edit rows to rows. In every channel $j$, equality of image keys must imply equality of original keys. Each row through $x\in E$ must map to a row avoiding $x$ and retaining every other point and its original $i$-key. Call such an endpoint substitutable. A swap with a point outside $E$ having identical labels and row incidences suffices when the two never occur together.
+
+**Proof of recovery.** An involution preserving inclusion also preserves ranks. Applying it to all surviving rows preserves their stability, by key reflection and the bijection on subobjects. Thus it preserves the greatest stable family. For an object avoiding $x$, every support through $x$ in channel $i$ can use its image under $\pi_i$ instead. All resulting dependencies avoid $x$. These objects therefore already survived before insertion, even with cycles. Any promotion must contain **every** substitutable endpoint, so if all are substitutable there is no old promotion. This argument applies simultaneously to every positive quota vector. [Lean](Lean/Incidence/TagTwin.lean)
+
+Now fix just one qualifying $\pi$ at a substitutable endpoint $x$. A surviving object through $x$ lies in a surviving row, so its image avoids $x$ and survived before. Conversely any old survivor remains live and can be mapped back. This also recovers newly feasible objects.
+
+$$
+L^+(X)=
+\begin{cases}
+ L^-(X)& x\notin X,\\
+ L^-(\pi X)& x\in X.
+\end{cases}
+$$
+
+Consequently the full new table and either promotion flag are in uniform AC⁰ with a correct old table and a certified partner. Under a promise of point transpositions, try all partners in parallel and check the three conditions on rows and pairs of rows at fixed ranks. This bound excludes validation of the old table. [Pointwise equivalence](Lean/Incidence/TagLookup.lean)
+
+**A single partner is enough.** Even when different demands require different involutions, take $y$ with $\pi\{x\}=\{y\}$ for just one of them. A row through $x$ cannot contain $y$, since its image would contain $x$. By rank and containment its image replaces only $x$ by $y$. This holds on whole rows even if other sets are permuted. Witnessing each direction with one surviving row shows that for $x\in X$ the answer is precisely $y\notin X$ and $L^-((X\setminus\{x\})\cup\{y\})$. A part with four points carrying the bit patterns 00, 01, 10 and 11 illustrates this. Each channel reads one bit and the base row. Flipping the other bit preserves the current key and bijectively renames the other channel's keys. There is no common partner preserving both bits. [Proof](Lean/Incidence/TagPartner.lean) · [Example](docs/TAGGED.md#partner)
+
+**Three counters.** Write $D(A)$ for the number of old survivors containing $A$. By the same bijection the new number through $x$ is $D(\pi\{x\})$. Of these, $D(\pi E)$ are newly feasible. The exact old promotion count is
+
+$$
+D(\pi\{x\})-D(\{x\})-D(\pi E).
+$$
+
+[Formal count](Lean/Incidence/TagCount.lean). Given a certified pair $x,y$ with $y\notin E$ at each step, store singleton and $p$-set counts. Use $D((E\setminus\{x\})\cup\{y\})$ for the last term by the single-partner bijection. The old $(r-1)$-tuples completing $x$ are a subset of those completing $y$. Traverse aligned binary tries for these two sets. Equal subtree counts certify equality. Every visited unequal node has a new surviving object below it. List all differences before writing, then update the constantly many tries and counters per new survivor. With fixed ranks, direct addressing and polynomial preprocessing and space, this takes $O(1+\Delta\log n)$ worst-case time and $O(1)$ per membership query. Here $\Delta$ includes newly feasible survivors. At $r=p$, a separate counters-only version writes at most the edit on steps with no old promotions and scans on positive steps. It costs $O(1)$ on every frozen step. These bounds assume valid certificates and exclude discovering them or listing maximal faces. The [implementation](scripts/tag_index.py) uses sparse dictionaries. [Cost model](docs/TAGGED.md#online)
+
+**Exact product rule.** Add one independent part to base rows of size $m$. Each extended row uses one point $j$ from this part and has key $(f_i(W),\tau_i(j))$. Suppose the part has $t_i>0$ distinct tags in channel $i$. At object size $d+1$ the greatest stable family is the full product of the part with the greatest base row family satisfying two simultaneous tests. Each occurring $d$-set needs $k_i$ distinct base keys and each occurring $(d+1)$-set needs $\lceil k_i/t_i\rceil$. Fixing a point in the part proves the first constraint. Forgetting the part loses at most $t_i$ copies per key, proving the second. Replicating the family gives the reverse inclusion. [Lean product equivalence](Lean/Incidence/TagProduct.lean)
+
+**Sharp budget.** Take $2\le p\le r<s$, $d=r-p,m=s-p,B\ge2$. From any passing keyed link, minimize the number of maximal faces over passing stars as in the [scalar proof](#lift). Let $C$ be its greatest stable family and $c_i(X)$ the number of distinct $i$-keys above an occurring $(d+1)$-set $X$. Put $b=\max_{X,i}\lceil k_i/c_i(X)\rceil$. If one tag sufficed, pinning a point varying between two active rows would retain all demands and drop a maximal face. Thus $2\le b\le B$. Give the first part $b$ distinct tags. If losing one marked choice caused no old promotion upon restoration, every surviving copy of $C$ at the other choices would already have survived. Projection then gives exactly $C$ with $b-1$ tags, impossible by the product rule. [Lean trigger](Lean/Incidence/TagCut.lean)
+
+Each remaining part gets $B$ tags. Both membership tests on the marked copy agree with their respective base tests. The [realization](Lean/Incidence/TagHost.lean) uses at most $n+pB$ vertices, keeps the selected star's inclusion order and preserves and reflects every key equality there. Add one duplicate of the marked choice in each of the last $p-1$ parts. This preserves all distinct tag counts and supplies certified transpositions at those points. No extra maximal births or losses occur. As promotion occurs, the first mark cannot be substitutable. [Copies](Lean/Incidence/TagCopy.lean) · [Marked slice](Lean/Incidence/TagLift.lean) · [Sharpness](Lean/Incidence/TagSharp.lean)
+
+Optimizing over legal key maps, a largest demand gives a scalar lower bound. Starting with distinct base keys attains it. Hence requiring exactly $p-1$ substitutable points costs no more births than the scalar optimum at $B$, for ordinary cliques, transitive tournaments and width-bounded uniform cliques. All $p$ force freezing. A particular prescribed key map can impose further restrictions. [Budget comparison](Lean/Incidence/TagBudget.lean)
+
+**Hardness without an old table.** Fix $r=p,s=p+1,B\ge3$. Use [monotone circuit value](https://doi.org/10.1145/1008354.1008356) and the [bipartite core switch](docs/BIPARTITE.md#core) with both quotas $B$. Before the last edge arrives the switch column $z$ has degree $B-1$, so removing it entirely gives the same old answers on the other vertices. After insertion $z$ has degree $B$. The designated old ring vertex enters exactly on a true circuit and on false inputs no old vertex enters.
+
+Take the final bipartite graph with vertices as objects and edges as rows. Join $p-1$ independent parts of $B+1$ points with $B$ tags each, duplicating the mark. Use distinct base labels and disjoint part alphabets. Record all $p$-cliques and delete just the record of $z$ and the marks. Each full row is one base edge and one choice from every part. Take the set of vertex labels as the key. By the marked-slice theorem the two tables on objects containing all marks agree exactly with the two base cores. Every other old object freezes. The $B$ neighbors of $z$ yield precisely $B$ maximal births. A potential loss can use an alternative part choice or, if missing only $z$, another neighbor of the remaining base vertex. The budget is minimal since $E$ itself must receive $B$ distinct keys for an old promotion. At $p=2$ this reduces bipartite Core to keyed Truss on a tripartite graph, also orientable by part order.
+
+Fixed parameters give a linear-size logspace construction and polynomial peeling. Static designated membership and both one-step promotion flags are P-complete on these instances even with the swaps supplied, when no old table is provided. Uniform NC decomposition would imply P = NC. The circuit construction and complexity analysis are written proofs. Lean checks the structural implications. Recipient-specific roles, time eligibility and rules lacking full subface dependencies require separate arguments. [Proof and scope](docs/TAGGED.md#hard) · [Audit](docs/TAGGED.md#audit)
+
 <a name="lift"></a>
 
 ## When does a static support certificate suffice for one real update?

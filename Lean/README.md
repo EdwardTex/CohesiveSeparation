@@ -8,6 +8,9 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Row keys · 按行计键 | [RowKeys](Incidence/RowKeys.lean) · [Product](Incidence/TagProduct.lean) · [Cut](Incidence/TagCut.lean) · [Host](Incidence/TagHost.lean) | [乘积与触发](../docs/TAGGED.md#product) |
+| Substitution · 替代与查表 | [Twin](Incidence/TagTwin.lean) · [Lookup](Incidence/TagLookup.lean) · [Count](Incidence/TagCount.lean) · [Partner](Incidence/TagPartner.lean) · [Lift](Incidence/TagLift.lean) | [三个计数](../docs/TAGGED.md#online) |
+| Sharpness · 取等 | [Copy](Incidence/TagCopy.lean) · [Budget](Incidence/TagBudget.lean) · [Sharp](Incidence/TagSharp.lean) | [极值取等](../docs/TAGGED.md#budget) |
 | Local to global · 从局部到全图 | [Thin](Incidence/FaceThin.lean) · [Adjoin](Incidence/FaceAdjoin.lean) · [Insert](Incidence/FaceInsert.lean) | [支撑与投影](../docs/FACE-LIFT.md#host) |
 | Physical edits · 真实插入 | [Global](Incidence/FaceGlobal.lean) · [Oriented](Incidence/FaceOriented.lean) · [Budget](Incidence/FaceBudget.lean) · [Joint](Incidence/FaceJoint.lean) | [跨模型比较](../docs/FACE-LIFT.md#models) |
 | Prescribed parts · 分部代价 | [Pentagons](Incidence/FacePentagons.lean) | [指数分离](../docs/FACE-PROFILE.md#separation) |

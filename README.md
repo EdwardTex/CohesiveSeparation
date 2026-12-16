@@ -4,7 +4,7 @@
 
 **What does a change in maximal cliques tell us about peeling?** Start with a [face incidence graph](docs/INCIDENCE.md#model) for [seven input models](docs/KEYED.md#model). Follow extension arcs to maximal solutions and support arcs to the largest surviving set. [Demands, keys and witnesses](docs/KEYED.md#model) encode roles, parts, signs, time and duplicate support.
 
-**[Our unifying theorem](#lift)**　For ordinary cliques, transitive tournaments and uniform hypercliques, the first promotion threshold equals the minimum cost of one static support test. [Lean proof](Lean/Incidence/FaceBudget.lean) · [One arc attains three thresholds](#levels)
+**[Our unifying theorem](#lift)**　For ordinary cliques, transitive tournaments and uniform hypercliques, the first promotion threshold equals the minimum cost of one static support test. [Lean proof](Lean/Incidence/FaceBudget.lean) · [One arc attains three thresholds](#levels) · [When one lookup suffices](#tags)
 
 | Readout | Objects | What counts |
 |---|---|---|
@@ -21,7 +21,7 @@
 
 ## Our results and proofs
 
-**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
 **How to read these contributions.** We identify results derived in this project and credit established tools such as double counting, set packing and shadow bounds separately. Priority in the literature remains to be checked. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
@@ -30,7 +30,7 @@
 - **Transfer a computation.** Even with cycles and duplicate witnesses, [membership in an explicit monotone system](THEOREMS.md#universal) reduces to one four-part Truss update with one maximal birth and zero losses. At bounded thresholds, size is linear in the explicit support table. Constructing that table from raw records has a separate cost.
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
-[First promotion](#births) · [Local to global](#lift) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+[First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
 
 <a name="births"></a>
 
@@ -45,6 +45,20 @@
 Ordinary cliques, transitive tournaments and uniform hypercliques share this proof. They differ in which links are allowed. At fixed $d,m,k$, the **3-uniform minimum ≤ transitive minimum ≤ ordinary minimum**. The [table below](#levels) shows two strict inequalities, one strict inequality and equality throughout. This theorem compares attainable budgets. For the decision problem on a given host see [reductions and scope](docs/FACE-LIFT.md#scope).
 
 [中文证明](docs/FACE-LIFT.md#result) · [English proof](THEOREMS.md#lift) · [Lean comparison](Lean/Incidence/FaceBudget.lean) · [Snapshot checks](scripts/check_face_lift.py)
+
+<a name="tags"></a>
+
+### How much computation can an old table save?
+
+**Our substitution theorem · One substitutable endpoint recovers the entire new table.** Each demand counts distinct keys. Suppose the post-edit rows admit the required key-preserving substitutions at endpoint $x$. Objects avoiding $x$ freeze. Objects containing it need only the old bit at the substituted set. If every endpoint is substitutable, all old bits freeze. Leave just one endpoint without a substitute and the [original minimum birth budget](docs/TAGGED.md#budget) is still attainable.
+
+| Same keyed Truss instance | Complexity |
+|---|---|
+| [Graph and substitutes](docs/TAGGED.md#hard) | At support ≥3, static membership and one-step promotion remain P-complete by a reduction from bipartite Core. |
+| [Also given the correct old table](docs/TAGGED.md#read) | Uniform AC⁰ recovers all new bits, including newly feasible objects. |
+| [Insertions with a certified partner each time](docs/TAGGED.md#online) | Three old counts give the promotion count. Fixed-rank updates take $O(1+\Delta\log n)$ time where $\Delta$ includes all new survivors. |
+
+[中文证明](docs/TAGGED.md#result) · [Different partners](docs/TAGGED.md#partner) · [English proof](THEOREMS.md#tags) · [Executable index](scripts/tag_index.py) · [Checks](scripts/check_tagged.py) · [Scope](docs/TAGGED.md#audit)
 
 <a name="profile"></a>
 
@@ -371,6 +385,10 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Exact product for multiple demands and distinct tags.** | [RowKeys](Lean/Incidence/RowKeys.lean) · [TagProduct](Lean/Incidence/TagProduct.lean) · [TagCut](Lean/Incidence/TagCut.lean) · [Proof](docs/TAGGED.md#product) |
+| **Physical edits and sharp budgets.** | [TagHost](Lean/Incidence/TagHost.lean) · [TagBudget](Lean/Incidence/TagBudget.lean) · [TagSharp](Lean/Incidence/TagSharp.lean) · [Proof](docs/TAGGED.md#budget) |
+| **Substitutions, freezing and recovery.** | [TagTwin](Lean/Incidence/TagTwin.lean) · [TagCopy](Lean/Incidence/TagCopy.lean) · [TagLookup](Lean/Incidence/TagLookup.lean) · [Proof](docs/TAGGED.md#read) |
+| **Marked slices and three counters. Complexity reductions and time bounds have written proofs.** | [TagLift](Lean/Incidence/TagLift.lean) · [TagCount](Lean/Incidence/TagCount.lean) · [TagPartner](Lean/Incidence/TagPartner.lean) · [Proof](docs/TAGGED.md#online) |
 | **From a local certificate to a real promotion. Greatest stable family and pre-edit bound.** | [FaceThin](Lean/Incidence/FaceThin.lean) · [FaceAdjoin](Lean/Incidence/FaceAdjoin.lean) · [FaceInsert](Lean/Incidence/FaceInsert.lean) · [Proof](docs/FACE-LIFT.md#star) |
 | **Uniform records, arc insertion and transfer across models.** | [FaceGlobal](Lean/Incidence/FaceGlobal.lean) · [FaceOriented](Lean/Incidence/FaceOriented.lean) · [FaceBudget](Lean/Incidence/FaceBudget.lean) · [Proof](docs/FACE-LIFT.md#models) |
 | **One arc attains three optima. Six separate uniform realizations.** | [FaceJoint](Lean/Incidence/FaceJoint.lean) · [Proof](docs/FACE-LIFT.md#host) |
@@ -449,13 +467,13 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
-| Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) | [L vs P at support 2](docs/HUBS.md#boundary) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] |
+| Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) · [Keyed updates with swaps](docs/TAGGED.md#online) | [L vs P at support 2](docs/HUBS.md#boundary) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
 | Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Any gap and positive quotas](docs/QUOTA.md#result) · [Any gap at unit demands](docs/GAP.md#result) · [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Quota LB](docs/QUOTA.md#cost) · [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) · [unit-rate windows](docs/SLIDE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE.md#cost) | [P barrier](docs/TEMPORAL.md#truss) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) · [equal counts](docs/EXCHANGE.md#signed) · [batches](docs/BATCH-CAP.md#result) | [P barrier](docs/HUB-TRANSFER.md#other) · [old table](docs/EXCHANGE.md#test) · [batch AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
-| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) | [Both P barriers](docs/UNIFORM.md#results) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] |
+| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Keyed updates with swaps](docs/TAGGED.md#online) | [Both P barriers](docs/UNIFORM.md#results) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
 
@@ -514,6 +532,7 @@ python3 -B scripts/check_guide.py
 python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
+python3 -B scripts/check_tagged.py
 python3 -B scripts/check_face_lift.py
 python3 -B scripts/check_face_profile.py
 python3 -B scripts/check_face_growth.py
@@ -553,7 +572,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [315 modules](lakefile.toml) · [1646 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [327 modules](lakefile.toml) · [1728 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

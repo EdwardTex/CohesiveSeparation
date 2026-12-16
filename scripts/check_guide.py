@@ -64,6 +64,14 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({'Lean/Incidence/RowKeys.lean'} | {f'Lean/Incidence/Tag{name}.lean' for name in
+                 ('Product', 'Cut', 'Host', 'Budget', 'Sharp', 'Twin', 'Copy', 'Lookup', 'Lift', 'Count', 'Partner')}
+                <= evidence
+                and {f'docs/TAGGED.md#{section}' for section in
+                     ('result', 'read', 'partner', 'product', 'budget', 'hard', 'online', 'audit')} <= set(all_links)
+                and {'#tags', 'THEOREMS.md#tags', 'scripts/tag_index.py',
+                     'scripts/check_tagged.py'} <= set(all_links),
+                f'{path} missing keyed product, substitution, index or sharpness results')
         require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Thin', 'Adjoin', 'Insert', 'Global', 'Oriented', 'Budget', 'Joint')} <= evidence
                 and {f'docs/FACE-LIFT.md#{section}' for section in ('star', 'host', 'models')} <= evidence

@@ -25,6 +25,18 @@ import FaceIsolated
 import FaceProfileCore
 import FacePentagons
 import FaceOnset
+import RowKeys
+import TagProduct
+import TagTwin
+import TagLookup
+import TagLift
+import TagCut
+import TagHost
+import TagBudget
+import TagCopy
+import TagSharp
+import TagCount
+import TagPartner
 import FaceThin
 import FaceAdjoin
 import FaceInsert
@@ -572,6 +584,88 @@ import SilentBitruss
 #print axioms FaceOnset.twice
 #print axioms FaceOnset.rise
 #print axioms FaceOnset.onset
+#print axioms RowKeys.extensions
+#print axioms RowKeys.stable
+#print axioms RowKeys.greatest
+#print axioms RowKeys.first
+#print axioms RowKeys.extract
+#print axioms RowKeys.change
+#print axioms TagProduct.extend
+#print axioms TagProduct.slice
+#print axioms TagProduct.project
+#print axioms TagProduct.replicate
+#print axioms TagProduct.quotient
+#print axioms TagProduct.after
+#print axioms TagProduct.before
+#print axioms TagTwin.Flip.reflect
+#print axioms TagTwin.larger
+#print axioms TagTwin.Flip.size
+#print axioms TagTwin.transfer
+#print axioms TagTwin.activeFlip
+#print axioms TagTwin.frozen
+#print axioms TagTwin.localize
+#print axioms TagTwin.all
+#print axioms TagLookup.inclusion
+#print axioms TagLookup.monotone
+#print axioms TagLookup.witness
+#print axioms TagLookup.swap
+#print axioms TagLookup.through
+#print axioms TagLookup.lookup
+#print axioms TagLookup.flag
+#print axioms TagLift.top
+#print axioms TagLift.read
+#print axioms TagLift.post
+#print axioms TagLift.pre
+#print axioms TagLift.raiseWith
+#print axioms TagLift.exact
+#print axioms TagCut.weak
+#print axioms TagCut.choose
+#print axioms TagCut.allTags
+#print axioms TagCut.minusOne
+#print axioms TagCut.trigger
+#print axioms TagCut.initial
+#print axioms TagHost.start
+#print axioms TagHost.grow
+#print axioms TagHost.transfer
+#print axioms TagHost.encode
+#print axioms TagHost.next
+#print axioms TagHost.fromLink
+#print axioms TagHost.uniform
+#print axioms TagHost.oriented
+#print axioms TagBudget.lower
+#print axioms TagBudget.distinct
+#print axioms TagBudget.localTest
+#print axioms TagBudget.uniformLower
+#print axioms TagBudget.orientedLower
+#print axioms TagBudget.uniform
+#print axioms TagBudget.oriented
+#print axioms TagBudget.sandwich
+#print axioms TagCopy.flip
+#print axioms TagCopy.mixMark
+#print axioms TagCopy.earlier
+#print axioms TagCopy.recent
+#print axioms TagCopy.spareCast
+#print axioms TagCopy.protect
+#print axioms TagSharp.only
+#print axioms TagSharp.preserve
+#print axioms TagSharp.fromLink
+#print axioms TagSharp.uniform
+#print axioms TagSharp.oriented
+#print axioms TagSharp.uniformBudget
+#print axioms TagSharp.orientedBudget
+#print axioms TagCount.move
+#print axioms TagCount.copy
+#print axioms TagCount.exact
+#print axioms TagPartner.single
+#print axioms TagPartner.follows
+#print axioms TagPartner.row
+#print axioms TagPartner.size
+#print axioms TagPartner.avoids
+#print axioms TagPartner.back
+#print axioms TagPartner.read
+#print axioms TagPartner.restore
+#print axioms TagPartner.transport
+#print axioms TagPartner.counters
 #print axioms FaceThin.greatestRows
 #print axioms FaceThin.rows
 #print axioms FaceThin.nonempty

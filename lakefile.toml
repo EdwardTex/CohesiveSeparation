@@ -9,6 +9,8 @@ defaultTargets = [
   "FaceSwaps", "FaceLayers", "FaceSlot", "FaceRoute",
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
   "FaceBand", "FaceThreeLevels", "FaceShortage", "FaceIsolated", "FacePentagons", "FaceOnset", "FaceProfileCore",
+  "TagTwin", "TagCopy", "TagSharp", "TagLookup", "TagLift", "TagCount", "TagPartner",
+  "RowKeys", "TagProduct", "TagCut", "TagHost", "TagBudget",
   "FaceThin", "FaceAdjoin", "FaceInsert", "FaceGlobal", "FaceOriented", "FaceJoint", "FaceBudget",
   "FaceEighteenWidth", "FaceInteger", "FaceRidge", "FaceDirectedRate",
   "FaceMiddle", "FaceTwentyOne", "FacePaley", "FaceSeries",
@@ -1065,4 +1067,52 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "FaceBudget"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RowKeys"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagProduct"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagCut"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagHost"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagBudget"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagTwin"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagCopy"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagSharp"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagLookup"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagLift"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagCount"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagPartner"
 srcDir = "Lean/Incidence"
