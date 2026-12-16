@@ -96,6 +96,11 @@ defaultTargets = [
   "ProbePalette",
   "ProbeCost",
   "ProbeIndex",
+  "ExactTree",
+  "ExactMarker",
+  "ExactScalar",
+  "ExactRounds",
+  "ExactRails",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2000,6 +2005,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ProbeIndex"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ExactTree"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ExactMarker"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ExactScalar"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ExactRounds"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ExactRails"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

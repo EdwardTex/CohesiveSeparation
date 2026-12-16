@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#probe-cover) · [English proof](../THEOREMS.md#probe-cover) · [逐项查新](PRIORITY.md#probe-cover) · [配额电路](../scripts/probe_program.py) · [核心复算](../scripts/check_probe_cover.py) · [跨图复算](../scripts/check_probe_channels.py)
 
+[精确恢复团开关](EXACT-PROBES.md#pair)把要覆盖的行改成异答对。此时自适应可有[指数优势](EXACT-PROBES.md#rounds)。
+
 <a name="result"></a>
 
 ## 1. 一个关联图上的覆盖问题

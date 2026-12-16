@@ -9,6 +9,11 @@ LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
 PROFILE_DOCS = {
+    'exact-probes': (('result', 'pair', 'rounds', 'depth', 'scalar', 'degree', 'support',
+                      'parts', 'scope'),
+                     ('2009INS_MDQ.pdf', '2301.00136#page=4', '1104.5098#page=7',
+                      'STACS.2025.66.pdf', 'TBD2024.pdf#page=5'),
+                     ('ExactMarker', 'ExactTree', 'ExactScalar', 'ExactRails', 'ExactRounds')),
     'probe-cover': (('result', 'cover', 'packets', 'family', 'pairs', 'time', 'support',
                      'fringe', 'index', 'cone', 'alarm', 'scope'),
                     ('TBD2024.pdf#page=5', 'certif.pdf', 'BU07.pdf', 'cohen.pdf', 'SIGMOD14.pdf'),
@@ -71,6 +76,12 @@ def links(path, line, refs):
     return tuple(result)
 
 
+def candidate_lines(body):
+    for line in body.splitlines():
+        if re.match(r'\*\*\[[^\]]*(?:[Cc]andidate\b|候选)', line):
+            yield line
+
+
 def check(path):
     body = path.read_text(encoding='utf-8')
     refs = dict(re.findall(r'^\[([\w-]+)\]: (\S+)$', body, re.M))
@@ -79,13 +90,14 @@ def check(path):
     if path.parent == ROOT and path.name in ('README.md', 'README.zh.md'):
         review = (ROOT/'docs/PRIORITY.md').read_text()
         # Evidence navigation only. A URL cannot establish scholarly priority.
-        for line in body.splitlines():
-            if not re.match(r'\*\*\[(?:Candidate |原创[^\]]*候选)', line):
-                continue
+        for line in candidate_lines(body):
             match = re.search(r'docs/PRIORITY.md#([a-z-]+)', line)
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            require(any(label in section for label in
+                        ('**Search limits.', '**Search scope.', '**Scope.')),
+                    f'{path} missing review scope for {match[1]}')
             if match[1] in PROFILE_DOCS:
                 tag = match[1]
                 sections, papers, _ = PROFILE_DOCS[tag]
@@ -976,6 +988,11 @@ def stream_bounds(path):
 def main():
     docs = list(ROOT.glob('*.md')) + list(ROOT.glob('*/*.md'))
     entries = {path: check(path) for path in docs if not path.parent.name.startswith('.')}
+    # A translation must keep the same claim-to-review mapping.
+    reviews = [[re.search(r'docs/PRIORITY.md#([a-z-]+)', line)[1]
+                for line in candidate_lines((ROOT / name).read_text(encoding='utf-8'))]
+               for name in ('README.md', 'README.zh.md')]
+    require(reviews[0] and reviews[0] == reviews[1], 'Bilingual candidate reviews differ')
     for name in ('README.md', 'README.zh.md', 'docs/EVENT-PRODUCT.md'):
         model = name.startswith('docs/')
         first, last = ('result', 'transfer') if model else ('event-product', 'frozen-product')
@@ -1315,7 +1332,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

@@ -133,6 +133,11 @@ import ProbeCover
 import ProbePalette
 import ProbeCost
 import ProbeIndex
+import ExactTree
+import ExactMarker
+import ExactScalar
+import ExactRounds
+import ExactRails
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3204,6 +3209,28 @@ import SilentBitruss
 #print axioms ProbeIndex.slack
 #print axioms ProbeIndex.change
 #print axioms ProbeIndex.matrix
+
+#print axioms ExactTree.leaf
+#print axioms ExactTree.more
+#print axioms ExactTree.impossible
+#print axioms ExactTree.lift
+#print axioms ExactTree.project
+#print axioms ExactTree.contract
+#print axioms ExactTree.depth
+
+#print axioms ExactMarker.decode
+#print axioms ExactMarker.fixed
+#print axioms ExactMarker.two
+
+#print axioms ExactScalar.exchange
+#print axioms ExactScalar.direct
+
+#print axioms ExactRounds.residual
+#print axioms ExactRounds.tangent
+#print axioms ExactRounds.balanced
+
+#print axioms ExactRails.valid
+#print axioms ExactRails.image
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

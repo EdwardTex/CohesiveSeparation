@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [选层与报警](#probe-cover) · [三份精确计数](#three-profiles) · [有向弧预算](#arc-budget) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [精确恢复](#exact-probes) · [选层与报警](#probe-cover) · [三份精确计数](#three-profiles) · [有向弧预算](#arc-budget) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至七图型选层与团报警。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至团的精确恢复与并行查询轮数。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -54,7 +54,7 @@ The one-change implication follows from Zhou et al. The exact extremum under sim
 
 **候选贡献 B，在线。** [全程固定底图的门槛](FROZEN-PRODUCT.md#result)同时量化有限非平凡接收表和固定正配额。与仓库[普通三部矩阵](TWIN-STREAM.md#matrix)相比，拆开行列中心防止替代类型互供，单位配额另按接收清单分类。与[先前的支撑二反馈例](PAIR-CLASSES.md#matrix)相比，新范围包括全部分层表、支撑一和更高阈值。全接收时的投影恒等是例外。**未定位到同条件结论，保留为候选，不能将“未找到”写成“首次”。**
 
-The closest dynamic predecessor already gives circuit reductions, lower bounds and a feedback construction for ordinary trusses. Our candidate is the exact peer threshold for fixed third-vertex quotas over all productive non-universal tables, under a fixed underlying graph, one new type per update and the stated charging rules. The single-update trichotomy is a separate candidate.
+**Search limits.** This comparison covers the dynamic truss papers discussed above. A search for equivalent restrictions under other names remains open. The closest dynamic predecessor already gives circuit reductions, lower bounds and a feedback construction for ordinary trusses. Our candidate is the exact peer threshold for fixed third-vertex quotas over all productive non-universal tables, under a fixed underlying graph, one new type per update and the stated charging rules. The single-update trichotomy is a separate candidate.
 
 <a name="events"></a>
 
@@ -632,11 +632,28 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** Searched for dynamic core update bounds, inserted superior edges, batch hypercore maintenance, affected truss levels, monitoring subsets of thresholds, D-core skyline indexes, temporal edge cores, randomized certificates, equivalent subfamilies of monotone circuits and succinct set cover. The direct overlap on ordinary graph promotion intervals is credited above. The sources inspected did not settle the full fixed-probe optimization with graph-realized response columns. Further comparisons to test selection, database view selection and succinct hypergraph transversals remain relevant.
 
+<a name="exact-probes"></a>
+
+## 40. 固定剥离层上的团恢复与轮数
+
+**候选贡献。** [模型与结论](EXACT-PROBES.md#result)固定同一张显式图的真实可查列，输入可取任意子批次。在这种约束下，目标只是一条记录补成团。拟保留的是标量度的“一问或无解”、同图固定与自适应代价的精确平移、各轮总查询数的末轮代价、按输入图型和预算编码区分的复杂度。两列扩展本身是短的布尔论证，优先核查它和图上实现的组合。一般的自适应优势、可辨识矩阵、完全树推进率、电路判定树困难性均已有先例。
+
+| 来源与定位 | 重合点和仍须证明的部分 |
+|---|---|
+| Miao 等 [`4.2，式 (11)，归于 Hu 和 Cercone](https://iip.tongji.edu.cn/2009INS_MDQ.pdf#page=7) | 用不同决策类行对的差异属性求约简已有明确公式。[异答对覆盖](EXACT-PROBES.md#pair)直接使用它。这里相同行异答即不可解，另证明小预算退化和增加两列后的固定与自适应代价。 |
+| Amireddy、Jayasurya 与 Sarma [Theorem 1.1](https://arxiv.org/pdf/2301.00136#page=4) | 可任选单调函数时，非自适应和自适应次数由交替次数及其对数决定。此处目标本身是单调的一位，在该文模型中一次足够。固定图的可用列可能没有这一个函数。故不能声称首次发现单调查询的指数差距。 |
+| Gerbner 与 Keszegh [Theorem 3，Corollary 3.1](https://arxiv.org/pdf/1104.5098#page=7) | 完全树上固定每轮宽度、求路径或终点的对数推进率已有证明。[总预算公式](EXACT-PROBES.md#rounds)重证仅取末位的限制版本，采用标准整数平分，再分析恢复独立团开关时的两种末轮费用。 |
+| Loff 与 Milovanov [Proposition 7，Theorem 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=4) · [Succinct Set Cover](https://users.cms.caltech.edu/~umans/papers/BU07.pdf#page=1) · [简洁 3SAT](https://eccc.weizmann.ac.il/resources/pdf/cohen.pdf#page=75) | circuit-DT 的 PSPACE 完全性和简洁输入下界归原文。[复杂度转换](EXACT-PROBES.md#depth)需要让不合法轨道输入只重复合法行，再保持同图代价。 |
+| Li 等 [Theorem 1](https://ronghuali.github.io/PaperFiles/Efficient%20Core%20Maintenance%20in%20Large%20Dynamic%20Graphs.pdf#page=3) · Hua 等 [Lemmas 3–4](https://qiangshenghua.github.io/papers/TBD2024.pdf#page=5) · Huang 等 [Lemma 3](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD14.pdf#page=7) | [标量交换](EXACT-PROBES.md#scalar)使用单记录晋升界，增加相同前缀换末项的不可辨识证明。单边的支撑增幅界不能限制所有响应只在一个层号。沿用[上一阶段的列族](#probe-cover)时另须排除目标团自身泄露答案，分别见[多维度](EXACT-PROBES.md#degree)、[支撑](EXACT-PROBES.md#support)、[多部图](EXACT-PROBES.md#parts)。[审计范围](EXACT-PROBES.md#scope)列出尚未验证的扩展。 |
+
+**Search limits.** Compared decision-relative discernibility, minimum query sets, adaptive versus nonadaptive monotone decision trees, circuit-DT, bounded-round ordered search, path and sink search in complete trees, graph reconstruction from core numbers, edge inference and dynamic core or truss updates. The nearest overlaps above narrow the candidate to a fixed menu of physical peeling tests with a designated bit and a simultaneous clique guarantee. Other formulations under view determinacy, restricted test libraries or adaptive diagnosis could contain the abstract two-column argument. No global priority claim follows from this search.
+
+
 <a name="process"></a>
 
-## 40. 复查记录与下一轮
+## 41. 复查记录与下一轮
 
-**本次复查。** [选层与报警](#probe-cover)把普通图按旧层分组的晋升界归还已有文献，保留集合覆盖的图实现及完整超边证明。[多部图](#three-profiles)的核心问题是三项计数能否在同一张图上分别保真。[有向图](#arc-budget)还需跟进按配额选择查询的工作。若发现相同模型的已发表覆盖界，应先比较固定配额、可自适应配额及索引接口，再调整归属。
+**本次复查。** [精确恢复](#exact-probes)把任意单调查询的分离和完全树的每轮推进界归入已有工作，单列核查固定图、单比特目标和总预算。[选层与报警](#probe-cover)把普通图按旧层分组的晋升界归还已有文献，保留集合覆盖的图实现及完整超边证明。[多部图](#three-profiles)的核心问题是三项计数能否在同一张图上分别保真。[有向图](#arc-budget)还需跟进按配额选择查询的工作。若发现相同模型的已发表覆盖界，应先比较固定配额、可自适应配额及索引接口，再调整归属。
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
@@ -644,10 +661,10 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) · [三个读数](#tree-probes) · [局部参与数](#facet-rows) · [交集形状](#contact-filters) · [局部读数](#sparse-stream) · [在线长度](#ridge-stream) |
-| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) · [源对](MIXED-PORTS.md#online) · [查询下界](TREE-PROBES.md#lower) · [二部反例](FACET-ROWS.md#rectangle) · [接触限制](CONTACT-FILTERS.md#limit) · [隔离承诺](SPARSE-STREAM.md#lower) · [复用批次](RIDGE-STREAM.md#lower) |
-| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) · [树上审计](TREE-PROBES.md#scope) · [单新生审计](FACET-ROWS.md#scope) · [交集形状审计](CONTACT-FILTERS.md#scope) · [历史审计](SPARSE-STREAM.md#scope) · [余维一面审计](RIDGE-STREAM.md#scope) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [固定可查列与任意单调查询](#exact-probes) · [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) · [三个读数](#tree-probes) · [局部参与数](#facet-rows) · [交集形状](#contact-filters) · [局部读数](#sparse-stream) · [在线长度](#ridge-stream) |
+| 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [树的末位与团开关](EXACT-PROBES.md#rounds) · [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) · [源对](MIXED-PORTS.md#online) · [查询下界](TREE-PROBES.md#lower) · [二部反例](FACET-ROWS.md#rectangle) · [接触限制](CONTACT-FILTERS.md#limit) · [隔离承诺](SPARSE-STREAM.md#lower) · [复用批次](RIDGE-STREAM.md#lower) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [精确恢复审计](EXACT-PROBES.md#scope) · [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) · [树上审计](TREE-PROBES.md#scope) · [单新生审计](FACET-ROWS.md#scope) · [交集形状审计](CONTACT-FILTERS.md#scope) · [历史审计](SPARSE-STREAM.md#scope) · [余维一面审计](RIDGE-STREAM.md#scope) |
 
-[导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献的对照节，另查本轮候选标记与检索边界。论文是否直接蕴含命题仍需核对原文。
+[导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献和范围说明的对照节，核对两种语言中候选命题所引对照节的顺序与数量。论文是否直接蕴含命题仍需核对原文。
 
 若已有命题直接覆盖，保留复现和形式化，把首创性表述撤掉。优先追踪单调递归查询、重复层记录和仅插入更新的交叉工作，并把其他尚未分项核对的矩阵命题逐批纳入。

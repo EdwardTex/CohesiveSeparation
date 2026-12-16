@@ -104,7 +104,7 @@ def time_host():
     print('Event host:', len(events), 'initial events')
 
 
-def support_host():
+def support_host(channels=TERMS, marker=False):
     ids = count()
     x, y = next(ids), [next(ids) for _ in range(M)]
     keys = [edge(x, v) for v in y]
@@ -114,7 +114,7 @@ def support_host():
         w = next(ids)
         fixed.update([edge(a, w), edge(b, w)])
 
-    for j, terms in enumerate(TERMS):
+    for j, terms in enumerate(channels):
         cells, z, nodes, probe = ring(ids, terms, x)
         h = next(ids)
         probes.append(edge(h, probe))
@@ -129,7 +129,10 @@ def support_host():
     for e, j in logic.items():
         for _ in range(j):
             tip(*e)
-    height = 5
+    height = 3 + len(channels)
+    if marker:
+        clique = [x, y[1], next(ids), next(ids), next(ids)]
+        fixed.update({edge(u, v) for u, v in combinations(clique, 2)} - {keys[1]})
     for e in keys:
         for _ in range(height):
             tip(*e)
@@ -142,16 +145,35 @@ def support_host():
             base.update(edge(u, v) for u, v in product(left, right))
     assert not fixed & logic.keys() and not set(keys) & base
     old = labels(base, triangle_motifs(base))
-    for mask in (1, 2, 3):
+    rows = []
+    for mask in range(4):
         on = {e for i, e in enumerate(keys) if mask >> i & 1}
-        new = labels(base | on, triangle_motifs(base | on))
+        new = labels(base | on, triangle_motifs(base | on)) if on else old
+        if marker:
+            # Enumerate all five-cliques by common forward neighbors.
+            adj = defaultdict(set)
+            for u, v in base | on:
+                adj[u].add(v)
+
+            def extend(prefix, candidates):
+                if len(prefix) == 5:
+                    yield prefix
+                elif len(prefix) + len(candidates) >= 5:
+                    for v in candidates:
+                        yield from extend(prefix + (v,), candidates & adj[v])
+
+            found = list(extend((), {v for e in base | on for v in e}))
+            assert found == ([tuple(clique)] if mask & 2 else [])
+        rows.append(tuple(any(old[e] < k <= new[e] for e in base)
+                          for k in range(3, 3 + len(channels))))
         assert all(old[e] == new[e] == height for e in base-set(logic))
         assert all(new[e] == height for e in on)
-        for j, terms in enumerate(TERMS):
+        for j, terms in enumerate(channels):
             assert (new[probes[j]] > old[probes[j]]) == yes(mask, terms)
             delta = {(old[e], new[e]) for e, i in logic.items() if i == j and old[e] != new[e]}
             assert delta == ({(2+j, 3+j)} if yes(mask, terms) else set())
     print('Triangle host:', len(base), 'initial edges')
+    return rows
 
 
 def three_parts():

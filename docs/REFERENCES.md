@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Exact recovery · 精确恢复**　[English proof](../THEOREMS.md#exact-probes) · [中文证明](EXACT-PROBES.md#result) · [Discernibility](https://iip.tongji.edu.cn/2009INS_MDQ.pdf#page=7) · [Monotone queries](https://arxiv.org/pdf/2301.00136#page=4) · [Tree search](https://arxiv.org/pdf/1104.5098#page=7) · [Circuit-DT](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=4) · [查新](PRIORITY.md#exact-probes)
+
 **Layer selection · 选层**　[English proof](../THEOREMS.md#probe-cover) · [中文证明](PROBE-COVER.md#result) · [Hua et al., Lemmas 3–4](https://qiangshenghua.github.io/papers/TBD2024.pdf#page=5) · [Succinct Set Cover](https://users.cms.caltech.edu/~umans/papers/BU07.pdf#page=1) · [查新](PRIORITY.md#probe-cover)
 
 **Three counts · 多部精确计数**　[English proof](../THEOREMS.md#three-profiles) · [中文证明](THREE-PROFILES.md#result) · [Galimberti et al.](https://fgullo.github.io/files/papers/CIKM17_MLCores.pdf#page=3) · [FirmTruss](https://www.vldb.org/pvldb/vol16/p505-behrouz.pdf#page=4) · [核查](PRIORITY.md#three-profiles)
