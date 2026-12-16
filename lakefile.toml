@@ -2,6 +2,7 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "TagOrbit", "TagCone", "TagWalk", "TagWire", "RoleCone",
   "AnchorSpectrum",
   "FrozenSlots",
   "FaceBalance", "FaceOne", "FaceLocalDensity",
@@ -1274,4 +1275,24 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "AnchorSpectrum"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagOrbit"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagCone"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagWalk"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "TagWire"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RoleCone"
 srcDir = "Lean/Incidence"

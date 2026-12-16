@@ -1,5 +1,7 @@
 # 从真实记录到同一张行列图，再回到不同图型
 
+[扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)
+
 [统一算子](KEYED.md) · [三点覆盖定理](HUBS.md) · [在线条件下界](HUB-ONLINE.md#hard) · [English](../THEOREMS.md#hubs)
 
 <a name="input"></a>

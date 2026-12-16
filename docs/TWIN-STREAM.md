@@ -1,5 +1,7 @@
 # 同邻点能把一次查表变成持续维护吗？
 
+[扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)
+
 [固定秩记录的冻结分界](FROZEN-RANK.md#result) · [任意固定见证阶差的剥离门槛](FROZEN-RANK.md#peel)
 
 [中文首页](../README.zh.md#stream) · [English proof](../THEOREMS.md#stream) · [单次判定](PINS.md#result) · [在线索引](../scripts/twin_stream.py) · [复验](../scripts/check_twin_stream.py)

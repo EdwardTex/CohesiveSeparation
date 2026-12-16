@@ -1,5 +1,7 @@
 # 把带去重的支撑系统归约到一次插边
 
+[扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)
+
 [English statement](../THEOREMS.md#universal) · [中文首页](../README.zh.md) · [实体图证明](ONE-BIRTH.md#host) · [Lean](../Lean/Incidence/Keyed.lean) · [可执行归约](../scripts/check_keyed.py)
 
 [例外集定理](PINS.md#pin)允许部分对象的规则无法替换，仍可在指定查询保持 P 完全时给出全局 AC⁰ 算法。

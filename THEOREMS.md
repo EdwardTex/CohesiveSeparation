@@ -2,6 +2,58 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="tag-channels"></a>
+
+## When do the labels of structural peers suffice?
+
+[Chinese proof and classification](docs/TAG-CHANNELS.md#result) · [Physical graphs](scripts/tag_channels.py) · [Checks](scripts/check_tag_channels.py)
+
+Fix $p\ge2,h\ge1$. A $p$-record demands distinct keys from complete $(p+h)$-faces with every $p$-subface live. For demand $i$ of quota $b_i\ge1$, the key delivered to $e$ by $W$ is the **multiset** of vertex labels $a_i$ on $W-e$. One insertion marks $x$. A fixed sample $Y$ of post-update peers has identical structural stars after dropping the centre. Fix the equality pattern of the tags on $Y+\{x\}$ separately for each demand. Other peers are allowed.
+
+**Sample theorem.** Put $A_i=\{a_i(y):y\in Y\}$. Constant online time is possible exactly when
+$$
+F:\qquad \forall i,\quad a_i(x)\in A_i\quad\lor\quad |A_i|\ge b_i.
+$$
+This holds for arbitrary membership and for detecting an old promotion with time charged on all-negative histories. Failure costs amortized $\Omega(\log N/\log\log N)$ in the [online model](#stream). With all quotas one, static and single-update decisions are in uniform AC⁰. Otherwise static membership is P-complete. Outside the low case below, both global and designated one-step promotions are P-complete from the raw input. With the old target bits they are in uniform AC⁰ under $F$ and P-complete otherwise.
+
+**Why one representative suffices.** Adjoin to a post-update solution its image under a peer swap. At newly included receivers the swapped point is inside the object, so the extension labels stay unchanged. Fixed receivers keep their original proofs. This union argument avoids assuming the swap preserves all key collisions. Remove live records containing $x$. At every remaining receiver, each lost extension can either keep its key or supply the quota through distinct replacements. Adding a fixed multiset is injective. Thus all remaining bits are frozen and every bit through $x$ reads the old bit at any representative. Apply [name composition](docs/TWIN-STREAM.md#copy). [Lean](Lean/Incidence/TagOrbit.lean)
+
+**Transferring keys across ranks.** To raise the witness size on a host with no larger face, join singleton parts. Every principal extension acquires the same extra multiset. To raise both ranks equally, prepend singleton anchors to records and include every transversal missing an anchor part. Add a spare ordinary point for zero losses. Principal extensions retain their exact keys. In both constructions protect auxiliary records separately by public group type. For current rank $r$ and gap $g$, enlarge the $r$ public groups privately and add $g$ private parts. Put $c$ private choices per part with fresh, distinct tags, $c$ greater than the public domain size. All transversal records meet $c^g$ in each coordinate. Above this cap first delete records occupying all public parts with at least one private choice. All surviving witnesses must now use public choices there. Delete remaining private records and finally the public domain. This preserves every positive vector, single edits, peers, maximal births and the zero-loss promise. [Construction](docs/TAG-CHANNELS.md#anchor)
+
+**Necessity.** Select a failed coordinate of quota $k\ge2$. In the [tripartite matrix](docs/TWIN-STREAM.md#matrix) use original vertex identities as its labels. Replace each vertex except the common hub and the marked switches by independent copies covering all other palettes. Allocate sample classes to the $k-1$ unmarked peers, adding copies as needed. Projection onto original identities gives the scalar upper bound. For the reverse, a live edge with two third points has one other than the hub. A marked third point can be replaced by its unmarked group mate with larger neighbourhood. Thus an expanded vertex supplies all other palettes. The first layer also has such a point by inspection. If every quota is one and the sample is empty, use the first triangle created by a hub and a selected row and column. The [path matrix reduction](docs/PATH-MATRIX.md#proof) applies.
+
+**Two demands.** In a triangle cone with sufficiently many distinct apex tags, a spoke at $x$ reads a tagged Core on its neighbourhood. Project live spokes onto neighbours. Conversely, use the induced core edges and all spokes from vertices whose neighbourhoods contain that of $x$. [Lean](Lean/Incidence/TagCone.lean) For a bipartite base and a failed demand, make $x$ essential by assigning the other apex vertices exactly $b_i-1$ distinct tags in it. Every live base edge now needs $x$. Closing one spoke deletes its base vertex from every copy. For raw hardness one can instead add enough complete apices and read the change on the marked sheet alone.
+
+A single quota at least three uses the [bipartite core switch](docs/CLONES.md#cone). With two nonunit quotas, keep permanent neighbours offering every required tag except a specified missing value. Gates of type 00 need a 1 in each coordinate. From a gate to a supplier run a length-four path with intermediate types 10, 11, 00 for its first input and 01, 11, 00 for its second. In channel $i$ the three internal points need respectively a 1 in $i$, a 0 in $i$ and a 0 in the other coordinate. Each must use its next point. The final 00 cannot help the supplier in return. Two lists of possible suppliers implement AND and OR. Deleting the feedback gate gives a known old solution. [Proof](docs/TAG-CHANNELS.md#gates) · [Lean](Lean/Incidence/TagWire.lean)
+
+**One nonunit quota of two.** For $(p,h)=(3,1)$ use all triangles of a [tripartite feedback graph](docs/HUBS.md#host) plus base edges joined to an apex. For $(2,2)$ turn those edges into vertices and the triangles into triples, then join the apices. Each pair in a triple belongs to only that triple. In either case two apex labels force the marked copy of each live triangle. Omitting the record corresponding to the control edge disables feedback. [Lifting these two starting cases](docs/TAG-CHANNELS.md#higher) leaves only $(2,1)$.
+
+**Exceptional triangle layer.** Write $d=|A_i\cup\{a_i(x)\}|$ for the quota-two coordinate. The following entries are completeness results except for the AC⁰ upper bounds.
+
+| Sample | Old bits, global | Old bits, designated | Raw, global | Raw, designated |
+|---|---|---|---|---|
+| Empty | P | P | P | P |
+| Nonempty, $d=1$ | AC⁰ | AC⁰ | P | P |
+| $d\ge2$, $F$ fails | NL | P | P | P |
+| $d\ge2$, $F$ holds | AC⁰ | AC⁰ | NL | NL |
+
+With injective tags replace NL by L. For $d\ge2$ both marked stars read neighbourhood cores. An old promotion must touch a surviving triangle on the inserted edge. Given the old bits it suffices to check that triangle in the new core. Under $F$ only the marked star can change. For two tags, a core vertex starts two walks through differently tagged neighbours, each continuing from $(u,v)$ to $(v,w)$ with $a_i(u)\ne a_i(w)$. This is [finite-state reachability](Lean/Incidence/TagWalk.lean). For NL hardness close a layered directed graph with a return arc and replace every arc by an undirected path with labels $0,1,1,2,0$. Each original vertex requires an incoming and outgoing arc. Remove the central point on the return path for the old instance. For injective labels use the [forest reduction](docs/TWIN-STREAM.md#low).
+
+To separate the queries, attach a four-cycle with two apices to a single control-row spoke, sharing only that edge. Opening the cycle always promotes old edges but the remote output is live exactly for a true circuit. Conversely attach a column spoke of an output ring to a two-apex neighbourhood whose other boundary edge is permanent. Before the edit it needs external support. The global answer reads the complement of the circuit. When all apex tags coincide, duplicate a complete control row and read an incomplete copy after repair. [Detailed constructions and evidence](docs/TAG-CHANNELS.md#remote)
+
+<a name="role-cone"></a>
+
+## The native directed cycle and flow thresholds
+
+[Full proof](docs/ROLE-CONE.md#result) · [Lean role equations](Lean/Incidence/RoleCone.lean) · [Physical checks](scripts/check_role_cone.py)
+
+For any fixed positive cycle and flow quotas $(c,f)$ put $H=\max(c,f)$ and $L=\min(c,f)$. Count third vertices separately by role, merging multiple flow orientations on one third vertex. With $H$ other peers, the old target table gives uniform AC⁰ for either single-step promotion test and constant time for both online tasks by [replacement](docs/CLONES.md#cover). Below $H$, both tests are P-complete even with the entire old table including both zero axes. The online amortized lower bound is $\Omega(\log N/\log\log N)$. Without old bits both one-step questions are P-complete for every fixed peer promise.
+
+For $H\ge2$, use a bipartite graph with red and blue degrees $H,L$ as the two requirements. An apex points to the left and receives from the right. Orient each base edge to form the requested role, supplying $H$ permanent third points of the opposite role with [private tournament blocks](docs/HUB-TRANSFER.md#directed). Spokes count incident edges by role and a red or blue edge needs the corresponding number of common apices. With $H$ apices a single missing spoke removes its base vertex from every copy at the target. With additional complete apices the marked copy still sees the smaller domain.
+
+A gate needing $k$ inputs has permanent supply $(H-k,L)$. A relay has $(H,L-1)$, connects to its supplier in blue and its consumer in red. Closing the feedback relay disables the circuit. At a lower red threshold all available vertices survive. At full red and lower blue every available relay is supported, leaving local gate tests. Above $L$ the blue graph peels to stars. Above $H$ the base disappears. [All old entries](docs/ROLE-CONE.md#table) therefore have logspace descriptions. The online construction orients the tripartite matrix in one role and supplies the other along whole independent groups. For $(1,1)$ use [oriented rows](docs/HUB-TRANSFER.md#directed), shared input gates for the path matrix, and duplicate a control row for raw hardness. [Scope and proof](docs/ROLE-CONE.md#online)
+
+
 <a name="rank-transfer"></a>
 
 ## Why freezing the record rank changes the complexity of maximal births

@@ -64,6 +64,20 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/TAG-CHANNELS.md#{name}' for name in
+                 ('result', 'copy', 'anchor', 'cone', 'gates', 'stream', 'higher', 'low', 'remote', 'scope')}
+                <= set(all_links) and {f'docs/ROLE-CONE.md#{name}' for name in
+                ('result', 'projection', 'gates', 'table', 'online', 'scope')} <= set(all_links)
+                and {'#tag-channels', 'THEOREMS.md#tag-channels', 'THEOREMS.md#role-cone',
+                     'scripts/check_tag_channels.py', 'scripts/check_role_cone.py'} <= set(all_links)
+                and {f'Lean/Incidence/{n}.lean' for n in
+                     ('TagOrbit', 'TagCone', 'TagWalk', 'TagWire', 'RoleCone')} <= evidence,
+                f'{path} missing tag or role projections')
+        section = spotlight.split('<a name="tag-channels"></a>', 1)[1].split('<a name="rank-transfer"></a>', 1)[0]
+        data = [row.split('|')[2:4] for row in section.splitlines() if row.startswith('| ')][1:]
+        require([[item.strip().split('-')[0].split()[0] for item in row] for row in data]
+                == [['L', 'P'], ['NL', 'P'], ['P', 'P'], ['P', 'P'], ['P', 'P']],
+                f'{path} incorrect one-peer classifications')
         require({f'docs/FROZEN-RANK.md#{name}' for name in
                  ('result', 'index', 'dense', 'grow', 'lift', 'guards', 'lower', 'peel', 'scope')}
                 <= set(all_links) and {'#rank-transfer', 'THEOREMS.md#rank-transfer',
@@ -355,6 +369,17 @@ def stream_bounds(path):
 def main():
     docs = list(ROOT.glob('*.md')) + list(ROOT.glob('*/*.md'))
     entries = {path: check(path) for path in docs if not path.parent.name.startswith('.')}
+    # The exceptional low layer has four independent single-step readouts.
+    for name, start, end in [('THEOREMS.md', 'tag-channels', 'role-cone'),
+                             ('docs/TAG-CHANNELS.md', 'result', 'copy')]:
+        body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        body = body.split(f'<a name="{end}"></a>', 1)[0]
+        table = [row.split('|')[2:6] for row in body.splitlines()
+                 if row.startswith('| ') and row.count('|') == 6][1:]
+        classes = [[item.strip().split()[0] for item in row] for row in table]
+        require(classes == [['P']*4, ['AC⁰', 'AC⁰', 'P', 'P'],
+                            ['NL', 'P', 'P', 'P'], ['AC⁰', 'AC⁰', 'NL', 'NL']],
+                f'{name} inconsistent two-tag single-step cases')
     for name,first,last in [('docs/LINK-INDEX.md', 'result', 'link'),
                             ('README.md', 'links', 'stream'), ('README.zh.md', 'links', 'stream')]:
         body = (ROOT/name).read_text()
@@ -398,7 +423,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

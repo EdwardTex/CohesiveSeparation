@@ -34,6 +34,11 @@ import FrozenOrder
 import FrozenPattern
 import FrozenSpectrum
 import AnchorSpectrum
+import TagOrbit
+import TagCone
+import TagWalk
+import TagWire
+import RoleCone
 import FrozenSlots
 import FrozenDense
 import FrozenFlag
@@ -2202,3 +2207,29 @@ import SilentBitruss
 #print axioms AnchorSpectrum.restrict
 #print axioms AnchorSpectrum.liftSet
 #print axioms AnchorSpectrum.project
+
+#print axioms TagOrbit.close
+#print axioms TagOrbit.sameBit
+#print axioms TagOrbit.freeze
+#print axioms TagOrbit.lookup
+#print axioms TagOrbit.inject
+
+#print axioms TagCone.mono
+#print axioms TagCone.greatest
+#print axioms TagCone.restrict
+#print axioms TagCone.expand
+#print axioms TagCone.localCore
+#print axioms TagCone.touch
+
+#print axioms TagWalk.pair
+#print axioms TagWalk.continueAt
+#print axioms TagWalk.walkCore
+
+#print axioms TagWire.project
+#print axioms TagWire.realize
+#print axioms TagWire.missing
+
+#print axioms RoleCone.restrict
+#print axioms RoleCone.expand
+#print axioms RoleCone.localCore
+#print axioms RoleCone.blocked

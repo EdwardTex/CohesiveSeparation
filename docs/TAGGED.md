@@ -1,5 +1,7 @@
 # 一个可替代端点，能从旧表读出多少新答案？
 
+[扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)
+
 [中文首页](../README.zh.md#tags) · [English proof](../THEOREMS.md#tags) · [面关联图](INCIDENCE.md#model) · [带键固定点](KEYED.md#model) · [程序](../scripts/tag_index.py) · [复验](../scripts/check_tagged.py)
 
 <a name="result"></a>

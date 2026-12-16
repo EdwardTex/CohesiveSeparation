@@ -1,5 +1,7 @@
 # 给出完整旧分解之后，哪些晋升仍然难判定？
 
+[扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)
+
 [中文首页](../README.zh.md#pins) · [English proof](../THEOREMS.md#pins) · [原替换定理](CLONES.md#cover) · [实体图复验](../scripts/check_pins.py)
 
 本页计一次判定的全部代价。[连续插入版](TWIN-STREAM.md#result)另允许一次预处理，并证明两种读出的在线门槛。

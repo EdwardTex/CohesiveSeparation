@@ -19,6 +19,8 @@
 
 ### Main results of this project
 
+**[Our unifying theorem · Peers, distinct keys and direction](#tag-channels)**　With one peer and the old table, global promotion at support two can be L-, NL- or P-complete. [One projection relates tagged Core and Truss](docs/TAG-CHANNELS.md#cone)
+
 **[Our unifying theorem · From edges to records of any fixed rank](#rank-transfer)**　How many peers make a peeling query or a maximal birth test constant-time? [One reduction preserves both readings](docs/FROZEN-RANK.md#lift)
 
 **[Our theorem · Peer thresholds for seven Core families](#channels)**　Why can $B-1$ peers settle an ordinary Core promotion immediately while directed Core still encodes a global computation? [Static, dynamic and parallel bounds](docs/CORE-CHANNELS.md#one)
@@ -37,7 +39,7 @@
 
 ## Our results and proofs
 
-**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [transfer both readings across ranks](#rank-transfer) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [transfer both readings across ranks](#rank-transfer) → [compare peer tags and roles](#tag-channels) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
 **How to read these contributions.** We identify results derived in this project and credit established tools such as double counting, set packing and shadow bounds separately. Priority in the literature remains to be checked. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
@@ -47,6 +49,26 @@
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [Twins](#clones) · [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="tag-channels"></a>
+
+### How many distinct labels do peers need?
+
+Fix a record rank $p\ge2$ and gap $h\ge1$. Every record uses complete $(p+h)$-vertex extensions as witnesses. Demand $i$ counts distinct **multisets of labels on the added vertices** and needs $b_i$ keys. Mark an endpoint $x$ of the inserted record and supply a sample of post-update structural peers. Fix the equality pattern of labels within the sample and with $x$. Other peers are allowed.
+
+**Exact online criterion**　[Check each demand separately](docs/TAG-CHANNELS.md#result). The sample must match the marked label or supply at least $b_i$ distinct labels. Then [one lookup](docs/TAG-CHANNELS.md#copy) at any representative suffices even if none matches in every coordinate. One failed test gives an [unconditional amortized lower bound](docs/TAG-CHANNELS.md#stream). Native [D-Truss](docs/ROLE-CONE.md#result) counts third vertices separately for cycles and flows. For positive quotas $(c,f)$ the exact online threshold is $\max(c,f)$ other peers. Both results cover global promotion on negative histories and membership on arbitrary histories.
+
+**Given the old target bits, one insertion and one promised peer.** Ask whether any old object or a designated one enters the target layer. Completeness results do not assume that L, NL and P are distinct.
+
+| Model | Global | Designated | Proof |
+|---|---|---|---|
+| Ordinary triangles, support two | L-complete | P-complete | [Neighbourhood core](docs/TAG-CHANNELS.md#low) · [Remote query](docs/TAG-CHANNELS.md#remote) |
+| Triangles, two labels required, peer differs from the marked point | NL-complete | P-complete | [Directed reachability](docs/TAG-CHANNELS.md#low) · [State recursion](Lean/Incidence/TagWalk.lean) |
+| Two demands for two labels each, peer differs in at least one | P-complete | P-complete | [Two-demand circuit](docs/TAG-CHANNELS.md#gates) |
+| Untagged support two, $p\ge3$ or $h\ge2$ | P-complete | P-complete | [Two starting cases](docs/TAG-CHANNELS.md#higher) · [Rank transfer](docs/TAG-CHANNELS.md#anchor) |
+| D-Truss, positive quotas of maximum two | P-complete | P-complete | [Role projection](docs/ROLE-CONE.md#projection) · [Complete old table](docs/ROLE-CONE.md#table) |
+
+[Raw, old-table and online bounds](docs/TAG-CHANNELS.md#result) · [English proof](THEOREMS.md#tag-channels) · [Directed proof](THEOREMS.md#role-cone) · [D-Truss online lower bound](docs/ROLE-CONE.md#online) · [Implementation](scripts/tag_channels.py) · [Tag checks](scripts/check_tag_channels.py) · [Role checks](scripts/check_role_cone.py)
 
 <a name="rank-transfer"></a>
 
@@ -569,6 +591,7 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Tag replacement and edge roles** | [TagOrbit](Lean/Incidence/TagOrbit.lean) · [TagCone](Lean/Incidence/TagCone.lean) · [TagWalk](Lean/Incidence/TagWalk.lean) · [TagWire](Lean/Incidence/TagWire.lean) · [RoleCone](Lean/Incidence/RoleCone.lean) · [Tags](docs/TAG-CHANNELS.md#scope) · [Roles](docs/ROLE-CONE.md#scope) |
 | **Rank projection and frozen records** | [FrozenSlots](Lean/Incidence/FrozenSlots.lean) · [AnchorSpectrum](Lean/Incidence/AnchorSpectrum.lean) · [Scope](docs/FROZEN-RANK.md#scope) |
 | **Demand reduction and temporal stars** | [DemandCycle](Lean/Incidence/DemandCycle.lean) · [StarWindow](Lean/Incidence/StarWindow.lean) · [Scope](docs/CORE-CHANNELS.md#scope) |
 | **Path peeling, strict gains and amortized snapshots** | [PathPeel](Lean/Incidence/PathPeel.lean) · [PathGain](Lean/Incidence/PathGain.lean) · [ProbeSnapshot](Lean/Incidence/ProbeSnapshot.lean) |
@@ -665,13 +688,13 @@ A surviving edge needs enough complete motifs among the surviving edges. Thresho
 
 | Graph | Static membership | Dynamic maintenance | Parallel | Lean and literature |
 |---|---|---|---|---|
-| Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) · [Keyed support ≥3](docs/TAGGED.md#hard) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Twin threshold](docs/CLONES.md#cone) · [Online twins](docs/TWIN-STREAM.md#matrix) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [L vs P at support 2](docs/HUBS.md#boundary) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) · [One twin at 2, L-complete](docs/TWIN-STREAM.md#low) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
-| Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) · [One arc with old bits](docs/CLONES.md#flow) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) · [All threshold pairs](docs/PINS.md#directed) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
+| Undirected | [Support ≥2 P-complete](docs/HUBS.md#hard) · [Keyed support ≥3](docs/TAGGED.md#hard) · [Two tags](docs/TAG-CHANNELS.md#result) | [Frozen LB and small-cover algorithms](docs/HUB-ONLINE.md#table) · [earlier host](docs/ONLINE.md#two) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Twin threshold](docs/CLONES.md#cone) · [Online twins](docs/TWIN-STREAM.md#matrix) · [Path lower bound](docs/PATH-MATRIX.md#peel) · [Sample criterion](docs/TAG-CHANNELS.md#copy) | [L vs P at support 2](docs/HUBS.md#boundary) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) · [One peer at 2, global with old table L-complete](docs/TWIN-STREAM.md#low) · [Designated P-complete](docs/TAG-CHANNELS.md#remote) | [Lean](Lean/Peeling/ThreeHub.lean) · [support 3](docs/MATRIX.md#triangle) · [Lean](Lean/Online/TwoBirthOnline.lean) · [Prop. 4][cf] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
+| Directed | [Fixed positive pairs P-complete](docs/HUB-TRANSFER.md#directed) · [Role gates](docs/ROLE-CONE.md#gates) | [Single-arc frozen LB](docs/HUB-TRANSFER.md#directed) · [seven layers](ATLAS.md#oriented) · [One arc with old bits](docs/CLONES.md#flow) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) · [All positive pairs](docs/ROLE-CONE.md#online) | [P barrier from (1,1)](docs/HUB-TRANSFER.md#directed) · [All threshold pairs](docs/PINS.md#directed) · [All pairs with old table](docs/ROLE-CONE.md#table) | [Lean](Lean/Peeling/HubOrientation.lean) · [earlier lift](Lean/Directed/Layers.lean) · [D-truss model][directed] |
 | Bipartite | [Butterfly 1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P-complete](docs/BIPARTITE.md#ladder) | [Frozen LB](docs/BIPARTITE.md#switch) · [one birth](docs/COLOR.md#rectangles) · [full level-2 maintenance](docs/BISTREAM.md) · [Butterfly copies](docs/CLONES.md#models) · [Online twins](docs/TWIN-STREAM.md#wing) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [1 in AC⁰](docs/BIPARTITE.md#one) · [≥2 P barrier](docs/BIPARTITE.md#ladder) · [Two queries](docs/PINS.md#wing) | [Lean](Lean/Bipartite/BiTerminal.lean) · [OMv][omv] |
 | Multipartite | [Any gap and positive quotas](docs/QUOTA.md#result) · [Any gap at unit demands](docs/GAP.md#result) · [Higher ranks](docs/PART-LINK.md#result) · [Every positive profile P-complete for ≥4 parts](docs/PART-BUDGET.md#result) · [one birth](docs/ONE-BIRTH.md#static) | [Quota LB](docs/QUOTA.md#cost) · [Higher ranks](docs/PART-LINK.md#cost) · [Frozen LB](docs/PART-BUDGET.md#cost) · [one-birth algorithms](docs/ONE-BIRTH.md#online) · [three-part flag O(√N)](docs/POSITIVE.md#flag) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [Table test](docs/PART-LINK.md#test) · [One birth, AC⁰ or P-complete](docs/ONE-BIRTH.md#classification) · [full tables](docs/PART-BUDGET.md#table) · [three-part flag in AC⁰](docs/POSITIVE.md) | [Lean](Lean/Multipartite/PartFaces.lean) · [earlier construction](docs/POSITIVE.md#truss) · [Lean](Lean/Multipartite/PartCone.lean) · [circuit problem][cvp] |
 | Temporal | [Radius ≥2, support ≥2 P-complete](docs/TEMPORAL.md#truss) · [unit-rate windows](docs/SLIDE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [retiming and FIFO](docs/EXCHANGE.md#cost) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE.md#cost) · [Mixed edits](docs/CLONES.md#read) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [P barrier](docs/TEMPORAL.md#truss) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) | [Lean](Lean/Temporal/TimeTiles.lean) · [event model][events] |
 | Signed | [Balanced support ≥2 P-complete](docs/HUB-TRANSFER.md#other) | [Frozen LB](docs/HUB-TRANSFER.md#other) · [sign flips](docs/RESIGN.md#three) · [equal counts](docs/EXCHANGE.md#signed) · [batches](docs/BATCH-CAP.md#result) · [Online twins](docs/TWIN-STREAM.md#transfer) · [Path lower bound](docs/PATH-MATRIX.md#peel) | [P barrier](docs/HUB-TRANSFER.md#other) · [old table](docs/EXCHANGE.md#test) · [batch AC⁰](docs/BATCH-CAP.md#upper) | [Lean](Lean/Signed/SignCover.lean) · [base problem][cf] |
-| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 · [Keyed support ≥3](docs/TAGGED.md#hard) · [Fixed witness gaps](docs/FROZEN-RANK.md#peel) | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Copy bounds](docs/CLONES.md#models) · [Online twins](docs/TWIN-STREAM.md#star) · [Path lower bound](docs/PATH-MATRIX.md#peel) · [Membership threshold](docs/FROZEN-RANK.md#peel) | [Both P barriers](docs/UNIFORM.md#results) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) · [Intersection thresholds](docs/PINS.md#intersection) · [Old-table threshold](docs/FROZEN-RANK.md#peel) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
+| Uniform hypergraph | [Simplex](docs/UNIFORM.md#simplex) and [intersection triangle](docs/UNIFORM.md#intersection) P-complete at ≥2 · [Keyed support ≥3](docs/TAGGED.md#hard) · [Fixed witness gaps](docs/FROZEN-RANK.md#peel) · [Support two](docs/TAG-CHANNELS.md#higher) | [Frozen LB with two or one births respectively](docs/UNIFORM.md#time) · [growth by rank](docs/RANK-ISOLATION.md#profile) · [Keyed updates with swaps](docs/TAGGED.md#online) · [Copy bounds](docs/CLONES.md#models) · [Online twins](docs/TWIN-STREAM.md#star) · [Path lower bound](docs/PATH-MATRIX.md#peel) · [Membership threshold](docs/FROZEN-RANK.md#peel) · [Distinct keys](docs/TAG-CHANNELS.md#stream) | [Both P barriers](docs/UNIFORM.md#results) · [AC⁰ with swaps and old table](docs/TAGGED.md#read) · [Intersection thresholds](docs/PINS.md#intersection) · [Old-table threshold](docs/FROZEN-RANK.md#peel) · [Tagged gaps](docs/TAG-CHANNELS.md#anchor) | [Lean](Lean/Hypergraph/RankLift.lean) · [intersection model][hyper] · [Lean lookup](Lean/Incidence/TagLookup.lean) |
 
 **Why the task matters.** With at most three closed biclique births and no losses per insertion, [maintaining all support-two memberships](docs/BISTREAM.md) with O(1) reads takes amortized $O(N^{35/72}\log N)$ on all promised streams. [Four births](docs/BIPARTITE.md#switch) suffice for the conditional square-root barrier. Asking about **any** level already meets that barrier at two births. See the [implementation](scripts/bitruss_stream.py).
 
@@ -728,6 +751,8 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
 python3 -B scripts/check_clones.py
+python3 -B scripts/check_tag_channels.py
+python3 -B scripts/check_role_cone.py
 python3 -B scripts/check_frozen_rank.py
 python3 -B scripts/check_demand_cycle.py
 python3 -B scripts/check_scalar_ports.py
@@ -782,7 +807,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [364 modules](lakefile.toml) · [1929 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [369 modules](lakefile.toml) · [1950 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

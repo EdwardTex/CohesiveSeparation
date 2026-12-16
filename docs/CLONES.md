@@ -1,5 +1,7 @@
 # 同邻点何时足以替代一次全图剥离？
 
+[扩张标签的同邻样本判据](TAG-CHANNELS.md#result) · [支撑二的全局与指定查询](TAG-CHANNELS.md#low) · [任意正环流配额](ROLE-CONE.md#result)
+
 [中文矩阵](../README.zh.md#clones) · [English proof](../THEOREMS.md#clones) · [统一编码](KEYED.md#model) · [实体图复验](../scripts/check_clones.py)
 
 <a name="result"></a>

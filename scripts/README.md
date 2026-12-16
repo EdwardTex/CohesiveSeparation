@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Keys and direction · 去重与环流 | [Sample criterion](../docs/TAG-CHANNELS.md#result) · [Role projection](../docs/ROLE-CONE.md#projection) | [Tag models](tag_channels.py) · [Physical tests](check_tag_channels.py) · [D-Truss profiles](check_role_cone.py) |
 | Rank transfer · 升秩与记录冻结 | [Proof](../docs/FROZEN-RANK.md#result) | [Index and lift](frozen_rank.py) · [Histories and recomputed levels](check_frozen_rank.py) |
 | Core thresholds · 七类核 | [Physical gates](../docs/CORE-CHANNELS.md#typed) · [Event stars](../docs/CORE-CHANNELS.md#time) | [Degree switches](check_scalar_ports.py) · [Hosts](demand_cycle.py) · [Full profiles](check_demand_cycle.py) · [Window index](star_window.py) · [Window tests](check_star_window.py) |
 | Path matrix · 统一在线下界 | [Negative histories](../docs/PATH-MATRIX.md#proof) | [Reachability, transfers and readouts](check_path_matrix.py) |
