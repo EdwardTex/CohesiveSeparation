@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至无向图和同刻事件的最坏输入边数。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至符号、双日期及二部图的联合表示。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -15,6 +15,7 @@
 | 单调性质反复剥离得到最大核 | Batagelj and Zaveršnik, [Generalized Cores, Thm. 2.1](https://arxiv.org/pdf/cs/0202039#page=2) | 已有。将带键计数写成单调性质后，可直接借用这条原理。 |
 | Core、Truss、不同阶团支撑出自共同的包含关系 | Sarıyüce et al., [Nucleus Decompositions, Defs. 3.1–3.2](https://sariyuce.com/papers/tweb17.pdf#page=6) · Burkhardt, Faber and Harris, [Bounds and algorithms for graph trusses, §1](https://arxiv.org/pdf/1806.05523#page=2) | 已有。后者明确给出边作点、三角形作超边的核对应。这里研究成员位，未要求 nucleus 的连通性。 |
 | 在边上给一般单调函数、保留时间事件身份 | Oettershagen, Konstantinidis and Italiano, [Def. 1](https://arxiv.org/pdf/2309.11843#page=3) 和 [Def. 3](https://arxiv.org/pdf/2309.11843#page=4) | 已有。他们的时间支撑数可选事件对。同一个第三点可贡献多次。本轮[定理](FROZEN-PRODUCT.md#result)按第三点去重，不能直接写作该论文的模型。 |
+| 多类剥离转成二部核维护 | Sun et al., [§3.2](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=6) · [§5.3](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=19) | 已有。包含关系、蝴蝶关联和转换后的维护均有先例。[联合表示](#single-input)另行核算原始输入与同图读数。 |
 | 按时间条件过滤三角形，按点三元组计数 | Hu et al., [Defs. 1–4](https://jszy.whu.edu.cn/_resources/group1/M00/00/ED/wKgCBWbG78CABPc0AB2i6f4T6gM524.pdf#page=3) | 已有。该文对聚合边计最小跨度合格的三角形。这里不同类型记录可有不同存活位。 |
 | 多层边、分层计算支撑 | Behrouz et al., [FirmTruss, Defs. 1, 5–6](https://www.vldb.org/pvldb/vol16/p505-behrouz.pdf#page=4) | 已有。该文对边模式要求足够多层各自达标。这里一个见证可跨类型，接收位置由整个模式决定。 |
 | 多层图上的动态 FirmTruss 维护 | Liu et al., ADMA 2026, [作者机构摘要](https://scholars.hkbu.edu.hk/en/publications/efficient-firmtruss-maintenance-ondynamic-multilayer-graphs/) · [出版记录](https://doi.org/10.1007/978-981-92-7741-4_18) | **只核到摘要。** 插入、删除、维护剥离序与剩余支撑已有研究。尚未核对全文的更新限制与复杂度，保留追查。 |
@@ -552,9 +553,27 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 **Search limits.** 查询 core number increase edge insertion、k-core manipulation incident edges target vertex、simultaneous representation monotone Boolean functions core truss clique、anchored k-core maximization、Golomb ruler 8 length 34 等。未定位到相同的总边数极值命题。仍需对照单调投影中的变量重用、网络可靠性中的耦合变量、图实现及约束增广问题。未穷尽全文数据库，未命中不能确立首创性。
 
 
+<a name="single-input"></a>
+
+## 35. 同一宿主上的逐位单条记录表示
+
+**候选贡献。** [联合表示](SINGLE-INPUT.md#result)的量词是对任意两个空输入为假的单调电路和一个存在性验证器，先造一张宿主，再让所有输入子集在同一组星形记录上同时运行。比较指定域内两张完整旧表是否改变及目标团是否存在。$m$ 的数值下界直接来自输入约定。需要查新的是达到它的联合构造。
+
+| 对照来源 | 已知内容、适用差异和待核部分 |
+|---|---|
+| Sun, Jia, Cheng, Huang, Yu, [A Unified Framework for Dense Subgraph Maintenance over Dynamic Bipartite Graphs](https://doi.org/10.1145/3786618) · [§3.2](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=6) · [§5.3](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=18) | **已核作者全文。** 第 6–7 页归约 Core、Truss、Nucleus、Bitruss。第 18–19 页算法 10–11、引理 3、推论 1–2 给出团包含图、更新过程与配额对应。该构造逐项转换维护问题。这里额外要求两个旧表变化位与团存在位在同一宿主上由同一组输入独立指定。 |
+| [Bitruss Maintenance on Dynamic Bipartite Graphs](https://www.mdpi.com/2079-9292/15/22/5300) · [Incremental Maintenance of Maximal Bicliques](https://www.ece.iastate.edu/snt/files/2018/03/bicliques-tmscs18.pdf#page=1) · [仿射平面](https://opikhurko.warwick.ac.uk/AlgMet.pdf#page=49) | 个别维护任务和无四圈几何均已有研究。[单行选择](SINGLE-INPUT.md#selector)压缩了仓库原有多行版本。[输入斜格](SINGLE-INPUT.md#wing)与[配额隔离](SINGLE-INPUT.md#quota)要在同一图上成立。只比较两配额都至少二的表。单位配额障碍是直接推论。 |
+| [结构平衡团定义 2](https://lijunchang.github.io/pdf/icde22-msbc-tr.pdf#page=3) · [Kim 等的正负度模型](https://arxiv.org/abs/2203.13712) · [已有指定对象构造](CAUSES.md#shared) | [符号图](SINGLE-INPUT.md#signed)按团总人数，负度用下限。Kim 等限制过多负边，不能直接等同。新比较范围为所有正配额和旧平衡三角支撑。 |
+| Oettershagen 等，[定义 2](https://arxiv.org/pdf/2309.11843#page=3) 与 [定义 3](https://arxiv.org/pdf/2309.11843#page=4) · [同刻预算](HIGH-CORE.md#time) | 事件局部计数已有定义。[双日期构造](SINGLE-INPUT.md#time)每对至多一次，比较全半径事件表，团要求固定两日窗内每对出现。不能外推到顺时到达或指定单刻团。 |
+| [输出反馈](https://arxiv.org/pdf/2509.13584#page=35) · [静态可达性](https://arxiv.org/pdf/1010.3783#page=4) · [OuMv](https://arxiv.org/pdf/1511.06773#page=14) | [八种判定与即时回答](SINGLE-INPUT.md#patterns)复用已知下界和[仓库归约](STAR-PAIR.md#patterns)，增加的限制是每位只有一条共用记录。没有新的底层通信或 OMv 下界。[形式化及测试边界](SINGLE-INPUT.md#scope) |
+
+**具体差异。** [第 7 页的 Bitruss 转换](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD2026-BiCore.pdf#page=7)以格和蝴蝶为两岸，配额为 $(k,4)$。补齐 $K_{2,r+1}$ 中唯一缺格会新增 $r$ 只蝴蝶，对应显式关联图中的 $4r$ 条新边。这个计数是定义的直接推论，只说明该转换不保持更新条数。本文的 $m$ 计原始记录，完全允许见证随之大量变化。它也没有给出更快的通用维护索引。
+
+**Search limits.** 查询 “maintenance equivalence bi-core bi-truss k-nucleus”, “signed core positive negative thresholds balanced truss balanced clique”, “temporal graph core truss clique simultaneous maintenance frozen labels”, “biclique non-incidence reduction clique complement”。已核对 Sun 等作者稿对应的转换、引理和更新算法。仍需排查以其他术语表述的同图模拟及电路表示文献。若有相同的单记录联合表示，按直接覆盖或带限制推论重新归类。当前无学术首创性定论。
+
 <a name="process"></a>
 
-## 35. 复查记录与下一轮
+## 36. 复查记录与下一轮
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 

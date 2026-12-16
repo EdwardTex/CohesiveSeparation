@@ -125,4 +125,4 @@ $$
 
 [StarBarrier](../Lean/Incidence/StarBarrier.lean) 直接证明单边补团障碍、星叶永久存活与替换。[StarFeedback](../Lean/Incidence/StarFeedback.lean) 证明输出反馈、已给层号区间和投影时的全表推论。[StarSwitch](../Lean/Incidence/StarSwitch.lean) 证明低支撑删除和给定第三点覆盖时的局部开关。[StarPattern](../Lean/Incidence/StarPattern.lean) 证明全开、缩减、冲突和量词等价。实体邻接满足这些条件、所有层的几何排除、复杂度归约和资源界仍是纸面证明。
 
-[复算](../scripts/check_star_pair.py)直接对[构造](../scripts/star_pair.py)求全部层号和团存在位，含两组独立插入、固定五点及单边障碍的有限实例。没有穷举任意电路。[不限制晋升层的总数](HIGH-CORE.md#result)进一步覆盖了同一时刻的事件表。多个时间戳和其他图型仍待研究。[首创性核查](PRIORITY.md#star-pair)
+[复算](../scripts/check_star_pair.py)直接对[构造](../scripts/star_pair.py)求全部层号和团存在位，含两组独立插入、固定五点及单边障碍的有限实例。没有穷举任意电路。[不限制晋升层的总数](HIGH-CORE.md#result)进一步覆盖了同一时刻的事件表。[固定两日窗、符号和二部图](SINGLE-INPUT.md#result)进一步达到每位一条。[首创性核查](PRIORITY.md#star-pair)

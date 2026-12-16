@@ -130,4 +130,4 @@ $$
 
 [StarLevel](../Lean/Incidence/StarLevel.lean) 证明单边包锁定顶点晋升层。[StarObserved](../Lean/Incidence/StarObserved.lean) 证明一般谓词对齐和事件等价。[StarSplice](../Lean/Incidence/StarSplice.lean) 证明合并与补偿。[StarFork](../Lean/Incidence/StarFork.lean) 在给定三个见证及子图关系时组合出顶点版矛盾。[StarShare](../Lean/Incidence/StarShare.lean) 验证四个限制值的真值表、差值和预算算术。完整宿主、编号族存在性和复杂度归约仍为纸面或有限计算证明。
 
-[构造](../scripts/high_core.py)与[复算](../scripts/check_high_core.py)覆盖 42 个实体快照，另按事件两端计数独立剥离。尚未确定所有小规模的最优预算，也没有对多个时间戳的任意宿主给出相同下界。[首创性核查](PRIORITY.md#high-core)
+[构造](../scripts/high_core.py)与[复算](../scripts/check_high_core.py)覆盖 42 个实体快照，另按事件两端计数独立剥离。[两个时间戳配固定窗团](SINGLE-INPUT.md#time)已有逐位单条表示。单时刻尚未确定所有小规模的最优预算，也没有对多个时间戳的任意宿主给出相同下界。[首创性核查](PRIORITY.md#high-core)

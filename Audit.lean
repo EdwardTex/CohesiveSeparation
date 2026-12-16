@@ -116,6 +116,9 @@ import StarSplice
 import StarShare
 import StarFork
 import StarObserved
+import SoloQuota
+import SoloWindow
+import SoloBoard
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3099,6 +3102,23 @@ import SilentBitruss
 #print axioms StarObserved.pair
 #print axioms StarObserved.oldUp
 #print axioms StarObserved.eventHit
+
+#print axioms SoloQuota.shield
+#print axioms SoloQuota.shift
+#print axioms SoloQuota.axis
+#print axioms SoloQuota.axisChange
+
+#print axioms SoloWindow.sameClass
+#print axioms SoloWindow.restrict
+#print axioms SoloWindow.unionView
+#print axioms SoloWindow.singleView
+
+#print axioms SoloBoard.cancel
+#print axioms SoloBoard.product
+#print axioms SoloBoard.noSquare
+#print axioms SoloBoard.parallel
+#print axioms SoloBoard.contact
+#print axioms SoloBoard.offDiagonal
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

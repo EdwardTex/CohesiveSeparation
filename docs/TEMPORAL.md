@@ -1,5 +1,7 @@
 # 时序结构的三个分界
 
+[两日窗配全半径旧事件表，每位一条记录](SINGLE-INPUT.md#time)
+
 [同刻事件的精确输入边数、八种批次判定及在线下界](HIGH-CORE.md#time)
 
 [三元兼容表与局部 Core](TIME-KEYS.md#result) · [时间跨度分界](TIME-KEYS.md#clock) · [双角色](TIME-KEYS.md#roles) · [全半径冻结与区间团](TIME-KEYS.md#online)

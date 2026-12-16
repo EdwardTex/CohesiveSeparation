@@ -79,6 +79,9 @@ defaultTargets = [
   "StarShare",
   "StarFork",
   "StarObserved",
+  "SoloQuota",
+  "SoloWindow",
+  "SoloBoard",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1915,6 +1918,18 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "StarObserved"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SoloQuota"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SoloWindow"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SoloBoard"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]
