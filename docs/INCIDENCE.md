@@ -134,7 +134,9 @@ Lean 直接用不同见证的注入表达容量，证明把 F 中某个 r 面的
 
 <a name="exterior"></a>
 
-**先数解，再数解中的点。** 固定新生数仍能让每个新解写入任意一行。[空名字不等式](FACET-ROWS.md#upper)给按点名收费的算法，[全阶冻结](FACET-ROWS.md#freeze)给匹配的条件指数。下一步要解释同时要求交集型支撑时能否保持显式规模，以及[同岸可共存](FACET-ROWS.md#rectangle)时如何维护净增。
+**同一组三角形，改变计数键的筛选条件。** [线性点数判据](CONTACT-FILTERS.md#limit)读三对交集的大小。对每个通过判据的选择，[两组横截](CONTACT-FILTERS.md#build)给出同一套冻结证明。[反向的形状隔离](CONTACT-FILTERS.md#sparse)把图 Truss 的计算放回其中一项，同时固定总层号。
+
+**先数解，再数解中的点。** 固定新生数仍能让每个新解写入任意一行。[空名字不等式](FACET-ROWS.md#upper)给按点名收费的算法，[全阶冻结](FACET-ROWS.md#freeze)给匹配的条件指数。[交集形状判据](CONTACT-FILTERS.md#result)在同时冻结交集支撑时保住了这个指数。下一步研究[同岸可共存](FACET-ROWS.md#rectangle)时如何维护净增。
 
 **让三种读数在同一张普通图相等。** [一棵预装树](TREE-PROBES.md#graph)通过顶点、辐条和观察点同时表达子树内有无标记。增加两点可冻结前两者。换成[任意行关联](TREE-PROBES.md#rows)后，每步全局只新生一个团，局部参与数仍可携带整行信息。
 

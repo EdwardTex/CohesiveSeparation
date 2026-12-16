@@ -56,6 +56,12 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'contact-filters':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'CONTACT-FILTERS.md#{key}' for key in
+                         ('result', 'limit', 'count', 'rows', 'sparse', 'hard')}
+                        <= set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing comparison for intersection shapes')
             if match[1] == 'facet-rows':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'FACET-ROWS.md#{key}' for key in
@@ -134,6 +140,20 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/CONTACT-FILTERS.md#{label}' for label in
+                 ('result', 'limit', 'build', 'count', 'rows', 'sparse', 'hard', 'scope')}
+                <= set(all_links) and {'#contact-filters', 'THEOREMS.md#contact-filters',
+                    'docs/PRIORITY.md#contact-filters', 'scripts/contact_filters.py',
+                    'scripts/check_contact_filters.py'} <= set(all_links)
+                and {f'Lean/Incidence/Contact{mod}.lean' for mod in
+                     ('Test', 'Geometry', 'Scale', 'Budget', 'Peel', 'Lift', 'Packing')}
+                <= set(all_links), f'{path} missing intersection proofs')
+        uniform = [r.split('|') for r in body.splitlines()
+                   if r.startswith(('| Uniform hypergraph |', '| 均匀超图 |'))]
+        require(len(uniform) == 3 and all('docs/CONTACT-FILTERS.md#' in r[3]
+                and 'docs/PRIORITY.md#contact-filters' in r[5] for r in uniform)
+                and all('docs/CONTACT-FILTERS.md#hard' in uniform[1][i] for i in (2, 3, 4)),
+                f'{path} incomplete uniform hypergraph navigation')
         require({f'docs/FACET-ROWS.md#{label}' for label in
                  ('result', 'upper', 'freeze', 'models', 'rectangle', 'cost', 'scope')}
                 <= set(all_links) and {'#facet-rows', 'THEOREMS.md#facet-rows',
@@ -614,6 +634,17 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/CONTACT-FILTERS.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="contact-filters"></a>', 1)[1].split('<a name="facet-rows"></a>', 1)[0]
+        require(all(k in body for k in (r'N^{1/2-\epsilon}', 'OMv', r'b\ge2', 'O_p(n)'))
+                and ('至多接触一个原点' in body or 'at most one original point' in body),
+                f'{name} missing contact restrictions or conditional bound')
+        if not name.startswith('README'):
+            require(all(k in body for k in (r'N^{1/p-\epsilon}', 'd=2p-w', 'Q=4C^2',
+                    'D_F(2Q)', r'c\ge4', 'b+c=p', 'p/(p-1)')),
+                    f'{name} missing size estimate or lossless qualification')
     for name in ('README.md', 'README.zh.md', 'docs/FACET-ROWS.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -801,7 +832,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

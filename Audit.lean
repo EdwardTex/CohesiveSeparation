@@ -84,6 +84,13 @@ import KernelGate
 import StarCache
 import StarTrace
 import StarLayers
+import ContactTest
+import ContactGeometry
+import ContactScale
+import ContactBudget
+import ContactPeel
+import ContactLift
+import ContactPacking
 import FacetDebt
 import FacetGate
 import FacetFreeze
@@ -2770,3 +2777,35 @@ import SilentBitruss
 #print axioms FacetPeer.paired
 #print axioms FacetPeer.injection
 #print axioms FacetPeer.other
+
+#print axioms ContactTest.criterion
+#print axioms ContactTest.minimum
+#print axioms ContactTest.available
+#print axioms ContactTest.deficit
+#print axioms ContactTest.separation
+#print axioms ContactTest.someStep
+
+#print axioms ContactGeometry.mixed
+#print axioms ContactGeometry.mixedIff
+#print axioms ContactGeometry.inside
+#print axioms ContactGeometry.fewer
+#print axioms ContactGeometry.transversal
+
+#print axioms ContactScale.room
+#print axioms ContactScale.expand
+#print axioms ContactScale.powerGap
+
+#print axioms ContactBudget.ordinary
+#print axioms ContactBudget.boundary
+
+#print axioms ContactPeel.eliminate
+#print axioms ContactPeel.uniform
+#print axioms ContactPeel.restrict
+
+#print axioms ContactLift.project
+#print axioms ContactLift.across
+#print axioms ContactLift.shadow
+
+#print axioms ContactPacking.pack
+#print axioms ContactPacking.round
+#print axioms ContactPacking.level

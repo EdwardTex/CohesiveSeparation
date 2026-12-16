@@ -20,6 +20,8 @@ C 使用完全包含的诱导超边度。S 在 r=3 计四面体，与[总表的 
 
 **另一种联合限制。** [跨阶隔离定理](RANK-ISOLATION.md#theorem)处理所有包含型 $(i,j)$ 坐标，可同时冻结多个见证阶。它限制最大面大小，交集三角形仍须用本页的专门构造。
 
+[交集形状判据](CONTACT-FILTERS.md#result)将 $I$ 分项，给出总层号冻结时精确形状的[静态、动态和并行下界](CONTACT-FILTERS.md#hard)。
+
 <a name="results"></a>
 
 ## 1. 定理与代价

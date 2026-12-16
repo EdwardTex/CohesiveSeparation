@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Intersection shapes · 交集形状 | [ContactTest](Incidence/ContactTest.lean) · [ContactGeometry](Incidence/ContactGeometry.lean) · [ContactScale](Incidence/ContactScale.lean) · [ContactBudget](Incidence/ContactBudget.lean) · [ContactPeel](Incidence/ContactPeel.lean) · [ContactLift](Incidence/ContactLift.lean) · [ContactPacking](Incidence/ContactPacking.lean) | [判据、几何、计数比较、剥离、投影与分批](../docs/CONTACT-FILTERS.md#scope) |
 | Local participation · 逐点参与数 | [FacetDebt](Incidence/FacetDebt.lean) · [FacetGate](Incidence/FacetGate.lean) · [FacetBlocks](Incidence/FacetBlocks.lean) · [FacetFreeze](Incidence/FacetFreeze.lean) · [FacetPeer](Incidence/FacetPeer.lean) | [空名字、缺口传播、联合规则与失效单射](../docs/FACET-ROWS.md#scope) |
 | Tree queries · 树查询 | [ProbeRanks](Incidence/ProbeRanks.lean) · [ProbeCount](Incidence/ProbeCount.lean) · [ProbeBlocks](Incidence/ProbeBlocks.lean) · [ProbeFaces](Incidence/ProbeFaces.lean) · [ProbeRows](Incidence/ProbeRows.lean) | [秩命中、计数、分块、极大团和缺角](../docs/TREE-PROBES.md#scope) |
 | Mixed ports · 混合端口 | [MixedCover](Incidence/MixedCover.lean) · [MixedBlock](Incidence/MixedBlock.lean) · [MixedReach](Incidence/MixedReach.lean) · [MixedHull](Incidence/MixedHull.lean) | [覆盖、分块、接入和树上判据](../docs/MIXED-PORTS.md#scope) |

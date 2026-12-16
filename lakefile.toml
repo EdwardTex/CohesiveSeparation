@@ -47,6 +47,13 @@ defaultTargets = [
   "StarCache",
   "StarTrace",
   "StarLayers",
+  "ContactTest",
+  "ContactGeometry",
+  "ContactScale",
+  "ContactBudget",
+  "ContactPeel",
+  "ContactLift",
+  "ContactPacking",
   "FacetDebt",
   "FacetGate",
   "FacetFreeze",
@@ -1665,4 +1672,32 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "FacetPeer"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ContactTest"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ContactGeometry"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ContactScale"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ContactBudget"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ContactPeel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ContactLift"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ContactPacking"
 srcDir = "Lean/Incidence"
