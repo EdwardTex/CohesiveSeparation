@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**双向单位需求。** [类型图、三种读数与并行分类](docs/MUTUAL.md#result) · [树上相等与环上冻结](docs/MUTUAL.md#gap) · [在线判据](docs/MUTUAL.md#online) · [优先权核查](docs/PRIORITY.md#mutual)
+
 **按类型请求邻居。** [单向配额图](docs/QUOTA-FLOW.md#result)同时给出静态和单步三分类、全局和成员在线门槛。[指定三角形与蝴蝶](docs/QUOTA-FLOW.md#ports)保留一次编辑和完整同邻星。[先行工作](docs/PRIORITY.md#quota-flow)
 
 **单步和连续历史。** 同一张重叠配额表上，[并行 AC⁰ 与在线常数时间的门槛](docs/PEER-LAYERS.md#result)可分别指定为任意固定 $1\le p\le q$。[奇偶性投影](docs/PEER-LAYERS.md#parallel)与[三部矩阵](docs/PEER-LAYERS.md#matrix)分别给下界。[核查记录](docs/PRIORITY.md#peer-layers)

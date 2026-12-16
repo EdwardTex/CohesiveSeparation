@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Mutual support · 双向单位需求**　[English proof](../THEOREMS.md#mutual) · [中文证明](MUTUAL.md#result) · [优先权](PRIORITY.md#mutual) · [Parallel consistency](https://sites.bu.edu/phenogeno/files/2014/10/local-consistency-ai-journal-1.pdf#page=18) · [Acyclic schemes](https://research.ibm.com/publications/on-the-desirability-of-acyclic-database-schemes) · [Dynamic tuple testing](https://arxiv.org/pdf/1709.10039#page=7) · [Insert-only joins](https://arxiv.org/pdf/2312.09331#page=6)
+
 **One-way quota matrix · 单向配额**　[English proof](../THEOREMS.md#quota-flow) · [中文证明](QUOTA-FLOW.md#result) · [优先权](PRIORITY.md#quota-flow) · [Two-mode cores](https://arxiv.org/pdf/1505.01817#page=4) · [Directed reduction](https://arxiv.org/pdf/2509.13584#page=18) · [Signed bitruss](https://www.vldb.org/pvldb/vol17/p332-chung.pdf#page=2)
 
 **Parallel vs. online · 两道门槛**　[English proof](../THEOREMS.md#peer-layers) · [中文证明](PEER-LAYERS.md#result) · [优先权](PRIORITY.md#peer-layers) · [Parity](https://johanhastad.se/largesmalldepth.pdf#page=2) · [Dynamic queries](https://arxiv.org/pdf/2404.16224#page=14) · [Butterfly lower bound](https://arxiv.org/pdf/1010.3783#page=4)

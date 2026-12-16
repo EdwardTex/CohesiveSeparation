@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Mutual support · 双向单位需求 | [MutualSupport](Incidence/MutualSupport.lean) · [MutualEdit](Incidence/MutualEdit.lean) · [MutualGap](Incidence/MutualGap.lean) · [MutualMatrix](Incidence/MutualMatrix.lean) | [消息重建、树证书、同态、冻结与矩阵](../docs/MUTUAL.md#scope) |
 | One-way quotas · 单向配额 | [QuotaCuts](Incidence/QuotaCuts.lean) · [QuotaUpdate](Incidence/QuotaUpdate.lean) · [QuotaForest](Incidence/QuotaForest.lean) · [QuotaPorts](Incidence/QuotaPorts.lean) · [QuotaGate](Incidence/QuotaGate.lean) | [Thresholds, updates, contacts and feedback · 门槛、更新、接触及反馈](../docs/QUOTA-FLOW.md#scope) |
 | Parallel and online · 两道门槛 | [PeerSupport](Incidence/PeerSupport.lean) · [PeerLayers](Incidence/PeerLayers.lean) · [PeerQuota](Incidence/PeerQuota.lean) · [PeerMatrix](Incidence/PeerMatrix.lean) | [Dependencies, recovery and first hit · 依赖、恢复与首次命中](../docs/PEER-LAYERS.md#scope) |
 | Total quotas · 总配额 | [RecipeCap](Incidence/RecipeCap.lean) · [TotalBand](Incidence/TotalBand.lean) · [TotalBridge](Incidence/TotalBridge.lean) | [Minimal bags, clipping and dependencies · 极小向量、截断和依赖](../docs/TOTAL-QUOTA.md#scope) |

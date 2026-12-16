@@ -68,6 +68,10 @@ import QuotaUpdate
 import QuotaForest
 import QuotaPorts
 import QuotaGate
+import MutualSupport
+import MutualEdit
+import MutualGap
+import MutualMatrix
 import EventStream
 import ParityStar
 import RoleParity
@@ -2570,3 +2574,24 @@ import SilentBitruss
 #print axioms QuotaGate.build
 #print axioms QuotaGate.anyGate
 #print axioms QuotaGate.lookup
+
+#print axioms MutualSupport.unfoldLive
+#print axioms MutualSupport.messages
+#print axioms MutualSupport.forget
+#print axioms MutualSupport.reconstruct
+#print axioms MutualSupport.necessary
+#print axioms MutualSupport.treeExact
+
+#print axioms MutualEdit.liveMap
+#print axioms MutualEdit.partMap
+#print axioms MutualEdit.copy
+
+#print axioms MutualGap.reverse
+#print axioms MutualGap.frozen
+#print axioms MutualGap.empty
+#print axioms MutualGap.births
+#print axioms MutualGap.distinct
+
+#print axioms MutualMatrix.spread
+#print axioms MutualMatrix.hit
+#print axioms MutualMatrix.lookup

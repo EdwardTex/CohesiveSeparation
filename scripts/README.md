@@ -20,6 +20,7 @@ done
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Mutual support · 双向单位需求 | [Proof](../docs/MUTUAL.md#result) · [Review](../docs/PRIORITY.md#mutual) | [Algorithms](mutual_support.py) · [python3 -B scripts/check_mutual_support.py](check_mutual_support.py) |
 | One-way quotas · 单向配额 | [Proof](../docs/QUOTA-FLOW.md#result) · [Review](../docs/PRIORITY.md#quota-flow) | [Analyzer and index](quota_flow.py) · [python3 -B scripts/check_quota_flow.py](check_quota_flow.py) |
 | Parallel and online · 两道门槛 | [Proof](../docs/PEER-LAYERS.md#result) · [Review](../docs/PRIORITY.md#peer-layers) | [Host and analyzer](peer_layers.py) · [python3 -B scripts/check_peer_layers.py](check_peer_layers.py) |
 | Total quotas · 总配额 | [Proof](../docs/TOTAL-QUOTA.md#result) · [Review](../docs/PRIORITY.md#total-quota) | [Host](total_quota.py) · [python3 -B scripts/check_total_quota.py](check_total_quota.py) |

@@ -56,6 +56,11 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'mutual':
+                require('候选贡献' in section and 'Search limits' in section and
+                        {f'MUTUAL.md#{key}' for key in ('gates', 'gap', 'online')} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {})),
+                        f'{path} missing review of mutual support')
             if match[1] == 'quota-flow':
                 require('候选贡献' in section and 'Search limits' in section and
                         {f'QUOTA-FLOW.md#{key}' for key in ('circuit', 'forest', 'ports')} <=
@@ -96,6 +101,13 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/MUTUAL.md#{label}' for label in
+                 ('result', 'walk', 'gates', 'gap', 'online', 'scope')} <= set(all_links)
+                and {'#mutual', 'THEOREMS.md#mutual', 'docs/PRIORITY.md#mutual',
+                     'scripts/mutual_support.py', 'scripts/check_mutual_support.py'} <= set(all_links)
+                and {f'Lean/Incidence/Mutual{mod}.lean' for mod in
+                     ('Support', 'Edit', 'Gap', 'Matrix')} <= set(all_links),
+                f'{path} missing mutual support evidence')
         require({f'docs/QUOTA-FLOW.md#{label}' for label in
                  ('result', 'example', 'upper', 'circuit', 'online', 'forest', 'lower', 'ports', 'rank', 'scope')}
                 <= set(all_links) and {'#quota-flow', 'THEOREMS.md#quota-flow',
@@ -514,6 +526,15 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/MUTUAL.md', 'THEOREMS.md'):
+        start, end = ('result', 'walk') if name.startswith('docs/') else ('mutual', 'quota-flow')
+        body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
+        section = body.split(f'<a name="{end}"></a>', 1)[0]
+        rows = [s.split('|') for s in section.splitlines() if s.startswith('| ')][1:]
+        require([tuple(c.strip() for c in r[3:5]) for r in rows] ==
+                [('0', '0'), ('0', '1')] + [('1', '1')]*3 and
+                all(r[2].strip().startswith('['+cl) for r, cl in zip(rows,
+                    ['AC⁰']*3 + ['NL', 'P'])), f'{name} inconsistent mutual support table')
     for name in ('README.md', 'README.zh.md', 'docs/QUOTA-FLOW.md', 'THEOREMS.md'):
         start, end = ('result', 'example') if name.startswith('docs/') else ('quota-flow', 'peer-layers')
         body = (ROOT/name).read_text().split(f'<a name="{start}"></a>', 1)[1]
@@ -628,7 +649,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

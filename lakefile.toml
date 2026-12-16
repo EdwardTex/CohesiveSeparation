@@ -31,6 +31,10 @@ defaultTargets = [
   "QuotaForest",
   "QuotaPorts",
   "QuotaGate",
+  "MutualSupport",
+  "MutualEdit",
+  "MutualGap",
+  "MutualMatrix",
   "PairShadow",
   "PairRelay",
   "PairClass",
@@ -1515,4 +1519,20 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "QuotaGate"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MutualSupport"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MutualEdit"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MutualGap"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MutualMatrix"
 srcDir = "Lean/Incidence"
