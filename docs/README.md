@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Rounds · 限轮查询 | [层级与记录数](BATCH-GAME.md#result) · [顺序](BATCH-GAME.md#slots) | [证明范围](BATCH-GAME.md#scope) · [核查](PRIORITY.md#batch-game) |
 | Exact recovery · 精确恢复 | [团开关](EXACT-PROBES.md#result) · [轮数](EXACT-PROBES.md#rounds) | [代价](EXACT-PROBES.md#depth) · [核查](PRIORITY.md#exact-probes) |
 | Layer selection · 选层 | [七图型](PROBE-COVER.md#result) · [核层报警](PROBE-COVER.md#alarm) | [代价](PROBE-COVER.md#cover) · [核查](PRIORITY.md#probe-cover) |
 | Three counts · 三份计数 | [编码](THREE-PROFILES.md#code) · [端点](THREE-PROFILES.md#support) | [结论](THREE-PROFILES.md#result) · [核查](PRIORITY.md#three-profiles) |

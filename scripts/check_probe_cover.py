@@ -104,12 +104,12 @@ def verify(p, expected, full=False):
             assert not above(t+[3 if j == p.p else 1])
 
 
-def physical_alarm():
-    # Full selector for (x1 or x2) and (not x2 or x3).
+def physical_alarm(hide_last=False, dependent=True):
+    # The last input can be hidden, and its clause can be made tautological.
     from check_caps import labels
     from check_causes import adjacency, clique
 
-    groups = [[1, -1], [2, -2], [3, -3], [1, 2], [-2, 3]]
+    groups = [[1, -1], [2, -2], [3, -3], [1, 2], [-2, 3 if dependent else 2]]
     ids = count()
     x = next(ids)
     parts = [[(next(ids), a) for a in row] for row in groups]
@@ -119,9 +119,10 @@ def physical_alarm():
     for left, right in combinations(parts, 2):
         base.update(edge(a, b) for (a, i), (b, j) in product(left, right) if i != -j)
     d = 1+max(map(len, adjacency(base | keys).values()))
-    targets = {y: d+2*i for i, y in enumerate(ys, 1)}
-    permanent = [x]
-    for i, y in enumerate(ys):
+    visible = ys[:-1] if hide_last else ys
+    targets = {y: d+2*i for i, y in enumerate(visible, 1)}
+    permanent = [x, *ys[len(visible):]]
+    for i, y in enumerate(visible):
         fixed = sum(edge(y, z) in base for z in ys[i+1:])
         for _ in range(targets[y]-1-fixed):
             v = next(ids)
@@ -133,14 +134,20 @@ def physical_alarm():
         right = [next(ids) for _ in range(h)]
         base.update(edge(a, b) for a, b in product(left, right))
     initial = labels(adjacency(base), (set(e) for e in base))
+    rows = {}
     for mask in range(8):
         enabled = {y for i, y in enumerate(ys) if mask >> i & 1}
         now = base | {edge(x, y) for y in enabled}
         adj = adjacency(now)
         table = labels(adj, (set(e) for e in now))
-        assert table == {v: k+(v in enabled) for v, k in initial.items()}
-        assert all(table[v] == targets[v] for v in enabled)
-        assert clique(adj, 6) == bool(mask & 1 or mask & 6 == 6)
+        changed = enabled.intersection(visible)
+        assert table == {v: k+(v in changed) for v, k in initial.items()}
+        assert all(table[v] == targets[v] for v in changed)
+        answer = clique(adj, 6)
+        assert answer == bool(mask & 1 or (mask & 6 == 6 if dependent else mask & 2))
+        transcript = frozenset(table[v] for v in table if table[v] != initial[v])
+        rows.setdefault(transcript, set()).add(answer)
+    assert any(len(a) > 1 for a in rows.values()) == (hide_last and dependent)
 
 
 

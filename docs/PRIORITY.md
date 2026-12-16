@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [精确恢复](#exact-probes) · [选层与报警](#probe-cover) · [三份精确计数](#three-profiles) · [有向弧预算](#arc-budget) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [限轮查询](#batch-game) · [精确恢复](#exact-probes) · [选层与报警](#probe-cover) · [三份精确计数](#three-profiles) · [有向弧预算](#arc-budget) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至团的精确恢复与并行查询轮数。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至限轮查询与多项式层级。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -649,11 +649,27 @@ The one-change implication follows from Zhou et al. The exact extremum under sim
 **Search limits.** Compared decision-relative discernibility, minimum query sets, adaptive versus nonadaptive monotone decision trees, circuit-DT, bounded-round ordered search, path and sink search in complete trees, graph reconstruction from core numbers, edge inference and dynamic core or truss updates. The nearest overlaps above narrow the candidate to a fixed menu of physical peeling tests with a designated bit and a simultaneous clique guarantee. Other formulations under view determinacy, restricted test libraries or adaptive diagnosis could contain the abstract two-column argument. No global priority claim follows from this search.
 
 
+<a name="batch-game"></a>
+
+## 41. 限轮剥离查询与多项式层级
+
+**候选贡献。** [定理表](BATCH-GAME.md#result)考虑同一宿主全部子批次、可询问的单配额旧对象增长位和最坏路径的总预算。每个固定正轮数下分别恢复一个独立输入位与判断任意达标团。候选范围是这两种目标在相同查询接口中的成对分类、按记录成本计的图上实现及[单记录标量核的无预算界](BATCH-GAME.md#scalar)。轮数能刻画多项式层级已有先例。
+
+| 来源与定位 | 已覆盖的部分和新的证明义务 |
+|---|---|
+| Abbasi 与 Sheikh，[Complexity of question/answer games](https://doi.org/10.1016/j.tcs.2008.08.034)，摘要、`1 及 `5 Theorem 12 | 原文在有向无环图上找隐藏路径，各轮有给定可询问节点数，固定 $k$ 轮已有 $\Sigma_{2k-2}^P$ 分类。这里每问只有一位，只恢复一个布尔目标，预算可以跨轮挪用。第 $r$ 轮本身还要决定哪些输入行无法区分。[槽和副本](BATCH-GAME.md#slots)强制在总预算下按轮作出选择。不能主张首次用问答博弈刻画偶数层。 |
+| Gerbner 与 Keszegh [树上路径搜索定理 3](https://arxiv.org/pdf/1104.5098#page=7) · Loff 与 Milovanov [电路判定树命题 7 和定理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=4) | 前者是已知图族的每轮推进界，后者处理最坏深度。完全自适应 PSPACE 依据[上一阶段](#exact-probes)的深度归约。[量词上界](BATCH-GAME.md#upper)用标准策略展开。末尾的团存在性见证和决定论列需分开处理。 |
+| Miao 等 [式 (11)](https://iip.tongji.edu.cn/2009INS_MDQ.pdf#page=7) · Amireddy 等 [Theorem 1.1](https://arxiv.org/pdf/2301.00136#page=4) · [Answering graph pattern queries using views](https://www.pure.ed.ac.uk/ws/portalfiles/portal/17625884/Fan_Wang_ET_AL_2014_Answering_Graph_Pattern_Queries_Using_Views.pdf#page=1) | 异答行必须能区分、任意单调查询和基于模拟的图模式视图回答已有独立文献。这里的列来自一个固定图上的真实剥离。尤其是目标已简化为一个输入位时，[任意掩码的单调扩张](BATCH-GAME.md#rails)仍须保持各轮预算。 |
+| [旧标签的支撑增幅](https://www.comp.hkbu.edu.hk/~xinhuang/publications/pdfs/SIGMOD14.pdf#page=7) · [旧核层分组](https://qiangshenghua.github.io/papers/TBD2024.pdf#page=5) · [简洁 3SAT](https://eccc.weizmann.ac.il/resources/pdf/cohen.pdf#page=75) | [支撑](BATCH-GAME.md#support)、[多维度](BATCH-GAME.md#degree)和[指数地址](BATCH-GAME.md#parts)逐项检查大团选择区会否新增层响应。二元预算的放大来自简洁覆盖和上一阶段两列扩展。形式化覆盖与实图测试另列于[审计范围](BATCH-GAME.md#scope)。 |
+
+**Search limits.** Compared bounded-round question/answer games and path search, bounded adaptivity in binary decision trees, succinct decision tables and reducts, sufficient feature subsets, monotone query complexity, graph pattern views and determinacy. The direct overlap with the even levels in the path game is substantial. The sources examined did not establish the paired fixed-menu results for a marker and a global NP target under one total budget. Restricted testing, diagnosis and games on succinct relations merit further review, particularly for the abstract timing argument. This is a candidate attribution only.
+
+
 <a name="process"></a>
 
-## 41. 复查记录与下一轮
+## 42. 复查记录与下一轮
 
-**本次复查。** [精确恢复](#exact-probes)把任意单调查询的分离和完全树的每轮推进界归入已有工作，单列核查固定图、单比特目标和总预算。[选层与报警](#probe-cover)把普通图按旧层分组的晋升界归还已有文献，保留集合覆盖的图实现及完整超边证明。[多部图](#three-profiles)的核心问题是三项计数能否在同一张图上分别保真。[有向图](#arc-budget)还需跟进按配额选择查询的工作。若发现相同模型的已发表覆盖界，应先比较固定配额、可自适应配额及索引接口，再调整归属。
+**本次复查。** [限轮查询](#batch-game)中，问答博弈的偶数层已有前例，候选范围收窄到固定剥离列、总预算和两种目标的分类。[精确恢复](#exact-probes)把任意单调查询的分离和完全树的每轮推进界归入已有工作，单列核查固定图、单比特目标和总预算。[选层与报警](#probe-cover)把普通图按旧层分组的晋升界归还已有文献，保留集合覆盖的图实现及完整超边证明。[多部图](#three-profiles)的核心问题是三项计数能否在同一张图上分别保真。[有向图](#arc-budget)还需跟进按配额选择查询的工作。若发现相同模型的已发表覆盖界，应先比较固定配额、可自适应配额及索引接口，再调整归属。
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 

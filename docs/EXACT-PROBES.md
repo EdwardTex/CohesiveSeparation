@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh.md#exact-probes) · [English proof](../THEOREMS.md#exact-probes) · [逐项查新](PRIORITY.md#exact-probes) · [复算](../scripts/check_exact_probes.py)
 
+[后续分类](BATCH-GAME.md#result)处理任意达标团与固定轮数。有关有限预算和包长仍开放的部分见[范围](BATCH-GAME.md#scope)。
+
 <a name="result"></a>
 
 ## 1. 为什么同一张图上会出现三种答案
@@ -161,4 +163,4 @@ P 下界取缺一边的 $K_4$ 或缺一面的 $r+1$ 点完全 $r$ 均匀超图�
 
 - Lean 4 检查[任意解码、强制两列与两位端点](../Lean/Incidence/ExactMarker.lean)、[自适应双向模拟](../Lean/Incidence/ExactTree.lean)、[标量链交换](../Lean/Incidence/ExactScalar.lean)、[双轨像](../Lean/Incidence/ExactRails.lean)、[保留树形与平分下界](../Lean/Incidence/ExactRounds.lean)。图实现、复杂度类归约、保留树形的语义和末轮论证是纸笔证明。
 - [复算脚本](../scripts/check_exact_probes.py)在全部三行两列、非常数目标的 384 份表上测两种代价，含无解。另测三位函数的 64 种两端归一化及所有轨道输入，精确搜索 $d=1,2,3$ 的所有轮数至 $d+1$。[实体图](../scripts/check_probe_channels.py)用高度六的小参数实例，直接枚举团、重剥 1,005,218 条初始边与四个批次的所有层，独立核验该高度已足够。没有逐图穷举所有归约。
-- [查新记录](PRIORITY.md#exact-probes)区分单调查询、决策表、树搜索和本模型。一般无指定开关的全局团若目标可在多项式时间求值，上界沿用，已给出相同全局保证的下界也适用。目标是输入大小的普通团时，猜固定清单再排除一真一假的冲突对给多项式清单的 $\Sigma_3^P$ 上界，深搜仍在 PSPACE。完整分类、交集支撑、有限包长大于一的标量表及随机化轮数仍待解决。
+- [查新记录](PRIORITY.md#exact-probes)区分单调查询、决策表、树搜索和本模型。一般无指定开关的全局团若目标可在多项式时间求值，上界沿用，已给出相同全局保证的下界也适用。目标是输入大小的普通团时，猜固定清单再排除一真一假的冲突对给多项式清单的 $\Sigma_3^P$ 上界，深搜仍在 PSPACE。一般团的这一上界在[多列模型](BATCH-GAME.md#support)达到。交集支撑、有限包长大于一的标量表及随机化轮数仍待解决。

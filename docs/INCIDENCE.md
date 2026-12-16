@@ -8,6 +8,8 @@
 
 **与文献的关系**　[文献中的 Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) 已经统一了普通图中不同阶的团支撑。[Shi 等](https://www.vldb.org/pvldb/vol15/p583-shi.pdf)研究相应的并行算法。下面只问支撑层成员，不拆分连通分量。我们提出并在仓库中证明的是极大解新生预算与剥离之间的分界、局部充分条件和达到分界的归约。[文献对照](PRIORITY.md#framework)区分已有包含关系、单调剥离和本项目的归约。
 
+**并行轮数怎样影响静态设计？** 每轮先选一组关联图上的配额，再检查所有回答。末轮若还要验证一般团，需[再给出一个团证书](BATCH-GAME.md#upper)。[总预算下的顺序证明](BATCH-GAME.md#slots)与[七类图上的实现](BATCH-GAME.md#result)给出匹配下界。[问答博弈先例](PRIORITY.md#batch-game)
+
 **何时能从剥离层精确推断团？** 以[异答批次对](EXACT-PROBES.md#pair)作左侧，以能区分它们的配额作右侧。静态选择对应覆盖，隐藏输入的动态判定对应查询树，并行对应[逐轮选列](EXACT-PROBES.md#rounds)。[完整分类与条件](EXACT-PROBES.md#result) · [已有决策表和单调查询工作](PRIORITY.md#exact-probes)
 
 **怎样从同一关联图得到选层复杂度？** 以[极小正批次](PROBE-COVER.md#cover)为一侧，以配额为另一侧，有旧成员位增长就连边。标量度的每个输入包限制能响应的层数。多部配额能让一份电路按列求值，支撑投影又把整个覆盖问题带到 Truss。[分类](PROBE-COVER.md#result)还给出[核心变化与团报警的分离](PROBE-COVER.md#alarm)。

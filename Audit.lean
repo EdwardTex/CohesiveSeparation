@@ -138,6 +138,11 @@ import ExactMarker
 import ExactScalar
 import ExactRounds
 import ExactRails
+import BatchSlots
+import BatchTiming
+import BatchGame
+import BatchRails
+import BatchVisible
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3231,6 +3236,30 @@ import SilentBitruss
 
 #print axioms ExactRails.valid
 #print axioms ExactRails.image
+
+#print axioms BatchSlots.twin
+#print axioms BatchSlots.tight
+#print axioms BatchSlots.matchBit
+#print axioms BatchSlots.sameData
+
+#print axioms BatchTiming.noEarly
+#print axioms BatchTiming.onTime
+#print axioms BatchTiming.strategy
+
+#print axioms BatchGame.refRun
+#print axioms BatchGame.aliasing
+#print axioms BatchGame.game
+
+#print axioms BatchRails.monotone
+#print axioms BatchRails.valid
+#print axioms BatchRails.mismatch
+#print axioms BatchRails.partialWord
+#print axioms BatchRails.double
+#print axioms BatchRails.distinct
+
+#print axioms BatchVisible.necessary
+#print axioms BatchVisible.walk
+#print axioms BatchVisible.criterion
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

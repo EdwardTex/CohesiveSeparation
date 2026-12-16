@@ -101,6 +101,11 @@ defaultTargets = [
   "ExactScalar",
   "ExactRounds",
   "ExactRails",
+  "BatchSlots",
+  "BatchTiming",
+  "BatchGame",
+  "BatchRails",
+  "BatchVisible",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2025,6 +2030,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ExactRails"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchSlots"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchTiming"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchGame"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchRails"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BatchVisible"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

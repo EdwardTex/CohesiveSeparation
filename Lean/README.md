@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Rounds · 限轮查询 | [BatchSlots](Incidence/BatchSlots.lean) · [BatchTiming](Incidence/BatchTiming.lean) · [BatchGame](Incidence/BatchGame.lean) · [BatchRails](Incidence/BatchRails.lean) · [BatchVisible](Incidence/BatchVisible.lean) | [查询强制、时序、博弈、轨道与必要位](../docs/BATCH-GAME.md#scope) |
 | Exact recovery · 精确恢复 | [ExactMarker](Incidence/ExactMarker.lean) · [ExactTree](Incidence/ExactTree.lean) · [ExactScalar](Incidence/ExactScalar.lean) · [ExactRails](Incidence/ExactRails.lean) · [ExactRounds](Incidence/ExactRounds.lean) | [解码、查询树、单步交换、双轨与轮数](../docs/EXACT-PROBES.md#scope) |
 | Layer selection · 选层 | [ProbePalette](Incidence/ProbePalette.lean) · [ProbeCover](Incidence/ProbeCover.lean) · [ProbeCost](Incidence/ProbeCost.lean) · [ProbeIndex](Incidence/ProbeIndex.lean) | [超边层数、唯一解、全否路径与下标](../docs/PROBE-COVER.md#scope) |
 | Three counts · 三份计数 | [QuotaBirth](Incidence/QuotaBirth.lean) · [QuotaOrder](Incidence/QuotaOrder.lean) | [赋值和极大元](../docs/THREE-PROFILES.md#scope) |
