@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
+SIX_SECTIONS = ('result', 'site', 'freeze', 'cost', 'scope')
+FIVE_SECTIONS = ('result', 'rule', 'transfer', 'trace', 'blocks', 'freeze', 'cost', 'scope')
 QUIET_SECTIONS = ('result', 'site', 'contact', 'freeze', 'compiler', 'cost', 'scope')
 RANK_SECTIONS = ('result', 'five', 'switch', 'off', 'freeze', 'cost', 'scope')
 BLEND_SECTIONS = ('result', 'unit', 'ports', 'geometry', 'compiler', 'backup', 'freeze', 'cost', 'scope')
@@ -66,6 +68,22 @@ def check(path):
             require(match, f'{path} candidate without a literature comparison: {line}')
             section = review.split(f'<a name="{match[1]}"></a>', 1)[1].split('<a name=', 1)[0]
             require('](https://' in section, f'{path} no sources for {match[1]}')
+            if match[1] == 'six':
+                require({'https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2',
+                         'https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4',
+                         'https://arxiv.org/pdf/2509.13584#page=37',
+                         *(f'SIX.md#{k}' for k in SIX_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '全局')),
+                        f'{path} missing rank six comparisons')
+            if match[1] == 'five':
+                require({'https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2',
+                         'https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4',
+                         'https://arxiv.org/pdf/2509.13584#page=37',
+                         *(f'FIVE.md#{k}' for k in FIVE_SECTIONS)} <=
+                        set(links(ROOT/'docs/PRIORITY.md', section, {}))
+                        and all(s in section for s in ('候选贡献', 'Search limits', '全局')),
+                        f'{path} missing rank five comparisons')
             if match[1] == 'quiet':
                 require({'https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2',
                          'https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4',
@@ -257,6 +275,24 @@ def check(path):
         require(len(cells) == 7 and all('docs/FACET-ROWS.md#' in r[3]
                 and 'docs/PRIORITY.md#facet-rows' in r[5] for r in cells),
                 f'{path} missing model or priority link in the Clique matrix')
+        require({f'docs/SIX.md#{k}' for k in SIX_SECTIONS} <= set(all_links)
+                and {'#six', 'THEOREMS.md#six', 'docs/PRIORITY.md#six',
+                     'scripts/quiet.py', 'scripts/check_six.py'} <= set(all_links)
+                and {f'Lean/Incidence/Six{mod}.lean' for mod in
+                     ('Blocks', 'Ranks')} <= set(all_links)
+                and all('docs/PRIORITY.md#six' in r[5] and 'docs/SIX.md#' in r[3]
+                        for r in uniform)
+                and all('docs/SIX.md#' in uniform[1][i] for i in (2, 4)),
+                f'{path} missing rank six readouts')
+        require({f'docs/FIVE.md#{k}' for k in FIVE_SECTIONS} <= set(all_links)
+                and {'#five', 'THEOREMS.md#five', 'docs/PRIORITY.md#five',
+                     'scripts/five.py', 'scripts/five_certificate.py', 'scripts/check_five.py'} <= set(all_links)
+                and {f'Lean/Incidence/Five{mod}.lean' for mod in
+                     ('Read', 'Prune', 'Trace', 'Cap', 'Blocks')} <= set(all_links)
+                and all('docs/PRIORITY.md#five' in r[5] and 'docs/FIVE.md#' in r[3]
+                        for r in uniform)
+                and all('docs/FIVE.md#' in uniform[1][i] for i in (2, 4)),
+                f'{path} missing rank five readouts')
         require({f'docs/QUIET.md#{k}' for k in QUIET_SECTIONS} <= set(all_links)
                 and {'#quiet', 'THEOREMS.md#quiet', 'docs/PRIORITY.md#quiet',
                      'scripts/quiet.py', 'scripts/check_quiet.py'} <= set(all_links)
@@ -823,6 +859,18 @@ def main():
         require(counts == ([['0', '0']] if model else []) + [
             ['$B$', '$B$'], ['0', '0'], ['0', '2'], ['$B-1$', '$B$'], ['$B$', '$B$']],
             f'{name} incorrect online thresholds for event triples')
+    for name in ('README.md', 'README.zh.md', 'docs/SIX.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="six"></a>', 1)[1].split('<a name="five"></a>', 1)[0]
+        require(all(k in body for k in ('J_1', 'AC⁰', 'OMv', r'1/2-\epsilon', r'D\le2', r'D\le3', 'D=0')),
+                f'{name} missing rank six conditions')
+    for name in ('README.md', 'README.zh.md', 'docs/FIVE.md', 'THEOREMS.md'):
+        body = (ROOT/name).read_text()
+        if not name.startswith('docs/'):
+            body = body.split('<a name="five"></a>', 1)[1].split('<a name="quiet"></a>', 1)[0]
+        require(all(k in body for k in ('J_1', 'AC⁰', 'OMv', r'1/2-\epsilon', r'D\le2', r'D\le3', r'D\ge4')),
+                f'{name} missing rank five conditions')
     for name in ('README.md', 'README.zh.md', 'docs/QUIET.md', 'THEOREMS.md'):
         body = (ROOT/name).read_text()
         if not name.startswith('docs/'):
@@ -1103,7 +1151,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

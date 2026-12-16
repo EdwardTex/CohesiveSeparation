@@ -116,7 +116,7 @@ def feedback(p):
             assert bool((after-before) & old) == (host.sites[x][0] in after) == (len(on) == 3)
 
 
-def keyed():
+def keyed(p=7):
     from check_keyed import greatest
     from quiet import compile_keyed
 
@@ -127,9 +127,9 @@ def keyed():
         [(1, [[(set(), {0})]])],
         [],
     ]
-    host, objects, echoes = compile_keyed(7, system, 0, 3, copies=8)
+    host, objects, echoes = compile_keyed(p, system, 0, 3, copies=8)
     fixed = host.weights()
-    faces, groups, pairs = relations(host.records(host.readers), 7, fixed)
+    faces, groups, pairs = relations(host.records(host.readers), p, fixed)
     for E, B, *_ in host.sites.values():
         assert groups[E] == [faces[B]]
     states = {}
@@ -151,7 +151,7 @@ def keyed():
                 count += 1
                 assert (host.sites[bit][0] in after) == bool(after)
                 if after:
-                    assert len(after & host.records(on-{bit})) >= 8*len(echoes)
+                    assert len(after & host.records(on-{bit})) >= (p+1)*len(echoes)
     print(f"PASS. 16 keyed states, {count} steps from a false state, {len(echoes)} output copies.")
 
 

@@ -22,6 +22,16 @@ def terminal(p, a, c, fresh):
     return E, B, side(points[2:4]), side(points[4:6]), backups, points
 
 
+def six_completion(site):
+    """Complete two more simplices and cover rank four with three inert records."""
+    E, B, F, G, _, pts = site
+    X = B | F | G
+    assert len(X) == 9 and len(E) == 6
+    extra = [X-{pts[1], pts[i]} for i in (2, 3)]
+    inert = {X-{pts[0], pts[i], pts[6]} for i in (1, 2, 3)}
+    return inert.union(*(set(subsets(s, 6)) for s in extra))
+
+
 class QuietHost(Host):
     """Ordinary gate network. Input readers ask their own terminal directly."""
 
@@ -42,6 +52,8 @@ class QuietHost(Host):
             self.main[n+i] = block
             for s in copies:
                 self.backups.update(subsets(s, p))
+            if p == 6:
+                self.backups.update(six_completion(self.sites[x]))
             assert E not in self.backups
 
     def records(self, on):

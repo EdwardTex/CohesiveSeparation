@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Rank boundary · 六阶补全 | [SixBlocks](Incidence/SixBlocks.lean) · [SixRanks](Incidence/SixRanks.lean) | [补集清单、支付和四组冻结证书](../docs/SIX.md#scope) |
+| Five-uniform readouts · 五阶判据 | [FiveRead](Incidence/FiveRead.lean) · [FivePrune](Incidence/FivePrune.lean) · [FiveTrace](Incidence/FiveTrace.lean) · [FiveCap](Incidence/FiveCap.lean) · [FiveBlocks](Incidence/FiveBlocks.lean) | [三步删除、截断计数与端口支付](../docs/FIVE.md#scope) |
 | Global promotions · 全局晋升 | [QuietJoin](Incidence/QuietJoin.lean) · [QuietCut](Incidence/QuietCut.lean) · [QuietFlow](Incidence/QuietFlow.lean) · [QuietHit](Incidence/QuietHit.lean) · [QuietFreeze](Incidence/QuietFreeze.lean) | [三面支付、反馈与多轮冻结](../docs/QUIET.md#scope) |
 | Frozen unit thresholds · 冻结与秩界 | [RelayJoin](Incidence/RelayJoin.lean) · [RelayBudget](Incidence/RelayBudget.lean) · [RelaySwitch](Incidence/RelaySwitch.lean) · [RelayFreeze](Incidence/RelayFreeze.lean) | [漏点、端口与冻结判据](../docs/RANK-SWITCH.md#scope) |
 | Joint peeling · 联合剥离 | [BlendUnit](Incidence/BlendUnit.lean) · [BlendCover](Incidence/BlendCover.lean) · [BlendPairs](Incidence/BlendPairs.lean) · [BlendFlow](Incidence/BlendFlow.lean) · [BlendFeedback](Incidence/BlendFeedback.lean) · [BlendScale](Incidence/BlendScale.lean) · [BlendFreeze](Incidence/BlendFreeze.lean) | [旧单纯形替换、接线与冻结](../docs/BLEND.md#scope) |

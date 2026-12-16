@@ -2,6 +2,101 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="six"></a>
+
+## The rank boundary for joint peeling under separate freezing
+
+[中文证明](docs/SIX.md#result) · [Priority review](docs/PRIORITY.md#six) · [Construction](scripts/quiet.py) · [Checks](scripts/check_six.py)
+
+**Candidate classification.** On a simple fixed-rank $p$ uniform hypergraph, $J_1$ requires a complete simplex and an intersection triangle on the same live records. Insert one missing record $E$, completing at most one simplex and preserving old simplex participation. Let $D$ count old records entering $J_1$. With the correct old table, [ranks two through four](docs/BLEND.md#unit) have no old promotions and allow uniform AC⁰ updates. At [five](#five), global promotion and new membership still lie in uniform AC⁰ but specified promotion is P-complete. For $p\ge6$ all three are P-complete and outside AC⁰, even with all [separate tests frozen](docs/RANK-SWITCH.md#result), bounded degree, one maximal birth and no losses. Static specified membership on arbitrary snapshots is [P-complete from three](docs/BLEND.md#cost), in uniform AC⁰ at two.
+
+At bounded degree full maintenance takes worst-case constant time through rank four after initialization. At five this holds on $D\le2$ histories, while requiring speed only on $D\le3$ histories already incurs the [OMv bound](#five).
+
+**[Rank six](docs/SIX.md#site).** On nine points numbered 0 through 8 write sets by their omissions. Install all six-point facets of the seven-point simplices
+
+$$ 08,\ 18,\ 28,\ 38,\ 47,\ 57,\ 45,\ 23,\ 12,\ 13 $$
+
+and add three records $016,026,036$. Insert $E=678$, completing $B=78$. Test each of the 36 pairs by extending it to all seven triples. The lists are exact before and after, with 60 and 61 records respectively. No singleton has all pair extensions so no eight-point face exists. Each simplex has an exclusive facet. Each old facet of $B$ already has a backup simplex, covering all proper subsets of $E$ as well. This gives one maximal birth without losses.
+
+**Joint solution.** The three extra records belong to no simplex. Every live record belongs to a fully live simplex. Three local records form an intersection triangle precisely when the omitted triples partition the nine points. For a record omitting $d$, two partners exist in the current pool of simplices iff two omitted pairs avoid $d$ and each other. Give one remaining point to each pair. The only other payment comes from the [active wire](docs/QUIET.md#contact) when $d$ avoids 0 and 1. Discard simplices with any unpaid facet. Each round preserves all possible live simplices, and a fixed pool gives a feasible union. After two rounds the pool is empty unless the edit and the wire are both present. In that case $78,45,23$ remain fixed, giving exactly the original 21 live records and the return contact. [Lean inventory and four states](Lean/Incidence/SixBlocks.lean)
+
+**[Separate face tests](docs/SIX.md#freeze).** At rank $r$ take the subfaces of the ten old simplices as a cover of all $r$-subsets of $B$. Count six- and seven-point witnesses only if all their $r$-subsets remain. For each row the old cover attains at least $W$ throughout. Starting instead with all $r$-sets after insertion, remove all objects with both counts at most the corresponding entries of $W$ in each round.
+
+| $r$ | Old cover size | $W$ | Removal counts through a subface of $E$ |
+|---|---|---|---|
+| 2 | 36 | $(20,4)$ | 3, 30 |
+| 3 | 84 | $(10,2)$ | 9, 29 |
+| 4 | 126 | $(4,1)$ | 9, 41, 71 |
+| 5 | 117 | $(2,1)$ | 57, 58 |
+
+A uniform monotone rule accepting $W$ allows the old cover to replace all gains in the new solution by union. A rejecting rule loses a subface of $E$ and so cannot use either new witness. At rank six the exclusive facets preclude threshold two and the extra records stay at zero. Higher ranks gain no extensions. Single-point contacts and the [outer protection](docs/BLEND.md#freeze) preserve the argument and freeze vertex and intersection tests. Removing the three extra records allows a rank-four level to rise from three to four when counting just six-point witnesses. [Lean finite counts](Lean/Incidence/SixRanks.lean) · [Abstract criterion](Lean/Incidence/QuietFreeze.lean)
+
+**[Consequences](docs/SIX.md#cost).** This replacement preserves the input, return and live records of the [feedback reduction](#quiet). It changes the size by a constant per reader. Thus the zero versus linear gap, old-table reduction, parity projection and OMv timeout argument carry over at six. Even requiring amortized $O(N^{1/2-\epsilon})$ updates only on unchanged histories with $D=0$ contradicts OMv for exact deterministic immediate answers, polynomial preprocessing and space, and correctness on all promised inputs. Here $N$ counts points plus final records. [Formal scope](docs/SIX.md#scope) covers concrete mask certificates. Their geometric interpretation, wiring and complexity reductions still use written arguments.
+
+
+<a name="five"></a>
+
+## Rank five separates global, specified and online questions
+
+[中文证明](docs/FIVE.md#result) · [Priority review](docs/PRIORITY.md#five) · [Trace certificate](scripts/five_certificate.py) · [Construction and decision](scripts/five.py) · [Checks](scripts/check_five.py)
+
+**Candidate theorems.** In a simple five-uniform hypergraph let $J_1$ require one complete six-point simplex and one intersection triangle within the same surviving records. Insert a missing record $E$. Assume old simplex participation bits are unchanged and at most one simplex is completed. Count old promotions by $D$, excluding $E$.
+
+| Task | Result |
+|---|---|
+| Correct old joint table supplied | New record membership, global promotion and $\min(D,3)$ in uniform AC⁰. Entire new table in uniform AC⁰ if $D\le2$ |
+| Same table, specified promotion or $D\ge4$ | P-complete and outside AC⁰. Distinguishing three from linearly many promotions is P-hard |
+| No old table, global promotion or inserted record membership | P-complete and outside AC⁰, as is static specified membership |
+| Bounded degree, online from a preprocessed state | Worst-case constant full updates on histories with $D\le2$ per step. OMv excludes amortized $O(N^{1/2-\epsilon})$ immediate global, inserted or specified answers even if speed is required only on histories with $D\le3$ per step |
+
+All hard examples allow bounded degree, exactly one new maximal simplex, no losses and every separate face test and intersection level frozen. The online algorithm must be correct on all structurally promised inputs, with the stated change budget restricting only the histories on which time is charged. $N$ counts vertices plus final records.
+
+**[Decision](docs/FIVE.md#rule).** Without a new simplex nothing changes. Otherwise let $B=E\cup\{z\}$ be the unique new simplex, $\partial B$ its records and $L$ the old joint solution. Let $m$ count old facets of $B$ missing from $L$. Set $b=1$ if some old simplex meets $B$ in exactly two points or $L\cup\partial B$ is feasible. Then
+
+$$
+ [E\in J_1^{\rm new}]=b,\qquad \min(D,3)=b\min(m,3).
+$$
+
+If $b=0$ the table is unchanged. If $b=1$ and $m\le2$ the table becomes $L\cup\partial B$. Sufficiency follows from the [two-point join](Lean/Incidence/RelayJoin.lean) or feasibility. Any old promotion requires $E$, which in turn requires all of $B$. Thus it suffices to prove that when $E$ survives, the new solution lies in $L\cup\partial B$ or there is a two-point contact and $m\ge3$. [Lean decision](Lean/Incidence/FiveRead.lean) · [Threshold and update](Lean/Incidence/FiveCap.lean)
+
+All tests quantify a constant number of vertices on incidence bits and the old joint table. At bounded degree only constant-size neighborhoods of $B$ are needed. Recompute by full peeling if $b=1$ and $m\ge3$. This branch never executes on the stated two-change histories.
+
+**[Transfer](docs/FIVE.md#transfer).** Assume $E$ survives. Let $\mathcal W$ consist of the old simplices complete in the new solution. For every $i\in E$ choose an old backup $A_i=(B-\{i\})\cup\{t_i\}$ with $t_i$ outside $B$, possible by simplex participation. If $B-\{i\}$ was live, choose its backup complete in $L$. Such a backup belongs to $\mathcal W$. The five tags cannot all agree since that would complete another simplex.
+
+Start with $\mathcal W$ and all backups. Only remove backups from the latter list. If all remaining records have intersection support, their union is feasible before insertion, giving the first alternative. Transfer support for each record $f$ of the new solution even if $f$ itself is absent from this union. Two partners from $\mathcal W$ need no change. The other cases use two facets of $B$ or one and a facet of some $Q\in\mathcal W$.
+
+First suppose no tag occurs more than three times. Keep all backups. For two or three contacts with $B$, choose $i\in f\cap E$ and use $B-\{i\}$ and $(B-P)\cup\{t_j\}$ where the two-set $P$ avoids $i$, covers the remaining contacts and $j\in P\cap E$. Both partners intersect in $B$ and have disjoint contacts with $f$. This covers in particular any triangle using two facets of $B$. Otherwise only a partner equal to $E$ needs replacement. If $f$ and its other partner $g$ have no common point in $B$, use a main facet retaining one contact each with $E$. If they do, the common point in $B$ must be $z$. Then $f$ has at least two contacts, hence at least four in the remaining case. Choose $s\in g\cap E$. At most three indices use the possible outside point of $f$ as tag. Choose $i\ne s$ with $t_i\notin f$ and replace $E$ by $(B-\{i,z\})\cup\{t_i\}$.
+
+Each nonmain backup record has four base points, including at least three of $E$. At least one of these has a different tag since the record already omits its own index. Partition the four points into pairs. Take partners omitting one pair each with tags from indices in the omitted pair, using the different tag on its side. Both partners contain the two remaining base points and there is no triple contact.
+
+**[The four-plus-one case](docs/FIVE.md#trace).** Label $B=\{0,\ldots,5\}$, $z=5$, $t_0=7$, $t_i=6$ for $i\in T=\{1,2,3,4\}$. Let $X=\{0,\ldots,7\}$ and $F_i=(B-\{0,i\})\cup\{6\}$ for $i\in T$. The following finite certificate proves that all records of the new solution transfer at each of the first three stages. Only $F_i$ can lack support in a retained backup. Remove its backup $A_i$ and relabel the removed indices $1,\ldots,n$ in order. It cannot belong to $\mathcal W$ by transfer, so its main record was missing from $L$. A third removal forces the two-point alternative. [Lean transfer](Lean/Incidence/FiveTrace.lean) · [Three removals](Lean/Incidence/FivePrune.lean)
+
+The [exhaustive program](scripts/five_certificate.py) uses traces on $X$ plus a bit for outside intersection. At least one member of each triple is contained in $X$, so outside points matter only for contact between the other two. To preserve a common outside point while forming a facet, one may drop an inside point or drop an outside point if there is a second outside point. Hence sharing one fresh point when the bit is set suffices, even if the actual overlap is larger. For two facets of a single simplex use one completion of its trace.
+
+1. Enumerate traces of size at most six for simplices of $\mathcal W$. Exclude those containing $E$ or $T\cup\{6\}$, the latter forcing a second birth. Exclude any simplex which alone or with a then-available backup would have supported a previously rejected $F_i$.
+2. Mark traces of records supported internally by the remaining backups. At $n=2$ also enumerate which two simplices pay for $B-\{0\}$ in the new solution, using $B$ or surviving traces, with repetition and the outside bit. Discard pairs of old simplices supporting rejected records. Mark a five-set inside $X$ if in every case the backups plus the chosen simplices other than $B$ support it.
+3. For every unmarked record trace of size at most five, check that $B,B$ cannot pay. For each surviving $Q$ trace and outside bit, if $B,Q$ pay, then a remaining backup and $Q$ pay. This proves transfer.
+4. Check that only the remaining $F_i$ are unmarked nonmain backup records. For every pair in step 2 at $n=2$, if a further $F_i$ can still fail, one chosen old simplex meets $B$ in exactly two points.
+
+At $n=0,1,2$ respectively there are 240, 61 and 33 single traces and 6,753, 1,643 and 1,104 transfer tests. Of 105 final partner cases, 34 permit a third rejection under this test. The enumeration does not bound the number of external simplices or vertices.
+
+**[Terminals](docs/FIVE.md#blocks).** Use independent copies of the eight old simplices $A_0,\ldots,A_4$ and $F_i\cup\{7\}$ for $i=1,2,3$. In each case insert $E$.
+
+* The input adds $Y=\{4,5,6,8,9,10\}$ permanently and uses pair $0,4$. Only $A_0,A_4,Y$ survive before, and $B$ joins them afterwards, independently of payment on the pair. A record containing both points becomes available exactly after insertion. Counts go from 18 to 22, three old promotions.
+* The final probe uses pair $2,3$ and no $Y$. Without payment no record survives either state. With payment the live simplices are $A_0,A_1,A_4,F_1\cup\{7\}$ before and additionally $B$ afterwards. A returning record contains the pair even before insertion. Counts go from 21 to 24, two old promotions.
+
+[Lean bit-mask checks](Lean/Incidence/FiveBlocks.lean) verify the retained families and blocked facets, payments, pair availability and counts. [Physical enumeration](scripts/check_five.py) checks the simplex list, exclusive records, lack of larger faces and unique birth. Each old main facet already has an extension. Every simplex has an exclusive facet, freezing standalone simplex levels.
+
+**[Intermediate ranks](docs/FIVE.md#freeze).** Use the [multiround criterion](#quiet) with the subfaces of the eight permanent simplices, excluding the optional $Y$ from the lower cover. At ranks two, three and four the lower vectors counting five- and six-point faces are $(9,3),(5,2),(2,1)$. Removing objects at or below the vector in the post-edit graph reaches a subset of $E$ in two rounds. Counts are $(16,12),(25,19),(20,24)$ for the input and $(4,12),(6,19),(5,24)$ for the probe. These are exhaustive finite checks. Add the [outer attachments](docs/BLEND.md#freeze) after wiring. This also settles first promotion at rank five under full separate freezing.
+
+**[Reductions](docs/FIVE.md#cost).** Use the [seven-model feedback compiler](docs/QUIET.md#compiler) on explicit positive tables. A reader directly requests its input pair and also needs the root, except the master reader which is the root and requests the target. The final probe directly requests the root. Its return pair cannot replace a root demand. Both terminals are leaves. If the root fails, only permanent cliques and input blocks contribute. The source can have cycles and the table generation cost remains separate.
+
+For monotone circuit value leave only the master to open. Old memberships are fixed by block type. The step promotes the specified root record exactly for true output. With linearly many output copies, false has $D=3$ and true has linearly many promotions. With no old table, start with the master open and insert the probe record to read the same answer by global promotion or inserted membership. Use the final root snapshot for static membership. The reductions use logspace, peeling is polynomial, and the [parity projection](#rank-switch) excludes AC⁰.
+
+For a Boolean matrix use shared inputs in $\bigvee_{M_{ij}=1}(u_i\land v_j)$, padded to $N=\Theta(n^2)$. Enable selected inputs, then the master, then the probe for global or inserted membership. For a specified query use the master step. On negative pairs every step promotes at most three old records, although input steps do have global promotions. With deterministic exact word RAM and polynomial preprocessing and space, [timeout and rollback](docs/ONLINE.md) would simulate $n$ pairs in truly subcubic time under the excluded update guarantee, contradicting [OuMv Theorem 2.7](https://arxiv.org/pdf/1511.06773#page=14) under OMv.
+
+**[Scope](docs/FIVE.md#scope).** Lean checks the conditional transfer and pruning arguments, the readouts, threshold and finite terminal payments. Trace enumeration and face certificates use Python. The compression argument, low-multiplicity choices, physical wiring and complexity reductions use written proofs. Multiple simultaneous simplex births are outside this upper bound.
+
 <a name="quiet"></a>
 
 ## One insertion, either no joint change or linearly many promotions
@@ -49,7 +144,7 @@ A newly promoted old record requires the inserted record in any new certificate,
 
 Use shared vector readers for $\bigvee_{M_{ij}=1}(u_i\land v_j)$, pad to $N=\Theta(n^2)$, enable selected bits and open the master last. Every prefix has zero joint change. For deterministic exact word RAM with polynomial preprocessing and space, even amortized $O(N^{1/2-\epsilon})$ updates just on wholly unchanged histories would give truly subcubic time for $n$ pairs via [timeout and rollback](docs/ONLINE.md), contradicting [OuMv Theorem 2.7](https://arxiv.org/pdf/1511.06773#page=14) under OMv. This applies separately to immediate global, specified, inserted-record and gap answers.
 
-**[Limits](docs/QUIET.md#scope).** The geometric instantiations, finite counts, physical wiring and computational reductions use paper proofs and enumeration. At five the three-layer hardness question remains open here. Under full face freezing, existence at five and complexity at six remain unresolved.
+**[Limits](docs/QUIET.md#scope).** The geometric instantiations, finite counts, physical wiring and computational reductions use paper proofs and enumeration. [Rank five](#five) separates global and specified answers. [Two more simplices and three records](#six) extend the fully frozen result to six.
 
 <a name="rank-switch"></a>
 
@@ -100,7 +195,7 @@ For monotone circuit value, true leaves request the root and false leaves have n
 
 Use one shared terminal per vector bit in $\bigvee_{M_{ij}=1}(u_i\land v_j)$ and enable the master last. Pad to $N=\Theta(n^2)$ vertices plus records. Reset by [rollback](docs/ONLINE.md) between vector pairs. For a deterministic exact word RAM with polynomial preprocessing and space, [OuMv Theorem 2.7](https://arxiv.org/pdf/1511.06773#page=14) under OMv excludes amortized updates $O(N^{1/2-\epsilon})$ together with one final fixed-target query $O(N^{1-\epsilon})$ for fixed $\epsilon>0$. Otherwise $n$ pairs take truly subcubic time. A timeout on positive instances suffices if the guarantees hold only on histories where the target stays false. Other records can change.
 
-**[Limits](docs/RANK-SWITCH.md#scope).** The concrete face inventory, geometric hypotheses of the Lean criteria, counting and reductions are paper proofs. The finite checks cover ranks five through nine and show a pair rising from simplex level two to three in the five-point record example and the unguarded rank-six terminal. They reproduce premature activation when the higher-rank guards are used at six. With all face tests frozen, existence at five and specified complexity at six remain open here. [A different terminal](#quiet) gives global hardness from seven.
+**[Limits](docs/RANK-SWITCH.md#scope).** The concrete face inventory, geometric hypotheses of the Lean criteria, counting and reductions are paper proofs. The finite checks cover ranks five through nine and show a pair rising from simplex level two to three in the five-point record example and the unguarded rank-six terminal. They reproduce premature activation when the higher-rank guards are used at six. [The five-uniform follow-up](#five) supplies promotion and specified hardness under full face freezing. The [feedback terminal](#quiet) and its [six-uniform completion](#six) give global hardness from six.
 
 <a name="blend"></a>
 

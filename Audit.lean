@@ -90,6 +90,13 @@ import QuietCut
 import QuietFlow
 import QuietFreeze
 import QuietHit
+import FiveRead
+import FivePrune
+import FiveTrace
+import FiveCap
+import FiveBlocks
+import SixBlocks
+import SixRanks
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -2902,6 +2909,49 @@ import SilentBitruss
 #print axioms QuietHit.usesEdit
 #print axioms QuietHit.first
 #print axioms QuietHit.gap
+
+#print axioms FiveRead.available
+#print axioms FiveRead.preserve
+#print axioms FiveRead.complete
+#print axioms FiveRead.read
+#print axioms FiveRead.global
+#print axioms FiveRead.small
+
+#print axioms FivePrune.surviving
+#print axioms FivePrune.split
+#print axioms FivePrune.liftPool
+#print axioms FivePrune.prune
+
+#print axioms FiveTrace.recover
+#print axioms FiveTrace.unpaid
+#print axioms FiveTrace.missingMain
+#print axioms FiveTrace.contact
+#print axioms FiveTrace.compress
+
+#print axioms FiveCap.lift
+#print axioms FiveCap.localChange
+#print axioms FiveCap.cap
+#print axioms FiveCap.table
+#print axioms FiveCap.classify
+
+#print axioms FiveBlocks.signalLower
+#print axioms FiveBlocks.signalUpper
+#print axioms FiveBlocks.signalRead
+#print axioms FiveBlocks.probeLower
+#print axioms FiveBlocks.probeUpper
+#print axioms FiveBlocks.probeOff
+#print axioms FiveBlocks.probeRead
+
+#print axioms SixBlocks.inventory
+#print axioms SixBlocks.oneEdit
+#print axioms SixBlocks.noExtension
+#print axioms SixBlocks.dormant
+#print axioms SixBlocks.awake
+
+#print axioms SixRanks.rankTwo
+#print axioms SixRanks.rankThree
+#print axioms SixRanks.rankFour
+#print axioms SixRanks.rankFive
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

@@ -53,6 +53,13 @@ defaultTargets = [
   "QuietFlow",
   "QuietFreeze",
   "QuietHit",
+  "FiveRead",
+  "FivePrune",
+  "FiveTrace",
+  "FiveCap",
+  "FiveBlocks",
+  "SixBlocks",
+  "SixRanks",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1785,6 +1792,34 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "QuietHit"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FiveRead"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FivePrune"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FiveTrace"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FiveCap"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FiveBlocks"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SixBlocks"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "SixRanks"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

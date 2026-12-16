@@ -72,6 +72,8 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Rank boundary · 六阶补全 | [Proof](../docs/SIX.md#result) · [Review](../docs/PRIORITY.md#six) | [Construction](quiet.py) · [python3 -B scripts/check_six.py](check_six.py) |
+| Five-uniform readouts · 五阶判据 | [Proof](../docs/FIVE.md#result) · [Review](../docs/PRIORITY.md#five) | [Construction](five.py) · [Trace certificate](five_certificate.py) · [python3 -B scripts/check_five.py](check_five.py) |
 | Global promotions · 全局晋升 | [Proof](../docs/QUIET.md#result) · [Review](../docs/PRIORITY.md#quiet) | [Construction](quiet.py) · [python3 -B scripts/check_quiet.py](check_quiet.py) |
 | Frozen unit thresholds · 冻结与秩界 | [Proof](../docs/RANK-SWITCH.md#result) · [Review](../docs/PRIORITY.md#rank-switch) | [Construction](rank_switch.py) · [python3 -B scripts/check_rank_switch.py](check_rank_switch.py) |
 | Joint peeling · 联合剥离 | [Proof](../docs/BLEND.md#result) · [Review](../docs/PRIORITY.md#blend) | [Construction](blend.py) · [python3 -B scripts/check_blend.py](check_blend.py) |

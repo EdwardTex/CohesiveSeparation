@@ -4,6 +4,10 @@
 
 [矩阵](../ATLAS.md) · [三重冻结与枚举](UNIFORM-SEAL.md) · [在线计费](ONLINE.md) · [核验程序](../scripts/check_uniform.py)
 
+[统一秩分界](SIX.md#result)列出单新生单纯形下的全部固定秩。六阶的[九点构造](SIX.md#site)同时冻结所有单独测试。
+
+[五阶分类](FIVE.md#result)区分给旧表和在线维护，给出旧晋升条数二与三的代价分界。
+
 [首个成功步](QUIET.md#result)把全局晋升、指定目标和新记录位接到同一电路，负例中的联合解完全不动。
 
 [单位门槛的秩界](RANK-SWITCH.md#result)给出五阶首次晋升和七阶起全部面支撑冻结下的指定目标归约。
