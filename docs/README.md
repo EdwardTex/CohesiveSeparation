@@ -8,6 +8,7 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| Adaptive depth · 不限轮数 | [阈值](CHAIN-DEPTH.md#gate) · [精确深度](CHAIN-DEPTH.md#cost) · [同图](CHAIN-DEPTH.md#host) | [范围](CHAIN-DEPTH.md#scope) · [核查](PRIORITY.md#chain-depth) |
 | Core forests · 核层森林 | [充要性](CORE-FOREST.md#image) · [限轮](CORE-FOREST.md#clock) · [同图](CORE-FOREST.md#lift) | [范围](CORE-FOREST.md#scope) · [核查](PRIORITY.md#core-forest) |
 | Shared inputs · 共用记录 | [四路实现](MENU-SHIFT.md#four) · [单记录](MENU-SHIFT.md#degree) | [证明范围](MENU-SHIFT.md#scope) · [核查](PRIORITY.md#menu-shift) |
 | Rounds · 限轮查询 | [层级与记录数](BATCH-GAME.md#result) · [顺序](BATCH-GAME.md#slots) | [证明范围](BATCH-GAME.md#scope) · [核查](PRIORITY.md#batch-game) |

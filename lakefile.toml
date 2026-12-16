@@ -116,6 +116,11 @@ defaultTargets = [
   "ForestProbes",
   "ForestClock",
   "ForestLift",
+  "ChainDepth",
+  "ChainGuard",
+  "ChainChoice",
+  "ChainModel",
+  "ChainGame",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2100,6 +2105,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "ForestLift"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ChainDepth"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ChainGuard"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ChainChoice"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ChainModel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "ChainGame"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

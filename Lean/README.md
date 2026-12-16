@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Adaptive depth · 不限轮数 | [ChainDepth](Incidence/ChainDepth.lean) · [ChainGuard](Incidence/ChainGuard.lean) · [ChainChoice](Incidence/ChainChoice.lean) · [ChainModel](Incidence/ChainModel.lean) · [ChainGame](Incidence/ChainGame.lean) | [任意首问和层数归纳](../docs/CHAIN-DEPTH.md#scope) |
 | Core forests · 核层森林 | [CoreForest](Incidence/CoreForest.lean) · [ForestLoss](Incidence/ForestLoss.lean) · [ForestProbes](Incidence/ForestProbes.lean) · [ForestClock](Incidence/ForestClock.lean) · [ForestLift](Incidence/ForestLift.lean) | [双向构造、末轮、前缀模拟与共同邻点](../docs/CORE-FOREST.md#scope) |
 | Shared inputs · 共用记录 | [MenuShift](Incidence/MenuShift.lean) · [MenuCode](Incidence/MenuCode.lean) · [MenuGuard](Incidence/MenuGuard.lean) · [MenuContact](Incidence/MenuContact.lean) · [MenuWeight](Incidence/MenuWeight.lean) | [代价转移、编码与接触点](../docs/MENU-SHIFT.md#scope) |
 | Rounds · 限轮查询 | [BatchSlots](Incidence/BatchSlots.lean) · [BatchTiming](Incidence/BatchTiming.lean) · [BatchGame](Incidence/BatchGame.lean) · [BatchRails](Incidence/BatchRails.lean) · [BatchVisible](Incidence/BatchVisible.lean) | [查询强制、时序、博弈、轨道与必要位](../docs/BATCH-GAME.md#scope) |

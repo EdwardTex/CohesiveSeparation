@@ -178,4 +178,4 @@ $$
 
 - Lean 4 证明了[抽象轮次预算双向转移](../Lean/Incidence/MenuShift.lean)、[差异可读判据与异或码](../Lean/Incidence/MenuCode.lean)、[检查位局部性质](../Lean/Incidence/MenuGuard.lean)、[等重判据](../Lean/Incidence/MenuWeight.lean)及[混合见证的点对计数](../Lean/Incidence/MenuContact.lean)。线性码的构造、整套模式拼接、图实现、复杂度完全性和四路预算的组合证明目前为纸笔证明。
 - [列复算](../scripts/check_menu_shift.py)核验小码本与全部小掩码。[宿主复算](../scripts/check_menu_hosts.py)验证等重冲突、实际单点正则块、有向剩余需求、实体时序图、秩三和四各两列交集支撑及核、单纯形、超团。超图用剩余需求代替巨大的私有保护块，显式重算混合三角形。
-- 本文分别处理独立剥离和隐藏批次的策略设计。联合剥离、[单记录标量核](CORE-FOREST.md#result)不限轮数且预算随输入变化时的精确分类、仅增加常数次查询的普适转移和随机化策略仍需单独研究。查新边界见[逐项记录](PRIORITY.md#menu-shift)。
+- 本文分别处理独立剥离和隐藏批次的策略设计。[单记录标量核的不限轮数分类](CHAIN-DEPTH.md#result)另证。联合剥离、仅增加常数次查询的普适转移和随机化策略仍需单独研究。查新边界见[逐项记录](PRIORITY.md#menu-shift)。

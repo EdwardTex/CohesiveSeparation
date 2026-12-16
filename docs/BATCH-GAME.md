@@ -169,4 +169,4 @@ $$
 
 - [BatchSlots](../Lean/Incidence/BatchSlots.lean)验证副本迫使逐槽命中、紧预算下槽序列是排列。[BatchTiming](../Lean/Incidence/BatchTiming.lean)在因果性、可翻转性和链假设下证明选择准时且不看未来。[BatchGame](../Lean/Incidence/BatchGame.lean)证明公布编码后数据行可解与策略获胜等价。[BatchRails](../Lean/Incidence/BatchRails.lean)处理指定开关的单调扩张和前缀间隔。表的搭建、图投影、量词复杂度及假设的具体实例化是纸笔证明。
 - [博弈复算](../scripts/check_batch_game.py)独立做最坏情况策略搜索，一轮宽一的全部 16 个公式和两轮宽一的 12 个公式都与量词真值相同。另核对宽一至三轮的全部因果策略、两份宽二策略和一个小表上的所有双轨掩码。[普通图复算](../scripts/check_probe_cover.py)把三位中的最后一位隐藏，分别在它影响和不影响目标时遍历八种批次，比较所有核数、六团存在性与回答冲突。[实体图](../scripts/check_batch_parts.py)直接重剥 19 部、30,773 条初始边的地址程序与选择区，四个批次、136 个配额，另测每个坐标单独超额和全图横截团数。这里实际展开的是 Core 图。
-- [查新记录](PRIORITY.md#batch-game)单列问答博弈的偶数层先例。单记录标量 Core 在不限轮数但预算随输入变化时的精确分类、固定预算下指数地址的一般团和随机策略仍有缺口。
+- [查新记录](PRIORITY.md#batch-game)单列问答博弈的偶数层先例。单记录标量 Core 的[不限轮数分类](CHAIN-DEPTH.md#result)另证。固定预算下指数地址的一般团和随机策略仍有缺口。

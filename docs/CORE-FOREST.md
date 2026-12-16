@@ -28,9 +28,9 @@
 | 两轮 | $\Sigma_3^P$ 完全 | $\Sigma_5^P$ 完全 |
 | 固定 $r\ge2$ | $\Sigma_{2r-1}^P$ 完全 | $\Sigma_{2r+1}^P$ 完全 |
 | 轮数也随输入给出 | PSPACE 完全 | PSPACE 完全 |
-| 不限轮数，给定预算 | $\Pi_2^P$ 困难，PSPACE 上界 | PSPACE 完全 |
+| 不限轮数，给定预算 | [PSPACE 完全](CHAIN-DEPTH.md#result) | PSPACE 完全 |
 
-右列见[限轮博弈](BATCH-GAME.md#result)。左列的上下界分别来自[最后一轮的唯一最小查询集](#probes)和[增加一轮的归约](#clock)。类别严格分离仍需要相应的非坍缩假设。轮数是查询策略的适应性轮数。一次剥离的并行时间另计。[同一宿主上的构造](#lift)还让 Core 和 Truss 的全表都只提供左列的信息，并同时保留团与极大团变化。
+右列见[限轮博弈](BATCH-GAME.md#result)。左列不限轮数时见[短链构造](CHAIN-DEPTH.md#cost)，限轮时的上下界分别来自[最后一轮的唯一最小查询集](#probes)和[增加一轮的归约](#clock)。类别严格分离仍需要相应的非坍缩假设。轮数是查询策略的适应性轮数。一次剥离的并行时间另计。[同一宿主上的构造](#lift)还让 Core 和 Truss 的全表都只提供左列的信息，并同时保留团与极大团变化。
 
 <a name="cuts"></a>
 
@@ -175,4 +175,4 @@ $$
 - [CoreForest](../Lean/Incidence/CoreForest.lean) 和 [ForestLoss](../Lean/Incidence/ForestLoss.lean) 从完整超边的可行集定义证明分界条件和逐层构造。插入版证明任意有限截断，删除版取任意有界目标。有限图的度数给出截断上界。
 - [ForestProbes](../Lean/Incidence/ForestProbes.lean) 在插入条件上证明区间、传递性、切片内混合路径和最小清单。删除版按相反次序使用同一纸笔论证。[ForestClock](../Lean/Incidence/ForestClock.lean) 验证局部门、空闲下标、预算矛盾及在逐步模拟假设下的策略转移。[ForestLift](../Lean/Incidence/ForestLift.lean) 验证实际邻接规则的共同邻点及给定计数更新式的逐轮等价。地址电路和具体模拟关系、复杂度完全性、反向星构造、全部极大团和层号计数尚是纸笔证明。
 - [森林穷举](../scripts/check_core_forest.py)比较普通图、三均匀及混秩记录共 237,654 个方向实例，另核验混合三点反例、反向星构造和 15,917 个切片与标签组合。[末轮复算](../scripts/check_forest_clock.py)独立检查门的必要变量、指针单调性和小规模两轮策略。[同图复算](../scripts/check_forest_lift.py)核对一至四点全部 75 个快照的全层、同步轮次与极大团。
-- [查新记录](PRIORITY.md#core-forest)区分已有的单边敏感性、序理想、指针查询与本项目的组合命题。不限轮数但给定预算的精确复杂度、随机策略和多记录包的结构仍需另证。
+- [查新记录](PRIORITY.md#core-forest)区分已有的单边敏感性、序理想、指针查询与本项目的组合命题。[不限轮数](CHAIN-DEPTH.md#result)已有独立证明。随机策略和多记录包的结构仍需另证。

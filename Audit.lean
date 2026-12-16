@@ -153,6 +153,11 @@ import ForestLoss
 import ForestProbes
 import ForestClock
 import ForestLift
+import ChainDepth
+import ChainGuard
+import ChainChoice
+import ChainModel
+import ChainGame
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3337,6 +3342,75 @@ import SilentBitruss
 #print axioms ForestLift.remainingB
 #print axioms ForestLift.remainingC
 #print axioms ForestLift.rounds
+
+#print axioms ChainDepth.ident
+#print axioms ChainDepth.constQ
+#print axioms ChainDepth.fstQ
+#print axioms ChainDepth.sndQ
+#print axioms ChainDepth.compQ
+#print axioms ChainDepth.pairQ
+#print axioms ChainDepth.bit
+#print axioms ChainDepth.restrictPlan
+#print axioms ChainDepth.pad
+#print axioms ChainDepth.padE
+#print axioms ChainDepth.flat
+#print axioms ChainDepth.ask
+#print axioms ChainDepth.liftE
+#print axioms ChainDepth.lower
+#print axioms ChainDepth.both
+#print axioms ChainDepth.costs
+#print axioms ChainDepth.wasted
+#print axioms ChainDepth.one
+#print axioms ChainDepth.read
+#print axioms ChainDepth.descend
+#print axioms ChainDepth.sumAux
+#print axioms ChainDepth.sum
+#print axioms ChainDepth.prefixBit
+
+#print axioms ChainDepth.lowQ
+#print axioms ChainDepth.highQ
+#print axioms ChainDepth.sideQ
+#print axioms ChainDepth.order
+#print axioms ChainDepth.chooseBit
+#print axioms ChainDepth.askGate
+#print axioms ChainDepth.gateEasy
+#print axioms ChainDepth.gateHard
+#print axioms ChainDepth.finishOrder
+#print axioms ChainDepth.finishTrue
+#print axioms ChainDepth.finishFalse
+#print axioms ChainDepth.single
+#print axioms ChainDepth.finishWin
+#print axioms ChainDepth.bigEasy
+#print axioms ChainDepth.bigHard
+#print axioms ChainDepth.finishLose
+
+#print axioms ChainDepth.known
+#print axioms ChainDepth.basic
+#print axioms ChainDepth.swapEasy
+#print axioms ChainDepth.ordered
+#print axioms ChainDepth.twoAnd
+#print axioms ChainDepth.normalCost
+#print axioms ChainDepth.dummyCost
+#print axioms ChainDepth.basicHard
+#print axioms ChainDepth.branchHard
+
+#print axioms ChainDepth.andUp
+#print axioms ChainDepth.orUp
+#print axioms ChainDepth.switchRise
+
+#print axioms ChainDepth.resetQ
+#print axioms ChainDepth.cleanQ
+#print axioms ChainDepth.erased
+#print axioms ChainDepth.hidden
+#print axioms ChainDepth.carry
+#print axioms ChainDepth.saved
+#print axioms ChainDepth.winning
+#print axioms ChainDepth.losing
+#print axioms ChainDepth.rises
+#print axioms ChainDepth.bounded
+#print axioms ChainDepth.exactBudget
+#print axioms ChainDepth.baseline
+#print axioms ChainDepth.depth
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

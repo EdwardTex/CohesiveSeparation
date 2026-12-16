@@ -8,6 +8,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Adaptive depth · 不限轮数**　[English proof](../THEOREMS.md#chain-depth) · [中文证明](CHAIN-DEPTH.md#result) · [Circuit decision trees](https://doi.org/10.4230/LIPIcs.STACS.2025.66) · [Wei Zhan](https://cstheory.stackexchange.com/questions/52546/a-question-about-decision-tree-complexity) · [对照](PRIORITY.md#chain-depth)
+
 **Core forests · 核层森林**　[English proof](../THEOREMS.md#core-forest) · [中文证明](CORE-FOREST.md#result) · [Core maintenance](https://qiangshenghua.github.io/papers/TBD2024.pdf#page=5) · [Hidden ideals](https://arxiv.org/pdf/2505.07604#page=1) · [Pointer functions](https://drops.dagstuhl.de/storage/00lipics/lipics-vol079-ccc2017/LIPIcs.CCC.2017.27/LIPIcs.CCC.2017.27.pdf#page=7) · [查新](PRIORITY.md#core-forest)
 
 **Shared inputs · 共用记录**　[English proof](../THEOREMS.md#menu-shift) · [中文证明](MENU-SHIFT.md#result) · [Frameproof codes](https://epubs.siam.org/doi/10.1137/S0895480101384633) · [Hyper-triangles](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2) · [查新](PRIORITY.md#menu-shift)

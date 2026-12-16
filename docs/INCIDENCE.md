@@ -8,6 +8,8 @@
 
 **与文献的关系**　[文献中的 Nucleus decomposition](https://sariyuce.com/papers/tweb17.pdf) 已经统一了普通图中不同阶的团支撑。[Shi 等](https://www.vldb.org/pvldb/vol15/p583-shi.pdf)研究相应的并行算法。下面只问支撑层成员，不拆分连通分量。我们提出并在仓库中证明的是极大解新生预算与剥离之间的分界、局部充分条件和达到分界的归约。[文献对照](PRIORITY.md#framework)区分已有包含关系、单调剥离和本项目的归约。
 
+**层间依赖有多简单时仍能编码量词？** [单点和两点链](CHAIN-DEPTH.md#gate)已足够。[图实现](CHAIN-DEPTH.md#host)将最优查询数原样传到核、支撑和团共存的宿主。
+
 **哪些层集合能同时变化？** 单记录标量核的[全部可能响应](CORE-FOREST.md#image)形成森林的序理想，直接决定[末轮最少查询列](CORE-FOREST.md#probes)。[同图提升](CORE-FOREST.md#lift)可将所有核层同步映射到 Truss，逐项保留核心剥离步骤和极大团变化。[文献先例](PRIORITY.md#core-forest)
 
 **同一条记录能否服务多个读数？** 对均匀超图，关联图里同一对点可能通过许多常驻面贡献支撑。[先数出这些贡献再补到目标层](MENU-SHIFT.md#contact)，可在同一批输入上[同时指定四路读数](MENU-SHIFT.md#four)。有向图与时序图另用[单记录查询代价等式](MENU-SHIFT.md#cost)。[归属](PRIORITY.md#menu-shift)
