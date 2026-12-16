@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Incidence stars · 关联星 | [StarLayers](Incidence/StarLayers.lean) · [StarEdit](Incidence/StarEdit.lean) · [StarCache](Incidence/StarCache.lean) · [StarTrace](Incidence/StarTrace.lean) | [投影、端点、分数与名单](../docs/STAR-QUOTAS.md#scope) |
 | Two-ended records · 双端配额 | [PortMessages](Incidence/PortMessages.lean) · [PortDepth](Incidence/PortDepth.lean) · [PortShape](Incidence/PortShape.lean) · [PortWitness](Incidence/PortWitness.lean) | [父点删补、分量和树赋值](../docs/PORT-STATES.md#scope) |
 | Mutual support · 双向单位需求 | [MutualSupport](Incidence/MutualSupport.lean) · [MutualEdit](Incidence/MutualEdit.lean) · [MutualGap](Incidence/MutualGap.lean) · [MutualMatrix](Incidence/MutualMatrix.lean) | [消息重建、树证书、同态、冻结与矩阵](../docs/MUTUAL.md#scope) |
 | One-way quotas · 单向配额 | [QuotaCuts](Incidence/QuotaCuts.lean) · [QuotaUpdate](Incidence/QuotaUpdate.lean) · [QuotaForest](Incidence/QuotaForest.lean) · [QuotaPorts](Incidence/QuotaPorts.lean) · [QuotaGate](Incidence/QuotaGate.lean) | [Thresholds, updates, contacts and feedback · 门槛、更新、接触及反馈](../docs/QUOTA-FLOW.md#scope) |

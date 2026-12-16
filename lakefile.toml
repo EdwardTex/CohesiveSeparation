@@ -31,6 +31,10 @@ defaultTargets = [
   "QuotaForest",
   "QuotaPorts",
   "QuotaGate",
+  "StarCache",
+  "StarTrace",
+  "StarLayers",
+  "StarEdit",
   "PortMessages",
   "PortDepth",
   "PortShape",
@@ -1555,4 +1559,20 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "PortWitness"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarCache"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarTrace"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarLayers"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "StarEdit"
 srcDir = "Lean/Incidence"

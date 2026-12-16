@@ -35,6 +35,8 @@ Records → Feasible faces → Add one element → Maximal solutions
 
 ### Main results of this project
 
+**[Candidate theorem · Half the quota can suffice online](#star-quotas)**　One coloured incidence graph gives exact cuts for two online tasks. With quotas $(9,1)$ and unit centre demands, the constant-time threshold is four peers for global reporting on all-negative histories and nine for membership on arbitrary histories. [Prior work and scope](docs/PRIORITY.md#star-quotas)
+
 **[Candidate theorem · Four cases from one record rule](#port-states)**　Remember the incoming port and discount one parent. The resulting graph classifies static membership and one insertion, and detects exactly when fixed-size clique tests suffice. [Prior work and limits](docs/PRIORITY.md#port-states)
 
 **[Candidate theorem · A common online boundary for Core, typed Truss and full cliques](#mutual)**　The number of independent cycles separates three parallel cases. Two smaller patterns already obstruct constant-time maintenance, even for every homomorphism-preserved test between clique participation and survival. [Prior work and scope](docs/PRIORITY.md#mutual)
@@ -81,7 +83,7 @@ Records → Feasible faces → Add one element → Maximal solutions
 
 ## Our results and proofs
 
-**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [transfer both readings across ranks](#rank-transfer) → [compare peer tags and roles](#tag-channels) → [classify compatibility tables](#time-keys) → [classify receiver dependencies](#rooted) → [freeze the entire untyped graph](#pair-classes) → [preserve every untyped edge online](#frozen-product) → [count full event triples](#event-product) → [index repeated events](#event-index) → [classify multiple quotas](#role-product) → [allow overlapping roles](#cover-family) → [compare total counts](#total-quota) → [separate parallel and online thresholds](#peer-layers) → [compute three cuts from type arrows](#quota-flow) → [allow mutual support](#mutual) → [allow asymmetric integer quotas](#port-states) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
+**Proof order**　[Encode seven input models](docs/KEYED.md#model) → [locate the effect of one edit](docs/KEYED.md#boundary) → [count maximal births](#births) → [realize a promotion](#lift) → [encode the same path test](#oracle) → [compare seven Core families](#channels) → [transfer both readings across ranks](#rank-transfer) → [compare peer tags and roles](#tag-channels) → [classify compatibility tables](#time-keys) → [classify receiver dependencies](#rooted) → [freeze the entire untyped graph](#pair-classes) → [preserve every untyped edge online](#frozen-product) → [count full event triples](#event-product) → [index repeated events](#event-index) → [classify multiple quotas](#role-product) → [allow overlapping roles](#cover-family) → [compare total counts](#total-quota) → [separate parallel and online thresholds](#peer-layers) → [compute three cuts from type arrows](#quota-flow) → [allow mutual support](#mutual) → [allow asymmetric integer quotas](#port-states) → [solve incidence stars](#star-quotas) → [freeze higher ranks](#path) → [recover the new table from keys](#tags) → [build a computation from a local instance](docs/RANK-ISOLATION.md#host) → [enumerate the changes](#net-route). We give our own proofs below and identify earlier work in the [literature guide](docs/REFERENCES.md).
 
 **How to read these contributions.** Project results identify the source of our proofs. Candidate contributions have a [specific comparison with prior work](docs/PRIORITY.md). Other claims have not yet been assessed individually. Each result distinguishes Lean coverage, written reductions and conditional bounds.
 
@@ -91,6 +93,23 @@ Records → Feasible faces → Add one element → Maximal solutions
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
 [Twins](#clones) · [First promotion](#births) · [Local to global](#lift) · [Substitution](#tags) · [Comparing gaps](#profile) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+
+<a name="star-quotas"></a>
+
+### How can a static AC⁰ problem have two different online thresholds?
+
+A named hyperedge needs $a_i$ vertices of each colour. A colour-$i$ vertex needs $b_i$ hyperedges. Insert one incidence. The [type graph is a star](docs/STAR-QUOTAS.md#result) with at least two colours. Put $H=\{i:b_i\ge2\}$, $A=\max a_i$, $B=\max b_i$ and $c=\max_{i\notin H}a_i$ (zero if empty).
+
+| Template | Static membership | Global $g$ | Member $m$ |
+|---|---|---|---|
+| $H=\varnothing$ | [AC⁰](docs/STAR-QUOTAS.md#projection) | $0$ | $A$ |
+| $H=\{h\},a_h=1$ | [AC⁰](docs/STAR-QUOTAS.md#half) | $\max(c,\lfloor B/2\rfloor)$ | $\max(A,B)$ |
+| $H=\{h\},a_h\ge2$ | [L-complete at $(2,2)$, else P-complete](docs/STAR-QUOTAS.md#parallel) | $\max(c,a_h-1,B-1)$ | $\max(A,B)$ |
+| $\lvert H\rvert\ge2$ | [NL-complete for two heavy colours both $(1,2)$, else P-complete](docs/STAR-QUOTAS.md#parallel) | $\max(A,B-1)$ | $\max(A,B)$ |
+
+Mark either endpoint of the inserted incidence. Each cut gives the minimum number of other vertices of the same type with identical neighbourhoods after insertion needed to guarantee constant time. Supply one representative name when the promise is positive. [Global promotion](docs/STAR-QUOTAS.md#upper) charges all-negative histories after preprocessing. [Membership](docs/STAR-QUOTAS.md#lower) charges all histories. [One graph for all participating names and constant-delay births](docs/STAR-QUOTAS.md#clique) in the first two rows · [English proof](THEOREMS.md#star-quotas) · [Prior work](docs/PRIORITY.md#star-quotas)
+
+[Lean projection](Lean/Incidence/StarLayers.lean) · [One edit](Lean/Incidence/StarEdit.lean) · [Half threshold](Lean/Incidence/StarCache.lean) · [Lists](Lean/Incidence/StarTrace.lean) · [Index](scripts/star_quotas.py) · [Tests](scripts/check_star_quotas.py) · [Scope](docs/STAR-QUOTAS.md#scope)
 
 <a name="port-states"></a>
 
@@ -947,6 +966,8 @@ The matrices below track **seven graph types, three families and three complexit
 
 ## 1. Core
 
+For hyperedges allowed to shrink, see [the coloured incidence model](#star-quotas). The uniform hypergraph row below uses whole hyperedges.
+
 The [four-case rule](#port-states) covers fixed two-ended port quotas, including asymmetric type matrices. [Proof and examples](docs/PORT-STATES.md#example)
 
 A vertex survives when enough neighbors survive. Directed and multipartite variants impose several requirements. In the temporal rows, the objects are events.
@@ -955,7 +976,7 @@ A vertex survives when enough neighbors survive. Directed and multipartite varia
 |---|---|---|---|---|
 | Undirected | [2 is L-complete](docs/BIPARTITE.md#low) · [3 is P-complete](ATLAS.md#core-hardness) | [2 polylogarithmic](docs/BIPARTITE.md#low) · [3 frozen LB](docs/ONLINE.md#hosts) · [Two query thresholds](docs/CLONES.md#core) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#scalar) | [2 in NC²](docs/BIPARTITE.md#low) · [3 P barrier](ATLAS.md#core-hardness) · [All old levels](docs/PINS.md#tables) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Peeling/SilentCore.lean) · [Anderson–Mayr][am] · [Couto–Fernandes][cf] |
 | Directed | [Unit pair NL-complete, other positive pairs P-complete](docs/CORE-CHANNELS.md#static) · [One-way quotas](docs/QUOTA-FLOW.md#result) | [Unit target LB](docs/GAP.md#cost) · [Frozen LB](ATLAS.md#directed) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) · [One-way quotas](docs/QUOTA-FLOW.md#forest) | [Unit pair in NC², P barrier otherwise](docs/CORE-CHANNELS.md#static) · [One edit](docs/CORE-CHANNELS.md#one) · [One-way quotas](docs/QUOTA-FLOW.md#upper) | [Lean](Lean/Directed/DirectedFreeze.lean) · [base problem][cf] · [Scope](docs/PRIORITY.md#quota-flow) |
-| Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) · [Oriented pairs](docs/QUOTA-FLOW.md#circuit) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) · [Twin columns](docs/CLONES.md#raw) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#ports) · [Oriented pairs](docs/QUOTA-FLOW.md#lower) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) · [Oriented pairs](docs/QUOTA-FLOW.md#result) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] · [Scope](docs/PRIORITY.md#quota-flow) |
+| Bipartite | [One threshold 1 in AC⁰, (2,2) L-complete](docs/BIPARTITE.md#low) · [other positive pairs P-complete](docs/BIPARTITE.md#core) · [Oriented pairs](docs/QUOTA-FLOW.md#circuit) · [Coloured incidence](docs/STAR-QUOTAS.md#result) | [(2,2) polylogarithmic](docs/BIPARTITE.md#low) · [higher pairs frozen LB](docs/BIPARTITE.md#core) · [Twin columns](docs/CLONES.md#raw) · [Online twins](docs/TWIN-STREAM.md#gates) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#ports) · [Oriented pairs](docs/QUOTA-FLOW.md#lower) · [Half threshold](docs/STAR-QUOTAS.md#half) | [Low pairs in NC²](docs/BIPARTITE.md#low) · [higher P barrier](docs/BIPARTITE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) · [Oriented pairs](docs/QUOTA-FLOW.md#result) · [Peer cuts](docs/STAR-QUOTAS.md#parallel) | [Lean](Lean/Bipartite/BiCoreBoundary.lean) · [Prop. 6][cf] · [Scope](docs/PRIORITY.md#quota-flow) · [Incidence review](docs/PRIORITY.md#star-quotas) |
 | Multipartite | [All ones, 3 parts NL-complete, ≥4 P-complete](docs/GAP.md#core) · [Any nonunit positive profile in ≥3 parts P-complete](docs/QUOTA.md#vertex) · [Three parts (1,1,2) P-complete](docs/POSITIVE.md#core) · [Mutual support](docs/MUTUAL.md#result) · [Asymmetric matrix](docs/PORT-STATES.md#result) | [Unit target LB](docs/GAP.md#cost) · [Positive profiles frozen LB](docs/POSITIVE.md#time) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) · [Shared cuts](docs/MUTUAL.md#online) · [Maximum quota switches](docs/PORT-STATES.md#online) | [NL case in NC²](docs/GAP.md#three) · [P barrier](docs/POSITIVE.md#core) · [One edit](docs/CORE-CHANNELS.md#one) · [Cycle rank](docs/MUTUAL.md#gates) · [Four cases](docs/PORT-STATES.md#upper) | [Lean](Lean/Multipartite/PartCircuit.lean) · [circuit problem][cvp] · [Prior work](docs/PRIORITY.md#mutual) · [Ports](docs/PRIORITY.md#port-states) |
 | Temporal | [Radius ≥1, level 2 NL-complete](docs/TEMPORAL.md#reachability) · [≥3 P-complete](docs/TEMPORAL.md#core) · [unit-rate windows](docs/SLIDE-CORE.md#result) | [All radii frozen LB](docs/TEMPORAL.md#time) · [fixed radius O(1)](docs/SLIDE.md#queue) · [growing radius LB](docs/SLIDE-CORE.md#cost) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#time) · [All radii with one birth](docs/TIME-KEYS.md#online) | [2 in NC²](docs/TEMPORAL.md#reachability) · [≥3 P barrier](docs/TEMPORAL.md#core) · [unit rate, fixed radius NC¹](docs/SLIDE.md#band) · [One edit](docs/CORE-CHANNELS.md#parallel) | [Lean](Lean/Temporal/TimeWire.lean) · [event model][events] |
 | Signed | [Unit pair NL-complete, other positive pairs P-complete](docs/CORE-CHANNELS.md#static) | [Frozen LB](ATLAS.md#signed) · [Path lower bound](docs/PATH-MATRIX.md#core) · [Peer thresholds](docs/CORE-CHANNELS.md#typed) | [Unit pair in NC², P barrier otherwise](docs/CORE-CHANNELS.md#static) · [One edit](docs/CORE-CHANNELS.md#one) | [Lean](Lean/Multipartite/ProfileAxis.lean) · [negative caps][caps] |
@@ -1096,7 +1117,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [421 modules](lakefile.toml) · [2238 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [425 modules](lakefile.toml) · [2260 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

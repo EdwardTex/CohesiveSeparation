@@ -31,6 +31,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Incidence stars · 关联星 | [Proof](../docs/STAR-QUOTAS.md#result) · [Review](../docs/PRIORITY.md#star-quotas) | [Index and enumerator](star_quotas.py) · [python3 -B scripts/check_star_quotas.py](check_star_quotas.py) |
 | Two-ended records · 双端配额 | [Proof](../docs/PORT-STATES.md#result) · [Review](../docs/PRIORITY.md#port-states) | [Classifier](port_states.py) · [python3 -B scripts/check_port_states.py](check_port_states.py) |
 | Mutual support · 双向单位需求 | [Proof](../docs/MUTUAL.md#result) · [Review](../docs/PRIORITY.md#mutual) | [Algorithms](mutual_support.py) · [python3 -B scripts/check_mutual_support.py](check_mutual_support.py) |
 | One-way quotas · 单向配额 | [Proof](../docs/QUOTA-FLOW.md#result) · [Review](../docs/PRIORITY.md#quota-flow) | [Analyzer and index](quota_flow.py) · [python3 -B scripts/check_quota_flow.py](check_quota_flow.py) |

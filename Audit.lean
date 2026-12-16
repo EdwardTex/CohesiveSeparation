@@ -68,6 +68,10 @@ import QuotaUpdate
 import QuotaForest
 import QuotaPorts
 import QuotaGate
+import StarCache
+import StarTrace
+import StarLayers
+import StarEdit
 import PortMessages
 import PortDepth
 import PortShape
@@ -2626,3 +2630,29 @@ import SilentBitruss
 #print axioms PortWitness.extract
 #print axioms PortWitness.build
 #print axioms PortWitness.positions
+
+#print axioms StarCache.meet
+#print axioms StarCache.probe
+#print axioms StarCache.retained
+#print axioms StarCache.point
+#print axioms StarCache.batch
+
+#print axioms StarTrace.recover
+#print axioms StarTrace.count
+#print axioms StarTrace.lookup
+#print axioms StarTrace.fan
+#print axioms StarTrace.half
+#print axioms StarTrace.cell
+
+#print axioms StarLayers.greatest
+#print axioms StarLayers.project
+#print axioms StarLayers.records
+#print axioms StarLayers.vertices
+#print axioms StarLayers.raw
+#print axioms StarLayers.block
+#print axioms StarLayers.direct
+#print axioms StarLayers.baseExact
+#print axioms StarLayers.activeExact
+
+#print axioms StarEdit.endpoint
+#print axioms StarEdit.leafBlock
