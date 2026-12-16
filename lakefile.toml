@@ -8,7 +8,9 @@ defaultTargets = [
   "FaceMean", "FaceWeight", "FaceReturns", "FaceVolume",
   "FaceSwaps", "FaceLayers", "FaceSlot", "FaceRoute",
   "FaceCharge", "FaceDouble", "FaceReveal", "FaceOrder",
-  "FaceRidge", "FaceDirectedRate",
+  "FaceBand", "FaceThreeLevels",
+  "FaceEighteenWidth", "FaceInteger", "FaceRidge", "FaceDirectedRate",
+  "FaceMiddle", "FaceTwentyOne", "FacePaley", "FaceSeries",
   "FaceEventual",
   "FaceTernary", "FaceTight", "FaceFork", "FacePeriod", "FaceCapacity",
   "FaceSlice", "FaceMass", "FaceShadowSize", "FaceFront", "FaceComplete",
@@ -162,6 +164,30 @@ name = "FaceReveal"
 srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceOrder"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceBand"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceThreeLevels"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceEighteenWidth"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceInteger"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceMiddle"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceTwentyOne"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FacePaley"
+srcDir = "Lean/Incidence"
+[[lean_lib]]
+name = "FaceSeries"
 srcDir = "Lean/Incidence"
 [[lean_lib]]
 name = "FaceRidge"

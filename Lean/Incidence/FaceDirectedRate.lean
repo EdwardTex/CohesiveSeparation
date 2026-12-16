@@ -14,20 +14,21 @@ open FaceOrder FaceRidge FaceDouble
 open FaceBlocks (nil)
 open FaceLink FaceBranch FaceAnchor
 
-theorem root (s : Site D Ω C G m k) :
-    (3*k*k)^(num Ω C*m) ≤ FaceCharge.all D Ω (factor Ω C (nil V)) := by
-  have z := order Ω (perRidge s)
-  rw [regroup s.g s.o,regroup s.g s.o] at z
-  have l (W) : mul D (fun x => if C W ∧ W x then 3*k*k else 1) =
-      if C W then (3*k*k)^m else 1 := by
+theorem rootPower (s : Site D Ω C G m k) {u t : Nat} (low : minimum k u t) :
+    u^(num Ω C*m) ≤ FaceCharge.all D Ω (factor Ω C (nil V))^t := by
+  have z := order Ω (byClass s low)
+  rw [power,regroup s.g s.o,regroup s.g s.o] at z
+  have l (W) : mul D (fun x => if C W ∧ W x then u else 1) =
+      if C W then (u)^m else 1 := by
     by_cases t : C W
     · simp only [t,true_and,if_true,pick,s.len W t]
     simp [t,ones]
   conv at z =>
     lhs
-    rw [transpose D Ω (fun x W => if C W ∧ W x then 3*k*k else 1),funext l,pick,
+    rw [transpose D Ω (fun x W => if C W ∧ W x then u else 1),funext l,pick,
       ←Nat.pow_mul,Nat.mul_comm m]
   apply Nat.le_trans z
+  apply Nat.pow_le_pow_left
   apply order; intro x; apply order; intro W
   have eq : tailRows C (nil V) x W ↔ C W ∧ W x :=
     ⟨fun i => ⟨i.1.1,i.2.1⟩,fun t => ⟨⟨t.1,fun _ p => p.elim⟩,t.2,fun p => p.elim⟩⟩
@@ -39,18 +40,25 @@ theorem root (s : Site D Ω C G m k) :
   rw [if_neg p,if_neg (fun i => p (eq.mp i))]
   exact Nat.le_refl _
 
-theorem bound (s : Site D Ω C G m k) (i : ∃ W, C W) :
-    (3*k*k)^m ≤ (2^m*num Ω C)^2 := by
+theorem root (s : Site D Ω C G m k) :
+    (3*k*k)^(num Ω C*m) ≤ FaceCharge.all D Ω (factor Ω C (nil V)) := by
+  simpa only [Nat.pow_one] using rootPower s (basic k)
+
+theorem boundPower (s : Site D Ω C G m k) (i : ∃ W, C W) {u t : Nat}
+    (low : minimum k u t) : u^m ≤ ((2^m*num Ω C)^2)^t := by
   have v := FaceCharge.bound (n:=m) (X:=nil V) (FaceReveal.charge s)
     (by rw [FaceBlocks.zero,Nat.zero_add])
   have e : rows C (nil V)=C :=
     antisym (fun _ p => p.1) (fun _ p => ⟨p,fun _ t => t.elim⟩)
   rw [e] at v
-  have z := Nat.le_trans (root s) v
-  rw [Nat.mul_comm _ m,Nat.pow_mul,Nat.pow_mul _ 2] at z
-  obtain ⟨W,u⟩ := i
-  exact cancelPow z (Mass.one (s.o.all W) u)
+  have z := Nat.le_trans (rootPower s low) (Nat.pow_le_pow_left v t)
+  rw [Nat.mul_comm _ m,Nat.pow_mul,Nat.pow_mul _ 2,←Nat.pow_mul _ _ t,Nat.mul_comm _ t,Nat.pow_mul _ t] at z
+  obtain ⟨W,j⟩ := i
+  exact cancelPow z (Mass.one (s.o.all W) j)
 
+theorem bound (s : Site D Ω C G m k) (i : ∃ W, C W) :
+    (3*k*k)^m ≤ (2^m*num Ω C)^2 := by
+  simpa only [Nat.pow_one] using boundPower s i (basic k)
 
 def outside (G : V → V → Prop) (X : SetOf V) (x y : V) :=
   ¬X x ∧ ¬X y ∧ trim G X x y
@@ -76,10 +84,11 @@ theorem external (p : maximal (link (tour G) X) W) (j : W z) :
     fun _ _ a b n => (v.1 _ _ a b n).imp (fun t => t.2.2) (fun t => t.2.2),
     fun _ _ _ a b c r t => (v.2 _ _ _ a b c ⟨(valid _ a).1,(valid _ b).1,r⟩ ⟨(valid _ b).1,(valid _ c).1,t⟩).2.2⟩⟩
 
-theorem promotion (g : Ground D) (o : Ground Ω) (asym : ∀ x y, G x y → ¬G y x)
+theorem extractSite (g : Ground D) (o : Ground Ω) (asym : ∀ x y, G x y → ¬G y x)
     (cap : limit D (d+1) (link (tour G) X)) (hk : 2 ≤ k)
     (c : gain (tour G) D X (num D X+d) (num D X+(d+1)) k) :
-    (3*k*k)^(d+1) ≤ (2^(d+1)*num Ω (birth (tour G) X))^2 := by
+    ∃ C, Site D Ω C (outside G X) (d+1) k ∧ (∃ W, C W) ∧
+      num Ω C ≤ num Ω (birth (tour G) X) := by
   obtain ⟨C,t,u⟩ := FaceJump.unpack g cap hk (certificate.mp (extract FaceAnchor.down c))
   have s : Site D Ω C (outside G X) (d+1) k := by
     refine ⟨g,o,fun _ _ i j => asym _ _ i.2.2.1 j.2.2.1,
@@ -93,5 +102,20 @@ theorem promotion (g : Ground D) (o : Ground Ω) (asym : ∀ x y, G x y → ¬G 
       (by have h := FaceRows.minus g j; rw [(u _ i).2] at h; omega))
   have le : num Ω C ≤ num Ω (birth (tour G) X) :=
     (many o).mp (FaceLink.count.mpr (BlockTools.mono (fun _ i => (u _ i).1) (enumerate o C)))
-  exact Nat.le_trans (bound s t.ne) (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ le) _)
+  exact ⟨C,s,t.ne,le⟩
+
+theorem promotion (g : Ground D) (o : Ground Ω) (asym : ∀ x y, G x y → ¬G y x)
+    (cap : limit D (d+1) (link (tour G) X)) (hk : 2 ≤ k)
+    (c : gain (tour G) D X (num D X+d) (num D X+(d+1)) k) :
+    (3*k*k)^(d+1) ≤ (2^(d+1)*num Ω (birth (tour G) X))^2 := by
+  obtain ⟨C,s,i,le⟩ := extractSite g o asym cap hk c
+  exact Nat.le_trans (bound s i) (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ le) _)
+
+theorem discrete (g : Ground D) (o : Ground Ω) (asym : ∀ x y, G x y → ¬G y x)
+    (cap : limit D (d+1) (link (tour G) X)) (hk : 2 ≤ k)
+    (c : gain (tour G) D X (num D X+d) (num D X+(d+1)) k) :
+    FaceInteger.price k^(d+1) ≤ ((2^(d+1)*num Ω (birth (tour G) X))^2)^k := by
+  obtain ⟨C,s,i,le⟩ := extractSite g o asym cap hk c
+  exact Nat.le_trans (boundPower s i (integer k)) (Nat.pow_le_pow_left
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ le) _) _)
 end FaceDirectedRate

@@ -12,6 +12,14 @@ import FaceReveal
 import FaceOrder
 import FaceRidge
 import FaceDirectedRate
+import FaceEighteenWidth
+import FaceBand
+import FaceThreeLevels
+import FaceInteger
+import FaceMiddle
+import FaceTwentyOne
+import FacePaley
+import FaceSeries
 import FaceEventual
 import FaceTernary
 import FaceTight
@@ -435,6 +443,81 @@ import SilentBitruss
 #print axioms FaceOrder.sideIff
 #print axioms FaceOrder.opposite
 #print axioms FaceOrder.localScore
+#print axioms FaceBand.pad
+#print axioms FaceBand.step
+#print axioms FaceBand.squeeze
+#print axioms FaceBand.path
+#print axioms FaceBand.points
+#print axioms FaceBand.bound
+#print axioms FaceBand.flag
+#print axioms FaceBand.lower
+#print axioms FaceBand.power
+#print axioms FaceThreeLevels.nine
+#print axioms FaceThreeLevels.all
+#print axioms FaceThreeLevels.profile
+#print axioms FaceThreeLevels.uniform
+#print axioms FaceThreeLevels.ordinary
+#print axioms FaceThreeLevels.promotion
+#print axioms FaceThreeLevels.common
+#print axioms FaceEighteenWidth.density
+#print axioms FaceEighteenWidth.avoid
+#print axioms FaceEighteenWidth.complete
+#print axioms FaceEighteenWidth.four
+#print axioms FaceEighteenWidth.lower
+#print axioms FaceEighteenWidth.exactThree
+#print axioms FaceInteger.balance
+#print axioms FaceInteger.minSplit
+#print axioms FaceInteger.upper
+#print axioms FaceInteger.sides
+#print axioms FaceMiddle.swap
+#print axioms FaceMiddle.join
+#print axioms FaceMiddle.dir
+#print axioms FaceMiddle.realize
+#print axioms FaceMiddle.counts
+#print axioms FaceMiddle.conflict
+#print axioms FaceMiddle.ne
+#print axioms FaceMiddle.chain
+#print axioms FaceMiddle.middle
+#print axioms FaceMiddle.sizes
+#print axioms FaceMiddle.spread
+#print axioms FaceMiddle.rotate
+#print axioms FaceMiddle.choose
+#print axioms FaceMiddle.sorted
+#print axioms FaceMiddle.orientation
+#print axioms FaceMiddle.regular
+#print axioms FaceTwentyOne.neighbor
+#print axioms FaceTwentyOne.separate
+#print axioms FaceTwentyOne.degree
+#print axioms FaceTwentyOne.pairSum
+#print axioms FaceTwentyOne.atPoint
+#print axioms FaceTwentyOne.bound
+#print axioms FaceTwentyOne.promotion
+#print axioms FacePaley.asym
+#print axioms FacePaley.family
+#print axioms FacePaley.shape
+#print axioms FacePaley.certificate
+#print axioms FaceSeries.asym
+#print axioms FaceSeries.productFamily
+#print axioms FaceSeries.combine
+#print axioms FaceSeries.independent
+#print axioms FaceSeries.realize
+#print axioms FaceSeries.shift
+#print axioms FaceSeries.price
+#print axioms FaceSeries.three
+#print axioms FaceSeries.one
+#print axioms FaceSeries.append
+#print axioms FaceSeries.build
+#print axioms FaceSeries.upper
+#print axioms FaceSeven.cover
+#print axioms FaceRowCheck.single
+#print axioms FaceRowCheck.shape
+#print axioms FaceDirectedRate.rootPower
+#print axioms FaceDirectedRate.boundPower
+#print axioms FaceDirectedRate.extractSite
+#print axioms FaceDirectedRate.discrete
+#print axioms FaceRidge.byClass
+#print axioms FaceRidge.basic
+#print axioms FaceRidge.integer
 #print axioms FaceRidge.delta
 #print axioms FaceRidge.regroup
 #print axioms FaceRidge.incidences

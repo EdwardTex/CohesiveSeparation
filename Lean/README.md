@@ -8,6 +8,9 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Ordinary and uniform · 普通与均匀 | [Band](Incidence/FaceBand.lean) · [EighteenWidth](Incidence/FaceEighteenWidth.lean) | [18 的证明](../docs/FACE-LEVELS.md#uniform) |
+| Ordered triples · 有序三元组 | [Middle](Incidence/FaceMiddle.lean) · [TwentyOne](Incidence/FaceTwentyOne.lean) · [Paley](Incidence/FacePaley.lean) | [21 的证明](../docs/FACE-LEVELS.md#middle) |
+| Three ranks · 三阶支撑 | [Integer](Incidence/FaceInteger.lean) · [Series](Incidence/FaceSeries.lean) · [ThreeLevels](Incidence/FaceThreeLevels.lean) | [乘积与证据边界](../docs/FACE-LEVELS.md#audit) |
 | Exchange product · 替换乘积 | [Mean](Incidence/FaceMean.lean) · [Weight](Incidence/FaceWeight.lean) · [Returns](Incidence/FaceReturns.lean) · [Volume](Incidence/FaceVolume.lean) · [Swaps](Incidence/FaceSwaps.lean) | [一般下界](../docs/FACE-SWAPS.md#lower) |
 | All supports · 任意支撑 | [Complete](Incidence/FaceComplete.lean) · [Layers](Incidence/FaceLayers.lean) | [构造与整除](../docs/FACE-SWAPS.md#build) |
 | Directed exchanges · 定向替换 | [Route](Incidence/FaceRoute.lean) · [Charge](Incidence/FaceCharge.lean) · [Double](Incidence/FaceDouble.lean) · [Reveal](Incidence/FaceReveal.lean) | [计数](../docs/FACE-SWAPS.md#directed) |

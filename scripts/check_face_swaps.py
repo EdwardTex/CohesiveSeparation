@@ -164,19 +164,21 @@ def cycles(k, n):
     return rows, rev
 
 
-def switch(name, p, rows, rev=None):
-    # Add p independent classes of size four. Only one transversal is absent.
-    k, m = 4, 4
+def switch(name, p, rows, rev=None, *, k=4, q=1, part_size=None):
+    # Add p independent classes. Only one transversal is absent.
+    a = k if part_size is None else part_size
+    m, = {len(w) for w in rows}
     s = p+m
     start = 1+max(frozenset.union(*rows))
-    parts = [range(start+k*i, start+k*(i+1)) for i in range(p)]
+    parts = [range(start+a*i, start+a*(i+1)) for i in range(p)]
     edit = frozenset(g[0] for g in parts)
     tops = {row | set(t) for t in product(*parts) for row in rows}
     records = {e for w in tops for e in subsets(w, p)}
     expected = {edit | row for row in rows}
-    port = (edit-{min(edit)}) | next(iter(rows))
+    row = next(iter(rows))
+    port = (edit-{min(edit)}) | frozenset(sorted(row)[:m-q+1])
 
-    vertices = range(start+p*k)
+    vertices = range(start+p*a)
 
     def snapshot(recs):
         if p == 3:
@@ -195,13 +197,17 @@ def switch(name, p, rows, rev=None):
     before, after = maximal(old), maximal(new)
     assert before <= after and after-before == expected
     assert {w for w in after if len(w) >= p} == tops
-    assert sum(port < w for w in old if len(w) == s) == k-1
-    assert sum(port < w for w in new if len(w) == s) == k
+    original = sum(port < w for w in old if len(w) == s)
+    changed = sum(port < w for w in new if len(w) == s)
+    assert original < k <= changed
+    if q == 1:
+        assert (original, changed) == (k-1, k)
     assert all(any(x < e for e in records-{edit}) for x in subsets(edit, p-1))
-    low, high = [live(f, s-1, s, k) for f in (old, new)]
+    low, high = [live(f, s-q, s, k) for f in (old, new)]
     assert port in high-low and low <= high
-    print(f'PASS. {name}, r={s-1}, s={s}, k={k}, {len(records)} records, '
+    print(f'PASS. {name}, r={s-q}, s={s}, k={k}, {len(records)} records, '
           f'{len(expected)} births, zero losses, designated old object promoted.')
+    return records, edit, (original, changed)
 
 
 def comparison():

@@ -35,11 +35,18 @@ theorem tournament : ∀ x y, x ≠ y → G x y ∨ G y x := by
 theorem check : (FaceCycles.subsets D).all (fun L =>
     ordered L == D.any fun i => L.all (inside i)) = true := by decide +kernel
 
-theorem family : tour G = FaceBlocks.faces R := by
+theorem cover {U I : Type} {D : List U} {L : List I}
+    {arc : U → U → Bool} {inside : I → U → Bool}
+    (g : ∀ x : U, x ∈ D)
+    (tournament : ∀ x y, x ≠ y → arc x y=true ∨ arc y x=true)
+    (check : (FaceCycles.subsets D).all (fun T =>
+      (T.all fun x => T.all fun y => T.all fun z =>
+        !(arc x y && arc y z) || arc x z) == L.any fun i => T.all (inside i)) = true) :
+    tour (fun x y => arc x y=true) =
+      FaceBlocks.faces (L.map (fun i x => inside i x=true)) := by
   funext X
   have h := List.all_eq_true.mp check _ (FaceCycles.subset D X)
-  have g : ∀ x : V, x ∈ D := CoreTruss.memFin
-  simp only [beq_iff_eq,ordered] at h
+  simp only [beq_iff_eq] at h
   apply propext
   constructor
   · intro u
@@ -47,26 +54,28 @@ theorem family : tour G = FaceBlocks.faces R := by
         (MoonBound.inside D X).all fun z => !(arc x y && arc y z) || arc x z))=true := by
       simp only [List.all_eq_true,Mass.mem,g,true_and]
       intro x a y c z l
-      by_cases i : G x y
-      · by_cases e : G y z
+      by_cases i : arc x y=true
+      · by_cases e : arc y z=true
         · exact Bool.or_eq_true _ _ |>.mpr (.inr (u.2 x y z a c l i e))
-        simp [G] at e
+        simp at e
         simp [e]
-      simp [G] at i
+      simp at i
       simp [i]
     rw [h] at j
     obtain ⟨i,t,p⟩ := List.any_eq_true.mp j
     exact ⟨_,List.mem_map.mpr ⟨i,t,rfl⟩,fun _ a => List.all_eq_true.mp p _ (Mass.mem.mpr ⟨g _,a⟩)⟩
   rintro ⟨T,t,u⟩
   obtain ⟨i,j,rfl⟩ := List.mem_map.mp t
-  have e : (D.any fun i => (MoonBound.inside D X).all (inside i))=true :=
+  have e : (L.any fun i => (MoonBound.inside D X).all (inside i))=true :=
     List.any_eq_true.mpr ⟨i,j,List.all_eq_true.mpr (fun _ l => u _ (Mass.mem.mp l).2)⟩
   rw [← h] at e
   simp only [List.all_eq_true,Mass.mem,g,true_and] at e
   refine ⟨fun _ _ _ _ => tournament _ _,?_⟩
   intro x y z a c l xy yz
-  unfold G at *
   simpa [xy,yz] using e x a y c z l
+
+theorem family : tour G = FaceBlocks.faces R :=
+  cover (D:=D) (L:=D) (inside:=inside) (arc:=arc) CoreTruss.memFin tournament check
 
 theorem shape : FaceBlocks.Shape D R 3 4 (fun i => if i=1 then 4 else 0) := by
   have g : Ground D := FaceBlocks.ground _

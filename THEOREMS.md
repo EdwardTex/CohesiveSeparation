@@ -20,6 +20,68 @@ To wire an optimum, pin any varying outside vertex. This preserves the width bou
 
 For fixed parameters, the width test is in uniform AC⁰. Check each outside set of size at most $p$ for a forbidden subset of size at most $w$ whenever it fails. The same test accepts a complete birth list as input by checking containment in a listed facet. [Lean width criterion and local lower bounds](Lean/Incidence/FaceWidth.lean) · [Numerical budget to interface and higher-rank exclusion](Lean/Incidence/FaceWidthPort.lean). These formal results take a finite ground set and the stated hypotheses. For matching local constructions see [the width thresholds](#jump). The general comparison of optima, wiring and complexity reductions are written proofs.
 
+<a name="levels"></a>
+
+## One arc attains three promotion thresholds
+
+[中文推导](docs/FACE-LEVELS.md#result) · [Matrix](README.md#levels) · [Lean statements](Lean/Incidence/FaceThreeLevels.lean) · [Checks](scripts/check_face_series.py)
+
+Insert a missing record of size $p$ and cap faces at $s=p+3$. Put $d=r-p$, $q=s-r$. At level $k$ each retained $r$-face needs $k$ distinct $s$-faces whose every $r$-subset is retained. Use the greatest such set. The table gives the fewest new maximal faces, including short ones, permitting an old object to enter that set. Each cell is attainable with zero losses.
+
+| External subset requiring support | $(d,q,k)$ | 3-uniform hypercliques | Transitive tournaments | Ordinary cliques |
+|---|---|---:|---:|---:|
+| Each occurring pair | $(2,1,3)$ | 18 | 21 | 27 |
+| Each occurring point | $(1,2,9)$ | 21 | 21 | 27 |
+| Empty set | $(0,3,21)$ | 21 | 21 | 21 |
+
+The first and last columns also hold for unrestricted uniform hosts under [link width caps](#width) three and two respectively, provided the cap is at most $p$. The last applies to balanced cliques allowing one faction and simultaneous cliques with a previously absent edited pair by [filtering](docs/FACE-ANCHOR.md#cut). The directed edit adds one arc to a previously empty pair in an oriented graph. We compare external sizes, with physical witness size six in the first column and five in the other two.
+
+**Common reduction.** [Extraction](docs/FACE-BRANCH.md#local) yields a nonempty family $C$ of maximal triples in the link of the inserted record. Every occurring $d$-set lies in at least $k$ rows. Write $M=|C|$ and $n$ for the number of used points. The count of all births is at least $M$.
+
+### The width-three minimum
+
+Each four-set contains at most three rows. Otherwise width at most three would make the four-set feasible, violating the size cap. Counting extensions of triples by a point gives $M(n-3)\le3\binom n4$.
+
+For pair support three, let $H_x$ consist of pairs left after removing $x$ from rows through it. On its used vertices the minimum degree is at least three. If every $H_x$ has at least five vertices, every point lies in at least eight rows, so $3M\ge8n$. For $n=5,6$ the four-set bound gives $M\le7,15$ respectively, a contradiction. For $n\ge7$ this requires at least 19 rows.
+
+Otherwise some $H_x$ is complete on four vertices $U$. No triple of $U$ is feasible since adjoining $x$ would give a four-set with every triple feasible. Each of the six pairs in $U$ needs three rows, and no row covers two such pairs. Hence $M\ge18$. At equality every row consists of a pair from $U$ and one outside point. Each outside point gives a graph on $U$ of minimum degree three on its nonisolated vertices. It therefore uses all six pairs. There are exactly three outside points. Conversely choose two of four points and one of three independently. [Lean lower bound and construction](Lean/Incidence/FaceEighteenWidth.lean)
+
+For single-point support nine, we have $n\ge6$ and $3M\ge9n$. The four-set bound excludes six points, giving $M\ge21$. The tournament below realizes this using its transitive triples as the allowed triples. For empty-set support 21, the lower bound is immediate.
+
+### Why orientation costs three more births
+
+Filter the endpoints to get the external oriented graph. For general pair support $k\ge2$, call two points active neighbors if some row contains both. Let $P(x,y)$ be the possible third points in rows through $x,y$.
+
+**Middle vertex lemma.** In a row ordered $x\to y\to z$, the sets $P(x,y)$ and $P(y,z)$ are disjoint. A common point $t$ with $t\to y$ also precedes $z$ and can be inserted before $y$ in one of two positions. If $y\to t$, then $x\to t$ and it fits after $y$. Both violate maximality. Thus $y$ has at least $2k$ active neighbors, and $n\ge2k+1$. At equality every middle vertex is an active neighbor of every other point and each of the two consecutive pairs has exactly $k$ completions. Every active pair is consecutive in some row. Otherwise all its completions are in the middle, so two completions cannot have an arc between them, contradicting universality. [Lean proof](Lean/Incidence/FaceMiddle.lean)
+
+In $H_x$, at least $\lceil k/2\rceil$ neighbors of any one vertex lie on the same side of it in arc direction. They form an independent set in $H_x$. An edge between them would yield a transitive triangle after filtering at $x$ and a transitive four-set on restoring $x$. Any one of them needs $k$ neighbors outside that set. Thus $H_x$ uses at least $k+\lceil k/2\rceil$ vertices.
+
+For $k=3$ each $H_x$ has at least eight edges. If $n\ge8$ then $3M\ge64$. If $n=7$, the middle vertex lemma makes every $H_x$ cubic. It has at least five and at most six vertices, hence exactly six by parity. Each point lies in nine rows and $M=21$. [Lean from promotion](Lean/Incidence/FaceTwentyOne.lean)
+
+**Attainment and rigidity.** Take the [seven-point tournament used for directed Truss](Lean/Directed/Cohesive.lean), with $x\to y$ for differences $y-x$ in $\{1,2,4\}$ modulo seven. Each out-neighborhood is a cycle. Each arc has three transitive completions. Thus the 21 transitive triples are exactly the maximal faces and each vertex occurs nine times. [Kernel-checked certificate](Lean/Incidence/FacePaley.lean)
+
+At equality for pair support three, every pair among the seven points has an arc. No vertex can have four out-neighbors or four in-neighbors since any four vertices of a tournament contain a transitive triple. Fix a vertex. Its out- and in-neighbors form two cyclic triangles. Index the former cyclically as $x_0,x_1,x_2$. Each $x_i$ loses to exactly one in-neighbor $y_i$ and these pairs form a matching by regularity. The out-neighbors $x_{i+1},y_{i+1},y_{i+2}$ of $x_i$ must form a cycle, forcing $y_{i+2}\to y_{i+1}$ modulo three. This determines all arcs on used points up to isomorphism.
+
+### From the link to one physical insertion
+
+For ordinary cliques the first two rows follow from the exact minimum $c^{d+q}$ at $k=c^q$, $c=3$. The new [Lean proof](Lean/Incidence/FaceBand.lean) includes the lower bound $kc^d$ throughout $(c-1)c^{q-1}<k\le c^q$. In the [largest-frequency argument](docs/FACE-GROWTH.md#closed), choosing a point meeting the most rows gives a multiplier $a$ equal to its closed conflict neighborhood size and removes at least $a$ points. For $q$ successive choices the product bounds the number of rows. The discrete tangent inequality in [FaceMean](Lean/Incidence/FaceMean.lean) bounds this product by $(c-1)c^{q-1}$ if the sum is below $cq$. Thus fixing $d$ positions requires at least $cq$ remaining points. Iterating the [large neighborhood lemma](Lean/Incidence/FaceConflict.lean) first gives at least $c(d+q)$ points overall. Summing the inductive row bound over all single-point restrictions and dividing by $d+q$ proves the claim. For the last row take three complete multipartite classes of sizes 7, 3 and 1.
+
+Add $p$ independent parts and take one designated vertex per part as $E$. Allow their free combination with the external faces. For uniform inputs use records avoiding the forbidden subsets. For oriented inputs order these parts after the external graph with all cross arcs forward. Remove $E$ and restore it. Any old face inside a new one can be extended using an alternative to a missing designated vertex. No maximal face is lost. Births are exactly the external facets joined to $E$.
+
+Use parts of size three in the seven-point construction. The post-edit oriented graph has 13 vertices and $21+7\cdot6+9=72$ arcs. Releasing $q=1,2,3$ positions in a full face gives at least 3, 9 and 21 completions respectively by multiplication, so all full faces survive. Delete one designated point and $q-1$ external points from a full face to get an old object. Its full extension counts change from 2 to 3, 6 to 9 and 18 to 27 respectively. **One and the same arc insertion attains the three minima.** Use a third part of size three for the uniform realization. The [adjacent constructions](#swaps) use parts of size three as well. In the last ordinary cell use two added parts of size seven and retain one designated point and one point from the external part of size seven. Its count rises from 18 to 21.
+
+The [static, one-step, parallel and conditional online results](docs/FACE-LEVELS.md#host) follow separately for each fixed cell by the [uniform](docs/FACE-WIDTH.md#cost) and [directed](docs/FACE-ANCHOR.md#host) reductions. Below the minimum, promotion is impossible. At equality with zero losses, static membership and one-step designated or global promotion are P-complete even allowing the old table and birth list for the step. Uniform NC decomposition implies P = NC. Under [OMv](docs/ONLINE.md#time), per-update reporting excludes amortized $O(N^{1/2-\varepsilon})$ for fixed $\varepsilon>0$, counting vertices and physical records, even timing only histories where old target labels stay frozen.
+
+### Improved directed rates and larger gaps
+
+For $q=1$, set $a=\lfloor k/2\rfloor$, $b=\lceil k/2\rceil$ and $I(k)=k^k[2(k+a)]^a[2(k+b)]^b$. Then $\beta_{m-1}\ge (I(k)^{1/(2k)}/2)^m$. In the [exchange proof](#swaps), the product on a ridge with $h$ choices split into parity classes $i,j$ is at least $h^h[2(h+i)]^i[2(h+j)]^j$. For $h=k$ strict convexity of $x\log(k+x)$ gives its minimum at the two closest integers. When $h>k$, the old geometric mean bound $3h^2$ already dominates $I(k)^{1/k}$ because $2k(k+b)\le3(k+1)^2$. Repeating the product argument yields $I(k)^m\le(2^m M)^{2k}$. This strictly improves the lower rate for every odd $k$ and preserves the even case. [Integer inequality](Lean/Incidence/FaceInteger.lean) · [Ridge grouping](Lean/Incidence/FaceRidge.lean) · [Promotion](Lean/Incidence/FaceDirectedRate.lean)
+
+For general $m=d+q$, put $S(m)=21^{\lfloor m/3\rfloor}3^{m\bmod 3}$. When $k\le S(q)$, the directed minimum is at most $S(m)$. Order seven-point blocks with all cross arcs forward and fill leftover positions by independent parts of size three. Releasing 0, 1, 2 or 3 positions in one block gives 1, 3, 9 or 21 choices. Since $21\le3^3$, $S(i+j)\le S(i)S(j)$, so every occurring $d$-set has at least $S(q)$ completions. [Formal composition](Lean/Incidence/FaceSeries.lean) · [Transfer](docs/FACE-ANCHOR.md#host)
+
+For $q=1,k=3$ this places the [limiting rate](#swaps) between $\sqrt[6]{21600}/2$ and $\sqrt[3]{21}$, improving both ends of the previous interval. At $m=6$ the upper bound drops from 512 to 441. For every gap, $2^q<k\le S(q)$ gives exponential separation from ordinary cliques, whose [eventual growth rate](#growth) is three.
+
+**Scope.** Lean covers the local bounds and constructions and the directed lower bounds from promotion. Rigidity, physical host assembly, limits and complexity reductions have written proofs. [Independent checks](scripts/check_face_series.py) enumerate 2,640 labelled regular tournaments of order seven, verify the 240 surviving labellings form one orbit, and reconstruct all nine edits plus the two-block case. Exact directed rates for odd support remain open.
+
 <a name="swaps"></a>
 
 ## Adjacent ranks separate three input models exponentially

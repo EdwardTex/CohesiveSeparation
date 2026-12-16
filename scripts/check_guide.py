@@ -65,6 +65,14 @@ def check(path):
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
         require({f'Lean/Incidence/Face{name}.lean' for name in
+                 ('EighteenWidth', 'Band', 'Middle', 'TwentyOne', 'Paley',
+                  'Integer', 'Series', 'ThreeLevels')} <= evidence
+                and {f'docs/FACE-LEVELS.md#{section}' for section in
+                     ('middle', 'uniform', 'host', 'audit')} <= evidence
+                and {'#levels', 'THEOREMS.md#levels', 'docs/FACE-LEVELS.md#result',
+                     'docs/FACE-LEVELS.md#rate', 'scripts/check_face_series.py'} <= set(all_links),
+                f'{path} missing three-rank thresholds or directed product bounds')
+        require({f'Lean/Incidence/Face{name}.lean' for name in
                  ('Mean', 'Weight', 'Returns', 'Volume', 'Swaps', 'Complete', 'Layers',
                   'Slot', 'Route', 'Charge', 'Double', 'Reveal', 'Order', 'Ridge', 'DirectedRate')}
                 <= evidence

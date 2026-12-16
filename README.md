@@ -28,13 +28,35 @@
 - **Transfer a computation.** Even with cycles and duplicate witnesses, [membership in an explicit monotone system](THEOREMS.md#universal) reduces to one four-part Truss update with one maximal birth and zero losses. At bounded thresholds, size is linear in the explicit support table. Constructing that table from raw records has a separate cost.
 - **Compare output changes.** Follow two witnesses through a shared object to see which replacements are possible. The [exchange theorem](#swaps) counts them for adjacent ranks. To transfer a complexity bound, we also [realize the witnesses and the update in the target model](docs/FACE-SWAPS.md#cost).
 
-[First promotion](#births) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
+[First promotion](#births) · [Three thresholds](#levels) · [Exchange theorem](#swaps) · [Conflict width](#period) · [Growth](#growth) · [Point support](#balance) · [Arity transfer](#width) · [Packing](#packing) · [Width thresholds](#jump) · [Support four](#four) · [Support three](#three) · [Model separation](#anchor) · [Edit degree](#rank-cap) · [Net changes](#net-route)
 
 <a name="births"></a>
 
 ### How many maximal cliques must appear before an old object can survive?
 
 **First promotion model.** Insert one record of size $p$. Faces have size at most $s$. Each surviving $r$-face needs at least $k$ surviving $s$-faces. Let $\beta$ count the fewest maximal births permitting an old object to enter level $k$, including short maximal faces. Write $\beta_d$ when varying $d$. Fix $2\le p\le r<s,\ k\ge2$ and set $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$.
+
+<a name="levels"></a>
+
+**Our theorem · One arc attains three exact thresholds.** Fix $s=p+3$. Each new witness has three points outside the inserted record. As the object rank falls, the same triples must support pairs, then single points, then just the empty set. These are the minimum numbers of new maximal faces.
+
+| Required external support | $(d,q,k)$ | 3-uniform hypercliques | Transitive tournaments | Ordinary cliques |
+|---|---|---:|---:|---:|
+| [Each pair](docs/FACE-LEVELS.md#middle) | $(2,1,3)$ | 18 | **21** | 27 |
+| [Each point](docs/FACE-LEVELS.md#uniform) | $(1,2,9)$ | 21 | **21** | 27 |
+| [Empty set](docs/FACE-LEVELS.md#host) | $(0,3,21)$ | 21 | **21** | 21 |
+
+A single arc insertion on 13 vertices reaches all three directed minima with zero losses. For pair support three, the optimal tournament on used points is unique up to relabelling. The 18-birth uniform optimum selects two of four points and one of three. [Proof](THEOREMS.md#levels) · [中文证明](docs/FACE-LEVELS.md#result) · [Lean](Lean/Incidence/FaceThreeLevels.lean) · [All nine edits](scripts/check_face_series.py)
+
+**How do these counts translate into complexity?** The table measures output changes. Below the minimum, no old object can enter the surviving set. At the minimum with zero losses, the following results hold separately for each cell. The three directed minima share one example, while the hardness proofs use separate reductions.
+
+| Task | Result for fixed parameters in each cell |
+|---|---|
+| [Static membership](docs/FACE-BRANCH.md#cost) | Deciding whether a given object belongs to the largest surviving set is P-complete. |
+| [Dynamic promotion](docs/FACE-LEVELS.md#host) | One-step promotion of a given old object is P-complete even with the old table and the full birth list. [Online reporting](docs/ONLINE.md#time) also has an OMv-conditional lower bound. |
+| [Parallel decomposition](docs/FACE-BRANCH.md#cost) | A uniform NC algorithm for all labels would imply P = NC. |
+
+**Beyond three points.** Write $S(q)=21^{\lfloor q/3\rfloor}3^{q\bmod 3}$. For every gap and $2^q<k\le S(q)$, the ratio of the ordinary minimum to the directed minimum grows exponentially with $d$. At $q=1,k=3$ we narrow the directed growth rate to **$\sqrt[6]{21600}/2$ through $\sqrt[3]{21}$**. Its exact value remains open. [Proof and scope](docs/FACE-LEVELS.md#rate)
 
 <a name="swaps"></a>
 
@@ -324,6 +346,9 @@ For ordinary graphs this gives $T=\min(D+2,2d+2)$. The two terms distinguish **w
 | **Online separation.** With two covering vertices and at most two triangles per edge, zero losses allow logarithmic time. With one loss and only level two frozen, the level-two flag has a conditional square-root barrier. | [Model and algorithms](docs/HUB-ONLINE.md#table) · [Sampling reduction](docs/HUB-ONLINE.md#lower) · [Exhaustive tests](scripts/check_hub_boundary.py) |
 | **One arc insertion.** Directed Truss flags are P-complete at every fixed positive threshold pair. Negative instances freeze all old labels including zero coordinates. | [Orientation and padding](docs/HUB-TRANSFER.md#directed) · [Lean orientation lemmas](Lean/Peeling/HubOrientation.lean) · [Graph tests](scripts/check_hub_truss.py) · [Higher thresholds](scripts/check_hub_direction.py) |
 | **Multiple demands and distinct keys.** A boundary theorem for mixed edits and a reduction that preserves cycles. | [Boundary proof](docs/KEYED.md#boundary) · [Reduction](docs/KEYED.md#compiler) · [Lean for the boundary and guard](Lean/Incidence/Keyed.lean) · [Tests](scripts/check_keyed.py) |
+| **Width two and three.** Exact powers for ordinary cliques and the 18-birth minimum. | [FaceEighteenWidth](Lean/Incidence/FaceEighteenWidth.lean) · [FaceBand](Lean/Incidence/FaceBand.lean) · [Proof](docs/FACE-LEVELS.md#uniform) |
+| **Middle vertex lemma.** From an arc insertion to 21 births and a matching local tournament. | [FaceMiddle](Lean/Incidence/FaceMiddle.lean) · [FaceTwentyOne](Lean/Incidence/FaceTwentyOne.lean) · [FacePaley](Lean/Incidence/FacePaley.lean) · [Proof](docs/FACE-LEVELS.md#middle) |
+| **Directed growth.** Integral parity bound, ordered products and the three local profiles. | [FaceInteger](Lean/Incidence/FaceInteger.lean) · [FaceSeries](Lean/Incidence/FaceSeries.lean) · [FaceThreeLevels](Lean/Incidence/FaceThreeLevels.lean) · [Proof](docs/FACE-LEVELS.md#audit) |
 | **Exchange counting.** Lower bound from an old promotion. | [FaceMean](Lean/Incidence/FaceMean.lean) · [FaceWeight](Lean/Incidence/FaceWeight.lean) · [FaceReturns](Lean/Incidence/FaceReturns.lean) · [FaceVolume](Lean/Incidence/FaceVolume.lean) · [FaceSwaps](Lean/Incidence/FaceSwaps.lean) · [Proof](docs/FACE-SWAPS.md#lower) |
 | **Local construction.** All gaps and exact multiples. | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceLayers](Lean/Incidence/FaceLayers.lean) · [Proof](docs/FACE-SWAPS.md#build) |
 | **Directed exchanges.** Count sources after fixing points. | [FaceRoute](Lean/Incidence/FaceRoute.lean) · [FaceCharge](Lean/Incidence/FaceCharge.lean) · [FaceDouble](Lean/Incidence/FaceDouble.lean) · [FaceReveal](Lean/Incidence/FaceReveal.lean) · [Proof](docs/FACE-SWAPS.md#directed) |
@@ -456,6 +481,7 @@ With [elan](https://github.com/leanprover/elan), Bash and Python 3, run from the
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
 python3 -B scripts/check_face_growth.py
@@ -495,7 +521,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [295 modules](lakefile.toml) · [1460 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [303 modules](lakefile.toml) · [1535 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

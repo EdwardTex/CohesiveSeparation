@@ -28,13 +28,35 @@
 - **怎样搬运计算？** 即使有循环依赖和重复见证，[显式单调支撑系统的成员判定](THEOREMS.md#universal)也能归约到四部图的一次 Truss 更新，只新生一个极大团，零失效。固定有界阈值时，规模对显式支撑表线性。从原始记录生成这张表的代价另计。
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
-[首次晋升](#births) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+[首次晋升](#births) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
 
 <a name="births"></a>
 
 ### 多少个极大团新生，才能改变一个旧对象的存活状态？
 
 **首次晋升模型。** 插入一条 $p$ 元记录，最大面大小至多 $s$。一个 $r$ 面要有至少 $k$ 个存活的 $s$ 面提供支撑。令 $\beta$ 为首次可能让旧对象进入第 $k$ 层所需的最少新生极大面数，短面也计。随 $d$ 变化时记为 $\beta_d$。固定 $2\le p\le r<s,\ k\ge2$，设 $d=r-p,\ q=s-r,\ h=\lceil\log_2 k\rceil$。
+
+<a name="levels"></a>
+
+**原创定理 · 一次补弧同时达到三个精确门槛。** 固定 $s=p+3$，每个新见证在插入记录之外还有三个点。随着对象阶下降，同一批三元组要支撑的外部子集从点对变成单点，最后只剩空集。下表给出最少新生极大面数。
+
+| 需要支撑的外部子集 | $(d,q,k)$ | 三均匀超团 | 传递锦标赛 | 普通团 |
+|---|---|---:|---:|---:|
+| [每个出现的点对](docs/FACE-LEVELS.md#middle) | $(2,1,3)$ | 18 | **21** | 27 |
+| [每个出现的单点](docs/FACE-LEVELS.md#uniform) | $(1,2,9)$ | 21 | **21** | 27 |
+| [空集](docs/FACE-LEVELS.md#host) | $(0,3,21)$ | 21 | **21** | 21 |
+
+在 13 个点上补一条弧，能同时达到定向列的三个门槛，且零失效。点对支撑三时，最优外部锦标赛在用过的点上同构唯一。三均匀超图达到 18 的结构是四点取二、三点取一。[English proof](THEOREMS.md#levels) · [中文证明](docs/FACE-LEVELS.md#result) · [Lean](Lean/Incidence/FaceThreeLevels.lean) · [九格实体插入](scripts/check_face_series.py)
+
+**怎样从新生数读出复杂度？** 表中数字按输出变化计。低于门槛，旧对象一定无法晋升。达到门槛且零失效时，下面的归约对九格分别成立。三个有向门槛共用一个取等实例，困难性证明则逐格进行。
+
+| 任务 | 固定该格参数后能证明什么？ |
+|---|---|
+| [静态成员判定](docs/FACE-BRANCH.md#cost) | 给定对象是否在最大存活集中，是 P 完全问题。 |
+| [动态晋升判定](docs/FACE-LEVELS.md#host) | 即使提供旧表和全部新生面，判断指定旧对象是否在一步后晋升仍是 P 完全问题。[在线报告](docs/ONLINE.md#time)另有 OMv 条件下界。 |
+| [并行分解](docs/FACE-BRANCH.md#cost) | 若能用一致 NC 算法求出全部层号，则 P = NC。 |
+
+**推广到更多外点。** 令 $S(q)=21^{\lfloor q/3\rfloor}3^{q\bmod 3}$。每个阶差下，只要 $2^q<k\le S(q)$，普通团与传递锦标赛的门槛之比就随 $d$ 指数增长。在 $q=1,k=3$ 时，定向增长率的范围收紧到 **$\sqrt[6]{21600}/2$ 至 $\sqrt[3]{21}$**，精确值仍待求。[增长率推导与适用条件](docs/FACE-LEVELS.md#rate)
 
 <a name="swaps"></a>
 
@@ -324,6 +346,9 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | **在线分界。** 两点覆盖、每边至多两个三角形时，零失效支持对数时间。允许失效一团且只保证第二层冻结时，第二层变化位有 OMv 条件平方根下界。 | [模型与上界](docs/HUB-ONLINE.md#table) · [采样下界](docs/HUB-ONLINE.md#lower) · [穷举](scripts/check_hub_boundary.py) |
 | **单弧更新。** 任意固定正阈值对的有向 Truss 变化位 P 完全，负例可冻结含零坐标的全部旧标签。 | [方向与填充](docs/HUB-TRANSFER.md#directed) · [Lean 方向引理](Lean/Peeling/HubOrientation.lean) · [实体图](scripts/check_hub_truss.py) · [高阈值测试](scripts/check_hub_direction.py) |
 | **多项需求、按键计数。** 混合编辑的接口定理和带循环的统一归约。 | [接口与证明](docs/KEYED.md#boundary) · [归约](docs/KEYED.md#compiler) · [Lean 接口与根控制](Lean/Incidence/Keyed.lean) · [回归](scripts/check_keyed.py) |
+| **宽度二与三。** 普通团的完全幂公式和三均匀超团的 18 新生下界。 | [FaceEighteenWidth](Lean/Incidence/FaceEighteenWidth.lean) · [FaceBand](Lean/Incidence/FaceBand.lean) · [证明](docs/FACE-LEVELS.md#uniform) |
+| **中点引理。** 从补弧晋升到 21 新生下界及匹配的局部锦标赛。 | [FaceMiddle](Lean/Incidence/FaceMiddle.lean) · [FaceTwentyOne](Lean/Incidence/FaceTwentyOne.lean) · [FacePaley](Lean/Incidence/FacePaley.lean) · [证明](docs/FACE-LEVELS.md#middle) |
+| **定向增长率。** 整数奇偶下界、有序乘积与三个支撑条件。 | [FaceInteger](Lean/Incidence/FaceInteger.lean) · [FaceSeries](Lean/Incidence/FaceSeries.lean) · [FaceThreeLevels](Lean/Incidence/FaceThreeLevels.lean) · [证明](docs/FACE-LEVELS.md#audit) |
 | **替换计数。** 从旧对象晋升到乘积下界。 | [FaceMean](Lean/Incidence/FaceMean.lean) · [FaceWeight](Lean/Incidence/FaceWeight.lean) · [FaceReturns](Lean/Incidence/FaceReturns.lean) · [FaceVolume](Lean/Incidence/FaceVolume.lean) · [FaceSwaps](Lean/Incidence/FaceSwaps.lean) · [证明](docs/FACE-SWAPS.md#lower) |
 | **局部构造。** 任意阶差及整除时的精确值。 | [FaceComplete](Lean/Incidence/FaceComplete.lean) · [FaceLayers](Lean/Incidence/FaceLayers.lean) · [证明](docs/FACE-SWAPS.md#build) |
 | **定向替换。** 固定点后重算来源。 | [FaceRoute](Lean/Incidence/FaceRoute.lean) · [FaceCharge](Lean/Incidence/FaceCharge.lean) · [FaceDouble](Lean/Incidence/FaceDouble.lean) · [FaceReveal](Lean/Incidence/FaceReveal.lean) · [证明](docs/FACE-SWAPS.md#directed) |
@@ -456,6 +481,7 @@ PDF 还涵盖二部图编辑和有向图七层构造。更广的复杂度分类�
 ```sh
 bash scripts/check.sh
 python3 -B scripts/check_guide.py
+python3 -B scripts/check_face_series.py
 python3 -B scripts/check_face_swaps.py
 python3 -B scripts/check_face_period.py
 python3 -B scripts/check_face_growth.py
@@ -495,7 +521,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [295 个模块](lakefile.toml) · [1460 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [303 个模块](lakefile.toml) · [1535 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

@@ -57,6 +57,8 @@ $$X\text{ 成面}\quad\Longleftrightarrow\quad X\setminus A\in F.$$
 | $d=1,\ m=q+1,\ n=\min\{j:\binom{j-1}q\ge k\},\ w\ge m+1$ | $\lceil nk/m\rceil$ | [平衡构造](FACE-BALANCE.md#exchange) · [两点余量的宽度分界](FACE-BALANCE.md#two) |
 | $w=3,\ k=R_3(q),\ q$ 为奇数或 $d\ge q+6$ | $R_3(d+q)$，其中 $R_3(n)=3^{\lfloor n/2\rfloor}(1+n\bmod 2)$ | [奇偶增长](FACE-PERIOD.md#result) |
 | $w=2,\ q=2,\ k=5$ | $5\cdot3^d$ | [普通图五圈](FACE-GROWTH.md#closed) |
+| $w=2,\ k=c^q,\ c\ge2$ | $c^{d+q}$ | [全阶乘积](FACE-GROWTH.md#closed) · [Lean](../Lean/Incidence/FaceBand.lean) |
+| $w=3,\ d+q=3,\ (d,k)=(2,3),(1,9),(0,21)$ | 依次为 18、21、21 | [三行定理](FACE-LEVELS.md#result) |
 | $q=1,\ b=w-1,\ b\mid d+1$ | $\binom{k+b-1}{b}^{(d+1)/b}$ | [替换下界](FACE-SWAPS.md#lower) · [分组刻画](FACE-SWAPS.md#rigid) |
 | $q=1,d\ge1,w\ge d+2$ | $\binom{d+k}{d+1}$ | [每阶计数与刚性](FACE-PACKING.md#rigid) |
 | $m=d+q,\ w\ge m+1,\ K=\binom{q+a}q,\ \binom{q+a-1}q<k\le K,\ (a+1)(K-k)\le K$ | $\binom{m+a}m-P$，$P$ 为重数 $K-k$ 的最大填充数 | [压缩定理](FACE-PACKING.md#packing) |

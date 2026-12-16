@@ -1,4 +1,5 @@
 import FaceOrder
+import FaceInteger
 namespace FaceRidge
 open DeltaFamily FaceCount FaceProduct Cone FaceMean FaceWeight
 open FaceMass (sum many)
@@ -73,12 +74,16 @@ noncomputable def baseCost (D : List V) (Ω : List (SetOf V)) (G : V → V → P
     (A W : SetOf V) :=
   num Ω (rows C A) * (2*(num Ω (rows C A)+num Ω (group D G C A W)))
 
-theorem perRidge (s : Site D Ω C G m k) (A : SetOf V) :
-    mul Ω (term C (fun _ _ => 3*k*k) A) ≤ mul Ω (term C (baseCost D Ω G C) A) := by
+def minimum (k u t : Nat) :=
+  ∀ a b n, n=a+b → 0 < n → k ≤ n →
+    u ^ n ≤ (n^n * ((2*(n+a))^a * (2*(n+b))^b))^t
+
+theorem byClass (s : Site D Ω C G m k) {u t : Nat} (low : minimum k u t) (A : SetOf V) :
+    mul Ω (term C (fun _ _ => u) A) ≤ (mul Ω (term C (baseCost D Ω G C) A))^t := by
   by_cases t : ∃ W, incident C A W
   case neg =>
     have e (W) : ¬incident C A W := fun i => t ⟨W,i⟩
-    apply order; intro W; simp [term,e]
+    rw [←power]; apply order; intro W; simp [term,e]
   obtain ⟨W,t⟩ := t
   have eq := incidences s t
   let f : Family V := fun T => rows C A T ∧ side D G A T
@@ -100,13 +105,25 @@ theorem perRidge (s : Site D Ω C G m k) (A : SetOf V) :
         funext U; by_cases v : rows C A U <;> simp [group,z,rest,f,j,v]
       simp [term,eq,i,baseCost,g,z,rest,f,j,n]
     simp [term,eq,i,f,z,rest]
-  have val' : term C (fun _ _ => 3*k*k) A=(fun T => if rows C A T then 3*k*k else 1) := by
+  have val' : term C (fun _ _ => u) A=(fun T => if rows C A T then u else 1) := by
     funext T; simp [term,eq]
   have pp (c : Nat) : (mul Ω fun T => if f T then c else 1) = c ^ num Ω f := by
     rw [←pick]; congr 1; funext T; by_cases r : f T <;> simp only [r,if_true,if_false]
   rw [val',pick,funext val,times,times,pick,pp,pick]
-  change (3*k*k)^n ≤ n^n * _
+  exact low _ _ n l pos le
+
+theorem basic (k : Nat) : minimum k (3*k*k) 1 := by
+  intro a b n l pos le
+  rw [Nat.pow_one]
   apply Nat.le_trans (Nat.pow_le_pow_left (Nat.mul_le_mul (Nat.mul_le_mul_left 3 le) le) _)
   rw [Nat.mul_comm _ n,Nat.mul_pow]
   exact Nat.mul_le_mul_left _ (FaceRoute.sides _ _ n l pos)
+
+
+theorem perRidge (s : Site D Ω C G m k) (A : SetOf V) :
+    mul Ω (term C (fun _ _ => 3*k*k) A) ≤ mul Ω (term C (baseCost D Ω G C) A) := by
+  simpa only [Nat.pow_one] using byClass s (basic k) A
+
+theorem integer (k : Nat) : minimum k (FaceInteger.price k) k :=
+  fun a b n => FaceInteger.sides a b n k
 end FaceRidge

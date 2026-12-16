@@ -32,6 +32,7 @@ done
 | Sharp thresholds · 三条分界 | [SHARP](../docs/SHARP.md) · [ATTAIN](../docs/ATTAIN.md) | [闭星、反馈与固定秩实现](check_color_star.py) |
 | Physical hosts and online simulation · 实体图与在线归约 | [MATRIX](../docs/MATRIX.md) · [ONLINE](../docs/ONLINE.md) · [WORDRAM](../docs/WORDRAM.md) | [caps](check_caps.py) · [online](check_online.py) · [machine](check_word.lean) |
 | Bipartite · 二部 | [BIPARTITE](../docs/BIPARTITE.md) · [BISTREAM](../docs/BISTREAM.md) | [boundary](check_biboundary.py) · [gates](check_bipartite.py) · [level 1](check_bione.py) · [level 2](check_bitruss_stream.py) |
+| Three ranks · 三个对象阶 | [Middle vertex](../docs/FACE-LEVELS.md#middle) · [Growth](../docs/FACE-LEVELS.md#rate) | [Check the regular tournaments, all nine cells and two ordered blocks](check_face_series.py) |
 | Adjacent ranks · 相邻阶替换 | [Equality](../docs/FACE-SWAPS.md#rigid) · [Orientation](../docs/FACE-SWAPS.md#directed) | [Recover groups, enumerate five-point orientations and reconstruct three edits](check_face_swaps.py) |
 | Growth by width · 宽度与增长率 | [Odd depth](../docs/FACE-PERIOD.md#induction) · [Models](../docs/FACE-PERIOD.md#cost) | [Enumerate links, compare block capacities and reconstruct both edits](check_face_period.py) |
 | Ordinary graph growth and balancing · 普通图增长与单点平衡 | [Groups](../docs/FACE-GROWTH.md#groups) · [Exchange](../docs/FACE-BALANCE.md#exchange) | [Enumerate conflicts, test rank extensions and reconstruct two graph edits](check_face_growth.py) |

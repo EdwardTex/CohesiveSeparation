@@ -8,6 +8,8 @@ The [manuscript](../paper/main.pdf) establishes a separation between label chang
 
 | Question · 问题 | First argument · 起点 | Extensions · 延伸 |
 |---|---|---|
+| One arc, three ranks · 一条弧如何同时达到三个门槛？ | [宽度三的计数](FACE-LEVELS.md#uniform) · [中点引理](FACE-LEVELS.md#middle) | [有序乘积](FACE-LEVELS.md#rate) · [English](../THEOREMS.md#levels) |
+| Why do equal widths separate? 同宽度为何指数分离？ | [替换下界](FACE-SWAPS.md#lower) · [取等结构](FACE-SWAPS.md#rigid) | [方向限制](FACE-SWAPS.md#directed) · [English](../THEOREMS.md#swaps) |
 | Must ordinary graphs stabilize? 普通图何时也有固定增长倍数？ | [冲突组](FACE-GROWTH.md#groups) · [有限优化](FACE-GROWTH.md#kernel) | [阶差二](FACE-GROWTH.md#two) · [English](../THEOREMS.md#growth) |
 | What if $d=1$? 单点支撑需要多少行？ | [交换](FACE-BALANCE.md#exchange) · [一般宽度下界](FACE-BALANCE.md#width) | [取等条件](FACE-BALANCE.md#two) · [English](../THEOREMS.md#balance) |
 | Does width alone suffice? 宽度相同为何仍会分开？ | [支撑四跨图型表](FACE-FOUR.md#result) · [方向障碍](FACE-FOUR.md#gap) | [七点锦标赛](FACE-FOUR.md#seven) · [English](../THEOREMS.md#four) |
