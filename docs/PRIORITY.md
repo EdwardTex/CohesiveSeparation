@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至单位门槛的秩分界与指定目标归约。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至全局晋升、零变化历史和线性间隙。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -444,11 +444,26 @@ The closest dynamic predecessor already gives circuit reductions, lower bounds a
 
 **Search limits.** 补查 hypergraph truss hyper-triangle simplex joint peeling、hyperedge intersection support maintenance、multidimensional k-truss AND、multiplex core percolation、interdependent hypergraphs peeling P-complete、dynamic truss OMv。复核上述定义、复杂度命题和仓库已有推论，未定位到同一承诺下的秩界。耦合核、关系一致性、其他名称下的受限更新仍需排查。此处的首创性判断是限域核查结果。
 
+<a name="quiet"></a>
+
+## 28. 单位门槛下从全程零变化到线性晋升
+
+**候选贡献。** [首个成功步定理](QUIET.md#result)将旧表、受限新生面、单独冻结、单位门槛、全程零变化和三种输出放在同一归约中。区分零和线性多条晋升是直接放大推论。只把这些限制同时成立的归约列作候选。
+
+| 已有部分与原文位置 | 需要另证的差别 |
+|---|---|
+| [Qin 等定义 1](https://www.vldb.org/pvldb/vol18/p2185-qin.pdf#page=2)按超边交集定义三角形。[Wang 等定义 4](https://qiangshenghua.github.io/papers/cocoon24full.pdf#page=4)在顶点对上同时要求内、外支撑。 | [端口](QUIET.md#site)在超边上用单纯形与无公共点三角形，要求两者同时存活。多需求的定义与各个见证均已有来源。 |
+| [Couto 与 Fernandes 定理 21 及证明](https://arxiv.org/pdf/2509.13584#page=37)已有普通图全 Truss 层号增量维护的 OMv 非有界性。回接输出使电路值为零时每步只改变常数条边的层号。 | 反馈和全负历史的思路已有先例。[三面端口](QUIET.md#contact)及[直连读取门](QUIET.md#compiler)使整个联合成员集在负例中完全不动。普通图的全层号与这里的超图联合位是不同的维护对象。 |
+| 本仓库的[带键系统](KEYED.md#compiler)已有负例冻结，[高门槛联合剥离](BLEND.md#backup)已有全局判定，[单位端口](RANK-SWITCH.md#scope)只传指定目标。 | [分阶冻结](QUIET.md#freeze)配合三点相交同时实现单位门槛和全局读数。七至九阶有有限证书，六阶的全部面承诺无法照搬。[审计界限](QUIET.md#scope) |
+| [Henzinger 等定理 2.7](https://arxiv.org/pdf/1511.06773#page=14)与[奇偶下界](https://johanhastad.se/largesmalldepth.pdf#page=2) | [复杂度推论](QUIET.md#cost)继承下界工具。复制根输出、零与线性间隙、旧晋升必用新记录均不另报首创。 |
+
+**Search limits.** 复搜 dynamic hypergraph truss maintenance bounded P-completeness、incremental truss unboundedness OMv、hyper-triangle hyperedge insertion maintenance、peeling support collective changes，并复读上述定义和定理 21 的反馈证明。尚未在这些来源中定位到同一冻结和零变化组合。其他输出敏感动态图下界，以及用不同术语表达的多层超图更新仍需继续核查。
+
 <a name="process"></a>
 
-## 28. 复查记录与下一轮
+## 29. 复查记录与下一轮
 
-**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
+**与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
 本轮通过公开网页检索，跟读 arXiv、PVLDB、作者稿和会议原文中的上述定义、命题和证明。主要检索式包括 `"truss" "Couto" "core" maintenance lower bounds`、`"truss" "P-complete"`、`"truss" "graph twins"`、`temporal truss support distinct third vertices`、`FirmTruss multilayer support`、`Efficient FirmTruss Maintenance dynamic multilayer graphs`、`dynamic conjunctive queries static relations OMv`、`maximal cliques maximum change insertion Moon Moser`、`"Two Edges Suffice" maximal cliques truss`。检索时间为上列日期，未对所有会议、非英语全文、引文网络和付费数据库作穷尽检查。Liu 等的 ADMA 2026 工作只核到摘要。Zhang–Yu 的 [SIGMOD 2019 论文记录](https://dbgroup.se.cuhk.edu.hk/node/177)也列为进一步全文复核项。不能用摘要或二手引文判定定理等价。
 

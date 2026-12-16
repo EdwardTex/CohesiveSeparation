@@ -136,7 +136,7 @@ def peel(records, cofaces, pairs, threshold, fixed):
             return live
         live = nxt
 
-def compile_gates(demands, links, switches):
+def compile_gates(demands, links, switches, *, direct=False):
     """Turn the shared keyed compiler's OR/AND gates into bounded-degree ports."""
     children = [[] for _ in demands]
     for x, y in links:
@@ -158,9 +158,15 @@ def compile_gates(demands, links, switches):
                     acc = u
                 sons = [acc, sons[-1]]
             lines.extend((i, 0, y) for y in sons)
-    for x in switches:
-        controlled.append(len(lines))
-        lines.append((x, 1, switches[0]))
+    if direct:
+        # QuietHost binds private terminals directly to port zero. The
+        # other request must remain separate so that no suffix reads alone.
+        readers = set(switches)
+        lines = [(x, 1 if x in readers else j, y) for x, j, y in lines]
+    else:
+        for x in switches:
+            controlled.append(len(lines))
+            lines.append((x, 1, switches[0]))
 
     # Bound references by chaining private copies, each with one user.
     last = {}
@@ -174,4 +180,4 @@ def compile_gates(demands, links, switches):
         else:
             last[y] = y
     gates, arcs, middle = subdivisions(free, lines)
-    return gates, arcs, [middle[i] for i in controlled]
+    return gates, arcs, list(switches) if direct else [middle[i] for i in controlled]

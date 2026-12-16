@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Global promotions · 全局晋升 | [QuietJoin](Incidence/QuietJoin.lean) · [QuietCut](Incidence/QuietCut.lean) · [QuietFlow](Incidence/QuietFlow.lean) · [QuietHit](Incidence/QuietHit.lean) · [QuietFreeze](Incidence/QuietFreeze.lean) | [三面支付、反馈与多轮冻结](../docs/QUIET.md#scope) |
 | Frozen unit thresholds · 冻结与秩界 | [RelayJoin](Incidence/RelayJoin.lean) · [RelayBudget](Incidence/RelayBudget.lean) · [RelaySwitch](Incidence/RelaySwitch.lean) · [RelayFreeze](Incidence/RelayFreeze.lean) | [漏点、端口与冻结判据](../docs/RANK-SWITCH.md#scope) |
 | Joint peeling · 联合剥离 | [BlendUnit](Incidence/BlendUnit.lean) · [BlendCover](Incidence/BlendCover.lean) · [BlendPairs](Incidence/BlendPairs.lean) · [BlendFlow](Incidence/BlendFlow.lean) · [BlendFeedback](Incidence/BlendFeedback.lean) · [BlendScale](Incidence/BlendScale.lean) · [BlendFreeze](Incidence/BlendFreeze.lean) | [旧单纯形替换、接线与冻结](../docs/BLEND.md#scope) |
 | Batched updates · 分批更新 | [BatchBox](Incidence/BatchBox.lean) · [BatchWeight](Incidence/BatchWeight.lean) · [BatchTriangle](Incidence/BatchTriangle.lean) · [BatchProduct](Incidence/BatchProduct.lean) · [BatchCost](Incidence/BatchCost.lean) | [行分解、解码、等差投影、转置与预算](../docs/TENSOR-BATCH.md#scope) |

@@ -85,6 +85,11 @@ import StarCache
 import StarTrace
 import StarLayers
 import WindowBits
+import QuietJoin
+import QuietCut
+import QuietFlow
+import QuietFreeze
+import QuietHit
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -2874,6 +2879,29 @@ import SilentBitruss
 #print axioms WindowBits.block
 #print axioms WindowBits.pivot
 #print axioms WindowBits.fixed
+
+#print axioms QuietJoin.rotate
+#print axioms QuietJoin.swap
+#print axioms QuietJoin.triangle
+#print axioms QuietJoin.side
+#print axioms QuietJoin.join
+
+#print axioms QuietCut.blocked
+#print axioms QuietCut.exclude
+#print axioms QuietCut.necessary
+
+#print axioms QuietFlow.project
+#print axioms QuietFlow.extend
+#print axioms QuietFlow.reaches
+#print axioms QuietFlow.global
+#print axioms QuietFlow.enabledRoot
+
+#print axioms QuietFreeze.blocked
+#print axioms QuietFreeze.unchanged
+
+#print axioms QuietHit.usesEdit
+#print axioms QuietHit.first
+#print axioms QuietHit.gap
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

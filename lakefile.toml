@@ -48,6 +48,11 @@ defaultTargets = [
   "StarTrace",
   "StarLayers",
   "WindowBits",
+  "QuietJoin",
+  "QuietCut",
+  "QuietFlow",
+  "QuietFreeze",
+  "QuietHit",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -1760,6 +1765,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "WindowBits"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuietJoin"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuietCut"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuietFlow"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuietFreeze"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "QuietHit"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]
