@@ -1,5 +1,7 @@
 # 三元兼容表何时能表达方向
 
+[选择性支撑与重复记录](PAIR-CLASSES.md#result) · [普通图完全冻结](PAIR-CLASSES.md#frozen) · [跨阶在线界](PAIR-CLASSES.md#matrix)
+
 [接收者相关的跨秩分类](ROOTED.md#result) · [一个新团时的判定](ROOTED.md#pin) · [单接收者的额外预算](ROOTED.md#budget)
 
 [中文首页](../README.zh.md#time-keys) · [English proof](../THEOREMS.md#time-keys) · [统一关联图](INCIDENCE.md#plan) · [模型程序](../scripts/time_keys.py) · [复验](../scripts/check_time_keys.py)
@@ -159,4 +161,4 @@ $$
 
 * [EventLink](../Lean/Incidence/EventLink.lean)证明局部核投影、提升及无接触时辐条保留支撑。[KeyChain](../Lean/Incidence/KeyChain.lean)证明共享邻型判据、不可比证书与代表压缩恢复。[SlotClock](../Lean/Temporal/SlotClock.lean)核验时间选择、跨度和窗口。[PortWalk](../Lean/Temporal/PortWalk.lean)以短路径的邻接为输入，证明根核与可达性等价。[RoleTile](../Lean/Temporal/RoleTile.lean)证明保护块配色规则。共 26 个[审计入口](../Audit.lean)。
 * [复验程序](../scripts/check_time_keys.py)核对三符号全部 1,024 张表，其中 937 张不满足链条件的表各重算两种实体网络，其余 87 张各用 8 个实例核对压缩和逐条恢复。另查 400 个时间网络、两种菱形、16 个双角色矩阵及三个带 Core 挂块的快照。一般图实现、复杂度类归约、联合冻结与 RAM 计费为书面证明。没有据此声称最早发现这些结论。
-* 目前的链判据针对对称的三元关系与按第三点去重的单项支撑二。接收者相关的兼容表、高阶见证中的重复端点、按时间顺序到达且每刻限流的更新仍需分别分析。在线困难侧的最优时间界也未确定。
+* 目前的链判据针对对称的三元关系与按第三点去重的单项支撑二。接收者相关的有限表见[支撑二定理](PAIR-CLASSES.md#result)。高阶见证中的重复端点、按时间顺序到达且每刻限流的更新仍需分别分析。在线困难侧的最优时间界也未确定。

@@ -1,5 +1,7 @@
 # 把带去重的支撑系统归约到一次插边
 
+[选择性支撑与重复记录](PAIR-CLASSES.md#result) · [普通图完全冻结](PAIR-CLASSES.md#frozen) · [跨阶在线界](PAIR-CLASSES.md#matrix)
+
 [接收者相关的跨秩分类](ROOTED.md#result) · [一个新团时的判定](ROOTED.md#pin) · [单接收者的额外预算](ROOTED.md#budget)
 
 [三元兼容表与局部 Core](TIME-KEYS.md#result) · [时间跨度分界](TIME-KEYS.md#clock) · [双角色](TIME-KEYS.md#roles) · [全半径冻结与区间团](TIME-KEYS.md#online)

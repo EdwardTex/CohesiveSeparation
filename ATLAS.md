@@ -4,6 +4,8 @@
 
 **先读[统一问题与证明路线](docs/INCIDENCE.md)。** 同一张面关联图给出 Core、Truss、高阶支撑与极大解。固定 2≤p≤s、1≤r<s，无失效时，p 均匀超图补边能改变旧 (r,s) 层号所需的最小新生数是 max(1,r−p+2)。见[冻结定理](docs/INCIDENCE.md#theorem)、[匹配的困难侧](docs/PORTS.md)。
 
+**冻结所有普通图结构还能得到什么？** [选择性三角形支撑二](docs/PAIR-CLASSES.md#result)按严格弧的返回路和共同接收者的配对清单给出 L、NL、P 完全性。[单步冻结](docs/PAIR-CLASSES.md#frozen)和[在线界](docs/PAIR-CLASSES.md#matrix)区分无类型图与带类型记录。
+
 **见证能给哪些记录提供支撑？** [任意固定阶数的接收者分类](docs/ROOTED.md#result)在单位配额下从一张类型图读出静态成员与单步复杂度。[极大团新生数](docs/ROOTED.md#budget)和[在线同邻门槛](docs/ROOTED.md#time)再把结果连回复杂度矩阵。
 
 **类型能否编码方向？** 先把三角形 Truss [投影为局部 Core](docs/TIME-KEYS.md#link)，再由[三元兼容表](docs/TIME-KEYS.md#result)判定支撑二、有同邻和旧表时的全局复杂度。[时间跨度分界](docs/TIME-KEYS.md#clock)与[剥离和区间团的同步分离](docs/TIME-KEYS.md#online)给出同一模型的并行和动态后果。

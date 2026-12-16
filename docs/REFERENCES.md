@@ -6,6 +6,8 @@
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
 
+**Frozen graph classification · 无类型图冻结分类**　[Project theorem](../THEOREMS.md#pair-classes) · [中文证明](PAIR-CLASSES.md#result). [ORD and undirected connectivity](BIPARTITE.md#low), [directed reachability](https://staff.science.uva.nl/r.dehaan/complexity2025/files/lecture6.pdf#page=16) and [monotone circuit value](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138) supply source problems and algorithms. 最低层试算、游走内部压缩和冻结归约是本项目的证明。
+
 **Receiver rules · 选择性支撑**　[Project theorem](../THEOREMS.md#rooted) · [中文证明](ROOTED.md#result). The hardness proofs use [directed reachability](https://staff.science.uva.nl/r.dehaan/complexity2025/files/lecture6.pdf#page=16), [monotone circuit value](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=138) and the [path matrix reduction](PATH-MATRIX.md#proof). 剩余位置判据、单团试算和接线构造由本项目推导。
 
 **Compatibility tables · 三元兼容判据**　[Project proof](../THEOREMS.md#time-keys) · [中文证明](TIME-KEYS.md#result). External ingredients include [ORD](https://www.sciencedirect.com/science/article/pii/S0022000097914859), [undirected connectivity](https://omereingold.wordpress.com/wp-content/uploads/2014/10/sl.pdf), [NL closure under complement](https://www.cs.tau.ac.il/~safra/Complexity/pdf/NLcoNL.pdf#page=1) and the [reachability lower bound](https://arxiv.org/pdf/1010.3783#page=4). 兼容表分类、时间构造及联合冻结由本项目推导，原稿 PDF 只覆盖早期冻结分离。

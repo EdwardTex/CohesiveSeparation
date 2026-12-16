@@ -2,6 +2,12 @@ name = "CohesiveLean"
 version = "0.1.0"
 defaultTargets = [
   # Incidence
+  "PairShadow",
+  "PairRelay",
+  "PairClass",
+  "PairLift",
+  "FirstRise",
+  "PairWalk",
   "RootBudget",
   "RootWire",
   "RootSlice",
@@ -1340,4 +1346,28 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "RootBudget"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PairWalk"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FirstRise"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PairLift"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PairClass"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PairRelay"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "PairShadow"
 srcDir = "Lean/Incidence"

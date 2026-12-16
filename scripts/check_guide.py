@@ -64,6 +64,18 @@ def check(path):
             require(targets, f'{path} missing contribution evidence in {row}')
             matrix.append(targets)
         evidence = {url for row in matrix for url in row}
+        require({f'docs/PAIR-CLASSES.md#{label}' for label in
+                 ('result', 'first', 'link', 'walk', 'fork', 'feedback', 'frozen', 'matrix', 'scope')}
+                <= set(all_links) and {'#pair-classes', 'THEOREMS.md#pair-classes',
+                    'scripts/pair_classes.py', 'scripts/check_pair_classes.py'} <= set(all_links)
+                and {f'Lean/Incidence/{module}.lean' for module in
+                     ('FirstRise', 'PairLift', 'PairClass', 'PairWalk', 'PairRelay', 'PairShadow')} <= evidence,
+                f'{path} missing frozen graph proofs')
+        pair = spotlight.split('<a name="pair-classes"></a>', 1)[1].split('<a name="rooted"></a>', 1)[0]
+        classes = [row.split('|')[2].strip().split()[0].split('-')[0]
+                   for row in pair.splitlines() if row.startswith('| ')][1:]
+        require(classes == ['P', 'NL', 'L', '恒否' if path.name == 'README.zh.md' else 'Always'],
+                f'{path} invalid frozen graph classes')
         require({f'docs/ROOTED.md#{label}' for label in
                  ('result', 'reduce', 'pin', 'host', 'hard', 'budget', 'time', 'scope')}
                 <= set(all_links) and {'#rooted', 'THEOREMS.md#rooted',
@@ -449,7 +461,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

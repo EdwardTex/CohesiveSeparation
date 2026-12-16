@@ -42,6 +42,12 @@ import RoleCone
 import KeyChain
 import RootWire
 import RootBudget
+import PairRelay
+import PairShadow
+import PairClass
+import PairLift
+import PairWalk
+import FirstRise
 import RootSlice
 import RootPeel
 import SlotClock
@@ -2301,3 +2307,39 @@ import SilentBitruss
 #print axioms RootBudget.contact
 #print axioms RootBudget.budget
 #print axioms RootBudget.extra
+
+#print axioms FirstRise.valid
+#print axioms FirstRise.safe
+#print axioms FirstRise.earliest
+#print axioms FirstRise.detect
+#print axioms FirstRise.proxy
+
+#print axioms PairWalk.unfoldRun
+#print axioms PairWalk.extend
+#print axioms PairWalk.follow
+#print axioms PairWalk.walk
+#print axioms PairWalk.compress
+
+#print axioms PairLift.project
+#print axioms PairLift.realize
+#print axioms PairLift.down
+#print axioms PairLift.up
+#print axioms PairLift.copies
+#print axioms PairLift.exactStar
+
+#print axioms PairClass.join
+#print axioms PairClass.classes
+#print axioms PairClass.ordered
+#print axioms PairClass.improve
+#print axioms PairClass.unique
+#print axioms PairClass.sink
+
+#print axioms PairRelay.force
+#print axioms PairRelay.fill
+#print axioms PairRelay.switch
+#print axioms PairRelay.dead
+
+#print axioms PairShadow.total
+#print axioms PairShadow.block
+#print axioms PairShadow.lift
+#print axioms PairShadow.frozen
