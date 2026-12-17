@@ -2,6 +2,30 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="edit-growth"></a>
+
+## How does the maximum edit degree affect the joint difference?
+
+[Proof in Chinese](docs/EDIT-GROWTH.md#result) · [Literature review](docs/PRIORITY.md#edit-growth) · [Budget algorithm](scripts/rank_cap.py) · [Checks](scripts/check_edit_growth.py)
+
+Fix $r\ge3$. Compare two explicit simple $r$-uniform snapshots on the same vertices, without an old solution list. Let $N$ denote input length, $\Delta$ the largest number of edited records through one vertex, and $D$ the number of births plus losses of inclusion-maximal hypercliques. For a unary budget $K$, list the signed difference if $D\le K$ and signal overflow otherwise.
+
+**Upper bound.** This takes $(N+K+2)^{O_r(1+\Delta)}$ time. Doubling gives the same bound with $D$ in place of $K$. The key [packing lemma](docs/EDIT-GROWTH.md#packing) applies to any simple hypergraph of rank at most $r$ with no empty or nested edges. At maximum degree $d$, each minimal transversal $C$ admits an induced matching of size at least $|C|/(r(r+1)d)$ for $d>0$.
+
+Keep active roots from $C$ and available vertices from its independent complement. Each root has private edges whose remaining vertices are available. Select a root $x$ with fewest such edges, say $s$, and keep any one of them, $e$. Discard every root in any edge meeting $e$, at most $r^2d$ roots. Remove all available vertices in the $s$ private edges of $x$. At most $rsd$ edges are touched. Each root losing its last witness loses at least $s$ distinct private edges, disjoint as lists across roots. Discard those at most $rd$ roots and recurse. An edge inside the final union meeting $e$ cannot use a later root. It must use $x$ by independence. It was private to $x$, so no later available vertex can occur in it. Containment forces equality with $e$. This proves inducedness and the bound. A star shows the linear dependence on $d$ is necessary.
+
+For every direct change, take all opposite missing records inside it. An induced matching of size $m$ gives the [projection inequality](docs/EDIT-DEGREE.md#charge) $r^m\le K+K^r+(n+1)^{r-1}(r-1)^m$ if $D\le K$, where $n$ counts vertices. Thus every local minimal transversal has size $O_r(\Delta\log(N+K+2))$. Branching on an unhit edge bounds the local list by $r$ to this power. The [fixed-rank circuits](docs/RANK-CAP.md#result) first list direct changes and then these local maxima. Overflow is safe at the respective caps. Global maximality and deduplication recover the joint difference. With a prescribed degree cap $\delta$, [circuit size and depth](docs/EDIT-GROWTH.md#upper) follow by substituting the enlarged local capacity.
+
+**Matching table growth.** Split $t\ge3$ variables into $g=\lceil t/d\rceil$ groups of size at most $d$, filling all but the last. Give each group a centre and each variable a disjoint petal of $r-1$ labelled vertices. The batch inserts each petal with its centre. For every nonempty set $J$ of groups give one shield vertex that conflicts with each centre in $J$ and with each complete petal outside $J$. Each clause vertex conflicts with every complete petal and with the petal minus value $v$ for every literal $i=v$ of that clause, using variable $i$'s petal. Add clauses restricting values to zero or one. The new snapshot admits all $r$-sets avoiding conflicts. The old one additionally forbids the batch.
+
+The only birth is the union of all centres and petals. An old face inside it missing centres indexed by nonempty $J$ can add the corresponding shield. A loss must thus contain all centres and omit exactly one value per petal. All clause vertices are blocked exactly for satisfying assignments. Hence $D=1+\#\mathrm{SAT}$. Every loss is larger than $r$, so the [three frozen layers](docs/SUN-BATCH.md#freeze) preserve the full difference. For a contradictory formula with $t=dg$, $1\le d\le2^g$ and polynomial length, $D=1$ while [the local list](docs/EDIT-GROWTH.md#groups) has $(1+(r-1)^d)^g=N^{\Omega_r(d)}$ entries. This is an unconditional cost for explicitly listing all local maxima.
+
+**Decision lower bounds are conditional.** For unrestricted CNF of length $L$, construction takes $(L+2^g)^{O_r(1)}$ time. A deterministic $f(d)N^{o(d)}$ test for $D>1$ would give $2^{\epsilon t}\operatorname{poly}_\epsilon(L)$ time for each fixed $\epsilon>0$ by choosing a sufficiently large constant $d$. The same holds for a polynomial test under any nondecreasing unbounded cap on $\Delta$ as a function of $N$, since each constant eventually qualifies. Under [weak SETH for unrestricted CNF](https://arxiv.org/pdf/2612.03668#page=27) these algorithms are excluded. This argument allows the polynomial exponent to depend on $\epsilon$.
+
+Under [SH alone](https://arxiv.org/pdf/2611.02650#page=2), for any fixed $c>0$ and $0<\eta<1$, even on $\Delta\le(\log_2 N)^c$ there is no $N^{O(1+\Delta^{1-\eta})}$ test. Use deduplicated 3-CNF and $d=\lfloor t^b\rfloor$ with rational $0<b<c/(1+c)$. Then $\log N=\Theta_r(t^{1-b})$ and the resulting time $2^{O_r(t^{1-b\eta})}$ contradicts SH. The [timeout argument](docs/EDIT-GROWTH.md#transfer) transfers both exclusions to joint enumeration by running to the guaranteed time for $D=1$.
+
+[EditPacking](Lean/Incidence/EditPacking.lean) proves the transversal inequality. [EditGroups](Lean/Incidence/EditGroups.lean) proves the unique birth and assignment bijection with abstract size conditions. [Scope](docs/EDIT-GROWTH.md#scope) separates these from the physical attachments, algorithms and asymptotic transfers.
+
 <a name="window-fold"></a>
 
 ## How much of a temporal window must one witness see?

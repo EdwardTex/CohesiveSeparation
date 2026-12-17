@@ -139,6 +139,8 @@ defaultTargets = [
   "WindowVolume",
   "WindowTicks",
   "IntervalPeel",
+  "EditPacking",
+  "EditGroups",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2215,6 +2217,14 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "IntervalPeel"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EditPacking"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "EditGroups"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

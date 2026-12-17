@@ -9,6 +9,10 @@ LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
 PROFILE_DOCS = {
+    'edit-growth': (('result', 'packing', 'upper', 'groups', 'transfer', 'scope'),
+                    ('1406.2440#page=1', '1601.06311#page=10', '2610.28012#page=7',
+                     '2611.02650#page=2', '2612.03668#page=27'),
+                    ('EditPacking', 'EditGroups')),
     'window-fold': (('result', 'layout', 'clock', 'core', 'truss', 'cost', 'upper', 'scope'),
                     ('2309.11843#page=4', 'p726-tan.pdf#page=6', '2611.06387#page=14',
                      '2606.11582#page=3', 'TCS249.pdf#page=3', '1511.06773#page=14'),
@@ -399,6 +403,12 @@ def check(path):
             needed.update(f'Lean/Incidence/{m}.lean' for m in modules)
             needed.update((f'#{tag}', f'THEOREMS.md#{tag}', f'docs/PRIORITY.md#{tag}',
                            f'scripts/check_{stem}.py'))
+            if tag == 'edit-growth':
+                needed.add('scripts/rank_cap.py')
+                require('docs/EDIT-GROWTH.md#transfer' in cells[-1][3]
+                        and 'docs/EDIT-GROWTH.md#upper' in cells[-1][4]
+                        and 'docs/PRIORITY.md#edit-growth' in cells[-1][5],
+                        f'{path} missing edit-degree links in the hyperclique row')
             if tag in ('window-fold', 'interval-peel'):
                 needed.add(f'scripts/{stem}.py')
             if tag == 'cube-depth':
@@ -1383,7 +1393,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, window rates, interval peeling, Bitruss worst-case thresholds, independent probes, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, edit degree, window rates, interval peeling, Bitruss worst-case thresholds, independent probes, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

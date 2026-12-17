@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Edit degree · 编辑度 | [EditPacking](Incidence/EditPacking.lean) · [EditGroups](Incidence/EditGroups.lean) | [Induced matching and grouped edits](../docs/EDIT-GROWTH.md#scope) |
 | Radius and rate · 半径和速率 | [WindowFold](Incidence/WindowFold.lean) · [WindowBands](Incidence/WindowBands.lean) · [WindowVolume](Incidence/WindowVolume.lean) · [WindowTicks](Incidence/WindowTicks.lean) | [Matrix layout and ticks](../docs/WINDOW-FOLD.md#scope) |
 | Interval peeling · 区间剥离 | [IntervalPeel](Incidence/IntervalPeel.lean) | [Layer invariant](../docs/INTERVAL-PEEL.md#scope) |
 | Bitruss updates · 支撑二最坏时间 | [PeakBox](Incidence/PeakBox.lean) · [PeakProbe](Incidence/PeakProbe.lean) · [PeakFreeze](Incidence/PeakFreeze.lean) · [PeakQuota](Incidence/PeakQuota.lean) · [PeakClock](Incidence/PeakClock.lean) | [Host, freezing and clock](../docs/BITRUSS-PEAK.md#scope) |

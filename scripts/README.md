@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Edit degree · 编辑度 | [Proof](../docs/EDIT-GROWTH.md#result) · [Review](../docs/PRIORITY.md#edit-growth) | [python3 -B scripts/check_edit_growth.py](check_edit_growth.py) · [Capped lists](rank_cap.py) |
 | Radius and rate · 半径和速率 | [Proof](../docs/WINDOW-FOLD.md#result) · [Review](../docs/PRIORITY.md#window-fold) | [python3 -B scripts/check_window_fold.py](check_window_fold.py) · [Generator](window_fold.py) |
 | Interval peeling · 区间剥离 | [Proof](../docs/INTERVAL-PEEL.md#result) · [Review](../docs/PRIORITY.md#interval-peel) | [python3 -B scripts/check_interval_peel.py](check_interval_peel.py) · [Algorithm](interval_peel.py) |
 | Bitruss updates · 支撑二最坏时间 | [Proof](../docs/BITRUSS-PEAK.md#result) · [Review](../docs/PRIORITY.md#bitruss-peak) | [python3 -B scripts/check_bitruss_peak.py](check_bitruss_peak.py) |

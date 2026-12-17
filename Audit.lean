@@ -176,6 +176,8 @@ import WindowBands
 import WindowVolume
 import WindowTicks
 import IntervalPeel
+import EditPacking
+import EditGroups
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3576,6 +3578,32 @@ import SilentBitruss
 #print axioms IntervalPeel.constant
 #print axioms IntervalPeel.once
 #print axioms IntervalPeel.wedge
+
+#print axioms EditPacking.picked
+#print axioms EditPacking.distinct
+#print axioms EditPacking.split
+#print axioms EditPacking.size
+#print axioms EditPacking.upper
+#print axioms EditPacking.charge
+#print axioms EditPacking.least
+#print axioms EditPacking.flattenBound
+#print axioms EditPacking.close
+#print axioms EditPacking.touches
+#print axioms EditPacking.spent
+#print axioms EditPacking.extend
+#print axioms EditPacking.packing
+#print axioms EditPacking.transversal
+
+#print axioms EditGroups.pure
+#print axioms EditGroups.internal
+#print axioms EditGroups.births
+#print axioms EditGroups.kept
+#print axioms EditGroups.centres
+#print axioms EditGroups.complete
+#print axioms EditGroups.detect
+#print axioms EditGroups.assignment
+#print axioms EditGroups.losses
+#print axioms EditGroups.injective
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

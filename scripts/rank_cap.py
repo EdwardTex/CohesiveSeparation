@@ -106,6 +106,28 @@ def packing_bound(edges, r):
     return (len(edges)+ball-1)//ball
 
 
+def local_capacity(n, r, edges, cap):
+    """Bound the local list if the joint difference has at most cap items.
+
+    A larger list certifies overflow even if it contains common extensions.
+    Keep the older bound by the number of edited records when smaller.
+    """
+    degree = {}
+    for edge in edges:
+        for v in edge:
+            degree[v] = degree.get(v, 0) + 1
+    delta = max(degree.values(), default=0)
+    size = min(n, len(edges))
+    cost = r * (r + 1) * delta
+    for m in range(1, n // r + 1):
+        if cost * (m - 1) >= size:
+            break
+        if matching_overflow(n, r, m, cap):
+            size = cost * (m - 1)
+            break
+    return r**size
+
+
 class WideEdit(Exception):
     """The local table promise failed. This does not certify overflow."""
 
@@ -134,10 +156,13 @@ def joint_cap(vertices, r, old, new, cap, local_limit=None):
             local = [f for f in missing[1-i] if f <= t]
             if matching_overflow(len(V), r, packing_bound(local, r), cap):
                 raise Overflow
-            budget = r**len(local) if local_limit is None else local_limit
+            safe = local_capacity(len(V), r, local, cap)
+            budget = safe if local_limit is None else min(safe, local_limit)
             try:
                 children = lists(t, local, r, budget)
             except Overflow as exc:
+                if local_limit is None or local_limit > safe:
+                    raise
                 raise WideEdit from exc
             for s in children:
                 if maximal(lambda a: all(not f <= a for f in missing[1-i]), V, s):
