@@ -72,6 +72,8 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Radius and rate · 半径和速率 | [Proof](../docs/WINDOW-FOLD.md#result) · [Review](../docs/PRIORITY.md#window-fold) | [python3 -B scripts/check_window_fold.py](check_window_fold.py) · [Generator](window_fold.py) |
+| Interval peeling · 区间剥离 | [Proof](../docs/INTERVAL-PEEL.md#result) · [Review](../docs/PRIORITY.md#interval-peel) | [python3 -B scripts/check_interval_peel.py](check_interval_peel.py) · [Algorithm](interval_peel.py) |
 | Bitruss updates · 支撑二最坏时间 | [Proof](../docs/BITRUSS-PEAK.md#result) · [Review](../docs/PRIORITY.md#bitruss-peak) | [python3 -B scripts/check_bitruss_peak.py](check_bitruss_peak.py) |
 | Independent probes · 独立位 | [Proof](../docs/CUBE-DEPTH.md#result) · [Review](../docs/PRIORITY.md#cube-depth) | [python3 -B scripts/check_cube_depth.py](check_cube_depth.py) · [python3 -B scripts/check_cube_rank.py](check_cube_rank.py) |
 | Adaptive depth · 不限轮数 | [Proof](../docs/CHAIN-DEPTH.md#result) · [Review](../docs/PRIORITY.md#chain-depth) | [python3 -B scripts/check_chain_depth.py](check_chain_depth.py) · [python3 -B scripts/check_chain_hosts.py](check_chain_hosts.py) |

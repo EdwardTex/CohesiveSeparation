@@ -1,8 +1,8 @@
 # 逐项核查学术贡献 · Claim-by-claim literature review
 
-[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [支撑二最坏时间](#bitruss-peak) · [独立位与正公式](#cube-depth) · [不限轮数](#chain-depth) · [核变化森林](#core-forest) · [共用记录](#menu-shift) · [限轮查询](#batch-game) · [精确恢复](#exact-probes) · [选层与报警](#probe-cover) · [三份精确计数](#three-profiles) · [有向弧预算](#arc-budget) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
+[中文首页](../README.zh.md) · [English](../README.md) · [论文索引](REFERENCES.md) · [第三点门槛](FROZEN-PRODUCT.md#result) · [事件三元组](EVENT-PRODUCT.md#result) · [滑窗速率](#window-fold) · [区间剥离](#interval-peel) · [支撑二最坏时间](#bitruss-peak) · [独立位与正公式](#cube-depth) · [不限轮数](#chain-depth) · [核变化森林](#core-forest) · [共用记录](#menu-shift) · [限轮查询](#batch-game) · [精确恢复](#exact-probes) · [选层与报警](#probe-cover) · [三份精确计数](#three-profiles) · [有向弧预算](#arc-budget) · [超边交叠与预算](#trace-budget) · [逐位一条记录](#single-input) · [总边数极值](#high-core) · [无符号图与完整标签](#star-pair) · [同图三路实现](#causes) · [四个与五个失效](#fan) · [六阶补全与秩分类](#six) · [五阶三条门槛](#five) · [全程零变化与线性晋升](#quiet) · [单位门槛的秩界](#rank-switch) · [联合剥离](#blend) · [批量更新](#tensor-batch) · [诱导计数与奇偶](#windows) · [固定图激活](#couples) · [共现与计数互换](#sections) · [第三个新解](#fork) · [预处理后的在线代价](#ridge-stream) · [历史编辑与三四门槛](#sparse-stream) · [交集形状](#contact-filters) · [一个解的长度](#facet-rows) · [树上三个读数](#tree-probes) · [混合端口](#mixed-ports) · [正配额类型图](#type-kernel) · [星形关联核](#star-quotas) · [双端整数配额](#port-states) · [双向单位需求](#mutual) · [单向三门槛](#quota-flow) · [并行与在线](#peer-layers) · [总配额](#total-quota) · [重叠与匹配](#cover-family) · [多配额与异或](#role-product) · [重数索引](#index) · [English proof](../THEOREMS.md#event-product)
 
-**2026-12-17 更新至支撑二的最坏时间与摊还时间。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
+**2026-12-17 更新至滑窗速率与区间剥离。** 本表记录原文已经证明什么、哪个命题可直接推出、哪个更窄的命题仍值得查。**候选贡献**表示下列来源中尚未定位到同一命题。检索范围有限，不能据此断言全球首创。没有下列逐项记录的旧条目只标明证明来自本仓库，优先权未审。
 
 **Reading the evidence.** Established results and direct consequences are credited below. A candidate is a specific claim for which the sources inspected here did not establish the same statement. This is a scoped literature check. Other entries on the homepages identify where a proof was developed and carry no claim of priority.
 
@@ -720,7 +720,7 @@ The one-change implication follows from Zhou et al. The exact extremum under sim
 
 | 已核对的先例 | 归属和增量 |
 |---|---|
-| [Loff 与 Milovanov，定理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=4) · [第 3.5 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=9) · [前一阶段的短链证明](CHAIN-DEPTH.md#game) | 一般电路 PSPACE 困难、成对选择、备用任务和强制查询顺序归入已有思路。短链版本已在本仓库证明。此次[冻结探测](BITRUSS-PEAK.md#host) · [行列限制](CUBE-DEPTH.md#block)覆盖任意首问，把[精确博弈](CUBE-DEPTH.md#game)移到全布尔立方体。[正文字代换](CUBE-DEPTH.md#formula)还需保证否定文字能由单调判断代替，并且嵌套选择能展平。 |
+| [Loff 与 Milovanov，定理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=4) · [第 3.5 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=9) · [前一阶段的短链证明](CHAIN-DEPTH.md#game) | 一般电路 PSPACE 困难、成对选择、备用任务和强制查询顺序归入已有思路。短链版本已在本仓库证明。此次[时间布局](WINDOW-FOLD.md#layout) · [长区间](INTERVAL-PEEL.md#events) · [冻结探测](BITRUSS-PEAK.md#host) · [行列限制](CUBE-DEPTH.md#block)覆盖任意首问，把[精确博弈](CUBE-DEPTH.md#game)移到全布尔立方体。[正文字代换](CUBE-DEPTH.md#formula)还需保证否定文字能由单调判断代替，并且嵌套选择能展平。 |
 | [Wei Zhan 的原答](https://cstheory.stackexchange.com/questions/52546/a-question-about-decision-tree-complexity) · [Loff 与 Milovanov，引理 15](https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.66/LIPIcs.STACS.2025.66.pdf#page=7) | 指定位一个取值保持全深度、另一个取值降低深度的现象已有一般布尔函数实例。这里要求整个函数逐坐标单调。[七位实例](CUBE-DEPTH.md#terminal)的最小性只针对该性质，通过六位全枚举核验。变量重排、真值表递归及单调函数的数量均为标准工具。 |
 | [Allen 等，Evaluation of Monotone DNF Formulas](https://www.cs.umd.edu/projects/reucaar/monotonednf.pdf#page=1) · [Amireddy 等，单调询问](https://arxiv.org/pdf/2301.00136#page=1) | 前者优化乘积分布上的期望测试成本。后者把单调性放在允许的询问上。此处只问一个坐标、单位代价、最坏路径，目标为正三层公式。尚无二层单调 DNF 的同等推论。 |
 | [The Boolean Hierarchy I](https://doi.org/10.1137/0217078) · [BL 与 ODD 的标准归约，第 3 页](https://userpages.cs.umbc.edu/chang/papers/Q32/Q32.pdf#page=3) | 最大真下标、嵌套 NP 条件和可满足式数目奇偶的转换已有。[固定预算证明](CUBE-DEPTH.md#rank)使用正叶最小点可认证、叶质量的二进分母以及少覆盖一个输入的奇数加分，再由整数阈值达到两个端点下的精确编号。对数预算是同一论证的扩展。 |
@@ -746,11 +746,41 @@ The one-change implication follows from Zhou et al. The exact extremum under sim
 
 **Search limits.** 本轮按 Bitruss maintenance、dynamic four-cycle counting、OMv worst-case versus amortized、maximal biclique insertion、dynamic bipartite graph 检索并核对上列原文。未全面排查动态数据库中带承诺的路径查询、动态集合相交和受限更新的去摊还下界。优先复查是否已有等价的限制图编码与两种计时分离。此处保留候选标记，不作全球首创声明。
 
+<a name="window-fold"></a>
+
+## 47. 时序半径、输入速率和滑窗下界
+
+**候选贡献。** [指数表](WINDOW-FOLD.md#result)同时限制事件速率和半径，在单位速率下将保留平方根条件下界所需的半径从本仓库的线性构造降到平方根。具体增量为[保留全部输入端的分层](WINDOW-FOLD.md#layout)、[多槽时钟](WINDOW-FOLD.md#clock)、[Core](WINDOW-FOLD.md#core)与 [Truss](WINDOW-FOLD.md#truss)两方向的全尺度隔离和[按整批计时](WINDOW-FOLD.md#cost)。[静态及小带宽推论](WINDOW-FOLD.md#upper)沿用仓库的边界表与单步归约。[验证范围](WINDOW-FOLD.md#scope)
+
+| 邻近原文 | 已有内容与判断 |
+|---|---|
+| Oettershagen、Konstantinidis、Italiano，[事件定义与支撑](https://arxiv.org/pdf/2309.11843#page=4) · Weng 等，[TECM 第 3 节](https://desert0616.github.io/pdf/p726-tan.pdf#page=6) | 事件模型及流式边核维护已有直接先例。后者分析候选集合内的近邻访问量。这里即使收费历程上改变的幸存标签为零，也排除特定整批时间。 |
+| Couto、Fernandes，[动态 Core 和 Truss 下界](https://arxiv.org/pdf/2509.13584#page=3) · Bilò 等，[引理 6.3](https://arxiv.org/pdf/2611.06387#page=14) | 普通图中已有分解的 OMv 及变化量下界，时序图中已有单源时间路径的 OMv 下界。时间路径要求按时间顺序传播，两端局部支撑的最大不动点可以沿时间双向依赖。 |
+| Hu、Zhong、Li，[定义 1–4](https://arxiv.org/pdf/2606.11582#page=3) | 最小时间跨度规则按三点组存在性给聚合边计数。本文的事件 Truss 逐事件、逐三元组计数。两模型的同名层不能直接对应。 |
+| Zhou，[式 (2)](https://researchers.ms.unimelb.edu.au/~sanming%40unimelb/PDF/TCS249.pdf#page=3) · [DABA](https://research.ibm.com/publications/in-order-sliding-window-aggregation-in-worst-case-constant-time) | 直径推出带宽的密度下界、结合运算下滑窗聚合的最坏常数时间都有先例。这里的槽容量是前者的直接应用。 |
+| Henzinger 等，[定理 2.7](https://arxiv.org/pdf/1511.06773#page=14) · 仓库[原时钟](SLIDE.md#clock)、[矩阵图](ONLINE.md#matrix-input) | OuMv、受控回弧、备用点对和定半径保护已给出。新工作须保证分层后的每条必要接触、失效的保护与同刻批中每条开关都符合真实时刻。 |
+
+**Search limits.** 检索 temporal edge-core maintenance、sliding window temporal truss、OMv temporal reachability、temporal bandwidth、sliding window aggregation。未覆盖所有流式数据库递归查询、批量动态不动点和窗口内带宽归约。没有将一般容量估计、已有门结构或静态填充单列为首创。
+
+<a name="interval-peel"></a>
+
+## 48. 同一键的多段覆盖与全层分解
+
+**候选贡献。** [有序需求定理](INTERVAL-PEEL.md#result)允许同键区间重叠和多对象依赖，用两层[消失一次的计数](INTERVAL-PEEL.md#proof)避免展开。优先核查[事件支撑应用](INTERVAL-PEEL.md#events)中的任意半径近线性边核分解及按楔数计费的 Truss 分解。[形式化与回归](INTERVAL-PEEL.md#scope)
+
+| 邻近原文 | 已有内容与判断 |
+|---|---|
+| Batagelj、Zaveršnik，[广义核](https://arxiv.org/pdf/cs/0202039#page=2) · [区间加与极值](https://cp-algorithms.com/data_structures/segment_tree.html#adding-on-segments-querying-for-maximum) · [递减区间并](https://www.dflund.se/~jj/Publications/PhD_thesis.pdf#page=46) | 单调剥离、线段树、删除区间时报告覆盖变化均有先例。需比较的组合是多需求所有者、同键重叠、传播失效和全层总成本。 |
+| Oettershagen 等，[附录的时间分析](https://arxiv.org/pdf/2309.11843#page=10) · Weng 等，[候选剥离成本](https://desert0616.github.io/pdf/p726-tan.pdf#page=6) | 前者的 Core 分析含最大局部邻接量，后者按候选中实际扫描的邻接计费。这里静态重算一次指定半径所有事件的层号，两个连续时间区间代替逐邻更新。 |
+| [跨度约束三角形](https://arxiv.org/pdf/2606.11582#page=3) · [逐事件支撑定义](https://arxiv.org/pdf/2309.11843#page=4) | 区分同一事件内按第三点去重和按整条聚合边去重。前者仍有接收事件的时间约束。扫描到的楔数可能远超合法三角形数，因此没有普遍的速度优势结论。 |
+
+**Search limits.** 检索 temporal edge core decomposition segment tree、temporal truss decomposition wedges、decremental interval union、interval hypergraph peeling。该搜索不排除已有等价的范围更新剥离或数据库聚合算法。全局新颖性待独立复核。
+
 <a name="process"></a>
 
-## 47. 复查记录与下一轮
+## 49. 复查记录与下一轮
 
-**本次复查。** [支撑二](#bitruss-peak)区分旧边晋升、新边成员和整层维护，核对已有全图四环计数与反馈开关。[独立位](#cube-depth)逐项区分正三层公式、单调末端最小性、预算层级和已有图构造的应用。[单调链](#chain-depth)把量词博弈、存在选择和末端节省查询的先例与单调性、固定阈值和图实现分开。[核变化森林](#core-forest)对照单步敏感性、序理想搜索、指针函数和锥顶归约，另核对单记录条件与截止轮次。[共用记录](#menu-shift)中，坐标混合、证书下界与点对计数沿用已有工具，单独核对全轮次等式和四路组合。[限轮查询](#batch-game)中，问答博弈的偶数层已有前例，候选范围收窄到固定剥离列、总预算和两种目标的分类。[精确恢复](#exact-probes)把任意单调查询的分离和完全树的每轮推进界归入已有工作，单列核查固定图、单比特目标和总预算。[选层与报警](#probe-cover)把普通图按旧层分组的晋升界归还已有文献，保留集合覆盖的图实现及完整超边证明。[多部图](#three-profiles)的核心问题是三项计数能否在同一张图上分别保真。[有向图](#arc-budget)还需跟进按配额选择查询的工作。若发现相同模型的已发表覆盖界，应先比较固定配额、可自适应配额及索引接口，再调整归属。
+**本次复查。** [速率与半径](#window-fold)核对事件计数、批量计费与时序路径先例。[区间剥离](#interval-peel)核对端点扫描、去重与区间并维护。[支撑二](#bitruss-peak)区分旧边晋升、新边成员和整层维护，核对已有全图四环计数与反馈开关。[独立位](#cube-depth)逐项区分正三层公式、单调末端最小性、预算层级和已有图构造的应用。[单调链](#chain-depth)把量词博弈、存在选择和末端节省查询的先例与单调性、固定阈值和图实现分开。[核变化森林](#core-forest)对照单步敏感性、序理想搜索、指针函数和锥顶归约，另核对单记录条件与截止轮次。[共用记录](#menu-shift)中，坐标混合、证书下界与点对计数沿用已有工具，单独核对全轮次等式和四路组合。[限轮查询](#batch-game)中，问答博弈的偶数层已有前例，候选范围收窄到固定剥离列、总预算和两种目标的分类。[精确恢复](#exact-probes)把任意单调查询的分离和完全树的每轮推进界归入已有工作，单列核查固定图、单比特目标和总预算。[选层与报警](#probe-cover)把普通图按旧层分组的晋升界归还已有文献，保留集合覆盖的图实现及完整超边证明。[多部图](#three-profiles)的核心问题是三项计数能否在同一张图上分别保真。[有向图](#arc-budget)还需跟进按配额选择查询的工作。若发现相同模型的已发表覆盖界，应先比较固定配额、可自适应配额及索引接口，再调整归属。
 
 **与证明同步。** 每条候选结论都记录最近原文的命题位置、已知部分、实际增加的假设与结论，以及仍可能重合的方向。若找到直接覆盖的文献，同步调整首页、定理表和归属。Lean 验证的是给定假设下的推导，文献判断单独记录。本次[失效数核查](#fan)对照极大团增量枚举、交集支撑与反馈下界。[六阶核查](#six)区分独立面支撑与联合读数。[五阶核查](#five)单列旧表、全局位与每步旧晋升预算。[全局晋升核查](#quiet)对照普通图全层号维护中的反馈技巧。[秩界核查](#rank-switch)分列首次晋升和指定目标困难性。[联合剥离核查](#blend)将超图双支撑维护归回已有工作，逐项比较见证、被剥离的对象及冻结承诺。[动态批处理核查](#tensor-batch)将近期预印本的算术界和动态数据结构的贡献分列。[诱导归约核查](#windows)单列通用集合、加性查询和低次布尔多项式的已有结果。[激活图核查](#couples)把一般局部双团覆盖界归回 Erdős–Pyber 定理。[共现重建核查](#sections)把高阶共形性及多项式非零原理归入已知基础。[历史容量核查](#fork)把普通图单新生的极值量级归还既有定理。以[二部团复查](#sparse-stream)为例，动态三角形计数已有相同的条件指数，候选范围据此收窄到双重冻结下两种接口出现门槛的位置和相应的上下界证明。
 
@@ -758,9 +788,9 @@ The one-change implication follows from Zhou et al. The exact extremum under sim
 
 | 研究阶段 | 同步核查项 | 本轮记录 |
 |---|---|---|
-| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [动态四环与 Bitruss](#bitruss-peak) · [单调末端与布尔层级](#cube-depth) · [一般电路先例](#chain-depth) · [森林与先例](#core-forest) · [编码与受限查询](#menu-shift) · [固定可查列与任意单调查询](#exact-probes) · [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) · [三个读数](#tree-probes) · [局部参与数](#facet-rows) · [交集形状](#contact-filters) · [局部读数](#sparse-stream) · [在线长度](#ridge-stream) |
+| 选定命题 | 找最近原文，写清计数对象、输入承诺、操作和输出，先试能否由已有定理直接推出 | [时序维护](#window-fold) · [区间更新](#interval-peel) · [动态四环与 Bitruss](#bitruss-peak) · [单调末端与布尔层级](#cube-depth) · [一般电路先例](#chain-depth) · [森林与先例](#core-forest) · [编码与受限查询](#menu-shift) · [固定可查列与任意单调查询](#exact-probes) · [定义与重数](#events) · [多角色模型](#role-product) · [总数与分项](#total-quota) · [并行与在线](#peer-layers) · [单向配额](#quota-flow) · [双向单位](#mutual) · [双端配额](#port-states) · [星形关联核](#star-quotas) · [正配额模板](#type-kernel) · [混合端口](#mixed-ports) · [三个读数](#tree-probes) · [局部参与数](#facet-rows) · [交集形状](#contact-filters) · [局部读数](#sparse-stream) · [在线长度](#ridge-stream) |
 | 证明或反例出现 | 按实际有效的假设反查更一般模型。分别核对已知工具、直接推论及真正新增的限制 | [行列限制](CUBE-DEPTH.md#block) · [任意首问](CHAIN-DEPTH.md#cost) · [混合反例](CORE-FOREST.md#converse) · [点对补偿](MENU-SHIFT.md#contact) · [树的末位与团开关](EXACT-PROBES.md#rounds) · [给旧位与不给旧位](EVENT-PRODUCT.md#parallel) · [失效边界](EVENT-PRODUCT.md#grid) · [异或例外](ROLE-PRODUCT.md#xor) · [极小向量的可实现性](TOTAL-QUOTA.md#cap) · [半数上界](STAR-QUOTAS.md#half)与[匹配下界](STAR-QUOTAS.md#lower) · [端站反例](TYPE-KERNEL.md#wires) · [源对](MIXED-PORTS.md#online) · [查询下界](TREE-PROBES.md#lower) · [二部反例](FACET-ROWS.md#rectangle) · [接触限制](CONTACT-FILTERS.md#limit) · [隔离承诺](SPARSE-STREAM.md#lower) · [复用批次](RIDGE-STREAM.md#lower) |
-| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [末次探测和核边界](BITRUSS-PEAK.md#scope) · [六位枚举](CUBE-DEPTH.md#scope) · [最优深度](CHAIN-DEPTH.md#scope) · [森林与逐轮投影](CORE-FOREST.md#scope) · [四路实现的核验范围](MENU-SHIFT.md#scope) · [精确恢复审计](EXACT-PROBES.md#scope) · [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) · [树上审计](TREE-PROBES.md#scope) · [单新生审计](FACET-ROWS.md#scope) · [交集形状审计](CONTACT-FILTERS.md#scope) · [历史审计](SPARSE-STREAM.md#scope) · [余维一面审计](RIDGE-STREAM.md#scope) |
+| 阶段汇总 | 同批更新论文链接、候选标签、未查范围、双语导航与形式化边界 | [窗口槽位](WINDOW-FOLD.md#scope) · [区间全层](INTERVAL-PEEL.md#scope) · [末次探测和核边界](BITRUSS-PEAK.md#scope) · [六位枚举](CUBE-DEPTH.md#scope) · [最优深度](CHAIN-DEPTH.md#scope) · [森林与逐轮投影](CORE-FOREST.md#scope) · [四路实现的核验范围](MENU-SHIFT.md#scope) · [精确恢复审计](EXACT-PROBES.md#scope) · [索引](REFERENCES.md) · [事件审计](EVENT-PRODUCT.md#scope) · [多配额审计](ROLE-PRODUCT.md#scope) · [总配额审计](TOTAL-QUOTA.md#scope) · [关联核审计](STAR-QUOTAS.md#scope) · [类型图审计](TYPE-KERNEL.md#scope) · [混合端口审计](MIXED-PORTS.md#scope) · [树上审计](TREE-PROBES.md#scope) · [单新生审计](FACET-ROWS.md#scope) · [交集形状审计](CONTACT-FILTERS.md#scope) · [历史审计](SPARSE-STREAM.md#scope) · [余维一面审计](RIDGE-STREAM.md#scope) |
 
 [导航复验](../scripts/check_guide.py)逐条检查双语首页候选命题是否链接到含外部文献和范围说明的对照节，核对两种语言中候选命题所引对照节的顺序与数量。论文是否直接蕴含命题仍需核对原文。
 

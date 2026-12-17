@@ -171,6 +171,11 @@ import PeakProbe
 import PeakFreeze
 import PeakQuota
 import PeakClock
+import WindowFold
+import WindowBands
+import WindowVolume
+import WindowTicks
+import IntervalPeel
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3531,6 +3536,46 @@ import SilentBitruss
 #print axioms PeakClock.past
 #print axioms PeakClock.recent
 #print axioms PeakClock.firstEpoch
+
+#print axioms WindowFold.bound
+#print axioms WindowFold.adjacent
+#print axioms WindowFold.exposed
+#print axioms WindowFold.inject
+#print axioms WindowFold.compress
+#print axioms WindowFold.layout
+#print axioms WindowFold.packed
+
+#print axioms WindowBands.neighbors
+#print axioms WindowBands.room
+#print axioms WindowBands.transfer
+#print axioms WindowBands.separate
+#print axioms WindowBands.port
+#print axioms WindowBands.reserve
+#print axioms WindowBands.spans
+#print axioms WindowBands.guard
+
+#print axioms WindowVolume.capacity
+#print axioms WindowVolume.distance
+#print axioms WindowVolume.necessary
+
+#print axioms WindowTicks.tick
+#print axioms WindowTicks.boundedBand
+#print axioms WindowTicks.common
+#print axioms WindowTicks.cut
+#print axioms WindowTicks.terminal
+#print axioms WindowTicks.silent
+#print axioms WindowTicks.probe
+#print axioms WindowTicks.cost
+
+#print axioms IntervalPeel.start
+#print axioms IntervalPeel.supported
+#print axioms IntervalPeel.excluded
+#print axioms IntervalPeel.label
+#print axioms IntervalPeel.advance
+#print axioms IntervalPeel.cell
+#print axioms IntervalPeel.constant
+#print axioms IntervalPeel.once
+#print axioms IntervalPeel.wedge
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

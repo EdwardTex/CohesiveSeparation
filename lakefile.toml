@@ -134,6 +134,11 @@ defaultTargets = [
   "PeakFreeze",
   "PeakQuota",
   "PeakClock",
+  "WindowFold",
+  "WindowBands",
+  "WindowVolume",
+  "WindowTicks",
+  "IntervalPeel",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2190,6 +2195,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "PeakClock"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowFold"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowBands"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowVolume"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "WindowTicks"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "IntervalPeel"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

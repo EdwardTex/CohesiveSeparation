@@ -10,6 +10,8 @@
 
 [同步团按点集去重](FACE-HISTORY.md#result)另有关于历史重复次数的精确门槛。下文保留事件身份或时间区间，采用不同的解定义。
 
+[有序区间剥离](INTERVAL-PEEL.md#events)给出按事件数和近邻事件对数计费的全层算法。[多槽窗口](WINDOW-FOLD.md#result)把速率、半径和最坏或摊还代价分开。
+
 [每时刻一条事件的连续定长滑窗](SLIDE.md#result)给出两族共同的常数时间算法，以及增长半径下的[Core](SLIDE-CORE.md#cost)和[Truss](SLIDE.md#cost)独立冻结分离。
 
 [一次改时和滑窗过期](EXCHANGE.md#time)允许见证同时失效和生效，另有[按记录条数的 FIFO 在线下界](EXCHANGE.md#cost)。

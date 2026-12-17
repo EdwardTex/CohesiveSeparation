@@ -150,7 +150,7 @@
 
 **极大面预算查询。** 在列全解或确认超过 $K$ 项的任务中，固定秩 $r$ 的[静态与单次插入](docs/RANK-CAP.md#result)以及[常数编辑度的任意混合批次](docs/EDIT-DEGREE.md#upper)均有 $\mathrm{NC}^{2r-1}$ 上界，固定预算为 AC⁰。若 $r\ge3$，仅放开一个点的编辑度就能在[三重冻结下编码 SAT](docs/EDIT-DEGREE.md#star)。[固定缺陷规则](docs/KNOWN-GAP.md#defect)把联合延迟和空间界扩展到极大 k-plex。
 
-**连续定长滑窗。** 初窗在内每个时刻恰一条事件。[固定半径](docs/SLIDE.md#queue)的 Core、Truss 均能以最坏常数时间判断幸存层号变化。半径为窗宽六分之一时，[Core 单独承载 NL 或 P 完全问题](docs/SLIDE-CORE.md#result)，[Truss 也可单独承载 P 完全问题](docs/SLIDE.md#proof)，聚合图始终不变。符号图的[批量交换](docs/BATCH-CAP.md#result)另给出仅失一生一时按改号边数的分界。
+**连续定长滑窗。** 初窗在内每个时刻恰一条事件。[固定半径](docs/SLIDE.md#queue)的 Core、Truss 均能以最坏常数时间判断幸存层号变化。[多项式尺度定理](docs/WINDOW-FOLD.md#result)在半径达到窗宽平方根时就保留条件平方根下界。每刻事件数达到窗内总量平方根时，[选定半径的 Core 重算](docs/INTERVAL-PEEL.md#events)匹配条件指数。原来半径为窗宽六分之一时，[Core 单独承载 NL 或 P 完全问题](docs/SLIDE-CORE.md#result)，[Truss 也可单独承载 P 完全问题](docs/SLIDE.md#proof)，聚合图始终不变。符号图的[批量交换](docs/BATCH-CAP.md#result)另给出仅失一生一时按改号边数的分界。
 
 **同时增删见证。** [等计数改号](docs/EXCHANGE.md#result)把旧表是否给出、只问一层还是问全表分开。极大团变化预算分别在 3 和 4 处出现 P 完全实例。[事件改时](docs/EXCHANGE.md#time)只在一个半径交换一份支撑，同一归约还可用于一次时间窗滑动。
 
@@ -373,5 +373,5 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 [顶层见证的最优预算](docs/FACE-BRANCH.md#local)已有有限精确刻画。[普通图](docs/FACE-GROWTH.md#result)已得到所有固定支撑的最终增长率。最早稳定起点、部分小阶精确值和 $q\ge3$ 时[两段区间](docs/FACE-GROWTH.md#closed)以外的一般闭式仍有缺口。[多部稳定定理](docs/FACE-KERNEL.md#result)的最早起点和 $t>p$ 时常数的一般闭式未知。仍需形式化物理截面和粘合构造，推广[二项式支撑的逐阶新增量](docs/FACE-PACKING.md#rigid)。同一见证阶的更大对象已有[任意阶差的冻结证明](docs/FACE-COPIES.md#compression)。支撑三、阶差至少二时，[全秩公式](docs/FACE-CRITICAL.md#result)已闭合。[一般秩分量计数](docs/FACE-COMPONENTS.md#lean)已形式化。[相邻阶](docs/FACE-PACKING.md#rigid)已得到 $w\ge d+2$ 的一般公式。对 $2\le w\le p$，[替换定理](docs/FACE-SWAPS.md#result)给出任意支撑下的均匀增长率及 $w-1\mid d+1$ 时的精确值。尚需求 $2<w<d+2$ 且 $w-1\nmid d+1$ 时的一般精确值、传递锦标赛奇数支撑下的[精确增长率](docs/FACE-LEVELS.md#rate)，并检验[填充压缩](docs/FACE-PACKING.md#audit)能否越过密度条件。[同步点集](docs/FACE-HISTORY.md#mask)已处理多时刻见证的去重。对要求连续多窗满足频次或按有向角色去重的规则，仍需找出可保留真实更新代价的局部构造。
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
-2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，在[单位速率定长滑窗](docs/SLIDE.md#result)基础上分类中间增长半径，分析输入速率与更新代价之间的关系。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。
+2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，[多槽滑窗](docs/WINDOW-FOLD.md#cost)已给出多项式半径和速率的联合条件指数，还需匹配低速率的上界，分类对数至次多项式带宽间的并行复杂度。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。
 3. 缩小更新与查询上界和条件排除区域的间隙，包括进一步优化二部蝴蝶支撑 2 的次平方根摊还上界。三新生、零失效的整层维护已[条件排除次平方根最坏单步时间](docs/BITRUSS-PEAK.md#lower)，稀疏图的最坏指数能否降到 1/2 仍待解决。判定三均匀超团在静态和单条插入下能否多项式延迟枚举，对[有界编辑度](docs/EDIT-DEGREE.md#upper)研究能否把输出多项式总时间改进到与静态相同的延迟，刻画编辑度随输入增长时的分界。固定预算已降至[常数深度](docs/KNOWN-GAP.md#apply)，多项式预算仍待优化。

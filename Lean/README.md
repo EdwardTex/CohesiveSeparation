@@ -8,6 +8,8 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Radius and rate · 半径和速率 | [WindowFold](Incidence/WindowFold.lean) · [WindowBands](Incidence/WindowBands.lean) · [WindowVolume](Incidence/WindowVolume.lean) · [WindowTicks](Incidence/WindowTicks.lean) | [Matrix layout and ticks](../docs/WINDOW-FOLD.md#scope) |
+| Interval peeling · 区间剥离 | [IntervalPeel](Incidence/IntervalPeel.lean) | [Layer invariant](../docs/INTERVAL-PEEL.md#scope) |
 | Bitruss updates · 支撑二最坏时间 | [PeakBox](Incidence/PeakBox.lean) · [PeakProbe](Incidence/PeakProbe.lean) · [PeakFreeze](Incidence/PeakFreeze.lean) · [PeakQuota](Incidence/PeakQuota.lean) · [PeakClock](Incidence/PeakClock.lean) | [Host, freezing and clock](../docs/BITRUSS-PEAK.md#scope) |
 | Independent probes · 独立位 | [CubeSix](Incidence/CubeSix.lean) · [CubeTerminal](Incidence/CubeTerminal.lean) · [CubeBlock](Incidence/CubeBlock.lean) · [CubeFocus](Incidence/CubeFocus.lean) · [CubeChoice](Incidence/CubeChoice.lean) · [CubeGame](Incidence/CubeGame.lean) · [CubeFormula](Incidence/CubeFormula.lean) · [CubeRank](Incidence/CubeRank.lean) | [首问、精确深度、局部正代换和奇偶判据](../docs/CUBE-DEPTH.md#scope) |
 | Adaptive depth · 不限轮数 | [ChainDepth](Incidence/ChainDepth.lean) · [ChainGuard](Incidence/ChainGuard.lean) · [ChainChoice](Incidence/ChainChoice.lean) · [ChainModel](Incidence/ChainModel.lean) · [ChainGame](Incidence/ChainGame.lean) | [任意首问和层数归纳](../docs/CHAIN-DEPTH.md#scope) |
