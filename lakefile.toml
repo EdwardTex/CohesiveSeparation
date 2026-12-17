@@ -151,6 +151,10 @@ defaultTargets = [
   "OverlapPrefix",
   "MaskedTree",
   "MaskedPairs",
+  "BlockTail",
+  "MaskWeight",
+  "MaskDigits",
+  "RankStream",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2275,6 +2279,22 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "MaskedPairs"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "BlockTail"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MaskWeight"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MaskDigits"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "RankStream"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

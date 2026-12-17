@@ -2,6 +2,8 @@
 
 [English](README.md) · **中文版**　|　[原创研究](#contributions) · [核](#core) · [Truss](#truss) · [团](#clique) · [枚举](#enumeration) · [证明路线](docs/INCIDENCE.md#plan) · [首创性核查](docs/PRIORITY.md) · [论文](#papers) · [复验](#verify)
 
+[六组研究结果复验与评审包](artifacts/README.zh.md) · [English artifacts](artifacts/README.md) · [输入多项式空间枚举与遮蔽代价](docs/RANK-STREAM.md) · [105 节归类](artifacts/RESULTS.md)
+
 ## 一张面关联图，三类复杂度
 
 **统一问题。** 一次编辑能改变哪些剥离层号和极大解？这些变化能否互相预测？把[七类输入](docs/KEYED.md#model)编码成一张[带支撑关系的面关联图](docs/INCIDENCE.md#model)。方向、部、时间和符号决定哪些见证有效，计数键决定哪些贡献只能算一次。
@@ -1875,7 +1877,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [609 个模块](lakefile.toml) · [3209 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [613 个模块](lakefile.toml) · [3234 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

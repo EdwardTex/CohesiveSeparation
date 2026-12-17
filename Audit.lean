@@ -188,6 +188,10 @@ import OverlapCharge
 import OverlapPrefix
 import MaskedTree
 import MaskedPairs
+import BlockTail
+import MaskWeight
+import MaskDigits
+import RankStream
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3657,6 +3661,7 @@ import SilentBitruss
 #print axioms OverlapSelect.conditionOn
 #print axioms OverlapSelect.trials
 #print axioms OverlapSelect.pad
+#print axioms OverlapSelect.mergeBits
 #print axioms OverlapSelect.reveal
 #print axioms OverlapSelect.construct
 #print axioms OverlapSelect.overlap
@@ -3695,6 +3700,34 @@ import SilentBitruss
 #print axioms MaskedPairs.assignment
 #print axioms MaskedPairs.losses
 #print axioms MaskedPairs.injective
+
+#print axioms BlockTail.exhausted
+#print axioms BlockTail.step
+#print axioms BlockTail.bound
+
+#print axioms MaskWeight.restore
+#print axioms MaskWeight.compress
+#print axioms MaskWeight.project
+
+#print axioms MaskDigits.pure
+#print axioms MaskDigits.internal
+#print axioms MaskDigits.births
+#print axioms MaskDigits.kept
+#print axioms MaskDigits.complete
+#print axioms MaskDigits.detect
+#print axioms MaskDigits.assignment
+#print axioms MaskDigits.losses
+#print axioms MaskDigits.injective
+
+#print axioms RankStream.recognise
+#print axioms RankStream.distinct
+#print axioms RankStream.firstDifference
+#print axioms RankStream.history
+#print axioms RankStream.unique
+#print axioms RankStream.paid
+#print axioms RankStream.budget
+#print axioms RankStream.save
+#print axioms RankStream.nextCost
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

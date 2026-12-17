@@ -1,0 +1,46 @@
+[01] check_saturation.py
+9 27 18 45
+10 36 24 60
+11 54 36 90
+12 81 54 135
+13 108 72 180
+14 162 108 270
+[02] check_fiber_rank.py
+PASS. Ranks 3–9 sharp, 160 recursive searches, 19 box families, 38 CNFs, 3 guarded insertions.
+[02] check_edit_overlap.py
+PASS. 437 snapshot pairs, 183 rank comparisons, 27 common completions.
+[02] check_masked_pairs.py
+PASS. 448 pairs, 3046 covered incidences, 145 CNFs.
+PASS. 8 frozen hosts, 36 intermediate and endpoint snapshots.
+[02] check_rank_stream.py
+PASS. 364 static, 470 mixed, 93 static shortcuts, 25 mixed shortcuts.
+[02] check_mask_weight.py
+PASS. 16 digit instances, 580 restorations, 55 grouped CNFs, 20 discarded branches with a witness.
+[03] check_interval_peel.py
+PASS. 1500 interval systems, 1200 temporal fixed points, four dense repeated-pair tests
+[03] check_band_peel.py
+PASS. Adjacent window flags: {('core', False): 1114, ('core', True): 200, ('truss', False): 1258, ('truss', True): 56}
+[04] check_core_forest.py
+4 vertices, 6 possible records, 1458 host/direction pairs
+5 vertices, 10 possible records, 118098 host/direction pairs
+4 vertices, 10 possible records, 118098 host/direction pairs
+15917 partial transcripts and labelings
+PASS. Both directions, interval ideals, star realizations and forced probes.
+[04] check_chain_depth.py
+PASS. Monotonicity and exact unrestricted depths for both terminals and 16 games.
+[04] check_chain_hosts.py
+PASS. Rank 2, 22545 permanent records, 8 snapshots, both directions.
+PASS. Rank 3, 264195 permanent records, 8 snapshots, both directions.
+[04] check_forest_lift.py
+1 vertices: 1 snapshots, 31 permanent edges
+2 vertices: 2 snapshots, 122 permanent edges
+3 vertices: 8 snapshots, 273 permanent edges
+4 vertices: 64 snapshots, 484 permanent edges
+PASS. Both full label tables, round projections and all maximal cliques.
+[05] check_blend.py
+PASS. Port cases 192 network snapshots 72 feedback snapshots 16 keyed snapshots 16 patches and traces (283, 55796) unit updates with hits and multiple simplices (306, 298, 271)
+[05] check_rank_switch.py
+PASS. 5 promotions, 4 terminals, 18 face cuts, 16 feedback states, guard leakage at six reproduced
+[06] check_tree_probes.py
+PASS. Tree probes and graph readouts {'shielded': 118, 'frozen_edits': 413, 'edits': 634, 'synchronous': 118, 'updates': 10092, 'one_birth': 192, 'preview_miss': 63296, 'rank_paths': 5440, 'skew': 841, 'middle_skipped': 30, 'preview_false': 2316}
+PASS 01 02 03 04 05 06

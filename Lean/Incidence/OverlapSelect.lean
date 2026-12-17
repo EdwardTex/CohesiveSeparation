@@ -40,7 +40,7 @@ def compatible (H R : Family V) (M : List (SetOf V)) (W : List V) :=
 
 theorem trials (loc : locality H a b K) (all : ∀ v, v ∈ D)
     (valid : compatible H R M W)
-    (g : fixed M W) (targets : ∀ X ∈ M, maximal (avoids R) X)
+    (g : fixed M W) (targets : ∀ X ∈ M, avoids R X)
     (n : ∀ X ∈ M, width R (pts W) X (k+1)) (ka : k+1 ≤ a)
     (c : closed H F W) (mnd : M.Nodup) (m : M ⊆ F) (t : Nat) :
     (∃ f, reductions K t F.length f ∧ M.length ≤ f) ∨
@@ -92,7 +92,7 @@ theorem trials (loc : locality H a b K) (all : ∀ v, v ∈ D)
     · rw [List.length_append,Nat.succ_mul]
       omega
     · intro Y hy
-      refine picked.mpr ⟨v hy,fun q => (targets Y hy).1 E e ?_⟩
+      refine picked.mpr ⟨v hy,fun q => targets Y hy E e ?_⟩
       intro i hi
       by_cases y : pts W i
       · exact (g X hx Y hy i y).mp (l i hi y)
@@ -109,17 +109,19 @@ theorem pad (h : tree K t d w k) : tree K t (d+1) w k := by
   | one b => exact .one b
   | fork _ _ i j => exact .fork i j
 
-theorem reveal (c : closed H F W) (mnd : M.Nodup) (m : M ⊆ F)
+theorem mergeBits {prop : Nat → Nat → Nat → Prop}
+    (fork : ∀ {d n m u v}, prop d n m → prop d u v → prop (d+1) (n+u) (m+v))
+    (c : closed H F W) (mnd : M.Nodup) (m : M ⊆ F)
     (g : fixed M W) (Z : List V)
     (next : ∀ (G N : List (SetOf V)), closed H G (W ++ Z) → N.Nodup →
-       N ⊆ G → N ⊆ M → fixed N (W ++ Z) → tree K t d G.length N.length) :
-    tree K t (d + Z.length) F.length M.length := by
+       N ⊆ G → N ⊆ M → fixed N (W ++ Z) → prop d G.length N.length) :
+    prop (d + Z.length) F.length M.length := by
   induction Z generalizing W F M with
   | nil => exact next F M (by simpa) mnd m (List.Subset.refl _) (by simpa)
   | cons i Z ih =>
     have side (p : SetOf V → Prop) (a : ∀ X Y, agree [i] X Y → (p X ↔ p Y))
         (u : ∀ X Y, p X → p Y → (X i ↔ Y i)) :
-        tree K t (d + Z.length) (pick F p).length (pick M p).length := by
+        prop (d + Z.length) (pick F p).length (pick M p).length := by
       refine ih (conditionOn c p a) (distinct mnd)
         (fun {_} h => picked.mpr ⟨m (picked.mp h).1,(picked.mp h).2⟩) ?_ ?_
       · intro X x Y y j hj
@@ -136,7 +138,14 @@ theorem reveal (c : closed H F W) (mnd : M.Nodup) (m : M ⊆ F)
       (fun _ _ a b => ⟨fun h => (a h).elim,fun h => (b h).elim⟩)
     rw [EditPacking.split F (fun X => X i),EditPacking.split M (fun X => X i),
       List.length_cons,← Nat.add_assoc]
-    exact .fork x y
+    exact fork x y
+
+theorem reveal (c : closed H F W) (mnd : M.Nodup) (m : M ⊆ F)
+    (g : fixed M W) (Z : List V)
+    (next : ∀ (G N : List (SetOf V)), closed H G (W ++ Z) → N.Nodup →
+       N ⊆ G → N ⊆ M → fixed N (W ++ Z) → tree K t d G.length N.length) :
+    tree K t (d + Z.length) F.length M.length := by
+  exact mergeBits (prop:=tree K t) tree.fork c mnd m g Z next
 
 def depth (t a b : Nat) : Nat → Nat → Nat
   | 0, _ => 0
@@ -164,7 +173,7 @@ theorem construct (loc : locality H a b K) (all : ∀ v, v ∈ D)
         have e := leaf (n x hx) (targets x hx) (n y hy) (targets y hy) (g x hx y hy)
         exact ((List.nodup_cons.mp nd).1 (by simp [e])).elim
   | succ k ih =>
-    rcases trials loc all valid g targets n ka c nd m t with ⟨_,h,l⟩|⟨Z,h,l⟩
+    rcases trials loc all valid g (fun X h => (targets X h).1) n ka c nd m t with ⟨_,h,l⟩|⟨Z,h,l⟩
     · exact .thin h l
     let z := (w+t*a)*b
     have hz : Z.length ≤ z :=

@@ -2,6 +2,8 @@
 
 [English](../README.md) · [中文](../README.zh.md) · [Theorem map](../THEOREMS.md) · [Audit](../Audit.lean)
 
+[Module groups, formal scope and review archives](../artifacts/README.md) · [前缀与遮蔽](../docs/RANK-STREAM.md)
+
 The folder groups are for navigation. Imports keep their original module names. For example, [BiStreamReplay](Bipartite/BiStreamReplay.lean) imports `BiStreamIndex`. The library source directories are set in [lakefile.toml](../lakefile.toml). Run commands at the repository root.
 
 文件按研究主题归档，原有导入名不变。在[审计入口](../Audit.lean)中搜索下表给出的命名空间或定理。完整前提以对应声明为准。阅读分类时，还要检查论文或专题证明中的图实现、归约代价与模型假设。

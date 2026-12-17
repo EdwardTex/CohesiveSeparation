@@ -2,6 +2,8 @@
 
 [English](../README.md) · [中文](../README.zh.md) · [Lean guide](../Lean/README.md) · [Proof map](../THEOREMS.md)
 
+[Six reproducible suites and standalone exports](../artifacts/README.md) · [六组复验](../artifacts/README.zh.md)
+
 Use [elan](https://github.com/leanprover/elan), Bash and Python 3 from the repository root. The [toolchain](../lean-toolchain) pins Lean 4.19.0. The [audit script](check.sh) builds every registered module, checks for unfinished proofs and verifies the axiom dependencies of the declarations in [Audit.lean](../Audit.lean).
 
 在仓库根目录运行。第一组核验构建、声明依赖、双语矩阵链接和机器模拟。第二组执行全部 Python 回归。也可只运行下表对应脚本。回归对小实例重新计算，不能替代一般证明。

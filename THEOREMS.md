@@ -2,6 +2,8 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+[Six artifact suites](artifacts/README.md) · [Polynomial workspace and weighted exposure](docs/RANK-STREAM.md)
+
 <a name="masked-pairs"></a>
 
 ## What can a matching update expose?

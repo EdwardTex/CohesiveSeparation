@@ -2,6 +2,8 @@
 
 **English** · [中文版](README.zh.md)　|　[Contributions](#contributions) · [Core](#core) · [Truss](#truss) · [Clique](#clique) · [Enumeration](#enumeration) · [Proof roadmap](docs/INCIDENCE.md#plan) · [Prior work](docs/PRIORITY.md) · [Papers](#papers) · [Verification](#verify)
 
+[Reproduce six result groups](artifacts/README.md) · [中文复验指南](artifacts/README.zh.md) · [Polynomial-space enumeration and exposure costs](docs/RANK-STREAM.md) · [105 result sections](artifacts/RESULTS.md)
+
 ## One face incidence graph, three complexity questions
 
 **Which peeling levels and maximal solutions can a single edit change? Can one predict the other?** Encode [seven input models](docs/KEYED.md#model) in one [face incidence graph with support relations](docs/INCIDENCE.md#model). Direction, parts, dates and signs determine witness validity. Keys decide which contributions count only once.
@@ -1875,7 +1877,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [609 modules](lakefile.toml) · [3209 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [613 modules](lakefile.toml) · [3234 audited declarations](Audit.lean) · [All checks and PDF build](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

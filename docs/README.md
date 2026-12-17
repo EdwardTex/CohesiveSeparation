@@ -2,6 +2,8 @@
 
 [English matrix](../README.md) · [中文矩阵](../README.zh.md) · [完整总表](../ATLAS.md) · [论文来源](REFERENCES.md) · [Lean](../Lean/README.md) · [复验](../scripts/README.md)
 
+[输入空间、重放与遮蔽代价](RANK-STREAM.md) · [验证套件](../artifacts/README.zh.md)
+
 The [manuscript](../paper/main.pdf) establishes a separation between label changes and solution counts. The notes here extend that question to decision, maintenance and enumeration. Start with a row below. The two proof columns separate general mechanisms from their applications.
 
 [原稿](../paper/main.pdf)研究标签变化与解族变化的分离。这里进一步区分从显式输入做一次判定、预处理后连续维护、逐项枚举变化三种任务。每行给出一个问题和对应证明的阅读顺序。
