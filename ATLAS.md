@@ -358,6 +358,8 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 上述多项式延迟算法均用多项式空间。三均匀算法保存已见解。固定秩超团的单次联合枚举与有界秩极小横截集枚举在多项式延迟上等价，见[定理 6](docs/ENUMERATION.md#超团与有界秩横截集)。所有行验证给定极大解的变化都在 AC⁰。四均匀及以上的多项式延迟将推出[一般 CNF 的时间界](docs/RANK4.md)。[逐块选择测试](docs/FIBER-RANK.md#result)进一步把条件下界推进到秩三。固定 $r\ge3$ 的前 $k$ 项累计时间为 $\operatorname{poly}(N)(k+1)^{r-1}$，在任意宽度 CNF 弱 SETH 下，输出总数的指数也不能降到 $r-1$ 以下。[冻结单次插入](docs/FIBER-RANK.md#transfer)同样适用。
 
+**有界编辑度的混合增删。** 固定均匀秩 $r\ge3$ 和单点编辑度上限，允许批次任意长。由[跨秩重叠引理](docs/EDIT-OVERLAP.md#overlap)，前 $k$ 项联合报告[累计时间](docs/EDIT-OVERLAP.md#prefix)为 $\operatorname{poly}(N)(k+1)^{r-1}$，空间为 $\operatorname{poly}(N)(k+1)$。下界沿用单条插入。[文献对照](docs/PRIORITY.md#edit-overlap)
+
 **混合批次与两侧报告。** [扩张弧定理](docs/NET-ROUTE.md)在任意两份快照间以多项式延迟和空间联合报告普通团、平衡团、诱导传递锦标赛及区间团的净差。[并行预算查询](docs/NET-CAP.md)给闭合二部团 NC²，传递锦标赛 NC⁴，其余上述模型 NC³。见 [NetRoute](Lean/Enumeration/NetRoute.lean) 和 [NetSpan](Lean/Enumeration/NetSpan.lean)。对固定秩至少三的超团，[三重冻结下的向日葵批次](docs/SUN-BATCH.md)恰有一个新生，失效数可编码满足赋值数。二部闭合双岸允许空岸时，任意批次两侧各自都有多项式延迟和 AC⁰ 非空判定。单弧反转的传递锦标赛失效存在为 NP 完全。单边改号的平衡团失效存在在 AC⁰，失效数是否大于 1 为 NP 完全，双重冻结下仍成立。Lean 入口见 [NetDelta](Lean/Enumeration/NetDelta.lean)、[BiBatch](Lean/Enumeration/BiBatch.lean)、[SignEdit](Lean/Signed/SignEdit.lean)、[FlipSAT](Lean/Signed/FlipSAT.lean)、[FlipPeel](Lean/Signed/FlipPeel.lean) 和 [DenseSchedule](Lean/Enumeration/DenseSchedule.lean)。
 
 **极大区间团。** [时序定理第 5 节](docs/TEMPORAL.md)另要求在每个连续 W 个时刻内各点对至少出现 γ 次，解的身份含区间。静态、新生与联合枚举均有多项式延迟和空间。一次插入的新生数 B 与失效数 L 满足精确界 L≤(3+min(γ,W−γ+1))B。即使旧事件 Core 和 Truss 的全部标签冻结且失效只因时间延长，失效存在仍为 NP 完全，计数为 #P 完全。任意 γ 可用 TC⁰ 验证，固定 γ 时在 AC⁰。见 [SpanSAT](Lean/Temporal/SpanSAT.lean) 和 [TimeGaps](Lean/Temporal/TimeGaps.lean)。
@@ -374,4 +376,4 @@ B、C 的复制只直接保证对角阈值。[二部核的独立归约](docs/BIP
 
 1. [有限字长归约](Lean/Online/WordDriver.lean)已覆盖普通 Core、三角形 Truss、蝴蝶 Bitruss 和恰生两个极大团的 Truss。仍需验证从矩阵一致生成源表的时间、通用机器编译，以及其余图型的操作布局。表格中的复杂度类与 OMv 条件排除仍属纸笔结论。
 2. 形式化时序网格粘合与区间枚举器到抽象调度的对应，[多槽滑窗](docs/WINDOW-FOLD.md#cost)已给出多项式半径和速率的联合条件指数，还需匹配低速率的上界，分类对数至次多项式带宽间的并行复杂度。符号图负上限模型仍需形式化圆柱几何，区分连通与不连通解，以及分析已给出旧解表的更新成本。
-3. 缩小更新与查询上界和条件排除区域的间隙，包括进一步优化二部蝴蝶支撑 2 的次平方根摊还上界。三新生、零失效的整层维护已[条件排除次平方根最坏单步时间](docs/BITRUSS-PEAK.md#lower)，稀疏图的最坏指数能否降到 1/2 仍待解决。静态和单条插入的[累计输出指数](docs/FIBER-RANK.md#result)在一般 CNF 弱 SETH 下已匹配。仍需判定[有界编辑度](docs/EDIT-DEGREE.md#upper)混合批次能否也达到 $r-1$，并研究达到该指数所需的空间。[增长编辑度](docs/EDIT-GROWTH.md#transfer)已在一般 CNF 弱 SETH 下得到常数与无界的分界。只用 SH 时，还需处理低于任意对数正幂的增长。固定预算已降至[常数深度](docs/KNOWN-GAP.md#apply)，多项式预算仍待优化。
+3. 缩小更新与查询上界和条件排除区域的间隙，包括进一步优化二部蝴蝶支撑 2 的次平方根摊还上界。三新生、零失效的整层维护已[条件排除次平方根最坏单步时间](docs/BITRUSS-PEAK.md#lower)，稀疏图的最坏指数能否降到 1/2 仍待解决。静态和单条插入的[累计输出指数](docs/FIBER-RANK.md#result)在一般 CNF 弱 SETH 下已匹配。[有界编辑度混合批次](docs/EDIT-OVERLAP.md#prefix)已达到累计指数 $r-1$，空间关于已报告数量线性。仍需判定在仅用输入多项式空间时能否保留该时间界，以及能否降低输入规模的多项式次数对编辑度的依赖。[增长编辑度](docs/EDIT-GROWTH.md#transfer)已在一般 CNF 弱 SETH 下得到常数与无界的分界。只用 SH 时，还需处理低于任意对数正幂的增长。固定预算已降至[常数深度](docs/KNOWN-GAP.md#apply)，多项式预算仍待优化。

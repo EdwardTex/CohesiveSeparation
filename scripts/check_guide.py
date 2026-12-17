@@ -9,6 +9,11 @@ LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
 PROFILE_DOCS = {
+    'edit-overlap': (('result', 'overlap', 'charge', 'prefix', 'scope'),
+                     ('1601.06311#page=9', '2305.06974#page=9', '2610.28012#page=8',
+                      '2612.03668#page=27'),
+                     ('OverlapRepair', 'OverlapTree', 'OverlapSelect', 'OverlapCharge',
+                      'OverlapPrefix')),
     'fiber-rank': (('result', 'local', 'count', 'sat', 'upper', 'transfer', 'dual', 'scope'),
                    ('2610.11473#page=4', '2610.28012#page=8', '2603.06402#page=4',
                     '2612.03668#page=27', '2611.02650#page=2'),
@@ -407,6 +412,11 @@ def check(path):
             needed.update(f'Lean/Incidence/{m}.lean' for m in modules)
             needed.update((f'#{tag}', f'THEOREMS.md#{tag}', f'docs/PRIORITY.md#{tag}',
                            f'scripts/check_{stem}.py'))
+            if tag == 'edit-overlap':
+                needed.add('scripts/edit_overlap.py')
+                require('docs/EDIT-OVERLAP.md#result' in cells[-1][3]
+                        and 'docs/PRIORITY.md#edit-overlap' in cells[-1][5],
+                        f'{path} missing mixed-batch bound in the hyperclique row')
             if tag == 'fiber-rank':
                 needed.update(('paper/fiber-rank.pdf', 'paper/fiber-rank.tex', 'scripts/fiber_rank.py'))
                 require('docs/FIBER-RANK.md#result' in cells[-1][2]
@@ -1404,7 +1414,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, transversal exponents, edit degree, window rates, interval peeling, Bitruss worst-case thresholds, independent probes, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, mixed-batch overlap, transversal exponents, edit degree, window rates, interval peeling, Bitruss worst-case thresholds, independent probes, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':

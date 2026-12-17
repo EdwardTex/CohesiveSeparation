@@ -8,6 +8,7 @@ The folder groups are for navigation. Imports keep their original module names. 
 
 | Folder · 主题 | Start here · 推荐入口 | Argument · 对应证明 |
 |---|---|---|
+| Mixed batches · 混合批次 | [OverlapRepair](Incidence/OverlapRepair.lean) · [OverlapTree](Incidence/OverlapTree.lean) · [OverlapSelect](Incidence/OverlapSelect.lean) · [OverlapCharge](Incidence/OverlapCharge.lean) · [OverlapPrefix](Incidence/OverlapPrefix.lean) | [Overlap and projection proofs](../docs/EDIT-OVERLAP.md#scope) |
 | Transversal enumeration · 横截集枚举 | [FiberRank](Incidence/FiberRank.lean) · [FiberTags](Incidence/FiberTags.lean) · [FiberCount](Incidence/FiberCount.lean) | [Locality, interpolation and counting](../docs/FIBER-RANK.md#scope) |
 | Edit degree · 编辑度 | [EditPacking](Incidence/EditPacking.lean) · [EditGroups](Incidence/EditGroups.lean) | [Induced matching and grouped edits](../docs/EDIT-GROWTH.md#scope) |
 | Radius and rate · 半径和速率 | [WindowFold](Incidence/WindowFold.lean) · [WindowBands](Incidence/WindowBands.lean) · [WindowVolume](Incidence/WindowVolume.lean) · [WindowTicks](Incidence/WindowTicks.lean) | [Matrix layout and ticks](../docs/WINDOW-FOLD.md#scope) |

@@ -146,6 +146,7 @@
 
 | External source | Role · 用途 | Repository proof |
 |---|---|---|
+| [Das et al., `4.3](https://arxiv.org/pdf/1601.06311#page=9) · [Bartier et al., `3](https://arxiv.org/pdf/2305.06974#page=9) | Local clique lists and ordered generation · 局部表与有序生成 | [Mixed batches](EDIT-OVERLAP.md#result) · [Review](PRIORITY.md#edit-overlap) |
 | [Kobayashi et al., `2.2](https://arxiv.org/pdf/2610.11473#page=4) · [Mary, Remark 6.4](https://arxiv.org/pdf/2610.28012#page=8) · [Schirneck, Thm. 4](https://arxiv.org/pdf/2603.06402#page=4) · [Kundu et al., `4](https://arxiv.org/pdf/2612.03668#page=27) | Polynomial labels, duality and unrestricted CNF · 多项式标签、对偶与 SAT 条件 | [Output exponent](FIBER-RANK.md#sat) · [Review](PRIORITY.md#fiber-rank) |
 | Karp, [Reducibility Among Combinatorial Problems](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/karp.pdf) | CLIQUE with input size threshold · 可变大小的团 | [普通图与变体](../ATLAS.md#clique-transfer) · [超团](../ATLAS.md#hyperclique) |
 | Peeters, [The maximum edge biclique problem is NP-complete](https://cgi.di.uoa.gr/~vassilis/co/biclique.pdf) | The introduction recalls hardness of the balanced decision problem. We use equal shore sizes. | [平衡双岸特例](../ATLAS.md#biclique) |

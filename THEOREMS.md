@@ -2,6 +2,22 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="edit-overlap"></a>
+
+## Mixed batches preserve the output exponent at bounded edit degree
+
+[Research draft, Sections 5–7](paper/fiber-rank.pdf) · [Chinese proof](docs/EDIT-OVERLAP.md#result) · [Prior work](docs/PRIORITY.md#edit-overlap)
+
+Fix uniform rank $r\ge3$ and a positive constant $\Delta$. Two explicit snapshots may differ in arbitrarily many records provided each vertex participates in at most $\Delta$ edits. With no old solution list, the signed symmetric difference of maximal hypercliques has cumulative time $\operatorname{poly}_{r,\Delta}(N)(k+1)^{r-1}$ and space $\operatorname{poly}_{r,\Delta}(N)(k+1)$ through output $k$ or exhaustion. The [single insertion lower bound](#fiber-rank) already rules out a smaller total output exponent under weak SETH for unrestricted CNF.
+
+**[Overlap between two ranks](docs/EDIT-OVERLAP.md#overlap).** Let $H$ be $r$-uniform of maximum degree at most $\Delta$, with $F$ maximal independent sets. Only $O_{r,\Delta}(F^{1-\beta})$ can also be maximal independent sets of any rank-at-most-$(r-1)$ hypergraph, for a constant $\beta>0$ independent of its degree. A set of fewer than $r$ vertices can be forced into a maximal independent set by modifying a bounded distance-two neighbourhood. Far apart residual edges therefore exclude a constant fraction of remaining candidates per test. If too few such edges exist, reading nearby bits lowers residual rank. The resulting counting tree has depth linear in the number of requested tests for fixed parameters.
+
+**[Local table bound](docs/EDIT-OVERLAP.md#charge).** In any $Q$-face $A$, take the opposite missing records as $H$. Complete its local maxima globally on side $P$. If $L_A$ completions change and $B$ maximal $Q$-faces are infeasible in $P$, then $F\le2L_A+\operatorname{poly}_{r,\Delta}(N)(B+1)$. For a common completion, take a minimal exterior set making its projection maximal on $A$ in $Q$. Short exterior sets are controlled by overlap. For a long set, dropping a light point restores at most logarithmically many vertices, so one direct change and a polynomial list cover the projection.
+
+**[Why the bound holds at every prefix](docs/EDIT-OVERLAP.md#prefix).** Report all direct changes first. Grow the domain of each local search a vertex at a time and report changed global completions on every prefix. Each completed table is then bounded by the number of outputs already seen times an input polynomial, with a polynomial additive term. The next vertex affects only a constant number of edited neighbours, so even the next unfinished table fits. The second stage takes at most quadratic cumulative work in the output count.
+
+[Algorithm](scripts/edit_overlap.py) · [Tests](scripts/check_edit_overlap.py) · [Repair](Lean/Incidence/OverlapRepair.lean) · [Tree](Lean/Incidence/OverlapTree.lean) · [Construction](Lean/Incidence/OverlapSelect.lean) · [Projection](Lean/Incidence/OverlapCharge.lean) · [Prefix](Lean/Incidence/OverlapPrefix.lean) · [Scope](docs/EDIT-OVERLAP.md#scope)
+
 <a name="fiber-rank"></a>
 
 ## A sharp conditional output exponent, starting at rank three

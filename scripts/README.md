@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Mixed batches · 混合批次 | [Proof](../docs/EDIT-OVERLAP.md#result) · [Review](../docs/PRIORITY.md#edit-overlap) | [python3 -B scripts/check_edit_overlap.py](check_edit_overlap.py) · [Algorithm](edit_overlap.py) |
 | Transversal enumeration · 横截集枚举 | [Proof](../docs/FIBER-RANK.md#result) · [Review](../docs/PRIORITY.md#fiber-rank) | [python3 -B scripts/check_fiber_rank.py](check_fiber_rank.py) · [Algorithm](fiber_rank.py) |
 | Edit degree · 编辑度 | [Proof](../docs/EDIT-GROWTH.md#result) · [Review](../docs/PRIORITY.md#edit-growth) | [python3 -B scripts/check_edit_growth.py](check_edit_growth.py) · [Capped lists](rank_cap.py) |
 | Radius and rate · 半径和速率 | [Proof](../docs/WINDOW-FOLD.md#result) · [Review](../docs/PRIORITY.md#window-fold) | [python3 -B scripts/check_window_fold.py](check_window_fold.py) · [Generator](window_fold.py) |

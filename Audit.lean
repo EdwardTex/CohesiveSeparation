@@ -181,6 +181,11 @@ import EditGroups
 import FiberRank
 import FiberTags
 import FiberCount
+import OverlapRepair
+import OverlapTree
+import OverlapSelect
+import OverlapCharge
+import OverlapPrefix
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3633,6 +3638,40 @@ import SilentBitruss
 #print axioms FiberCount.cutoff
 #print axioms FiberCount.wide
 #print axioms FiberCount.threshold
+
+#print axioms OverlapRepair.downward
+#print axioms OverlapRepair.repair
+#print axioms OverlapRepair.capacity
+#print axioms OverlapRepair.reconstruct
+#print axioms OverlapRepair.force
+#print axioms OverlapRepair.avoidsBound
+#print axioms OverlapRepair.decay
+
+#print axioms OverlapTree.decrease
+#print axioms OverlapTree.outside
+#print axioms OverlapTree.leaf
+#print axioms OverlapTree.aggregate
+
+#print axioms OverlapSelect.conditionOn
+#print axioms OverlapSelect.trials
+#print axioms OverlapSelect.pad
+#print axioms OverlapSelect.reveal
+#print axioms OverlapSelect.construct
+#print axioms OverlapSelect.overlap
+#print axioms OverlapSelect.fromLists
+
+#print axioms OverlapCharge.sumRows
+#print axioms OverlapCharge.light
+#print axioms OverlapCharge.blockers
+#print axioms OverlapCharge.nearby
+#print axioms OverlapCharge.account
+#print axioms OverlapCharge.listBound
+
+#print axioms OverlapPrefix.grow
+#print axioms OverlapPrefix.size
+#print axioms OverlapPrefix.report
+#print axioms OverlapPrefix.last
+#print axioms OverlapPrefix.absorb
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

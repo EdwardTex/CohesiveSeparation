@@ -144,6 +144,11 @@ defaultTargets = [
   "FiberRank",
   "FiberTags",
   "FiberCount",
+  "OverlapRepair",
+  "OverlapTree",
+  "OverlapSelect",
+  "OverlapCharge",
+  "OverlapPrefix",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2240,6 +2245,26 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "FiberCount"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "OverlapRepair"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "OverlapTree"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "OverlapSelect"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "OverlapCharge"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "OverlapPrefix"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

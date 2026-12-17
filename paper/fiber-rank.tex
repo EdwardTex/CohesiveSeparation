@@ -21,7 +21,7 @@
 \begin{document}
 {\color{sea}\sffamily\bfseries RESEARCH NOTE\quad / \quad CONDITIONAL LOWER BOUNDS}\par
 {\LARGE\bfseries\color{ink} The output exponent of bounded-rank\\[3pt]transversal enumeration}\par
-{\large From independent test choices to a single frozen update}\par
+{\large From independent test choices to frozen and mixed updates}\par
 \medskip
 A hypergraph of rank at most $r$ has at most $r$ vertices per edge. Its minimal
 transversals are the inclusion-minimal sets meeting every edge. Equivalently,
@@ -50,11 +50,11 @@ Input & Distinct answers, in any order\\
 Hypergraph of rank at most $r$ & Minimal transversals\\
 Simple $r$-uniform hypergraph & Inclusion-maximal hypercliques\\
 One inserted $r$-edge & Births, or births and losses together\\
+Bounded edit degree (Section 7) & Signed symmetric difference\\
 \bottomrule
 \end{tabular}
 \end{center}
-A hyperclique requires every $r$-subset to be present. The dynamic lower
-bound holds with zero losses and with three peeling label systems unchanged
+A hyperclique requires every $r$-subset to be present. The lower bound for both dynamic tasks holds with zero losses and with three peeling label systems unchanged
 on old objects. We charge for the entire input, without a list of old solutions.
 We use a random-access machine with polynomial-bit addresses and charge
 polynomial bit costs for manipulation of such addresses. Enumeration has
@@ -300,4 +300,159 @@ have polynomial size for fixed rank.
 \repo{Lean/Incidence/FiberTags.lean}{integer collision bound},
 \repo{Lean/Incidence/FiberCount.lean}{count and dual threshold}.
 Asymptotic costs and physical attachments are mathematical proofs.}
+
+\newpage
+\parthead{5}{How many maxima survive a drop in obstruction rank?}
+Write $\mathcal M(H)$ for the maximal independent sets of a hypergraph.
+The next lemma compares two families on the same domain. Only the
+higher-rank hypergraph has a degree restriction.
+
+\begin{lemma}[Overlap]\label{overlap}
+Let $H$ be $r$-uniform of maximum degree at most $\Delta$ and let $R$ have
+rank at most $a=r-1$. Put $F=|\mathcal M(H)|$. For fixed $r,\Delta$ there
+are constants $0<\rho<1$ and $C\ge1$ such that, for every integer $t\ge1$,
+\[
+  |\mathcal M(H)\cap\mathcal M(R)| \le F\rho^t + 2^{Ct}.
+\]
+Consequently the intersection has size at most $2F^{1-\beta}$ for some
+constant $\beta>0$ and all sufficiently large $F$.
+\end{lemma}
+\begin{proof}
+In the graph joining vertices of a common $H$-edge, a closed distance-two
+ball has size at most $b=(1+(r-1)\Delta)^2$. Sample a uniform member $X$
+of $\mathcal M(H)$. For any set $E$ of size at most $a$, we can force
+$E\subseteq X$ by modifying only bits at distance at most two from $E$.
+Keep $X$ outside the closed one-neighbourhood, add $E$, and greedily complete.
+This seed is independent since $|E|<r$ and no edge crosses from $E$ to
+a retained point. Each previously absent point beyond distance two still
+has a blocking edge, whose other vertices were retained. At most $2^{ab}$
+originals can map to one result. Even after conditioning on arbitrary
+observations of bits beyond distance two, the chance of containing $E$
+is at least $2^{-ab}$ whenever the conditioning event has positive mass.
+
+Build a decision tree revealing bits on a set $W$, initially empty.
+Discard each $R$-edge with a known absent vertex and strip known present
+vertices from the rest. An empty residual edge rules out every target.
+If no edges remain, maximality forces all unrevealed bits to one, leaving
+at most one target.
+
+Greedily collect up to $t$ residual edges at distance greater than two from
+$W$ and from one another. If we get $t$, the probability of avoiding
+containment of all of them is at most $\rho^t$ with $\rho=1-2^{-ab}$.
+Indeed, avoided earlier edges are observations supported beyond distance
+two of the next edge. End this branch. Otherwise reveal the closed
+distance-two neighbourhood of $W$ and of the selected edges. By maximality
+of the collection this hits every residual edge. Each surviving edge
+therefore loses at least one vertex. The number of revealed bits grows
+from $w$ to at most $b(w+at)$ per round. At most $a$ rounds suffice,
+so the depth is at most $Ct$ for a constant $C$.
+
+Branches ending with $t$ edges have total target mass at most $\rho^t$
+because their conditioning events are disjoint. All other leaves contribute
+at most $2^{Ct}$ sets. Take $t=\lfloor\log_2 F/(2C)\rfloor$ for
+$F\ge2^{4C}$ and $\beta=\min\{1/2,-\log_2(\rho)/(4C)\}$.
+\end{proof}
+
+\newpage
+\parthead{6}{Charging a local table to actual changes}
+Let $P,Q$ be the two hyperclique families on $n$ vertices. A direct
+change on the $Q$ side is a maximal $Q$-face infeasible in $P$. Let $B$
+count these. For any $Q$-face $A$, let $H$ consist of the $r$-sets
+missing in $P$ inside $A$. These are all edited records.
+For each $X\in\mathcal M(H)$ greedily complete $X$ to a global maximal
+$P$-face $U$. Write $L_A$ for the number of such completions that are
+not maximal in $Q$. All completions are distinct since $X=U\cap A$.
+
+\begin{lemma}[Linear dependence on changes]\label{charge}
+If the degree of $H$ is at most fixed $\Delta$, then
+$F=|\mathcal M(H)|\le 2L_A+\poly_{r,\Delta}(n+2)(B+1)$.
+\end{lemma}
+\begin{proof}
+Use $\Delta\ge1$ and handle bounded $F$ by the additive term. At most
+$c_0\log_2 F$ vertices lie in records of $H$, for
+$c_0=r(1+r^2(\Delta-1)^2)$. Indeed, greedily choose edges and delete their
+closed distance-two neighbourhoods in the edge intersection graph.
+Each step removes at most $c_0/r$ edges. No other edge lies in the union
+of the chosen edges since it would touch two of them. For $m$ chosen
+edges, omitting one vertex per edge gives $r^m$ different local maxima
+on the union. Completing them on $A$ preserves their distinct restrictions.
+In particular $|A\setminus X|\le c_0\log_2 F$.
+
+For a common completion $U$ fix an inclusion-minimal $J\subseteq U\setminus A$
+such that $X$ is maximal inside $A$ subject to $X\cup J\in Q$.
+The full outside set works. With $J$ fixed, every residual obstruction
+inside $A$ has size at most $r-1$ since $A\in Q$. Lemma~\ref{overlap}
+bounds the number of possible $X$ by $2F^{1-\beta}$ per $J$.
+For $|J|\le\beta\log_2 F/(2\log_2(n+2))$ there are at most $F^{\beta/2}$
+choices of $J$ by padding the sorted list. Together they account for at
+most $F/2$ sets once $F$ is sufficiently large.
+
+For larger $J$, choose for each $v\in A\setminus X$ a forbidden $Q$-record
+in $X\cup J\cup\{v\}$. It uses $v$ and at most $r-1$ points of $J$.
+Some $j\in J$ occurs in at most
+$h=\lceil 2(r-1)c_0\log_2(n+2)/\beta\rceil$ chosen records.
+After dropping $j$, extend $X$ maximally inside $A$ with $J-\{j\}$ fixed.
+The resulting $Y$ strictly contains $X$ by minimality and adds at most $h$
+points. Globally complete $Y\cup(J-\{j\})$ in $Q$ to $T$. Then
+$T\cap A=Y$, and $T$ is a direct change since $X$ was maximal for $P$
+on $A$. For each $T$ at most $r^h$ choices of $X$ are possible. Indeed
+$X$ is maximal for $P$ inside $Y$ and misses at most $h$ vertices.
+Branch on one deletion per remaining forbidden record until feasible.
+Thus $F\le L_A+F/2+B r^h$, as claimed.
+\end{proof}
+
+\newpage
+\parthead{7}{Mixed batches with bounded edit degree}
+\begin{theorem}\label{mixed}
+Fix $r\ge3$ and $\Delta\ge1$. Given two explicit simple $r$-uniform
+snapshots, suppose each vertex belongs to at most $\Delta$ records of
+their symmetric difference. The first $k$ changes of maximal hypercliques,
+with direction, take $\poly_{r,\Delta}(N)(k+1)^{r-1}$ cumulative time
+and $\poly_{r,\Delta}(N)(k+1)$ space, including exhaustion.
+Under U the total output exponent $r-1$ is optimal.
+\end{theorem}
+\begin{proof}
+First enumerate direct changes in both directions. For each edited
+record, enumerate the maximal faces containing it on the side where it
+is present. Contracting the record in all missing sets reduces this to
+Section 3. Use a trie of signed outputs for deduplication. There are
+polynomially many tasks, and each produces distinct direct changes, so
+the cumulative bound holds throughout this phase.
+
+For each direct $Q$-change $T$ and each successive vertex prefix
+$A\subseteq T$, generate every maximal $P$-face inside $A$.
+For every such $X$ compute the global greedy $P$-completion $U$ from
+Lemma~\ref{charge} and report it if it is a change not yet seen.
+Run both orientations. Any indirect $P$-change is feasible in $Q$ and
+extends strictly to a maximal $Q$-face. This extension is infeasible in
+$P$ by maximality of the original face. The last prefix of that direct
+change therefore recovers the original face.
+
+Start with the singleton table containing the empty face.
+When adding $z$, enumerate modifications of each previous row only on
+$z$ and the other vertices of edited records through $z$ inside the new
+prefix. Test maximality and deduplicate. For completeness restrict any
+new row to the old prefix and extend there to a maximal row. Every extra
+vertex of this extension must conflict with $z$ in some missing record,
+since it could otherwise be added to the new row. There are at most
+$2^{1+(r-1)\Delta}$ variants per previous row.
+
+Before output $k$, if this second phase has started, all direct changes
+have been reported, so $B\le k$. At the end of each completed prefix
+$L_A\le k$ as well, by reporting global completions even on proper
+prefixes. Lemma~\ref{charge} bounds that table by $\poly(N)(k+1)$.
+The bounded expansion factor now bounds work on the \emph{next} prefix,
+including a prefix interrupted at output $k$. There are at most $k$
+direct hosts and at most $n+1$ prefixes per host. This costs
+$\poly(N)(k+1)^2$, absorbed for $r\ge3$. Only consecutive tables, reported
+answers and fixed-depth recursion queues are needed. A single insertion
+already gives the conditional lower bound.
+\end{proof}
+
+{\small \textbf{Scope.} The polynomial depends on the fixed degree cap.
+\source{1601.06311\#page=9}{Das, Svendsen and Tirthapura} already generate
+old subcliques inside new graph cliques. The new counting step controls
+common completions using two obstruction ranks.
+\repo{docs/EDIT-OVERLAP.md}{Proof details, formalization and tests}.}
+
 \end{document}

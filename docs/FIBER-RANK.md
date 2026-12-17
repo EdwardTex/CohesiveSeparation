@@ -1,6 +1,6 @@
 # 固定秩的极大面枚举，输出数的指数是多少？
 
-[五页英文研究稿](../paper/fiber-rank.pdf) · [TeX](../paper/fiber-rank.tex) · [English theorem](../THEOREMS.md#fiber-rank) · [论文与首创性核查](PRIORITY.md#fiber-rank) · [面关联图](INCIDENCE.md#model)
+[英文研究稿](../paper/fiber-rank.pdf) · [TeX](../paper/fiber-rank.tex) · [English theorem](../THEOREMS.md#fiber-rank) · [论文与首创性核查](PRIORITY.md#fiber-rank) · [面关联图](INCIDENCE.md#model)
 
 <a name="result"></a>
 
@@ -104,7 +104,7 @@ $$
 
 对单次插入，所有新生都包含插入记录，缩去它后交给静态算法。每个失效都由唯一新生删去插入记录的一点得到，每项附加至多 $r$ 次检验。反向使用[锚点与替代点](ENUMERATION.md#transversal)，每个极大独立集恰变成一个新生，零失效。再用[三层附件](UNIFORM-SEAL.md)保留全部新生和零失效，同时冻结顶点 Hypercore、旧超边单纯形支撑层号和交集三角形支撑层号。固定秩扩充为多项式。因此用旧解表作额外输入或只报失效均不在这条归约内。
 
-允许[对数多个余维一面覆盖的混合批次](SUN-BATCH.md#cover)也保留 $r-1$ 的累计上界。每项直接任务在联合前 $k$ 项内至多产生 $k$ 个互异直接变化，每项局部表和任务总数均为多项式。单条插入已给出匹配的条件下界。一般有界编辑度混合批次能否达到相同指数仍待研究。
+允许[对数多个余维一面覆盖的混合批次](SUN-BATCH.md#cover)也保留 $r-1$ 的累计上界。每项直接任务在联合前 $k$ 项内至多产生 $k$ 个互异直接变化，每项局部表和任务总数均为多项式。单条插入已给出匹配的条件下界。即使没有这个覆盖条件，[跨秩重叠引理](EDIT-OVERLAP.md#overlap)也给出有界编辑度任意混合批次的[相同累计指数](EDIT-OVERLAP.md#prefix)。
 
 <a name="dual"></a>
 

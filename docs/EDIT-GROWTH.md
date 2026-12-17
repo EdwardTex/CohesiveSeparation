@@ -14,6 +14,8 @@
 | 对每个直接变化，列全其内部对侧极大面再过滤 | [无条件](#groups)局部表可达 $N^{\Omega_r(\Delta)}$，即使 $D=1$，三类旧层号都冻结。 |
 | 任意算法判断 $D>1$ | 若有 $f(\Delta)N^{o(\Delta)}$ 时间算法，则[任意宽度 CNF](#transfer)对每个固定 $\epsilon>0$ 都有 $2^{\epsilon t}\operatorname{poly}_\epsilon(L)$ 时间算法。这里 $t$ 为变量数，$L$ 为输入长。 |
 
+当编辑度为常数时，[混合批次定理](EDIT-OVERLAP.md#result)把输出指数单独压到 $r-1$。输入长度的多项式次数仍依赖度上限。
+
 采用[一般 CNF 的弱 SETH](https://arxiv.org/pdf/2612.03668#page=27)时，第三行排除次线性指数，并把**输出多项式总时间**的分界放在常数编辑度。任何单调无界的允许上限都越过分界。另有只用 [SH](https://arxiv.org/pdf/2611.02650#page=2) 的对数幂范围结论。两条假设分开使用。这里不解决逐项延迟，也不声称每一种高编辑度批次都困难。
 
 <a name="packing"></a>
