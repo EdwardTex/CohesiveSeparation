@@ -18,13 +18,13 @@ def closed (H : Family V) (F : List (SetOf V)) (S : List V) :=
   ∀ X ∈ F, ∀ Y, maximal (avoids H) Y → agree S X Y → Y ∈ F
 
 /-- Radius-two lists are allowed to contain repeated elements.
-    Only sets covered by at most a points must be forceable. -/
+    The repair applies only to independent residuals of size at most a. -/
 structure locality (H : Family V) (a b K : Nat) : Prop where
   guard : ∀ S : List V, ∃ Z : List V, Z.length ≤ S.length * b ∧
     ∀ A : SetOf V, (∀ v, A v → v ∉ Z) →
     ∀ v ∈ S, ¬ring H (ring H A) v
   forceable : ∀ A : SetOf V, ∀ L : List V, L.length ≤ a → sub A (pts L) →
-    avoids H A ∧ ∃ B : List V, 2^B.length ≤ K+1 ∧ sub (ring H (ring H A)) (pts B)
+    ∃ B : List V, 2^B.length ≤ K+1 ∧ sub (ring H (ring H A)) (pts B)
 
 theorem conditionOn (c : closed H F W) (p : SetOf V → Prop)
     (u : ∀ X Y, agree S X Y → (p X ↔ p Y)) :
@@ -35,7 +35,11 @@ theorem conditionOn (c : closed H F W) (p : SetOf V → Prop)
   exact picked.mpr ⟨c.2.2 X i Y g (fun v hv => z v (by simp [hv])),
     (u X Y (fun v hv => z v (by simp [hv]))).mp j⟩
 
+def compatible (H R : Family V) (M : List (SetOf V)) (W : List V) :=
+  ∀ X ∈ M, ∀ E, R E → live (pts W) X E → avoids H E
+
 theorem trials (loc : locality H a b K) (all : ∀ v, v ∈ D)
+    (valid : compatible H R M W)
     (g : fixed M W) (targets : ∀ X ∈ M, maximal (avoids R) X)
     (n : ∀ X ∈ M, width R (pts W) X (k+1)) (ka : k+1 ≤ a)
     (c : closed H F W) (mnd : M.Nodup) (m : M ⊆ F) (t : Nat) :
@@ -75,7 +79,9 @@ theorem trials (loc : locality H a b K) (all : ∀ v, v ∈ D)
     obtain ⟨X,hx,E,e,l,far⟩ := p
     obtain ⟨P,hp,h⟩ := n X hx E e l
     let A : SetOf V := fun i => E i ∧ ¬pts W i
-    obtain ⟨indep,B,cap,locB⟩ := loc.forceable A P (Nat.le_trans hp ka)
+    have indep : avoids H A :=
+      downward H _ _ (fun _ y => y.1) (valid X hx E e l)
+    obtain ⟨B,cap,locB⟩ := loc.forceable A P (Nat.le_trans hp ka)
       (fun _ i => h _ i.1 i.2)
     let test := fun Y => ¬sub A Y
     have piece : ∀ Y T, agree P Y T → (test Y ↔ test T) := by
@@ -139,6 +145,7 @@ def depth (t a b : Nat) : Nat → Nat → Nat
     depth t a b k (w+z) + z
 
 theorem construct (loc : locality H a b K) (all : ∀ v, v ∈ D)
+    (valid : compatible H R M W)
     (g : fixed M W) (targets : ∀ X ∈ M, maximal (avoids R) X)
     (n : ∀ X ∈ M, width R (pts W) X k) (ka : k ≤ a)
     (c : closed H F W) (nd : M.Nodup) (m : M ⊆ F) (s : W.length ≤ w) (t : Nat) :
@@ -157,14 +164,15 @@ theorem construct (loc : locality H a b K) (all : ∀ v, v ∈ D)
         have e := leaf (n x hx) (targets x hx) (n y hy) (targets y hy) (g x hx y hy)
         exact ((List.nodup_cons.mp nd).1 (by simp [e])).elim
   | succ k ih =>
-    rcases trials loc all g targets n ka c nd m t with ⟨_,h,l⟩|⟨Z,h,l⟩
+    rcases trials loc all valid g targets n ka c nd m t with ⟨_,h,l⟩|⟨Z,h,l⟩
     · exact .thin h l
     let z := (w+t*a)*b
     have hz : Z.length ≤ z :=
       Nat.le_trans h (Nat.mul_le_mul_right _ (Nat.add_le_add_right s _))
     have r := reveal (K:=K) (t:=t) (d:=depth t a b k (w+z)) c nd m g Z
       (fun G N p j u v f =>
-        ih f (fun X hx => targets X (v hx)) (fun X hx => l X (v hx)) (by omega)
+        ih (fun X hx E he liveE => valid X (v hx) E he
+          (fun y hy w => liveE y hy (List.mem_append_left _ w))) f (fun X hx => targets X (v hx)) (fun X hx => l X (v hx)) (by omega)
           p j u (by rw [List.length_append]; omega))
     change tree K t (depth t a b k (w+z) + z) F.length M.length
     generalize depth t a b k (w+z) = d at r ⊢
@@ -177,12 +185,14 @@ theorem construct (loc : locality H a b K) (all : ∀ v, v ∈ D)
     simpa only [Nat.add_assoc,Nat.add_sub_of_le hz] using more (z-Z.length)
 
 theorem overlap (loc : locality H a b K) (all : ∀ v, v ∈ D)
+    (indep : ∀ E, R E → avoids H E)
     (targets : ∀ X ∈ M, maximal (avoids R) X)
     (ranked : ∀ E, R E → ∃ L : List V, L.length ≤ a ∧ sub E (pts L))
     (c : closed H F []) (nd : M.Nodup) (m : M ⊆ F) (t : Nat) :
     (K+1)^t * M.length ≤ K^t * F.length + (K+1)^t * 2^(depth t a b a 0) := by
   apply aggregate
-  apply construct loc all (W:=[]) (R:=R) (by simp [fixed,agree]) targets _
+  apply construct loc all (W:=[]) (R:=R) (fun _ _ E h _ => indep E h)
+    (by simp [fixed,agree]) targets _
     (Nat.le_refl a) c nd m (Nat.le_refl _)
   intro X _ E h _
   obtain ⟨L,n,s⟩ := ranked E h
@@ -193,8 +203,7 @@ theorem overlap (loc : locality H a b K) (all : ∀ v, v ∈ D)
 theorem fromLists (N : V → List V) {u : Nat}
     (bound : ∀ v, (N v).length ≤ u)
     (self : ∀ v, v ∈ N v)
-    (edge : ∀ E, H E → ∀ x, E x → ∀ y, E y → y ∈ N x)
-    (short : ∀ L : List V, L.length ≤ a → avoids H (pts L)) :
+    (edge : ∀ E, H E → ∀ x, E x → ∀ y, E y → y ∈ N x) :
     locality H a (u*u) (2^(a*(u*u))-1) := by
   let two := fun (L : List V) => L.flatMap fun x => (N x).flatMap N
   have sz (L : List V) : (two L).length ≤ L.length * (u*u) :=
@@ -213,7 +222,7 @@ theorem fromLists (N : V → List V) {u : Nat}
     obtain ⟨x,g,j,_⟩ := hop _ w q
     exact f x g (List.mem_flatMap.mpr ⟨v,hv,List.mem_flatMap.mpr ⟨w,y,j⟩⟩)
   intro A L n p
-  refine ⟨downward H _ _ p (short L n),two L,?_,?_⟩
+  refine ⟨two L,?_,?_⟩
   · have t := Nat.pow_le_pow_right (by decide : 0 < 2)
       (Nat.le_trans (sz L) (Nat.mul_le_mul_right (u*u) n))
     omega

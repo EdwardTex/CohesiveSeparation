@@ -72,6 +72,7 @@ PYTHON
 
 | Topic · 主题 | Theory · 证明 | Checks · 脚本 |
 |---|---|---|
+| Matching updates · 匹配插入 | [Proof](../docs/MASKED-PAIRS.md#result) · [Review](../docs/PRIORITY.md#masked-pairs) | [python3 -B scripts/check_masked_pairs.py](check_masked_pairs.py) · [Code](masked_pairs.py) |
 | Mixed batches · 混合批次 | [Proof](../docs/EDIT-OVERLAP.md#result) · [Review](../docs/PRIORITY.md#edit-overlap) | [python3 -B scripts/check_edit_overlap.py](check_edit_overlap.py) · [Algorithm](edit_overlap.py) |
 | Transversal enumeration · 横截集枚举 | [Proof](../docs/FIBER-RANK.md#result) · [Review](../docs/PRIORITY.md#fiber-rank) | [python3 -B scripts/check_fiber_rank.py](check_fiber_rank.py) · [Algorithm](fiber_rank.py) |
 | Edit degree · 编辑度 | [Proof](../docs/EDIT-GROWTH.md#result) · [Review](../docs/PRIORITY.md#edit-growth) | [python3 -B scripts/check_edit_growth.py](check_edit_growth.py) · [Capped lists](rank_cap.py) |

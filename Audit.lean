@@ -186,6 +186,8 @@ import OverlapTree
 import OverlapSelect
 import OverlapCharge
 import OverlapPrefix
+import MaskedTree
+import MaskedPairs
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3672,6 +3674,27 @@ import SilentBitruss
 #print axioms OverlapPrefix.report
 #print axioms OverlapPrefix.last
 #print axioms OverlapPrefix.absorb
+
+#print axioms MaskedTree.liveFree
+#print axioms MaskedTree.count
+#print axioms MaskedTree.cover
+#print axioms MaskedTree.size
+#print axioms MaskedTree.traceFace
+#print axioms MaskedTree.inject
+#print axioms MaskedTree.lift
+#print axioms MaskedTree.both
+#print axioms MaskedTree.traceRank
+#print axioms MaskedTree.certificateBound
+
+#print axioms MaskedPairs.pure
+#print axioms MaskedPairs.internal
+#print axioms MaskedPairs.births
+#print axioms MaskedPairs.exclusive
+#print axioms MaskedPairs.kept
+#print axioms MaskedPairs.complete
+#print axioms MaskedPairs.assignment
+#print axioms MaskedPairs.losses
+#print axioms MaskedPairs.injective
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

@@ -149,6 +149,8 @@ defaultTargets = [
   "OverlapSelect",
   "OverlapCharge",
   "OverlapPrefix",
+  "MaskedTree",
+  "MaskedPairs",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2265,6 +2267,14 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "OverlapPrefix"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MaskedTree"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "MaskedPairs"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

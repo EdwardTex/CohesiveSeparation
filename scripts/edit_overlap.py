@@ -50,11 +50,15 @@ def joint(vertices, r, old, new):
     if r < 3:
         raise ValueError("expected uniform rank at least three")
     V = frozenset(vertices)
-    order = sorted(V)
     all_rows = rows(V, r)
     if not (old | new) <= all_rows:
         raise ValueError("each record must be an r-set of domain vertices")
-    missing = (all_rows-old, all_rows-new)
+    yield from joint_bans(V, r, (all_rows-old, all_rows-new))
+
+
+def joint_bans(V, r, missing):
+    """Shared search on two antichains of forbidden sets, each of rank at most r."""
+    order = sorted(V)
     seen = set()
     direct = []
     for i in (0, 1):

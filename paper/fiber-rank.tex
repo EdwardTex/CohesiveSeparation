@@ -51,10 +51,11 @@ Hypergraph of rank at most $r$ & Minimal transversals\\
 Simple $r$-uniform hypergraph & Inclusion-maximal hypercliques\\
 One inserted $r$-edge & Births, or births and losses together\\
 Bounded edit degree (Section 7) & Signed symmetric difference\\
+Mixed sizes, bounded $d$, logarithmic $b$ (Section 8) & Signed symmetric difference\\
 \bottomrule
 \end{tabular}
 \end{center}
-A hyperclique requires every $r$-subset to be present. The lower bound for both dynamic tasks holds with zero losses and with three peeling label systems unchanged
+A hyperclique requires every $r$-subset to be present. The output exponent lower bound for every dynamic class in the table already holds for a single insertion with zero losses and with three peeling label systems unchanged
 on old objects. We charge for the entire input, without a list of old solutions.
 We use a random-access machine with polynomial-bit addresses and charge
 polynomial bit costs for manipulation of such addresses. Enumeration has
@@ -455,4 +456,113 @@ old subcliques inside new graph cliques. The new counting step controls
 common completions using two obstruction ranks.
 \repo{docs/EDIT-OVERLAP.md}{Proof details, formalization and tests}.}
 
+\newpage
+\parthead{8}{When removing a pair exposes a triple}
+Suppose the two snapshots forbid sets of sizes $2$ through $r$.
+Take the inclusion-minimal obstructions $\mathcal P,\mathcal Q$ separately
+and let $P,Q$ denote their feasible families. Write
+\[
+ E_{P,Q}=\{e\in\mathcal P:e\in Q\},\qquad
+ B_{P,Q}(z)=\{e\in E_{P,Q}:\exists f\in\mathcal Q,\
+ e\subsetneq f,\ z\in f\setminus e\}.
+\]
+Let $d$ be the maximum degree of $E_{P,Q}\cup E_{Q,P}$ and $b$ the
+maximum size of $B_{P,Q}(z)$ over both directions and all $z$.
+A visible obstruction counts once per exterior vertex, even if several
+larger obstructions expose it. Uniform inputs have $b=0$.
+
+\begin{theorem}
+For fixed $r\ge3,d$, set $G=2^{O_{r,d}(b)}\poly_{r,d}(N)$. The first
+$k$ signed changes or exhaustion take $G(k+1)^{r-1}$ time and $G(k+1)$
+space without a previous list. When $b=O(\log(N+2))$, reporting up to a
+unary budget or certifying overflow is in uniform $\mathrm{NC}^{2r-1}$,
+and in uniform $\mathrm{AC}^0$ for a fixed budget.
+\end{theorem}
+\begin{proof}
+Use the domain $A\in Q$ and exterior certificate $J$ of Section 6.
+Here $H=\{e\in\mathcal P:e\subseteq A\}$ has degree at most $d$.
+Write $R_J$ for all $f\cap A$ with $f\in\mathcal Q$ inside $A\cup J$.
+Initially read the bits in $A$ belonging to any edge in $B_{P,Q}(z)$ for
+any $z\in J$, at most $rb|J|$ bits. If $f\cap A$ contains an $H$-edge
+$e$, any $z\in f\setminus A$ puts $e$ on this list. Thus a bit of $e$
+is known absent. Every surviving residual is $H$-independent, precisely
+what the repair in Section 5 needs. Starting its tree with these bits
+gives, for constants $C,\rho$ depending only on $r,d$,
+\[
+ |\mathcal M(H)\cap\mathcal M(R_J)|\le F\rho^t+2^{C(t+rb|J|)}.
+\]
+Indeed the initial branches are disjoint and each rank drop increases
+the depth from $w$ to at most $O_{r,d}(w+t)$.
+
+Put $\ell=\log_2 F$, $s=\log_2(n+2)+rb$, $t=\lfloor\ell/(4C)\rfloor$,
+$\beta=\min(1/2,-\log_2(\rho)/(8C))$ and
+$\eta=\min(1/(4C),\beta/2)$. For $\ell\ge8C$ and $|J|\le\eta\ell/s$
+each intersection has size at most $2F^{1-\beta}$ and there are at most
+$F^{\beta/2}$ choices of $J$. These account for at most $F/2$ rows for
+large $F$. The induced matching argument still gives $|H|=O_{r,d}(\ell)$
+since $H$ is an antichain and each edge gives at least two choices.
+For larger $J$, dropping a light point restores $O_{r,d}(s)$ vertices.
+This costs $r^{O_{r,d}(s)}$ rows per direct change. Section 7 now applies.
+
+For budget $K$ the local bound gives polynomial tables when $D\le K$.
+Use \repo{docs/RANK-CAP.md}{two parallel calls in sequence} and test global
+maximality. For fixed $K$, each local $H$ has logarithmically many edges.
+Use \repo{docs/EDIT-DEGREE.md}{sparse indexing} and try one deletion per
+edge in parallel. Exceeding either guaranteed capacity certifies overflow.
+\end{proof}
+
+\newpage
+\parthead{9}{A matching update with frozen labels}
+The graph and the triple layer can be specified independently. A face
+must be a clique in the graph and contain only allowed triples.
+The special rules for balance and transitivity do not allow this freedom.
+
+\begin{theorem}
+For $r=3,d=1$, deciding whether $D>1$ is NP-complete and counting losses
+is parsimoniously \#P-complete. Only a matching of graph edges is inserted.
+There is exactly one birth. All initial vertex core labels and edge truss
+labels stay fixed, even when truss support counts only allowed triangles.
+Under U, decision time $2^{(1-\epsilon)b}\poly(N)$ is impossible for
+fixed $0<\epsilon<1$.
+\end{theorem}
+\begin{proof}
+Give each of $t\ge3$ Boolean variables a pair $e_i=\{v_{i,0},v_{i,1}\}$.
+Let $X$ be their union. Add one vertex $z_c$ per clause. The graph starts
+complete except for the $e_i$, which are then inserted. Forbid permanently
+\[
+ \{z_c\}\cup e_i\quad\text{for all }c,i,\qquad
+ \{z_c,v_{i,a},v_{j,u}\}\quad\text{if }i=a\text{ satisfies }c,\
+ j\ne i,\ u\in\{0,1\}.
+\]
+Only the first kind contains a changing pair. Thus $b=t$ if there is
+at least one clause. All formula content resides in the fixed triple layer.
+
+Every newly feasible face contains a whole pair, so contains no clause
+vertex. Hence $X$ is the unique birth. Any loss is contained in $X$ and
+chooses one value per variable. A clause vertex extends this choice
+exactly when the clause is false, as another selected variable supplies
+the third point of each literal test. Thus $D=1+\#\mathrm{SAT}$.
+The certificates for two distinct changes and for an individual loss
+are polynomially checkable. The time exclusion follows from $b\le t$.
+
+For freezing, let $q$ be the original domain size. For every initial
+edge complete a graph on its endpoints and $q$ fresh private points.
+Allow all triples touching private points. At every insertion prefix,
+each vertex has core label $q+1$ and each initial edge has support label
+$q$ under either triangle rule. The blocks supply the lower bounds.
+At the next thresholds private points or their incident edges peel first,
+then the original domain is too small. Private maxima are exactly the
+unchanged blocks. Neither $X$ nor a value choice fits in a block.
+\end{proof}
+
+\textbf{Threshold.} If a uniform output-polynomial algorithm worked for
+$b\le h(N)\log_2(N+2)$ with $h(N)\to\infty$, pad with $\lceil2^{t/C}\rceil$
+isolated graph vertices for a sufficiently large fixed $C$. The promise
+eventually holds. Each added singleton is common. Stopping at the time
+bound for $D=1$ decides SAT in $(L+2^{t/C})^{O(1)}$ time with exponent
+independent of $C$, contradicting U.
+
+{\small \href{https://mashuai-ms.github.io/pubs/icde2022.pdf\#page=7}{Xiao et al., Example 11}
+already identify exposure after deletion. Their Algorithm 4 takes the
+old hitting sets as input. \repo{docs/MASKED-PAIRS.md}{Proof details and scope}.}
 \end{document}

@@ -104,6 +104,8 @@ $$
 
 证明允许两侧共享任意秩至多 $r$ 的永久禁止集，只要求两侧差异来自显式 $r$ 元禁止集的增删，单点编辑度有界。因为任何 $Q$ 可行面内部都没有永久冲突，局部 $H$ 仍是均匀的。直接任务遇到自身不可行的必含集时略过即可。例如同部两点不可共存、固定的符号冲突或角色限制可以保留。此时联合输出的是满足这些限制的极大面，不能擅自增加每个部必须出现或连通等非遗传条件。若一次物理更新会改变许多禁止集，要按展开后的编辑度重新核算。
 
+**如果编辑大小也不同。** [预读成员位](MASKED-PAIRS.md#tree)可以替代统一大小的条件。[困难实例](MASKED-PAIRS.md#matching)说明永久三元限制下只改不相交的点对就足以编码 SAT。
+
 **证据。** [OverlapRepair](../Lean/Incidence/OverlapRepair.lean)证明二阶邻域修复和原像计数。[OverlapTree](../Lean/Incidence/OverlapTree.lean)证明降秩与分支汇总。[OverlapSelect](../Lean/Incidence/OverlapSelect.lean)从给定邻接表上界和短集独立条件构造决策树并证明有限计数式。[OverlapCharge](../Lean/Incidence/OverlapCharge.lean)验证按阻挡记录选点、短证据与近邻投影的分类，以及漏点预算的列表长度。[OverlapPrefix](../Lean/Incidence/OverlapPrefix.lean)验证逐点扩域、报告恢复和最终层覆盖。常数选择、对数换算、实际机器代价和跨模型实例化仍为纸笔证明。
 
 [参考实现](../scripts/edit_overlap.py)按简单均匀超图运行，使用 Python 集合查重。[测试](../scripts/check_edit_overlap.py)对照幂集、逐前缀表、二阶邻域修复、同一局部面需要多个外部阻挡点的情况，以及两块对换实例。

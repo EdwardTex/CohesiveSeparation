@@ -9,6 +9,9 @@ LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\n]+)\)|\[([^\]\n]+)\]\[([\w-]+)\]')
 
 
 PROFILE_DOCS = {
+    'masked-pairs': (('result', 'tree', 'bound', 'parallel', 'matching', 'freeze', 'threshold', 'scope'),
+                     ('icde2022.pdf#page=7', 'icde2022.pdf#page=8', '1601.06311#page=9',
+                      '2612.03668#page=27'), ('OverlapSelect', 'MaskedTree', 'MaskedPairs')),
     'edit-overlap': (('result', 'overlap', 'charge', 'prefix', 'scope'),
                      ('1601.06311#page=9', '2305.06974#page=9', '2610.28012#page=8',
                       '2612.03668#page=27'),
@@ -412,6 +415,12 @@ def check(path):
             needed.update(f'Lean/Incidence/{m}.lean' for m in modules)
             needed.update((f'#{tag}', f'THEOREMS.md#{tag}', f'docs/PRIORITY.md#{tag}',
                            f'scripts/check_{stem}.py'))
+            if tag == 'masked-pairs':
+                needed.add('scripts/masked_pairs.py')
+                require('docs/MASKED-PAIRS.md#matching' in cells[-1][3]
+                        and 'docs/MASKED-PAIRS.md#parallel' in cells[-1][4]
+                        and 'docs/PRIORITY.md#masked-pairs' in cells[-1][5],
+                        f'{path} missing graph plus triple layer evidence')
             if tag == 'edit-overlap':
                 needed.add('scripts/edit_overlap.py')
                 require('docs/EDIT-OVERLAP.md#result' in cells[-1][3]
@@ -1414,7 +1423,7 @@ def main():
     require(set(en[0]) - {'README.zh.md'} == set(zh[0]) - {'README.md'},
             'Navigation differs between English and Chinese homepages')
     print(f'PASS. {len(entries)} documents, {sum(len(x[0]) for x in entries.values())} '
-          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, mixed-batch overlap, transversal exponents, edit degree, window rates, interval peeling, Bitruss worst-case thresholds, independent probes, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
+          'link occurrences, 63 complexity cells per language, matching proof links, prior-work navigation, matching updates, mixed-batch overlap, transversal exponents, edit degree, window rates, interval peeling, Bitruss worst-case thresholds, independent probes, adaptive depth, core forests, shared inputs, bounded rounds, exact recovery, layer selection, multipartite counts, directed quotas, overlap capacity, single-record representations, total edge budgets, two full tables, shared edits, maximal loss threshold, joint rank boundary, rank five readouts, global promotion gap, rank switch, joint peeling, batched updates, induced counting, vertex activation, extension counts, third birth conditions, online prefix bounds, bounded edit histories, intersection shapes, local participation, tree probes, mixed quotas, connected type graphs, incidence stars, port states, mutual support, one-way quotas, parallel and online thresholds, total thresholds, overlapping and exclusive quotas, multiplicity thresholds, event triples, fixed histories, frozen graph, receiver, type, tag and role tables, seven Core thresholds, both five-model tables and the maximal-face thresholds.')
 
 
 if __name__ == '__main__':
