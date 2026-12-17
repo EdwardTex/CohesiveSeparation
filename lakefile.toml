@@ -141,6 +141,9 @@ defaultTargets = [
   "IntervalPeel",
   "EditPacking",
   "EditGroups",
+  "FiberRank",
+  "FiberTags",
+  "FiberCount",
   "RelayJoin",
   "RelayBudget",
   "RelaySwitch",
@@ -2225,6 +2228,18 @@ srcDir = "Lean/Incidence"
 
 [[lean_lib]]
 name = "EditGroups"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FiberRank"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FiberTags"
+srcDir = "Lean/Incidence"
+
+[[lean_lib]]
+name = "FiberCount"
 srcDir = "Lean/Incidence"
 
 [[lean_lib]]

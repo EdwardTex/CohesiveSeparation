@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.98in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{007568}
+\definecolor{ink}{HTML}{193551}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={The output exponent of bounded-rank transversal enumeration}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{CohesiveSeparation\enspace / \enspace Research draft}}
+\rhead{\small\textsf{17 December 2026}}\rfoot{\small\thepage}
+\lfoot{\small\textsf{Enumeration \enspace $\cdot$ \enspace rank and output size}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\source}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/EdwardTex/CohesiveSeparation/blob/main/#1}{#2}}
+\newcommand{\parthead}[2]{\par\noindent{\large\color{sea}\sffamily\bfseries #1\quad #2}\par\medskip}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\begin{document}
+{\color{sea}\sffamily\bfseries RESEARCH NOTE\quad / \quad CONDITIONAL LOWER BOUNDS}\par
+{\LARGE\bfseries\color{ink} The output exponent of bounded-rank\\[3pt]transversal enumeration}\par
+{\large From independent test choices to a single frozen update}\par
+\medskip
+A hypergraph of rank at most $r$ has at most $r$ vertices per edge. Its minimal
+transversals are the inclusion-minimal sets meeting every edge. Equivalently,
+their complements are the maximal faces of the hereditary family avoiding
+the edges. For fixed $r\ge3$, we obtain a sharp exponent in the number of
+outputs, subject to the following explicit assumption.
+
+\textbf{Assumption U.} For every fixed $\epsilon>0$ there is no deterministic
+$2^{(1-\epsilon)n}\poly(L)$ algorithm for CNF satisfiability on $n$ variables
+and input length $L$, allowing arbitrary clause widths. This is weak SETH for
+unrestricted CNF in \source{2612.03668\#page=27}{Kundu et al., Section 4}.
+The restriction to fixed clause width would change the assumption.
+
+\begin{theorem}\label{main}
+Let $N$ be the explicit input length and $D$ the output count. Each task below
+admits a deterministic enumeration algorithm taking
+$\poly(N)(k+1)^{r-1}$ time to give the first $k$ answers or exhaust the set.
+Under U, no deterministic algorithm takes $\poly(N)(D+1)^c$ total time
+for any fixed $c<r-1$, even with unrestricted workspace.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Input & Distinct answers, in any order\\
+\midrule
+Hypergraph of rank at most $r$ & Minimal transversals\\
+Simple $r$-uniform hypergraph & Inclusion-maximal hypercliques\\
+One inserted $r$-edge & Births, or births and losses together\\
+\bottomrule
+\end{tabular}
+\end{center}
+A hyperclique requires every $r$-subset to be present. The dynamic lower
+bound holds with zero losses and with three peeling label systems unchanged
+on old objects. We charge for the entire input, without a list of old solutions.
+We use a random-access machine with polynomial-bit addresses and charge
+polynomial bit costs for manipulation of such addresses. Enumeration has
+no repetition and includes termination. Lower and upper bounds use the
+same computational model as U.
+
+\textbf{Consequence.} Rank three has a quadratic cumulative exponent.
+Polynomial delay would yield a linear total exponent. Under U even a delay
+bound $\poly(N)(i+1)^{r-2-\eta}$ at index $i$ for any $\eta>0$, including
+the last gap, is impossible by summation.
+
+\textbf{Prior work.} \source{2610.11473\#page=4}{Kobayashi, Kurita and Wasa}
+use selectors and polynomial evaluation to pad hyperedges.
+\source{2610.28012\#page=8}{Mary, Corollaries 6.2--6.3 and Remark 6.4},
+obtains an exponent obstruction below $t$ for dimension $2t$, $t\ge2$,
+under the paper's SETH assumption and explicitly leaves dimension three.
+Our change is to let different blocks choose different failed tests.
+It costs more descriptions per block but makes a violation visible on
+$r$ vertices. The argument below uses arbitrary-width CNF throughout.
+
+\newpage
+\parthead{1}{A hereditary family with short obstructions}
+Partition the ground set $V$ into $s\ge1$ nonempty blocks $W_i$.
+Give $M$ tests $E_j\subseteq V$, including every block itself. A set passes
+a test when it intersects it. A selector has one vertex per block. The desired
+solutions are selectors passing all tests.
+
+For each test $j$ let $h_j:V\to [A]$ be a label function. Suppose distinct
+vertices of the same block receive equal labels on at most $d=r-2$ tests.
+A set $S$ is a \emph{face} if each block with two or more vertices in $S$
+has a test $j$ satisfying
+\[
+        S\cap E_j=\varnothing,\qquad
+        h_j\text{ is constant on } S\cap W_i.                 \tag{1}
+\]
+The first condition looks at the entire face. The second looks only at
+the chosen block. The family is hereditary by restriction.
+
+\begin{lemma}[Locality]\label{local}
+Every nonface contains a nonface of size at most $d+2$.
+\end{lemma}
+\begin{proof}
+Choose a failing block and two distinct points $x,y$ of the set in it.
+Only tests with $h_j(x)=h_j(y)$ can serve (1). For each such test select
+one witness from $S$, either a point in $E_j$ or a point of the block whose
+label differs from $h_j(x)$. The pair and the selected witnesses still fail
+(1) and contain at most $d+2$ points.
+\end{proof}
+
+A code $a=((j_i,z_i))_{i=1}^s$ describes a set
+\[
+    B(a)=\left(\bigcup_i\{v\in W_i:h_{j_i}(v)=z_i\}\right)
+              \setminus \bigcup_i E_{j_i}.                    \tag{2}
+\]
+Every such set is a face, since test $j_i$ certifies block $i$.
+The global subtraction in (2) is essential.
+
+\begin{lemma}[Counting]\label{count}
+Every solution is maximal. Every maximal face that is not a solution equals
+$B(a)$ for some code. There are at most $(MA)^s$ such maximal faces.
+\end{lemma}
+\begin{proof}
+A face passing every test meets every block. Repeating a block would
+require a failed test, so this face is a selector. Any strict extension
+would repeat a block while still passing every test.
+
+For a face failing some test $j_0$, choose a witness test and its common
+label in each repeated block. Use $j_0$ for every singleton or empty block,
+with the singleton's label or any label, respectively. All chosen tests miss
+the whole face, so it lies inside (2). Maximality forces equality. Counting
+codes gives the claim, with no requirement that different codes yield
+different sets.
+\end{proof}
+
+\textbf{Example at rank three.} Consider two pairs of points in different
+blocks. Give the first pair polynomials $1,X$ and the second $2,X$.
+Include two empty tests at evaluation points $1,2$ and the two block tests
+at $3,4$. The union is a face. Its first block needs test 1 and its second
+needs test 2. No single test works for both.
+
+\newpage
+\parthead{2}{From output size to unrestricted CNF}
+Let a CNF have $n$ variables and $m$ clauses, with $L\ge n+m$ after
+renumbering. Fix an integer $C\ge1$, to be chosen as a constant.
+Put $a=C\lceil\log_2(L+2)\rceil$ and $q=2^a$. Use
+$s=\lceil n/((r-1)a)\rceil$ nonempty groups of variables, each of size
+at most $(r-1)a$. If $s\le r$, solve the formula by exhaustive search
+in polynomial time for these fixed constants.
+
+Each block consists of all assignments to one group and has at most
+$q^{r-1}$ points. A clause test consists of the points making at least
+one of its literals true. Include the $s$ block tests. Then $M=m+s\le L$.
+Passing selectors correspond bijectively to satisfying assignments,
+regardless of the clause widths.
+
+Use distinct coefficient vectors in $\{0,\ldots,q-1\}^{r-1}$ within each
+block, for example the base-$q$ digits of the assignment index.
+Evaluate the associated integer polynomial of degree at most $r-2$ at
+$j=1,\ldots,M$. Two different polynomials agree at most $r-2$ times.
+All labels are nonnegative and less than
+$A=(r-1)q M^{r-2}$. Using labels from $0$ through $A-1$ only changes the
+indexing convention. All quantities describing the points, tests and
+labels have length polynomial in $L$.
+
+By Lemma~\ref{local}, listing the nonfaces of size at most $r$ gives a
+hypergraph whose independent sets are exactly the faces. Generation is
+polynomial in $L$ and \emph{never constructs the code list}. The number
+of nonsolution outputs is at most
+\[
+ B=(MA)^s=\big((r-1)qM^{r-1}\big)^s
+ \le \poly_{r,C}(L)\,2^{(1+\gamma)n/(r-1)},                \tag{3}
+\]
+where $\gamma>0$ is any prescribed constant, by choosing $C$ so that
+$(r-1)M^{r-1}\le q^\gamma$. Here $q^s\le q\,2^{n/(r-1)}$.
+In particular an unsatisfiable formula has at most $B$ outputs.
+
+\textbf{Timeout proof.} Suppose total time is $\poly(N)(D+1)^c$ for some
+$c<r-1$. Increase $c$ to at least one if necessary and choose $\gamma$
+so that $c(1+\gamma)<r-1$. Run the enumerator to its guaranteed time on
+at most $B$ outputs. On timeout answer satisfiable. On normal termination
+check whether any output is a passing selector, complementing transversals
+first. Testing each output online costs only a polynomial factor per item.
+The simulation takes $2^{(1-\epsilon)n}\poly(L)$ time for some fixed
+$\epsilon>0$, contradicting U. No bound on the number of satisfying
+assignments or on their order in the output is needed.
+
+\textbf{A numerical check.} At rank three, a polynomial-delay algorithm
+would give $2^{(1/2+\xi)n}\poly_\xi(L)$ time for every fixed $\xi>0$.
+This implication holds independently of U. The constant in the polynomial
+may depend on $\xi$.
+
+\newpage
+\parthead{3}{Matching upper bounds and decision variants}
+\textbf{Enumeration.} Remove vertices forbidden by singleton edges. An empty
+edge yields no solution. At rank two use the classical polynomial-delay
+maximal independent set algorithm, for example
+\href{https://doi.org/10.1016/0020-0190(88)90065-8}{Johnson, Yannakakis and Papadimitriou}.
+For larger rank output a greedily completed independent set and queue it.
+For each dequeued $S$ and each $x\notin S$, form the forbidden sets
+\[
+      \{e\setminus\{x\}:x\in e,\ e\subseteq S\cup\{x\}\}
+\]
+on $S$. They have rank at most $r-1$. Recursively enumerate their maximal
+independent sets $A$. Greedily extend $A\cup\{x\}$ to a global maximal face
+$U$. Immediately output and enqueue each previously unseen
+$U$, checking membership in a trie of indicator strings.
+
+For a target $T\ne S$ choose $x\in T\setminus S$ and extend $S\cap T$
+locally to some $A$. This step strictly increases the intersection with
+$T$, proving reachability. For fixed $S,x$ we have $U\cap S=A$ by local
+maximality. Before output $k$ or exhaustion there are at most $k$ dequeued
+sets and at most $k$ local results per call, including duplicates of earlier
+global outputs. The cumulative time exponent thus increases by at most
+one from rank $r-1$. The workspace may grow with the number of answers.
+This uses the established local generation approach to hereditary
+enumeration, as in \source{cs/0410039}{Cohen and Sagiv}.
+
+\textbf{List completion.} Given $p$ distinct verified maximal faces in addition to the rank-$r$ input of length $N$, deciding
+whether another exists takes $\poly(N)(p+1)^{r-1}$ by enumeration. For
+the lower bound enumerate the codes in (2), retain globally maximal faces,
+and deduplicate by trie in $\poly(L)B$ time. None passes all tests and
+Lemma~\ref{count} covers all nonsolutions. A faster decision exponent would
+therefore contradict U via (3). This also rules out smaller work exponents
+for parallel implementations if construction, work and simulation together
+fit that time bound.
+
+\textbf{Maximum minimal hitting set.} For fixed $k=r+1$, deciding whether
+an $u$-vertex family of $p$ edges has a minimal transversal of size at least
+$k$ has optimal exponent $k-2$ in $p+1$ up to factors polynomial in $u$,
+under U. For hardness take the $p\le B$ distinct complements of (2). A set
+hits them all exactly when no box contains it. A passing selector is such
+a transversal. Each proper subset misses a block and lies in a box.
+A minimal transversal larger than $r$ must be a face since otherwise
+Lemma~\ref{local} gives a smaller transversal. It must then be a passing
+selector. Recall $s>r$.
+
+For the upper bound list all minimal transversals of size at most $r$
+by brute force. Enumerate the minimal transversals of this new rank-$r$
+family until one is absent from the original edges or the enumeration
+ends. At most $p+1$ outputs suffice. A large minimal transversal has a
+complement hitting the new family, yielding an absent output by shrinking.
+Conversely an absent output contains no original edge by minimality, so
+its complement contains a large minimal transversal. This follows the
+duality transfer in \source{2603.06402\#page=4}{Schirneck} and
+\source{2610.28012\#page=6}{Mary}.
+
+\newpage
+\parthead{4}{One inserted record and three frozen peeling labels}
+For static $r$-uniform hypercliques take missing records as obstructions.
+Conversely allow precisely the independent $r$-sets of a rank-$r$ instance.
+Membership and maximality agree for sets of size at least $r$. The smaller
+outputs on either side cost a polynomial additive term and can be tested
+separately. Thus the exponents transfer in both directions.
+
+After an insertion $E$, births are precisely the new maximal faces
+containing $E$. Contract $E$ in each remaining forbidden set and enumerate
+on its complement. Every loss extends to a birth $T$ and equals $T$
+minus one vertex of $E$ by old maximality. The extension is uniquely
+$T=S\cup E$ for the loss $S$. Hence joint reporting adds at most $r$
+tests per birth.
+
+For the reverse direction add $r$ anchors forming $E$ and a private
+alternative $g_i$ for each anchor $i$. Allow the $r$-sets avoiding original
+obstructions and pairs $\{i,g_i\}$. Remove only $E$ in the old snapshot.
+Births are exactly $E$ joined to the original maximal faces. Removing
+anchor $i$ from a birth permits $g_i$, so there are no losses.
+
+\textbf{Freezing.} A label is the largest minimum support in any retained
+subfamily containing the object. We use induced edge degree for vertices,
+and for records either complete $(r+1)$-sets or triples meeting pairwise
+with empty common intersection. The following gives the attachment
+argument of \repo{docs/UNIFORM-SEAL.md}{the repository's freezing theorem}.
+
+First attach $K$ private vertices to each old record and complete that
+block, with $K$ the original vertex count. Its records have simplex label
+$K$. At level $K+1$ the private records disappear first and the remaining
+domain is too small. Next let $M$ count all candidate records so far,
+including $E$, and put $T=(M+1)^2$. For each candidate choose two distinct
+points and install $T$ pairs of arms. Each arm is an $r$-set touching
+one chosen point, sharing a fresh $t$ with its mate, and otherwise private.
+Use a private point $z$ of each arm to represent the arm as the pair $tz$.
+Complete a graph on $t,z$ and $T$ fresh points by padding each other pair
+with its own $r-2$ fresh vertices.
+
+Each padded record gets exactly $T$ intersection triangles. External edges
+can reach its graph only at $t$ except through its arm, so no additional
+triple has empty common intersection. Each arm has $T$ internal triangles
+and each present candidate has its $T$ arm pairs. At $T+1$ remove padded
+records, then arms (only their mate and at most $M$ host edges can help),
+then host records. The new records cannot join simplices, by their private
+points after excluding padded records.
+
+Finally glue a larger complete uniform block at each current vertex,
+meeting the host only there. Private degrees force all vertex labels to
+the same block degree. There are no cross-block simplex or intersection
+witnesses. No private vertex can join $E$, since only a first-stage block
+can touch $r-1$ original vertices in one record and its original points lie
+in a single old edge. Thus births and zero losses persist. All attachments
+have polynomial size for fixed rank.
+
+\smallskip
+{\small\color{sea}\textbf{Verification.} \repo{Lean/Incidence/FiberRank.lean}{Locality and recovery},
+\repo{Lean/Incidence/FiberTags.lean}{integer collision bound},
+\repo{Lean/Incidence/FiberCount.lean}{count and dual threshold}.
+Asymptotic costs and physical attachments are mathematical proofs.}
+\end{document}

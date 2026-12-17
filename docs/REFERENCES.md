@@ -4,6 +4,8 @@
 
 **[Claim-by-claim review · 学术优先权核查](PRIORITY.md)**　[Framework](PRIORITY.md#framework) · [Original manuscript](PRIORITY.md#paper) · [Frozen product and dynamic lower bounds](PRIORITY.md#online) · [检索范围](PRIORITY.md#process)
 
+**Research draft · 研究稿**　[The output exponent of bounded-rank transversal enumeration](../paper/fiber-rank.pdf) · [TeX](../paper/fiber-rank.tex) · [Proof](FIBER-RANK.md#result) · [Prior art](PRIORITY.md#fiber-rank)
+
 **Repository manuscript · 仓库原稿**　Tian and Yang, [Two Edges Suffice](../paper/main.pdf) · [source](../paper/main.tex) · [proof map](../THEOREMS.md). Sections 2–4 prove the frozen-label extremum and reverse separation. Section 5 covers bipartite edits and a directed construction. The other results on the homepages are developed in the linked research notes.
 
 原稿的第 2–4 节证明冻结极值与反向分离，第 5 节处理二部图编辑及有向图构造。下表从外部文献链接回本仓库使用它的证明。模型来源、辅助定理与本仓库的推论分列，避免把扩展结论归给文献作者。
@@ -144,6 +146,7 @@
 
 | External source | Role · 用途 | Repository proof |
 |---|---|---|
+| [Kobayashi et al., `2.2](https://arxiv.org/pdf/2610.11473#page=4) · [Mary, Remark 6.4](https://arxiv.org/pdf/2610.28012#page=8) · [Schirneck, Thm. 4](https://arxiv.org/pdf/2603.06402#page=4) · [Kundu et al., `4](https://arxiv.org/pdf/2612.03668#page=27) | Polynomial labels, duality and unrestricted CNF · 多项式标签、对偶与 SAT 条件 | [Output exponent](FIBER-RANK.md#sat) · [Review](PRIORITY.md#fiber-rank) |
 | Karp, [Reducibility Among Combinatorial Problems](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/karp.pdf) | CLIQUE with input size threshold · 可变大小的团 | [普通图与变体](../ATLAS.md#clique-transfer) · [超团](../ATLAS.md#hyperclique) |
 | Peeters, [The maximum edge biclique problem is NP-complete](https://cgi.di.uoa.gr/~vassilis/co/biclique.pdf) | The introduction recalls hardness of the balanced decision problem. We use equal shore sizes. | [平衡双岸特例](../ATLAS.md#biclique) |
 | Boros, Gurvich, Elbassioni and Khachiyan, [An efficient incremental algorithm for generating all maximal independent sets in hypergraphs of bounded dimension](https://doi.org/10.1142/S0129626400000251) | Incremental parallel generation given a list · 已知表的增量并行归约 | [预算枚举](RANK-CAP.md#cost) · [已知表缺项](KNOWN-GAP.md#gap) |

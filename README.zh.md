@@ -35,6 +35,8 @@
 
 ### 本项目的主要定理
 
+**[原创定理候选 · 秩三为什么出现累计二次项？](#fiber-rank)**　固定秩 $r\ge3$ 的[累计输出指数为 $r-1$](docs/FIBER-RANK.md#result)，在任意宽度 CNF 弱 SETH 下最优。下界可同时保持[单条插入、零失效与三类层号冻结](docs/FIBER-RANK.md#transfer)。[五页英文稿](paper/fiber-rank.pdf) · [已有下界与首创性核查](docs/PRIORITY.md#fiber-rank)
+
 **[原创定理候选 · 一个新生、零失效，枚举要花多少时间？](#edit-growth)**　固定秩的极大超团[联合枚举](docs/EDIT-GROWTH.md#upper)以输入加输出为底，指数随最大编辑度线性增长。即使三类剥离层号冻结，[仅一项变化的局部表也能达到这个指数阶](docs/EDIT-GROWTH.md#groups)。[已有工作与任意算法的条件下界](docs/PRIORITY.md#edit-growth)
 
 **[原创定理候选 · 时序见证需要多大的半径？](#window-fold)**　每刻一条事件，半径达到 $\sqrt N$ 量级，Core 和 Truss 就都有 [OMv 条件平方根下界](docs/WINDOW-FOLD.md#cost)，即使只在全部幸存标签冻结的历程上计时。[流式维护查新](docs/PRIORITY.md#window-fold)
@@ -187,6 +189,16 @@
 - **怎样比较输出变化？** 经由共同对象从一个见证走到另一个见证，就得到一次替换。[替换定理](#swaps)在相邻阶上计数这些替换。要迁移复杂度结论，还须在目标图型中[实现见证和一次真实更新](docs/FACE-SWAPS.md#cost)。
 
 [同邻点](#clones) · [首次晋升](#births) · [局部与全图等价](#lift) · [同键替代](#tags) · [跨阶差缩减](#profile) · [三个门槛](#levels) · [替换定理](#swaps) · [冲突宽度](#period) · [增长定理](#growth) · [单点公式](#balance) · [换秩定理](#width) · [集合填充](#packing) · [宽度分界](#jump) · [支撑四分离](#four) · [支撑三定理](#three) · [跨图型分离](#anchor) · [编辑度](#rank-cap) · [净差](#net-route)
+
+<a name="fiber-rank"></a>
+
+### 为什么从秩三开始，逐项延迟变得困难？
+
+[定理](docs/FIBER-RANK.md#result) · [英文证明](THEOREMS.md#fiber-rank) · [PDF](paper/fiber-rank.pdf) · [首创性核查](docs/PRIORITY.md#fiber-rank)
+
+固定 $r\ge3$，枚举前 $k$ 个极小横截集或极大超团的[累计时间](docs/FIBER-RANK.md#upper)为 $\operatorname{poly}(N)(k+1)^{r-1}$。允许[每个块各选一个未通过的测试](docs/FIBER-RANK.md#local)，可以[限制全部非目标极大面数](docs/FIBER-RANK.md#count)。在[任意宽度 CNF 弱 SETH](docs/FIBER-RANK.md#sat)下，即使只求总时间，输出指数也不能降低。秩三由此条件排除多项式延迟，包括[单次冻结更新](docs/FIBER-RANK.md#transfer)。
+
+[已知表与大横截集](docs/FIBER-RANK.md#dual) · [算法](scripts/fiber_rank.py) · [测试](scripts/check_fiber_rank.py) · [Lean 局部性](Lean/Incidence/FiberRank.lean) · [整数插值](Lean/Incidence/FiberTags.lean) · [计数](Lean/Incidence/FiberCount.lean) · [核验范围](docs/FIBER-RANK.md#scope)
 
 <a name="edit-growth"></a>
 
@@ -1434,7 +1446,7 @@ Lean 4 · [MixedCover](Lean/Incidence/MixedCover.lean) · [MixedBlock](Lean/Inci
 | 仅一点编辑度无界，其余点至多编辑一次 | [$K=1$ 时超限判定已 NP 完全](docs/EDIT-DEGREE.md#star) | [一个新生、三类剥离标签冻结仍困难](docs/EDIT-DEGREE.md#result) |
 | 固定 $k$ 的极大 k-plex，任意批次 | [AC⁰](docs/KNOWN-GAP.md#apply) | [$\mathrm{NC}^{2k+1}$，且联合延迟为多项式](docs/KNOWN-GAP.md#defect) |
 
-以秩三为例，插入任意多条互不相交的三元组仍可高效并行。只让它们共享一个点，就足以编码 SAT。静态与单次插入的 NC⁵ 上界仍留下逐项多项式延迟问题。
+以秩三为例，插入任意多条互不相交的三元组仍可高效并行。只让它们共享一个点，就足以编码 SAT。静态与单次插入的预算任务在 NC⁵，同时有[条件二次输出下界](docs/FIBER-RANK.md#dual)。
 
 [Lean 合并](Lean/Enumeration/RankJoin.lean) · [计数](Lean/Enumeration/RankCharge.lean) · [SAT](Lean/Enumeration/StarBatch.lean) · [列表补全](Lean/Enumeration/KnownGap.lean) · [缺陷](Lean/Enumeration/DefectRegion.lean) · [固定秩对照](scripts/check_rank_cap.py) · [单中心对照](scripts/check_star_batch.py) · [固定预算](scripts/check_constant_cap.py) · [缺陷对照](scripts/check_defect_delta.py)
 
@@ -1454,7 +1466,7 @@ Lean 4 · [MixedCover](Lean/Incidence/MixedCover.lean) · [MixedBlock](Lean/Inci
 
 [预算固定时](docs/KNOWN-GAP.md#apply)，前四行都有 AC⁰ 上界，区间团一行须同时固定频次。
 
-**最后一行的另一种限制。** 插入记录共享 $r-2$ 个点，其余点两两不交时，即使[三类剥离标签同时冻结](docs/SUN-BATCH.md#freeze)也能编码 SAT。共享 $r-1$ 个点时，[延迟问题等价于静态横截集枚举](docs/SUN-BATCH.md#cover)。秩三单次插入的多项式延迟仍开放。
+**最后一行的另一种限制。** 插入记录共享 $r-2$ 个点，其余点两两不交时，即使[三类剥离标签同时冻结](docs/SUN-BATCH.md#freeze)也能编码 SAT。共享 $r-1$ 个点时，[延迟问题等价于静态横截集枚举](docs/SUN-BATCH.md#cover)。秩三的[累计二次指数](docs/FIBER-RANK.md#transfer)在一般 CNF 弱 SETH 下最优。
 
 [Lean 路径证明](Lean/Enumeration/NetRoute.lean) · [扩张区域](Lean/Enumeration/NetRegion.lean) · [区间](Lean/Enumeration/NetSpan.lean) · [序列合并](Lean/Enumeration/NetMerge.lean) · [赋值对应](Lean/Enumeration/SunBatch.lean) · [枚举对照](scripts/check_net_route.py) · [超图对照](scripts/check_sun_batch.py)
 
@@ -1733,7 +1745,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 | 多部 | [部数可变时 NP 完全](ATLAS.md#clique-transfer) · [全类型团参与](docs/MUTUAL.md#result) | [三部三角形](ATLAS.md#clique-transfer) · [全冻结下的新生数比较](docs/TWIN-STREAM.md#birth) · [新生预算](docs/LINK-INDEX.md#height) · [冻结下界](docs/FROZEN-FLAG.md#lower) · [部数可变](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [共同门槛](docs/MUTUAL.md#online) · [可变部数与局部计数](docs/FACET-ROWS.md#models) · [有界编辑度](docs/SPARSE-STREAM.md#index) · [在线长度](docs/RIDGE-STREAM.md#models) · [第三个新解](docs/FORK.md#scope) · [激活归约范围](docs/COUPLES.md#scope) · [计数恢复标识](docs/WINDOWS.md#scope) · [联合计数](docs/THREE-PROFILES.md#choices) · [精确恢复](docs/EXACT-PROBES.md#parts) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [冻结分离](docs/MUTUAL.md#gap) · [离线增量](docs/SPARSE-STREAM.md#trade) · [单新生读出](docs/RIDGE-STREAM.md#read) · [链接重建](docs/SECTIONS.md#scope) · [批次判定](docs/THREE-PROFILES.md#cost) · [限轮查询](docs/BATCH-GAME.md#parts) | [Karp][karp] · [归属](docs/PRIORITY.md#mutual) · [参与数归属](docs/PRIORITY.md#facet-rows) · [历史界归属](docs/PRIORITY.md#sparse-stream) · [预装计费归属](docs/PRIORITY.md#ridge-stream) · [历史容量归属](docs/PRIORITY.md#fork) · [诱导测试归属](docs/PRIORITY.md#windows) · [联合计数](docs/PRIORITY.md#three-profiles) · [精确恢复](docs/PRIORITY.md#exact-probes) · [限轮查询](docs/PRIORITY.md#batch-game) · [独立位查询](docs/CUBE-DEPTH.md#hosts) |
 | 时序 | [指定交图](ATLAS.md#intersection)与[每窗频次区间团](docs/TEMPORAL.md#clique)均 NP 完全 · [固定预算](docs/MENU-SHIFT.md#weight) | [三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [窗口投影](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [一次新生与剥离下界](docs/TIME-KEYS.md#online) · [单时刻局部计数](docs/FACET-ROWS.md#models) · [有界编辑度](docs/SPARSE-STREAM.md#index) · [在线长度](docs/RIDGE-STREAM.md#models) · [第三个新解](docs/FORK.md#scope) · [激活归约范围](docs/COUPLES.md#scope) · [计数恢复标识](docs/WINDOWS.md#scope) · [输入边数](docs/HIGH-CORE.md#result) · [路径下界](docs/HIGH-CORE.md#time) · [逐位一条](docs/SINGLE-INPUT.md#time) · [精确恢复](docs/EXACT-PROBES.md#degree) · [聚合团冻结](docs/WINDOW-FOLD.md#result) | [固定大小与频次在 AC⁰](docs/TEMPORAL.md#clique) · [离线增量](docs/SPARSE-STREAM.md#trade) · [单新生读出](docs/RIDGE-STREAM.md#read) · [链接重建](docs/SECTIONS.md#scope) · [限轮查询](docs/BATCH-GAME.md#degree) · [单记录查询](docs/MENU-SHIFT.md#degree) | [Lean](Lean/Temporal/SpanDelta.lean) · [窗口模型][window] · [参与数归属](docs/PRIORITY.md#facet-rows) · [历史界归属](docs/PRIORITY.md#sparse-stream) · [预装计费归属](docs/PRIORITY.md#ridge-stream) · [历史容量归属](docs/PRIORITY.md#fork) · [诱导测试归属](docs/PRIORITY.md#windows) · [共用边](docs/PRIORITY.md#high-core) · [联合读数](docs/PRIORITY.md#single-input) · [精确恢复](docs/PRIORITY.md#exact-probes) · [限轮查询](docs/PRIORITY.md#batch-game) · [单记录查询](docs/PRIORITY.md#menu-shift) · [独立位查询](docs/CUBE-DEPTH.md#hosts) · [速率查新](docs/PRIORITY.md#window-fold) |
 | 符号 | [平衡团 NP 完全](ATLAS.md#clique-transfer) | [平衡三角形](ATLAS.md#clique-transfer) · [新生预算](docs/LINK-INDEX.md#models) · [平衡团分界](docs/FROZEN-FLAG.md#models) · [高阶](docs/FROZEN-ORDER.md#models) · [全阶下界范围](docs/PATH-PEEL.md#scope) · [路径下界](docs/PATH-MATRIX.md#birth) · [双阵营净增](docs/FACET-ROWS.md#models) · [有界编辑度](docs/SPARSE-STREAM.md#index) · [在线长度](docs/RIDGE-STREAM.md#models) · [第三个新解](docs/FORK.md#scope) · [激活归约范围](docs/COUPLES.md#scope) · [计数恢复标识](docs/WINDOWS.md#scope) · [逐位一条](docs/SINGLE-INPUT.md#signed) · [精确恢复](docs/EXACT-PROBES.md#degree) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [离线增量](docs/SPARSE-STREAM.md#trade) · [单新生读出](docs/RIDGE-STREAM.md#read) · [链接重建](docs/SECTIONS.md#scope) · [限轮查询](docs/BATCH-GAME.md#degree) | [Lean](Lean/Signed/SignedMax.lean) · [Karp][karp] · [参与数归属](docs/PRIORITY.md#facet-rows) · [历史界归属](docs/PRIORITY.md#sparse-stream) · [预装计费归属](docs/PRIORITY.md#ridge-stream) · [历史容量归属](docs/PRIORITY.md#fork) · [诱导测试归属](docs/PRIORITY.md#windows) · [联合读数](docs/PRIORITY.md#single-input) · [精确恢复](docs/PRIORITY.md#exact-probes) · [限轮查询](docs/PRIORITY.md#batch-game) · [独立位查询](docs/CUBE-DEPTH.md#hosts) |
-| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) · [固定图](docs/COUPLES.md#graph) · [兼容行](docs/TENSOR-BATCH.md#boxes) · [批次判定](docs/TRACE-BUDGET.md#cost) · [固定预算](docs/MENU-SHIFT.md#weight) · [自适应恢复 PSPACE 完全](docs/CHAIN-DEPTH.md#result) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) · [路径下界](docs/PATH-MATRIX.md#birth) · [冻结记录阶](docs/FROZEN-RANK.md#result) · [带类型晋升的新生下界](docs/ROOTED.md#budget) · [全阶冻结与局部净增](docs/FACET-ROWS.md#freeze) · [同时冻结交集支撑](docs/CONTACT-FILTERS.md#rows) · [有界编辑度](docs/SPARSE-STREAM.md#index) · [在线长度](docs/RIDGE-STREAM.md#models) · [第三个新解](docs/FORK.md#scope) · [原始支撑与新生](docs/SECTIONS.md#switch) · [激活归约范围](docs/COUPLES.md#scope) · [匹配条件](docs/COUPLES.md#filter) · [冻结宿主](docs/COUPLES.md#ice) · [计数恢复标识](docs/WINDOWS.md#scope) · [冻结奇偶](docs/WINDOWS.md#cone) · [第四个新解](docs/WINDOWS.md#single) · [三元新生 $O(N^{0.6635})$](docs/TENSOR-BATCH.md#result) · [联合困难性下的单新生](docs/BLEND.md#backup) · [单位门槛单新生](docs/RANK-SWITCH.md#switch) · [单新生线性间隙](docs/QUIET.md#site) · [五阶单新生](docs/FIVE.md#blocks) · [统一秩分界](docs/SIX.md#result) · [失效门槛](docs/FAN.md#result) · [交叠预算](docs/TRACE-BUDGET.md#layout) · [核层报警](docs/PROBE-COVER.md#alarm) · [精确恢复](docs/EXACT-PROBES.md#support) · [编辑度条件下界](docs/EDIT-GROWTH.md#transfer) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [单步新生判定](docs/KNOWN-GAP.md#static) · [离线增量](docs/SPARSE-STREAM.md#trade) · [单新生读出](docs/RIDGE-STREAM.md#read) · [链接重建](docs/SECTIONS.md#scope) · [前缀位](docs/COUPLES.md#graph) · [支撑奇偶](docs/WINDOWS.md#parallel) · [邻居位](docs/TENSOR-BATCH.md#scope) · [限轮查询](docs/BATCH-GAME.md#support) · [四路实现](docs/MENU-SHIFT.md#four) · [标量限轮](docs/CORE-FOREST.md#result) · [局部表容量](docs/EDIT-GROWTH.md#upper) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) · [参与数归属](docs/PRIORITY.md#facet-rows) · [交集形状归属](docs/PRIORITY.md#contact-filters) · [历史界归属](docs/PRIORITY.md#sparse-stream) · [预装计费归属](docs/PRIORITY.md#ridge-stream) · [历史容量归属](docs/PRIORITY.md#fork) · [共现归属](docs/PRIORITY.md#sections) · [激活归属](docs/PRIORITY.md#couples) · [诱导测试归属](docs/PRIORITY.md#windows) · [分批算法归属](docs/PRIORITY.md#tensor-batch) · [联合支撑](docs/PRIORITY.md#blend) · [秩分界](docs/PRIORITY.md#rank-switch) · [全局间隙](docs/PRIORITY.md#quiet) · [三条晋升](docs/PRIORITY.md#five) · [六阶核查](docs/PRIORITY.md#six) · [极大面失效](docs/PRIORITY.md#fan) · [输入模式](docs/PRIORITY.md#trace-budget) · [核层报警](docs/PRIORITY.md#probe-cover) · [精确恢复](docs/PRIORITY.md#exact-probes) · [限轮查询](docs/PRIORITY.md#batch-game) · [四路实现](docs/PRIORITY.md#menu-shift) · [森林](docs/PRIORITY.md#core-forest) · [阈值](docs/PRIORITY.md#chain-depth) · [独立位查询](docs/CUBE-DEPTH.md#hosts) · [编辑度查新](docs/PRIORITY.md#edit-growth) |
+| 均匀超图 | [固定秩 r ≥ 3 时 NP 完全](ATLAS.md#hyperclique) · [固定图](docs/COUPLES.md#graph) · [兼容行](docs/TENSOR-BATCH.md#boxes) · [批次判定](docs/TRACE-BUDGET.md#cost) · [固定预算](docs/MENU-SHIFT.md#weight) · [自适应恢复 PSPACE 完全](docs/CHAIN-DEPTH.md#result) · [枚举指数](docs/FIBER-RANK.md#result) | [r+1 点](ATLAS.md#hyperclique) · [新生预算](docs/LINK-INDEX.md#rows) · [路径下界](docs/PATH-MATRIX.md#birth) · [冻结记录阶](docs/FROZEN-RANK.md#result) · [带类型晋升的新生下界](docs/ROOTED.md#budget) · [全阶冻结与局部净增](docs/FACET-ROWS.md#freeze) · [同时冻结交集支撑](docs/CONTACT-FILTERS.md#rows) · [有界编辑度](docs/SPARSE-STREAM.md#index) · [在线长度](docs/RIDGE-STREAM.md#models) · [第三个新解](docs/FORK.md#scope) · [原始支撑与新生](docs/SECTIONS.md#switch) · [激活归约范围](docs/COUPLES.md#scope) · [匹配条件](docs/COUPLES.md#filter) · [冻结宿主](docs/COUPLES.md#ice) · [计数恢复标识](docs/WINDOWS.md#scope) · [冻结奇偶](docs/WINDOWS.md#cone) · [第四个新解](docs/WINDOWS.md#single) · [三元新生 $O(N^{0.6635})$](docs/TENSOR-BATCH.md#result) · [联合困难性下的单新生](docs/BLEND.md#backup) · [单位门槛单新生](docs/RANK-SWITCH.md#switch) · [单新生线性间隙](docs/QUIET.md#site) · [五阶单新生](docs/FIVE.md#blocks) · [统一秩分界](docs/SIX.md#result) · [失效门槛](docs/FAN.md#result) · [交叠预算](docs/TRACE-BUDGET.md#layout) · [核层报警](docs/PROBE-COVER.md#alarm) · [精确恢复](docs/EXACT-PROBES.md#support) · [编辑度条件下界](docs/EDIT-GROWTH.md#transfer) · [单条插入枚举](docs/FIBER-RANK.md#transfer) | [固定大小在 AC⁰](ATLAS.md#fixed-size) · [单步新生判定](docs/KNOWN-GAP.md#static) · [离线增量](docs/SPARSE-STREAM.md#trade) · [单新生读出](docs/RIDGE-STREAM.md#read) · [链接重建](docs/SECTIONS.md#scope) · [前缀位](docs/COUPLES.md#graph) · [支撑奇偶](docs/WINDOWS.md#parallel) · [邻居位](docs/TENSOR-BATCH.md#scope) · [限轮查询](docs/BATCH-GAME.md#support) · [四路实现](docs/MENU-SHIFT.md#four) · [标量限轮](docs/CORE-FOREST.md#result) · [局部表容量](docs/EDIT-GROWTH.md#upper) · [预算工作量](docs/FIBER-RANK.md#dual) | [Karp][karp] · [三重冻结](docs/UNIFORM-SEAL.md#exponential) · [参与数归属](docs/PRIORITY.md#facet-rows) · [交集形状归属](docs/PRIORITY.md#contact-filters) · [历史界归属](docs/PRIORITY.md#sparse-stream) · [预装计费归属](docs/PRIORITY.md#ridge-stream) · [历史容量归属](docs/PRIORITY.md#fork) · [共现归属](docs/PRIORITY.md#sections) · [激活归属](docs/PRIORITY.md#couples) · [诱导测试归属](docs/PRIORITY.md#windows) · [分批算法归属](docs/PRIORITY.md#tensor-batch) · [联合支撑](docs/PRIORITY.md#blend) · [秩分界](docs/PRIORITY.md#rank-switch) · [全局间隙](docs/PRIORITY.md#quiet) · [三条晋升](docs/PRIORITY.md#five) · [六阶核查](docs/PRIORITY.md#six) · [极大面失效](docs/PRIORITY.md#fan) · [输入模式](docs/PRIORITY.md#trace-budget) · [核层报警](docs/PRIORITY.md#probe-cover) · [精确恢复](docs/PRIORITY.md#exact-probes) · [限轮查询](docs/PRIORITY.md#batch-game) · [四路实现](docs/PRIORITY.md#menu-shift) · [森林](docs/PRIORITY.md#core-forest) · [阈值](docs/PRIORITY.md#chain-depth) · [独立位查询](docs/CUBE-DEPTH.md#hosts) · [编辑度查新](docs/PRIORITY.md#edit-growth) · [秩三查新](docs/PRIORITY.md#fiber-rank) |
 
 <a name="enumeration"></a>
 
@@ -1743,7 +1755,7 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 
 | 问题 | 结论与证明 | 代码或论文 |
 |---|---|---|
-| 单次插入，同时报新生与失效 | 上述普通图类有[多项式延迟](docs/ENUMERATION.md#delay)。[三均匀超团](docs/ENUMERATION.md#rank-three)已有累计时间界，多项式延迟仍开放。 | [代码](scripts/enumerate_delta.py) · [Cohen–Sagiv][enum] |
+| 单次插入，同时报新生与失效 | 上述普通图类有[多项式延迟](docs/ENUMERATION.md#delay)。[三均匀超团](docs/ENUMERATION.md#rank-three)有[条件最优的累计二次界](docs/FIBER-RANK.md#result)。 | [代码](scripts/enumerate_delta.py) · [Cohen–Sagiv][enum] |
 | 只报失效 | 无向图双重冻结下，[失效存在仍为 NP 完全](docs/ENUMERATION.md#loss)。[允许空岸的闭合二部团](docs/ENUMERATION.md#biclique)可用 AC⁰ 判定、多项式延迟枚举。 | [Lean](Lean/Enumeration/FrozenLoss.lean) · [二部团][mb] |
 | 任意混合批次 | [联合报告](docs/NET-ROUTE.md#result) · [时间区间](docs/NET-ROUTE.md#time) · [闭合二部团单侧报告](docs/NET.md#biclique) | [图](scripts/net_delta.py) · [区间](scripts/time_clique.py) · [预算模拟](scripts/net_cap.py) |
 | 补全已知表或比较 k-plex | [固定预算](docs/KNOWN-GAP.md#gap) · [局部条件](docs/KNOWN-GAP.md#defect) | [补全](scripts/constant_cap.py) · [k-plex](scripts/defect_delta.py) · [超图](scripts/rank_cap.py) |
@@ -1753,6 +1765,9 @@ $$U=d+2+\max(0,d+2-p),\qquad V=D+2,\qquad T=\min(U,V).$$
 <a name="papers"></a>
 
 ## 论文与证明范围
+
+**[The output exponent of bounded-rank transversal enumeration](paper/fiber-rank.pdf)**<br>
+研究稿 · [LaTeX 源码](paper/fiber-rank.tex) · [证明与核验范围](docs/FIBER-RANK.md#scope) · [文献对照](docs/PRIORITY.md#fiber-rank)
 
 **[Two Edges Suffice — Maximal-Clique Changes under Frozen Core and Truss Labels](paper/main.pdf)**<br>
 Anxin Tian、Huiwen Yang · 香港科技大学<br>
@@ -1832,7 +1847,7 @@ python3 -B scripts/check_colored.py
 python3 -B scripts/check_bitruss_stream.py
 ```
 
-[Lean 4.19.0](lean-toolchain) · [599 个模块](lakefile.toml) · [3138 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
+[Lean 4.19.0](lean-toolchain) · [602 个模块](lakefile.toml) · [3161 个审计入口](Audit.lean) · [全部复验与论文构建](scripts/README.md)
 
 [am]: https://yancouto.github.io/p-completeness-compendium/problems/kcore/
 [cf]: https://arxiv.org/pdf/2509.13584

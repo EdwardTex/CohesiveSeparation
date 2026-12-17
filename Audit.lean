@@ -178,6 +178,9 @@ import WindowTicks
 import IntervalPeel
 import EditPacking
 import EditGroups
+import FiberRank
+import FiberTags
+import FiberCount
 import RelayJoin
 import RelayBudget
 import RelaySwitch
@@ -3604,6 +3607,32 @@ import SilentBitruss
 #print axioms EditGroups.assignment
 #print axioms EditGroups.losses
 #print axioms EditGroups.injective
+
+#print axioms FiberRank.downward
+#print axioms FiberRank.obstruction
+#print axioms FiberRank.boxes
+#print axioms FiberRank.recover
+#print axioms FiberRank.unique
+#print axioms FiberRank.spans
+#print axioms FiberRank.full
+#print axioms FiberRank.ceiling
+#print axioms FiberRank.separates
+#print axioms FiberRank.hitsIff
+#print axioms FiberRank.minimal
+#print axioms FiberRank.large
+
+#print axioms FiberTags.length
+#print axioms FiberTags.factor
+#print axioms FiberTags.rebuild
+#print axioms FiberTags.interpolate
+#print axioms FiberTags.bound
+#print axioms FiberTags.realize
+
+#print axioms FiberCount.count
+#print axioms FiberCount.represent
+#print axioms FiberCount.cutoff
+#print axioms FiberCount.wide
+#print axioms FiberCount.threshold
 
 #print axioms RelayJoin.symm
 #print axioms RelayJoin.rev

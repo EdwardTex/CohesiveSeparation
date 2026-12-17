@@ -2,6 +2,22 @@
 
 [English matrix](README.md) · [中文矩阵](README.zh.md) · [Manuscript PDF](paper/main.pdf) · [Proof folders](Lean/README.md) · [External literature](docs/REFERENCES.md)
 
+<a name="fiber-rank"></a>
+
+## A sharp conditional output exponent, starting at rank three
+
+[Research draft with proofs](paper/fiber-rank.pdf) · [LaTeX](paper/fiber-rank.tex) · [Chinese proof](docs/FIBER-RANK.md#result) · [Prior art](docs/PRIORITY.md#fiber-rank)
+
+For fixed $r\ge3$, the first $k$ minimal transversals of a rank-at-most-$r$ hypergraph take $\operatorname{poly}(N)(k+1)^{r-1}$ cumulative time, including exhaustion. [Recursing on a link](docs/FIBER-RANK.md#upper) adds one power of $k$ per rank because each local maximum is the restriction of its global completion. Under [weak SETH for unrestricted CNF](https://arxiv.org/pdf/2612.03668#page=27), every fixed $c<r-1$ is excluded even for **total** deterministic time $\operatorname{poly}(N)(D+1)^c$ for $D$ answers. The same exponents hold for [uniform maximal hypercliques and a single insertion](docs/FIBER-RANK.md#transfer), even with zero losses and three frozen label systems on the hard dynamic instances.
+
+**The missing rank.** At rank three, polynomial delay would yield $2^{(1/2+\xi)n}\operatorname{poly}_\xi(L)$ time for arbitrary-width CNF for every fixed $\xi>0$. This algorithmic implication is unconditional. The exclusion uses the stated hypothesis. [Mary, Remark 6.4](https://arxiv.org/pdf/2610.28012#page=8) explains the limitation at three of the earlier reduction.
+
+**Proof idea.** Make each block a set of partial assignments. A test is a clause or a block, passed by hitting its set of points. Give points in a block distinct integer polynomials of degree at most $r-2$. Each repeated block must independently pick a test missed by the entire face, at whose index its selected polynomials agree. A failing pair leaves at most $r-2$ possible indices and one counterexample per index gives a [small obstruction](docs/FIBER-RANK.md#local). A face missing any test fits inside a [set specified by one test and one label per block](docs/FIBER-RANK.md#count). Keep matching labels, then remove every point hitting any of the chosen tests. This set is feasible, so a maximal face is recovered exactly. Passing faces are precisely satisfying selectors.
+
+With $q$ a sufficiently large fixed polynomial in formula length, a block encodes $(r-1)\log_2 q$ bits with $q^{r-1}$ points. Its test and label together have at most $q^{1+\gamma}$ possibilities for any fixed $\gamma>0$ chosen in advance. Thus in the unsatisfiable case there are at most $\operatorname{poly}(L)2^{(1+\gamma)n/(r-1)}$ outputs. [Timeout](docs/FIBER-RANK.md#sat) at the promised cost for this many outputs proves the result. [Explicitly listing the codes](docs/FIBER-RANK.md#dual) gives the same exponent for completing a known list, and exponent $k-2$ in the number of edges for testing whether a minimal transversal has size at least fixed $k\ge4$.
+
+[Locality](Lean/Incidence/FiberRank.lean) · [Integer interpolation](Lean/Incidence/FiberTags.lean) · [Counting](Lean/Incidence/FiberCount.lean) · [Reference algorithm](scripts/fiber_rank.py) · [Tests](scripts/check_fiber_rank.py) · [Scope](docs/FIBER-RANK.md#scope)
+
 <a name="edit-growth"></a>
 
 ## How does the maximum edit degree affect the joint difference?
@@ -3551,7 +3567,7 @@ If $U$ is also maximal in $Q$, extend $C+x$ to a direct $Q$ change. Walk toward 
 
 **Hypergraph separation.** For every fixed uniform rank $r\ge3$, deciding $D>1$ is NP-complete. Hardness holds with only insertions sharing $r-2$ points and otherwise disjoint, one birth and all old Core, simplex and intersection-triangle labels frozen. Take the common points and a complementary literal pair per variable. Insert the common points together with each pair. A shield excludes its matching common point. A clause vertex excludes every satisfying literal and every complete complementary pair. Materialize all final $r$-sets avoiding these conflicts. The common points and all literals form the only birth. Each lost face must lie inside it, contain every common point to block the shields, and select exactly one literal per variable. Blocking all clause vertices is exactly satisfaction. Loss counting is parsimoniously #P-complete. Even joint output-polynomial total time would imply P=NP by truncating at the one-output time bound. [Construction](docs/SUN-BATCH.md#sat) · [Freezing](docs/SUN-BATCH.md#freeze) · [Lean correspondence](Lean/Enumeration/SunBatch.lean)
 
-When the edits are covered by logarithmically many $(r-1)$-faces the joint polynomial-delay question is equivalent to static transversal enumeration at rank at most $r$. The rank-three single-record question stays open. [Proof](docs/SUN-BATCH.md#cover)
+When the edits are covered by logarithmically many $(r-1)$-faces the joint polynomial-delay question is equivalent to static transversal enumeration at rank at most $r$. The [sharp cumulative exponent](#fiber-rank) is two at rank three under weak SETH for unrestricted CNF, even for one insertion. [Proof](docs/SUN-BATCH.md#cover)
 
 The Lean links certify the indicated structural lemmas. The physical encodings, resource bounds and circuit uniformity use mathematical proofs. [Enumeration checks](scripts/check_net_route.py) · [Uniform instances](scripts/check_sun_batch.py) · [Related enumeration work](docs/ENUMERATION.md#delay)
 
